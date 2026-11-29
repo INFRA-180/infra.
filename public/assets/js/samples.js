@@ -879,6 +879,9 @@
   // Accueil Samples (INFRA, 27/11, U2 : « pas clair » → QCM : le mur des samples). Les pochettes des
   // disques d'origine, rangées par album ; la ligne de l'album mène à sa page (forme A validée) ;
   // toucher un sample = plein écran sur lui, puis la suite de l'album.
+  // Mur B (INFRA, 29/11, V14-V16) : en tête de chaque album, sa pochette, le nombre de samples et de
+  // morceaux, les années, « Tout voir › » ; puis les samples rangés par TON morceau, soulignés d'un trait
+  // et du nom du morceau (↳ MORCEAU), pour lire d'un coup d'œil « ces originaux → ce morceau ».
   function wallHtml() {
     return (
       '<div class="sx-wall">' +
@@ -886,41 +889,76 @@
         .map(function (a, ai) {
           var items = albumItems(a);
           if (!items.length) return "";
+          var groups = [],
+            byTrack = {},
+            ys = [];
+          items.forEach(function (it) {
+            if (!byTrack[it.track]) {
+              byTrack[it.track] = { t: it.track, n: it.n, items: [] };
+              groups.push(byTrack[it.track]);
+            }
+            byTrack[it.track].items.push(it);
+            if (+it.an) ys.push(+it.an);
+          });
+          groups.sort(function (x, y) {
+            return x.n - y.n;
+          });
+          var y0 = ys.length ? Math.min.apply(null, ys) : 0,
+            y1 = ys.length ? Math.max.apply(null, ys) : 0,
+            meta =
+              items.length +
+              (pref.sec === "voix" ? " voix" : items.length > 1 ? " samples" : " sample") +
+              " · " +
+              groups.length +
+              (groups.length > 1 ? " morceaux" : " morceau") +
+              (y0 ? " · " + (y0 === y1 ? y0 : y0 + " → " + y1) : "");
           return (
-            '<section class="sx-wg"><button type="button" class="sx-wh" data-smp-album="' +
+            '<section class="sx-wg" data-smp-wg="' +
             ai +
-            '" aria-label="Les samples de ' +
+            '"><button type="button" class="sx-wh" data-smp-album="' +
+            ai +
+            '" aria-label="Ouvrir la page de ' +
             esc(a.title) +
             '"><img src="' +
             esc(assetUrl(a.cover)) +
-            '" alt="" loading="lazy" decoding="async"><b dir="auto">' +
+            '" alt="" loading="lazy" decoding="async"><span class="sx-whx"><b dir="auto">' +
             esc(a.title) +
             "</b><small>" +
-            items.length +
-            " ›</small></button><ul class=\"sx-wl\">" +
-            items
-              .map(function (it) {
+            esc(meta) +
+            '</small></span><em>Tout voir ›</em></button><ul class="sx-wl">' +
+            groups
+              .map(function (g) {
+                var n = Math.min(g.items.length, 8);
                 return (
-                  '<li><button type="button" class="sx-wt" data-smp-wall="' +
-                  ai +
-                  ":" +
-                  a.items.indexOf(it) +
-                  '" aria-label="' +
-                  esc(it.t + (it.a ? ", " + it.a : "")) +
-                  '"><img src="' +
-                  itemCover(it) +
-                  '" alt="" loading="lazy" decoding="async"><b dir="auto">' +
-                  esc(it.t) +
-                  '</b><small dir="auto">' +
-                  esc([it.a, it.an].filter(Boolean).join(" · ")) +
-                  // 29/11 (V6, V10) : dans quel morceau le sample est pris, et comment, en court
-                  '</small><small class="sx-wtk" dir="auto">' +
+                  '<li class="sx-wtg sx-n' +
+                  n +
+                  '"><ul class="sx-wtl">' +
+                  g.items
+                    .map(function (it) {
+                      return (
+                        '<li><button type="button" class="sx-wt" data-smp-wall="' +
+                        ai +
+                        ":" +
+                        a.items.indexOf(it) +
+                        '" aria-label="' +
+                        esc(it.t + (it.a ? ", " + it.a : "") + ", dans " + it.track) +
+                        '"><img src="' +
+                        itemCover(it) +
+                        '" alt="" loading="lazy" decoding="async"><b dir="auto">' +
+                        esc(it.t) +
+                        '</b><small dir="auto">' +
+                        esc([it.a, it.an].filter(Boolean).join(" · ")) +
+                        "</small>" +
+                        (howShort(it) ? '<small class="sx-wh2">' + esc(howShort(it)) + "</small>" : "") +
+                        "</button></li>"
+                      );
+                    })
+                    .join("") +
+                  '</ul><div class="sx-wbr" dir="auto">' +
                   HOOK +
-                  "<span>" +
-                  esc(it.track) +
-                  "</span></small>" +
-                  (howShort(it) ? '<small class="sx-wh2">' + esc(howShort(it)) + "</small>" : "") +
-                  "</button></li>"
+                  "<b>" +
+                  esc(g.t) +
+                  "</b></div></li>"
                 );
               })
               .join("") +
@@ -948,6 +986,7 @@
         });
       return;
     }
+    restoreOnce();
     if (albumView != null && data.albums[albumView]) {
       panel.innerHTML =
         '<div class="sx-page sx-albpage" data-sx-page>' +
@@ -1038,9 +1077,12 @@
     });
     var word = pref.sec === "voix" ? " voix" : items.length > 1 ? " samples" : " sample";
     var html =
-      '<button type="button" class="sx-back" data-smp-back>' +
+      // Fil d'Ariane (V16) : « ‹ Samples › Album » — on sait où l'on est, « Samples » ramène au mur.
+      '<nav class="sx-crumb" aria-label="Où je suis"><button type="button" class="sx-back" data-smp-back>' +
       BACK_IC +
-      "Samples</button>" +
+      'Samples</button><span class="sx-csep" aria-hidden="true">›</span><b dir="auto" aria-current="page">' +
+      esc(a.title) +
+      "</b></nav>" +
       '<div class="sx-ahead"><img class="sx-acov" src="' +
       esc(assetUrl(a.cover)) +
       '" alt="" decoding="async"><div class="sx-atx"><h2 class="sx-atitle" dir="auto">' +
@@ -5653,7 +5695,7 @@
         ? data.albums[albumView]
         : null;
     if (cur) {
-      if (t.closest("[data-smp-back]")) return backToGrid();
+      if (t.closest("[data-smp-back]")) return backToGrid("button");
       var yr = t.closest("[data-smp-year]");
       if (yr) {
         e.preventDefault();
@@ -5690,18 +5732,129 @@
     var al = t.closest("[data-smp-album]");
     if (al) {
       // Toucher un album ouvre sa page (navigation) ; toucher une ligne ouvre le plein écran (T40).
-      albumView = Number(al.getAttribute("data-smp-album"));
       track("samples_album", { sec: pref.sec });
-      rerender();
-      if (lastPanel && lastPanel.scrollIntoView)
-        lastPanel.scrollIntoView({ block: "start" });
+      openAlbumPage(Number(al.getAttribute("data-smp-album")), al);
     }
   });
-  function backToGrid() {
-    closeYears();
-    albumView = null;
-    rerender();
+  // ---------- Navigation mur ↔ page d'album (INFRA, 29/11, V13-V16) ----------
+  // Ouvrir un album crée une étape d'historique (même adresse) : le retour du navigateur, le bord gauche
+  // de l'iPhone, « ‹ Samples », Échap et le glisser vers la droite ramènent tous au mur, à la même place,
+  // l'album quitté éclairé un instant. L'album ouvert survit à un rechargement (mise à jour, iPhone).
+  var wallBack = null, // { ai, off } : l'album touché et sa hauteur à l'écran, pour revenir au même endroit
+    navVia = "",
+    LIVE_KEY = "infra.samples.live",
+    LIVE_MS = 30 * 60 * 1000,
+    restored = false;
+  function saveLive() {
+    try {
+      localStorage.setItem(
+        LIVE_KEY,
+        JSON.stringify({ album: albumView != null && data && data.albums[albumView] ? data.albums[albumView].title : null, at: Date.now() }),
+      );
+    } catch (_e) {}
   }
+  function albumIndex(title) {
+    if (!data || !title) return -1;
+    for (var k = 0; k < data.albums.length; k++) if (same(data.albums[k].title, title)) return k;
+    return -1;
+  }
+  function histAlbum() {
+    var h = history.state;
+    return h && typeof h === "object" && h.smpAlbum != null ? h.smpAlbum : null;
+  }
+  function pushAlbum(ai) {
+    try {
+      history.pushState(Object.assign({}, history.state || {}, { smpAlbum: ai }), "", location.href);
+    } catch (_e) {}
+  }
+  function restoreOnce() {
+    if (restored || !data) return;
+    restored = true;
+    var ai = -1,
+      via = "";
+    var m = /^#samples\/(.+)$/.exec(location.hash || "");
+    try {
+      var nav = performance.getEntriesByType("navigation")[0],
+        type = nav ? nav.type : "navigate",
+        reload = type === "reload",
+        live = JSON.parse(localStorage.getItem(LIVE_KEY) || "null");
+      if (m && !reload) {
+        ai = albumIndex(decodeURIComponent(m[1]));
+        via = "link";
+      } else if (live && (reload || (type === "navigate" && Date.now() - live.at < LIVE_MS))) {
+        ai = albumIndex(live.album);
+        via = "restore";
+      }
+    } catch (_e) {}
+    if (ai < 0 && m) {
+      try {
+        ai = albumIndex(decodeURIComponent(m[1]));
+        via = "link";
+      } catch (_e) {}
+    }
+    // Une étape d'album gardée d'avant le rechargement appartient à l'ancienne page : y revenir rechargerait
+    // tout. On l'efface et on en crée une neuve, pour que « retour » reste instantané.
+    if (histAlbum() != null) {
+      try {
+        var hs = Object.assign({}, history.state);
+        delete hs.smpAlbum;
+        history.replaceState(hs, "", location.href);
+      } catch (_e) {}
+    }
+    if (ai < 0 || albumView != null) return;
+    albumView = ai;
+    pushAlbum(ai);
+    track("samples_nav", { to: "album", trigger: via });
+  }
+  function openAlbumPage(ai, from) {
+    if (!data || !data.albums[ai]) return;
+    closeYears();
+    var r = from && from.getBoundingClientRect ? from.getBoundingClientRect() : null;
+    wallBack = { ai: ai, off: r ? r.top : 80 };
+    albumView = ai;
+    saveLive();
+    if (histAlbum() == null) pushAlbum(ai);
+    track("samples_nav", { to: "album", trigger: "tap" });
+    rerender();
+    if (lastPanel && lastPanel.scrollIntoView) lastPanel.scrollIntoView({ block: "start" });
+  }
+  // via : button, escape, swipe (les gestes passent par l'historique) ; history = déjà revenu dans l'historique.
+  function backToGrid(via) {
+    if (via !== "history" && histAlbum() != null) {
+      navVia = via || "button";
+      try {
+        history.back();
+        return;
+      } catch (_e) {}
+    }
+    closeYears();
+    var prev = albumView;
+    albumView = null;
+    saveLive();
+    track("samples_nav", { to: "wall", trigger: via === "history" ? navVia || "history" : via || "button" });
+    navVia = "";
+    if (!lastPanel || !lastPanel.isConnected || document.body.getAttribute("data-bib-view") !== "samples") return;
+    rerender();
+    var g = prev != null && lastPanel.querySelector('[data-smp-wg="' + prev + '"]');
+    if (!g) return;
+    var off = wallBack && wallBack.ai === prev ? wallBack.off : 80;
+    window.scrollTo(0, Math.max(0, g.getBoundingClientRect().top + window.scrollY - off));
+    g.classList.add("sx-hl");
+    window.setTimeout(function () {
+      g.classList.remove("sx-hl");
+    }, 1400);
+  }
+  window.addEventListener("popstate", function () {
+    var h = histAlbum();
+    if (h == null && albumView != null) backToGrid("history");
+    else if (h != null && albumView == null && data && data.albums[h] && document.body.getAttribute("data-bib-view") === "samples") {
+      // « Avancer » du navigateur : la page de l'album revient.
+      albumView = h;
+      saveLive();
+      track("samples_nav", { to: "album", trigger: "history" });
+      rerender();
+    }
+  });
   // Échap remonte d'un niveau : la carte des années, puis la page de l'album vers la grille.
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape" || (sheet && !sheet.hidden)) return;
@@ -5709,7 +5862,7 @@
       closeYears();
       e.preventDefault();
     } else if (albumView != null && lastPanel && lastPanel.isConnected) {
-      backToGrid();
+      backToGrid("escape");
       e.preventDefault();
     }
   });
@@ -5848,7 +6001,7 @@
           ["Mix de l’album", IC.mix, function () { openAlbumAt(a, null, true); }],
           ["Les années des samples", IC.years, function () { openYears(a, null, el); }],
           ["Télécharger la pochette", IC.dl, function () { dlFile(assetUrl(a.cover), a.title + ".webp"); }],
-          ["Copier le lien", IC.link, function () { copyLink(); }],
+          ["Copier le lien", IC.link, function () { copyLink("#samples/" + encodeURIComponent(a.title)); }],
         ],
       };
     }
@@ -6120,6 +6273,13 @@
   window.InfraSamples = {
     render: render,
     load: load,
+    // Navigation (V16) : page d'un album ouverte ? et retour au mur (glisser, bibliotheque.js).
+    albumOpen: function () {
+      return albumView != null && !!lastPanel && lastPanel.isConnected;
+    },
+    back: function (via) {
+      backToGrid(via || "swipe");
+    },
     openTrack: openTrack,
     openAlbum: openAlbum,
     same: same,

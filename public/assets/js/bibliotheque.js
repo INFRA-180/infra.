@@ -190,13 +190,51 @@
     return !!(document.body && document.body.classList.contains("favorites-view-open"));
   }
 
+  // Navigation Samples (INFRA, 29/11, V13-V16) : l'onglet ouvert survit à un rechargement (mise à jour
+  // automatique, retour d'arrière-plan de l'iPhone) ; une visite neuve, plus tard, repart de l'Accueil.
+  var LIVE_KEY = "infra-bib-live",
+    LIVE_MS = 30 * 60 * 1000;
+  function saveLive(view) {
+    try {
+      localStorage.setItem(LIVE_KEY, JSON.stringify({ view: view, at: Date.now() }));
+    } catch (_e) {}
+  }
+  function isReload() {
+    try {
+      var nav = performance.getEntriesByType("navigation")[0];
+      return !!nav && nav.type === "reload";
+    } catch (_e) {
+      return false;
+    }
+  }
+  function startView() {
+    var h = String(window.location.hash || "");
+    if (h === "#favoris") return { view: "favoris", trigger: "link" };
+    if (/^#samples(\/|$)/.test(h) && !isReload()) return { view: "samples", trigger: "link" };
+    try {
+      var live = JSON.parse(localStorage.getItem(LIVE_KEY) || "null");
+      if (live && VIEWS.indexOf(live.view) >= 0 && live.view !== "favoris" && (isReload() || Date.now() - live.at < LIVE_MS))
+        return { view: live.view, trigger: "restore" };
+    } catch (_e) {}
+    if (/^#samples(\/|$)/.test(h)) return { view: "samples", trigger: "link" };
+    return null;
+  }
+  // Journal (sans contenu privé) : chaque changement d'onglet et sa cause (toucher, glisser, lien, reprise).
+  function tabEvent(view, trigger) {
+    try {
+      if (typeof window.InfraTrackEvent === "function")
+        window.InfraTrackEvent("bib_tab", { tab: view, trigger: trigger });
+    } catch (_e) {}
+  }
   function selectView(view, opts) {
     if (VIEWS.indexOf(view) < 0) view = "accueil";
     var options = opts || {};
     if (view === "favoris") {
       // Vue Favoris existante du site (route #favoris) : on la réutilise telle quelle.
       closeSearch(true);
+      if (state.view !== "favoris") tabEvent("favoris", options.trigger || "tap");
       state.view = "favoris";
+      saveLive("favoris");
       document.body.setAttribute("data-bib-view", "favoris");
       setCurrent("favoris");
       if (!favoritesOpen()) window.location.hash = "favoris";
@@ -209,9 +247,11 @@
       window.dispatchEvent(new HashChangeEvent("hashchange"));
     }
     if (!options.keepSearch) closeSearch(true);
+    if (view !== state.view) tabEvent(view, options.trigger || "tap");
     state.view = view;
     state.sortOpen = false;
     store.set("view", view);
+    saveLive(view);
     document.body.setAttribute("data-bib-view", view);
     setCurrent(view);
     render();
@@ -1321,6 +1361,7 @@
     }).observe(t, { childList: true, subtree: true, characterData: true });
   }
 
+  var booted = false;
   function boot() {
     loadData().then(
       function () {
@@ -1329,7 +1370,16 @@
       },
       function () {}
     );
+    var first = !booted;
+    booted = true;
     if (!isHome() || !watchGrid()) return;
+    if (first) {
+      var sv = startView();
+      if (sv && sv.view !== state.view) {
+        tabEvent(sv.view, sv.trigger);
+        state.view = sv.view;
+      }
+    }
     if (String(window.location.hash || "") === "#favoris") state.view = "favoris";
     setCurrent(state.view);
     document.body.setAttribute("data-bib-view", state.view);
@@ -1612,6 +1662,15 @@
     slideEnd = null;
     if (f) f();
   }
+  function samplesAlbumOpen() {
+    return (
+      state.view === "samples" &&
+      !state.q &&
+      !!window.InfraSamples &&
+      typeof window.InfraSamples.albumOpen === "function" &&
+      window.InfraSamples.albumOpen()
+    );
+  }
   function slideToTab(view, dir, main) {
     finishTabSlide();
     main = main || homeMain();
@@ -1621,7 +1680,7 @@
         main.style.transform = "";
         main.style.willChange = "";
       }
-      selectView(view);
+      selectView(view, { trigger: "swipe" });
       return;
     }
     var r = main.getBoundingClientRect(),
@@ -1653,7 +1712,7 @@
     main.style.transform = "";
     main.style.opacity = "";
     var y = window.scrollY;
-    selectView(view, { noScroll: true });
+    selectView(view, { noScroll: true, trigger: "swipe" });
     var tabs = $("[data-bib-tabs]"),
       top = tabs ? tabs.getBoundingClientRect().top + window.scrollY : 0;
     if (y > top) window.scrollTo(0, top); // même endroit, sans défilement animé pendant le geste
@@ -1701,7 +1760,8 @@
   function swipeTarget(i, dir, dist, v, count) {
     var next = i + dir;
     if (next < 0 || next >= count) return null;
-    if (v >= SWIPE.throwV && dist >= SWIPE.throwDist) return dir > 0 ? count - 1 : 0;
+    // Depuis Samples, un lancé ne saute plus à l'Accueil : onglet voisin seulement (INFRA, 29/11, V13-V16).
+    if (v >= SWIPE.throwV && dist >= SWIPE.throwDist && state.view !== "samples") return dir > 0 ? count - 1 : 0;
     if (dist > window.innerWidth * SWIPE.half || (dist >= SWIPE.flingDist && v >= SWIPE.flingV)) return next;
     return null;
   }
@@ -1831,7 +1891,11 @@
       g = null;
       swallowUntil = Date.now() + 450; // le toucher qui suit le glisser n'ouvre pas la pochette
       if (target == null) slideBackInPlace(main);
-      else slideToTab(order[target], dir, main);
+      else if (dir < 0 && samplesAlbumOpen()) {
+        // Page d'un album de Samples : glisser vers la droite = retour au mur, pas l'onglet d'avant.
+        slideBackInPlace(main);
+        window.InfraSamples.back("swipe");
+      } else slideToTab(order[target], dir, main);
     }
     document.addEventListener("touchend", end, true);
     document.addEventListener("touchcancel", end, true);
@@ -1978,7 +2042,12 @@
         },
         // lancé (≈ 2 500 px/s au seuil : > 40 px par événement) = jusqu'au premier / dernier onglet
         commit: function (fast) {
-          slideToTab(order[fast > 40 ? (dir > 0 ? order.length - 1 : 0) : next], dir, main);
+          if (dir < 0 && samplesAlbumOpen()) {
+            slideBackInPlace(main);
+            return window.InfraSamples.back("swipe");
+          }
+          var far = fast > 40 && state.view !== "samples";
+          slideToTab(order[far ? (dir > 0 ? order.length - 1 : 0) : next], dir, main);
         },
         cancel: function () {
           slideBackInPlace(main);

@@ -403,6 +403,8 @@ function isBusyForServiceWorkerUpdate() {
   if (root.classList.contains("now-playing-open") || root.classList.contains("pwa-swap-active")) return true;
   // Lecteur des samples ouvert (vidéo YouTube, hors <audio>) : on attend qu'il soit fermé (INFRA, 19/11/2026).
   if (root.classList.contains("smp-open")) return true;
+  // Dans Samples (mur, page d'album) : la mise à jour attend qu'on en sorte (INFRA, 29/11, V13-V16).
+  if (document.body && document.body.getAttribute("data-bib-view") === "samples") return true;
   return false;
 }
 

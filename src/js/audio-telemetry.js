@@ -12,6 +12,8 @@
     "samples_unavailable",
     "samples_goto",
     "samples_how",
+    "samples_nav",
+    "bib_tab",
     "samples_swipe_close",
     // Samples (20/11/2026) : passages et Mix, auparavant jetés faute d'être listés ici.
     "samples_part",
@@ -136,6 +138,8 @@
     "samples_unavailable",
     "samples_goto",
     "samples_how",
+    "samples_nav",
+    "bib_tab",
     "samples_swipe_close",
     // Samples (20/11/2026) : passages et Mix, auparavant jetés faute d'être listés ici.
     "samples_part",

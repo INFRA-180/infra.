@@ -107,29 +107,31 @@ for (const album of samples.albums) {
         if (!Array.isArray(it.p) || !it.p.length) errors.push(`${where} : p doit être une liste de passages`);
         else if (it.p[0][0] !== it.s0 || it.p[0][1] !== it.s1) errors.push(`${where} : p[0] doit valoir [s0, s1]`);
       }
-      if (!Array.isArray(it.x) || it.x.length !== parts.length) {
-        problem(`${it.y}:x`, `${where} : un extrait x par passage attendu (${(it.x || []).length} pour ${parts.length})`);
+      // V3 (29/11/2026) : w = fenêtres jouées ; un extrait par fenêtre, et chaque passage tient dans un extrait
+      const wins = Array.isArray(it.w) ? it.w : null;
+      const xs = wins ? wins : parts;
+      if (!Array.isArray(it.x) || it.x.length !== xs.length) {
+        problem(`${it.y}:x`, `${where} : un extrait x par ${wins ? "fenêtre" : "passage"} attendu (${(it.x || []).length} pour ${xs.length})`);
       } else {
-        const xName = new RegExp(`^${it.y.replace(/[-]/g, "\\-")}_\\d+-\\d+(_v\\d+)?$`);
-        parts.forEach((q, qi) => {
-          const x = it.x[qi];
-          if (!Array.isArray(q) || !finite(q[0]) || !finite(q[1]) || !(q[0] < q[1])) {
-            errors.push(`${where} : passage ${qi} invalide`);
-            return;
-          }
-          if (!Array.isArray(x) || !xName.test(String(x[0])) || !finite(x[1]) || !(x[2] > 0)) {
-            errors.push(`${where} : extrait ${qi} mal formé ou au nom d'un autre son (${x && x[0]})`);
-            return;
-          }
-          const before = q[0] - x[1];
-          const after = x[1] + x[2] - q[1];
-          if (before < -TOLERANCE_S || after < -TOLERANCE_S) {
-            problem(`${it.y}:x`, `${where} : l'extrait ${qi} ne couvre pas le passage (${q[0]}-${q[1]} s)`);
-          } else {
-            partsAll += 1;
-            if (before >= 4 - TOLERANCE_S && after >= 4 - TOLERANCE_S) parts4 += 1;
-          }
-        });
+        const xName = new RegExp(`^${it.y.replace(/[-]/g, "\\-")}(_v3)?_\\d+-\\d+(_v\\d+)?$`);
+        const bad = it.x.find((x) => !Array.isArray(x) || !xName.test(String(x[0])) || !finite(x[1]) || !(x[2] > 0));
+        if (bad) errors.push(`${where} : extrait mal formé ou au nom d'un autre son (${bad && bad[0]})`);
+        else
+          parts.forEach((q, qi) => {
+            if (!Array.isArray(q) || !finite(q[0]) || !finite(q[1]) || !(q[0] < q[1])) {
+              errors.push(`${where} : passage ${qi} invalide`);
+              return;
+            }
+            const x = wins ? it.x.find((e) => e[1] <= q[0] + TOLERANCE_S && q[1] <= e[1] + e[2] + TOLERANCE_S) || it.x[0] : it.x[qi];
+            const before = q[0] - x[1];
+            const after = x[1] + x[2] - q[1];
+            if (before < -TOLERANCE_S || after < -TOLERANCE_S) {
+              problem(`${it.y}:x`, `${where} : l'extrait ne couvre pas le passage ${qi} (${q[0]}-${q[1]} s)`);
+            } else {
+              partsAll += 1;
+              if ((before >= 4 - TOLERANCE_S && after >= 4 - TOLERANCE_S) || (wins && x[2] >= 25)) parts4 += 1;
+            }
+          });
       }
 
       // pochette : présente, pas une image fausse connue, pas celle d'un autre artiste

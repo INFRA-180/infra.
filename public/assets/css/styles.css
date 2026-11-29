@@ -6267,3 +6267,13 @@ html.smp-open, html.smp-open body { overflow: hidden; }
 .bib-tab .n,
 .home-screen .albums-grid .album-card > span.bib-meta,
 .home-screen .playlist-card .playlist-card-meta { color: var(--ink); }
+
+/* Page de l'album en mode sample (maquette validée le 29/11/2026) : bouton Titres | Samples ;
+   en Samples, la liste face à face (samples-mix.css) remplace les titres. */
+.alb-seg { display: inline-flex; margin: 14px 0 6px; padding: 3px; border-radius: 999px; background: rgba(17, 17, 17, .05); }
+.alb-seg button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 14px; color: rgba(17, 17, 17, .5); white-space: nowrap; cursor: pointer; }
+.alb-seg button.on { background: #fff; color: #111; font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+.alb-seg button i { width: 6px; height: 6px; border-radius: 50%; background: #e0353b; }
+.alb-smp > .track-player, .alb-smp > h2 + .bib-select-toolbar { display: none !important; }
+.alb-pairs[hidden] { display: none; }
+.alb-pairs-wait { margin: 24px 0; font-size: 14px; color: rgba(17, 17, 17, .45); }

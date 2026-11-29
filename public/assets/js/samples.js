@@ -1076,15 +1076,6 @@
   function albumItems(a) {
     return a.items.filter(keep(false, secVoix()));
   }
-  function yearSpan(y) {
-    return y
-      ? '<span class="sx-yr" role="button" tabindex="0" data-smp-year="' +
-          esc(y) +
-          '" title="Les années des samples">' +
-          esc(y) +
-          "</span>"
-      : "";
-  }
   function albumPage(a) {
     var items = albumItems(a),
       ys = items
@@ -1144,38 +1135,138 @@
           YEARS_IC +
           "</button>"
         : "") +
-      '</div></div><div class="sx-alist">';
-    groups.forEach(function (g, gi) {
-      g.items.forEach(function (i) {
-        html +=
-          '<button type="button" class="sx-li sx-sub" data-smp-item="' +
-          a.items.indexOf(i) +
-          '"><img src="' +
-          itemCover(i) +
-          '" alt="" loading="lazy" decoding="async"><span class="sx-litx"><b dir="auto">' +
-          esc(i.t) +
-          '</b><small><i class="sx-dot" aria-hidden="true"></i>' +
-          esc(i.a || "Artiste à compléter") +
-          (i.an ? " · " + yearSpan(i.an) : "") +
-          '</small></span><span class="sx-lir">' +
-          (isFinite(i.at) ? entre(i.at) : "") +
-          (howShort(i) ? "<small>" + esc(howShort(i)) + "</small>" : "") +
-          "</span></button>";
-      });
-      html +=
-        '<button type="button" class="sx-li sx-res" data-smp-track="' +
-        esc(g.t) +
-        '"><span class="sx-hook">' +
-        HOOK +
-        '</span><span class="sx-litx"><b dir="auto">' +
-        esc(g.t) +
-        "</b><small>" +
-        (gi + 1) +
-        ' · ton morceau</small></span><span class="sx-lir">' +
-        (g.tb ? Math.round(g.tb) + " BPM" : "") +
-        "</span></button>";
+      "</div></div>" +
+      pairsHtml(a);
+    return html;
+  }
+  // Face à face (maquette « album en mode sample » validée par INFRA le 29/11/2026,
+  // DOCS/maquettes/album-mode-sample/) : une ligne par sample, le sample à gauche, ton morceau à droite,
+  // un petit point rouge entre les deux (avec l'effet). Même dessin dans l'onglet Samples et sur la page
+  // de l'album (bouton Titres | Samples). Toucher le sample ou le point = le sample, puis ton morceau ;
+  // toucher ton morceau ou « apparaît à » = ton morceau, là où le sample entre.
+  // names : tous les titres de l'album (page de l'album) pour montrer aussi les morceaux sans sample.
+  function pairsHtml(a, names) {
+    var items = albumItems(a),
+      cov = esc(assetUrl(a.cover)),
+      rows = [],
+      seen = {};
+    items.forEach(function (i) {
+      seen[String(i.track).toUpperCase()] = 1;
     });
-    return html + "</div>";
+    function trackSide(n, title, tb, chip) {
+      return (
+        '<span class="sx-pa"><img src="' +
+        cov +
+        '" alt="" loading="lazy" decoding="async"><i class="sx-pplay" aria-hidden="true">' +
+        PLAY +
+        '</i></span><span class="sx-ptx"><small class="sx-pn">' +
+        (n ? String(n).padStart(2, "0") : "") +
+        (tb ? " · " + Math.round(tb) + " BPM" : "") +
+        '</small><b class="sx-ptt" dir="auto">' +
+        esc(title) +
+        "</b><small>INFRA.</small>" +
+        (chip || "") +
+        "</span>"
+      );
+    }
+    items.forEach(function (i) {
+      rows.push({
+        n: i.n,
+        html:
+          '<div class="sx-pair" data-smp-item="' +
+          a.items.indexOf(i) +
+          '"><button type="button" class="sx-pside sx-psmp" data-smp-pside="s" aria-label="' +
+          esc("Écouter " + i.t + ", puis " + i.track) +
+          '"><span class="sx-pa"><img src="' +
+          itemCover(i) +
+          '" alt="" loading="lazy" decoding="async"><i class="sx-pplay" aria-hidden="true">' +
+          PLAY +
+          '</i></span><span class="sx-ptx"><b class="sx-pst" dir="auto">' +
+          esc(i.t) +
+          '</b><small dir="auto">' +
+          esc(i.a || "Artiste à compléter") +
+          "</small>" +
+          (i.an ? "<small>" + esc(i.an) + "</small>" : "") +
+          (isFinite(i.s0)
+            ? '<span class="sx-pchip" data-smp-pside="s">pris à <b>' + mmss(i.s0) + "</b></span>"
+            : "") +
+          '</span></button><button type="button" class="sx-pmid" data-smp-pside="d" aria-label="' +
+          esc("Le sample, puis " + i.track) +
+          '"><i class="sx-pdot" aria-hidden="true"></i><small>' +
+          esc(howShort(i)).replace(/ · /g, "<br>") +
+          '</small></button><button type="button" class="sx-pside sx-ptrk" data-smp-pside="t" aria-label="' +
+          esc("Écouter " + i.track + (isFinite(i.at) && i.at >= 0.5 ? " à " + mmss(i.at) : "")) +
+          '">' +
+          trackSide(
+            i.n,
+            i.track,
+            i.tb,
+            '<span class="sx-pchip" data-smp-pside="t">apparaît à <b>' +
+              mmss(isFinite(i.at) ? Math.max(0, i.at) : 0) +
+              "</b></span>",
+          ) +
+          "</button></div>",
+      });
+    });
+    (names || []).forEach(function (nm, k) {
+      if (seen[String(nm).toUpperCase()]) return;
+      rows.push({
+        n: k + 1,
+        html:
+          '<div class="sx-pair sx-pnone"><span class="sx-pside sx-psmp sx-pempty">sans sample</span>' +
+          '<span class="sx-pmid" aria-hidden="true"><i class="sx-pdot"></i></span><span class="sx-pside sx-ptrk">' +
+          trackSide(k + 1, nm, 0, "") +
+          "</span></div>",
+      });
+    });
+    rows.sort(function (x, y) {
+      return x.n - y.n;
+    });
+    return (
+      '<div class="sx-pairs"><div class="sx-phead" aria-hidden="true"><span>Le sample</span><span></span><span>Ton morceau</span></div>' +
+      rows
+        .map(function (r) {
+          return r.html;
+        })
+        .join("") +
+      "</div>"
+    );
+  }
+  // Toucher une ligne face à face : true si le geste est pris.
+  function pairClick(t, a) {
+    var row = t.closest(".sx-pair[data-smp-item]");
+    if (!row) return false;
+    var i = a.items[+row.getAttribute("data-smp-item")],
+      sd = t.closest("[data-smp-pside]");
+    if (!i) return false;
+    var side = sd ? sd.getAttribute("data-smp-pside") : "s";
+    track("samples_pair", { to: side === "t" ? "track" : side === "d" ? "dot" : "sample" });
+    openPair(a, i, side === "t");
+    return true;
+  }
+  // Le sample, puis ton morceau (mode Samples, quel que soit l'onglet ouvert avant) ; toTrack : on part
+  // directement de ton morceau, là où le sample entre.
+  function openPair(a, i, toTrack) {
+    var sec = pref.sec;
+    pref.sec = "samples";
+    openAlbumAt(a, i);
+    pref.sec = sec;
+    if (!toTrack) return;
+    var tries = 0;
+    (function go() {
+      var cj = st.list[st.pos];
+      if (!cj || !(cj === i || (cj.chain && cj.chain.indexOf(i) >= 0))) {
+        if (++tries < 40) setTimeout(go, 100);
+        return;
+      }
+      setCause("jump");
+      var mt = musicalTrackPos(cj);
+      if (mt != null) {
+        dropNext();
+        jumpToTrack(cj, mt);
+      } else seekTo(cj.S || Math.max(1, cj.s1 - cj.s0));
+      paintBar();
+    })();
   }
 
   // Sélecteur des années, façon horlogerie (T44-T48) : une voie de petits traits (année, sample,
@@ -1300,7 +1391,7 @@
         '</small><span class="sx-wgo">' +
         PLAY +
         "Écouter</span>";
-      document.querySelectorAll(".sx-li[data-smp-item]").forEach(function (l) {
+      document.querySelectorAll(".sx-li[data-smp-item], .sx-pair[data-smp-item]").forEach(function (l) {
         var it = a.items[+l.getAttribute("data-smp-item")];
         l.classList.toggle("sel", ks.indexOf(it) >= 0);
       });
@@ -1473,6 +1564,11 @@
       '<button type="button" class="sx-next" data-smp-jump="1" hidden title="Aller à ton morceau"><span class="sx-hook">' +
       HOOK +
       '</span><img alt="" data-smp-nextcov><small class="sx-ncap" data-smp-ncap></small></button>' +
+      // Face à face (29/11) : le point entre les deux pochettes (passer de l'un à l'autre) et une légende
+      // sous chacune ; « pris à » / « apparaît à » font repartir de là.
+      '<button type="button" class="sx-link" data-smp-jump="1" aria-label="Passer à ton morceau"><i aria-hidden="true"></i><small data-smp-linkfx></small></button>' +
+      '<div class="sx-cap sx-caps" data-smp-caps><span class="sx-clbl"></span><b dir="auto"></b><small dir="auto"></small><button type="button" class="sx-cchip" data-smp-jump="s0">pris à <b></b></button></div>' +
+      '<div class="sx-cap sx-capt" data-smp-capt><span class="sx-clbl"></span><b dir="auto"></b><small dir="auto"></small><button type="button" class="sx-cchip" data-smp-jump="1">apparaît à <b></b></button></div>' +
       '<div class="sx-meta"><div class="sx-mt"><span class="sx-tag" data-smp-tag></span><b class="sx-title" data-smp-t dir="auto"></b>' +
       '<small data-smp-a dir="auto"></small></div>' +
       '<div class="sx-bpm" data-smp-bpm title="Tempo du morceau"><b></b><small>BPM</small></div></div>' +
@@ -2164,6 +2260,26 @@
       var nl = inTrack ? "Réécouter le sample · " + smp.t : "Puis " + cur.track;
       nx.setAttribute("aria-label", nl);
       nx.title = nl;
+      main.classList.toggle("sx-tp", inTrack);
+      var lk = $(".sx-link", sheet);
+      lk.setAttribute("data-smp-jump", nx.getAttribute("data-smp-jump"));
+      lk.setAttribute("aria-label", inTrack ? "Revenir au sample" : "Passer à ton morceau");
+      lk.title = lk.getAttribute("aria-label");
+      var hs = howShort(smp.track ? smp : Object.assign({}, smp, { track: cur.track }));
+      $("[data-smp-linkfx]", sheet).innerHTML = esc(hs).replace(/ · /g, "<br>");
+      var cs = $("[data-smp-caps]", sheet),
+        ct = $("[data-smp-capt]", sheet),
+        sgc = cur.segs && cur.segs[duo.k || 0] ? cur.segs[duo.k || 0].ci : 0;
+      cs.children[0].textContent = inTrack ? "Le sample · avant" : "Le sample";
+      cs.children[1].textContent = smp.t || "";
+      cs.children[2].textContent = who(smp);
+      cs.children[3].setAttribute("data-smp-jump", "s" + sgc);
+      cs.children[3].hidden = !isFinite(smp.s0);
+      cs.children[3].lastChild.textContent = isFinite(smp.s0) ? mmss(smp.s0) : "";
+      ct.children[0].textContent = inTrack ? "Ton morceau" : "Ensuite · ton morceau";
+      ct.children[1].textContent = cur.track || "";
+      ct.children[2].textContent = ["INFRA.", cur.album].filter(Boolean).join(" · ");
+      ct.children[3].lastChild.textContent = mmss(isFinite(smp.at) ? Math.max(0, smp.at) : isFinite(cur.at) ? Math.max(0, cur.at) : 0);
       if (wasBack !== inTrack && sheet.classList.contains("on")) {
         main.classList.remove("sx-swap");
         void main.offsetWidth; // relance l'animation d'échange
@@ -5735,6 +5851,7 @@
       }
       var ys = t.closest("[data-smp-years]");
       if (ys) return openYears(cur, null, ys);
+      if (pairClick(t, cur)) return;
       var it = t.closest("[data-smp-item]");
       if (it) return openAlbumAt(cur, cur.items[+it.getAttribute("data-smp-item")]);
       var tr = t.closest("[data-smp-track]");
@@ -6313,6 +6430,35 @@
     },
     openTrack: openTrack,
     openAlbum: openAlbum,
+    // Page de l'album, bouton « Samples » (29/11) : la liste face à face dans host ; false si l'album n'a pas de sample.
+    albumPairs: function (albumTitle, host, names) {
+      return load().then(function () {
+        var a = data.albums.filter(function (x) {
+          return same(x.title, albumTitle);
+        })[0];
+        if (!a || !albumItems(a).length || !host) return false;
+        injectCss();
+        host.innerHTML = pairsHtml(a, names);
+        if (!host._sxPairs) {
+          host._sxPairs = 1;
+          host.addEventListener("click", function (e) {
+            ensureCtx(true); // dans le geste : indispensable sur iPhone
+            var aa = data.albums.filter(function (x) {
+              return same(x.title, albumTitle);
+            })[0];
+            if (aa && e.target.closest && pairClick(e.target, aa)) e.preventDefault();
+          });
+        }
+        return true;
+      });
+    },
+    hasAlbum: function (albumTitle) {
+      return load().then(function () {
+        return data.albums.some(function (x) {
+          return same(x.title, albumTitle) && albumItems(x).length > 0;
+        });
+      });
+    },
     same: same,
     close: close,
     // Options du Mix (20/11) : voir DOCS/LOTS/AGENTS_MIX_20261120/CODE_A_MOTEUR.md

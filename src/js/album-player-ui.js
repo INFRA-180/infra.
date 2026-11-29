@@ -407,6 +407,117 @@
       return button;
     }
 
+    // Page de l'album en mode sample (maquette validée par INFRA le 29/11/2026,
+    // DOCS/maquettes/album-mode-sample/) : bouton « Titres | Samples » sous l'en-tête, seulement si l'album a
+    // des samples. « Samples » montre la liste face à face (samples.js, chargé à la demande) à la place des titres.
+    let samplesScript = null;
+    function samplesSiteRoot() {
+      const link = document.querySelector('link[rel="manifest"]');
+      const base = link ? new URL(".", link.href) : new URL("./", window.location.href);
+      return base.href.replace(/(music|playlists)\/$/, "");
+    }
+    function loadSamplesApi() {
+      if (window.InfraSamples) return Promise.resolve(window.InfraSamples);
+      if (samplesScript) return samplesScript;
+      samplesScript = new Promise(function (resolve, reject) {
+        const el = document.createElement("script");
+        el.src = `${samplesSiteRoot()}assets/js/samples.js?v=${encodeURIComponent(window.INFRA_BUILD_TAG || "")}`;
+        el.async = true;
+        el.onload = function () {
+          window.InfraSamples ? resolve(window.InfraSamples) : reject(new Error("samples"));
+        };
+        el.onerror = function () {
+          samplesScript = null;
+          reject(new Error("samples"));
+        };
+        document.head.appendChild(el);
+      });
+      return samplesScript;
+    }
+    const ALBUM_MODE_KEY = "infra.album.mode";
+    function setupAlbumSamples(section, rows, albumTitle) {
+      if (!section || !albumTitle || section.querySelector("[data-alb-seg]")) return;
+      const names = rows.map(function (row) {
+        const n = row.querySelector(".track-name");
+        return n ? String(n.textContent || "").trim() : "";
+      });
+      const url = new URL("data/samples.json", samplesSiteRoot());
+      if (window.INFRA_BUILD_TAG) url.searchParams.set("v", window.INFRA_BUILD_TAG);
+      fetch(url, { credentials: "same-origin" })
+        .then(function (r) {
+          return r.ok ? r.json() : null;
+        })
+        .then(function (j) {
+          const want = String(albumTitle).trim().toUpperCase();
+          const album = j && (j.albums || []).find(function (a) {
+            return String(a.title || "").trim().toUpperCase() === want;
+          });
+          const has = album && (album.tracks || []).some(function (t) {
+            return (t.items || []).some(function (it) {
+              return it && it.v !== 1;
+            });
+          });
+          if (!has || !section.isConnected || section.querySelector("[data-alb-seg]")) return;
+          const seg = document.createElement("div");
+          seg.className = "alb-seg";
+          seg.setAttribute("data-alb-seg", "");
+          seg.setAttribute("role", "tablist");
+          seg.innerHTML =
+            '<button type="button" role="tab" data-alb-mode="titres">Titres</button>' +
+            '<button type="button" role="tab" data-alb-mode="samples"><i aria-hidden="true"></i>Samples</button>';
+          const host = document.createElement("div");
+          host.className = "alb-pairs";
+          host.hidden = true;
+          const first = section.querySelector(".track-player");
+          section.insertBefore(seg, first);
+          section.insertBefore(host, first);
+          function setMode(mode, remember) {
+            const smp = mode === "samples";
+            section.classList.toggle("alb-smp", smp);
+            host.hidden = !smp;
+            seg.querySelectorAll("[data-alb-mode]").forEach(function (b) {
+              const on = b.getAttribute("data-alb-mode") === mode;
+              b.classList.toggle("on", on);
+              b.setAttribute("aria-selected", on ? "true" : "false");
+            });
+            if (remember) {
+              try {
+                localStorage.setItem(ALBUM_MODE_KEY, mode);
+              } catch (_err) {
+                // Ignore.
+              }
+            }
+            if (smp && !host.firstChild) {
+              host.innerHTML = '<p class="alb-pairs-wait">Chargement des samples…</p>';
+              loadSamplesApi()
+                .then(function (api) {
+                  return api.albumPairs(album.title, host, names);
+                })
+                .then(function (ok) {
+                  if (!ok) host.innerHTML = '<p class="alb-pairs-wait">Samples indisponibles pour le moment</p>';
+                })
+                .catch(function () {
+                  host.innerHTML = '<p class="alb-pairs-wait">Samples indisponibles pour le moment</p>';
+                });
+            }
+          }
+          seg.addEventListener("click", function (e) {
+            const b = e.target.closest && e.target.closest("[data-alb-mode]");
+            if (b) setMode(b.getAttribute("data-alb-mode"), true);
+          });
+          let saved = "titres";
+          try {
+            saved = localStorage.getItem(ALBUM_MODE_KEY) === "samples" ? "samples" : "titres";
+          } catch (_err) {
+            // Ignore.
+          }
+          setMode(saved, false);
+        })
+        .catch(function () {
+          // Hors ligne ou fichier absent : la page reste comme avant, sans bouton.
+        });
+    }
+
     function initMinimalPlayers() {
       const sections = Array.from(document.querySelectorAll(".tracks"));
       ensureGlobalAudio();
@@ -451,6 +562,9 @@
       }
 
       ensureAlbumFavoriteSelectionToolbar(section);
+      if (!document.body.classList.contains("playlist-screen") && !section.closest("main.page")?.querySelector(".playlist-hero-art")) {
+        setupAlbumSamples(section, rows, getCurrentAlbumTitle());
+      }
 
       const pageHref = toAbsoluteUrl(window.location.pathname);
       const albumTitle = getCurrentAlbumTitle();

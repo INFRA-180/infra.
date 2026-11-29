@@ -22,6 +22,7 @@
     "samples_sort",
     "samples_mix_in",
     "samples_jump",
+    "samples_pair",
     // Page Mix (lot T, 20/11/2026) : options, effet joué, essai, glisser d'onglet, micro A cappella.
     "samples_mix_opt",
     "samples_mix_fx",
@@ -148,6 +149,7 @@
     "samples_sort",
     "samples_mix_in",
     "samples_jump",
+    "samples_pair",
     // Page Mix (lot T, 20/11/2026) : options, effet joué, essai, glisser d'onglet, micro A cappella.
     "samples_mix_opt",
     "samples_mix_fx",

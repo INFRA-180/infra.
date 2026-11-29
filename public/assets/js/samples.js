@@ -815,30 +815,24 @@
     var order = mixPile.order,
       covers = [],
       bpms = pool.map(bpmOf).filter(Boolean);
-    // pile = les pochettes des samples (maquette V2, 4_INTERFACE D6), plus celles des albums
+    // pile = les pochettes des samples (maquette V2, 4_INTERFACE D6), plus celles des albums ; la 1re
+    // devant, les 6 suivantes en rosace au survol (INFRA, 29/11)
     order.forEach(function (c) {
       var s0 = c.chain ? c.chain[0] : c,
         u = s0.c ? "assets/samples/" + s0.y + ".webp" : c.cover;
-      if (covers.length < 3 && u && covers.indexOf(u) < 0) covers.push(u);
+      if (covers.length < 7 && u && covers.indexOf(u) < 0) covers.push(u);
     });
     var ui = window.InfraSamplesUI;
     return (
       '<div class="sx-mixhead"><button type="button" class="sx-stack" data-smp-all aria-label="Lancer tout le Mix" title="Lancer tout le Mix">' +
-      covers
-        .map(function (c, k) {
-          return (
-            '<img class="sx-stack-c" style="--k:' +
-            k +
-            '" src="' +
-            esc(assetUrl(c)) +
-            '" alt="" decoding="async">'
-          );
-        })
-        .reverse()
-        .join("") +
+      '<span class="sx-pile">' +
+      rosace(covers.slice(1)) +
+      (covers[0]
+        ? '<img class="sx-pet-f" src="' + esc(assetUrl(covers[0])) + '" alt="" decoding="async">'
+        : "") +
       '<span class="sx-stack-play">' +
       PLAY +
-      '</span></button><button type="button" class="sx-opts" data-sx-mixopts aria-haspopup="menu" aria-label="Options du Mix" title="Options du Mix · ' +
+      '</span></span></button><button type="button" class="sx-opts" data-sx-mixopts aria-haspopup="menu" aria-label="Options du Mix" title="Options du Mix · ' +
       order.length +
       " enchaînements" +
       (bpms.length
@@ -849,22 +843,57 @@
       "</button></div>"
     );
   }
-  // Mix : grille des albums (page Mix validée telle quelle, T26).
+  // Mix : une pile par album (INFRA, 29/11 : « plus de playlists en mode album empilé, au survol les
+  // pochettes se mettent en rosace », puis « plus en rosace serrée »). Devant : la pochette de l'album ;
+  // derrière : celles de ses samples, qui sortent en pétales serrés autour d'elle au survol (Mac). Toucher
+  // ouvre la page de l'album comme avant ; appui long = menu ⋯ (inchangé).
+  function rosace(urls) {
+    var n = urls.length;
+    return urls
+      .map(function (u, i) {
+        var k = i < 2 ? 2 - i : 2;
+        return (
+          '<img class="sx-pet' +
+          (i < 2 ? "" : " sx-pet-x") +
+          '" style="--k:' +
+          k +
+          ";--i:" +
+          i +
+          ";--a:" +
+          Math.round((360 / n) * i) +
+          'deg" src="' +
+          esc(assetUrl(u)) +
+          '" alt="" loading="lazy" decoding="async">'
+        );
+      })
+      .reverse()
+      .join("");
+  }
+  function sampleCovers(items, max) {
+    var out = [];
+    items.forEach(function (i) {
+      var u = i.c ? "assets/samples/" + i.y + ".webp" : "";
+      if (u && out.length < max && out.indexOf(u) < 0) out.push(u);
+    });
+    return out;
+  }
   function mixGrid() {
     return (
-      '<ul class="smp-grid">' +
+      '<ul class="sx-piles">' +
       data.albums
         .map(function (a, i) {
           var n = chainOf(a.items).length;
           if (!n) return "";
           return (
-            '<li><button type="button" class="smp-al" data-smp-album="' +
+            '<li><button type="button" class="sx-pl" data-smp-album="' +
             i +
             '" aria-label="Mix de ' +
             esc(a.title) +
-            '"><span class="smp-cover"><img src="' +
+            '"><span class="sx-pile">' +
+            rosace(sampleCovers(a.items, 6)) +
+            '<img class="sx-pet-f" src="' +
             esc(assetUrl(a.cover)) +
-            '" alt="" loading="lazy" decoding="async"><span class="smp-play">' +
+            '" alt="" loading="lazy" decoding="async"><span class="sx-stack-play">' +
             PLAY +
             '</span></span><b dir="auto">' +
             esc(a.title) +

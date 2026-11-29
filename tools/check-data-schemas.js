@@ -120,11 +120,16 @@ if (samples) {
           fail(`${where}.p : liste de passages [début, fin] attendue`);
           return;
         }
-        if (!Array.isArray(it.x) || it.x.length !== parts.length) fail(`${where}.x : un extrait par passage attendu`);
+        // 29/11/2026 (V3) : w = fenêtres jouées (présentation ≥ 30 s) ; alors un extrait par fenêtre, qui couvre le passage
+        const wins = "w" in it ? it.w : null;
+        if (wins && !(Array.isArray(wins) && wins.length && wins.every((q) => Array.isArray(q) && q.length === 2 && num(q[0]) && num(q[1]) && q[0] < q[1])))
+          fail(`${where}.w : liste de fenêtres [début, fin] attendue`);
+        if (wins && !parts.every((q) => wins.some((f) => f[0] <= q[0] + 0.05 && q[1] <= f[1] + 0.05))) fail(`${where}.w : chaque passage doit tenir dans une fenêtre`);
+        if (!Array.isArray(it.x) || it.x.length !== (wins ? wins.length : parts.length)) fail(`${where}.x : un extrait par ${wins ? "fenêtre" : "passage"} attendu`);
         else
           it.x.forEach((x, n) => {
             // 27/11/2026 (D1) : « _v2 » = extrait refait sous un nouveau nom (R2 n'écrase jamais un extrait publié)
-            if (!Array.isArray(x) || !/^[\w-]{11}_\d+-\d+(_v\d+)?$/.test(String(x[0])) || !num(x[1]) || !(num(x[2]) && x[2] > 0)) {
+            if (!Array.isArray(x) || !/^[\w-]{11}(_v3)?_\d+-\d+(_v\d+)?$/.test(String(x[0])) || !num(x[1]) || !(num(x[2]) && x[2] > 0)) {
               fail(`${where}.x[${n}] : [nom, début, durée] attendu`);
             }
           });

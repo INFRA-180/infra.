@@ -182,6 +182,8 @@
                 at: Number(it.at),
                 go: it.go == null ? NaN : Number(it.go),
                 p: Array.isArray(it.p) ? it.p : null,
+                // V3 (29/11) : fenêtres jouées (présentation ≥ 30 s), une par extrait x ; p reste le passage samplé
+                w: Array.isArray(it.w) ? it.w : null,
                 dt: Number(it.dt) || 0,
                 bpm: Array.isArray(it.bpm) ? it.bpm : null,
                 tb: Number(it.tb) || 0,
@@ -257,7 +259,7 @@
       var segs = [],
         S = 0;
       chain.forEach(function (c, ci) {
-        (c.p || [[c.s0, c.s1]]).forEach(function (q, qi) {
+        (c.w || c.p || [[c.s0, c.s1]]).forEach(function (q, qi) {
           if (!(q[1] > q[0])) return;
           segs.push({
             y: c.y,
@@ -4323,7 +4325,7 @@
     if (!i._segs) {
       var S = 0,
         out = [];
-      (i.p || [[i.s0, i.s1]]).forEach(function (q, qi) {
+      (i.w || i.p || [[i.s0, i.s1]]).forEach(function (q, qi) {
         var x = i.x ? i.x[qi] || null : null,
           a = Number(q && q[0]),
           b = Number(q && q[1]);

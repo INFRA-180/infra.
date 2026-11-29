@@ -337,3 +337,22 @@ Statuts possibles : ouvert · maquette · validé · fait · reporté.
 | U9 | **Que des samples** dans la section : pas d'a cappella, pas de voix. | validé |
 | U10 | QCM INFRA (27/11) : Mix = **sample puis ton morceau, sans aucune voix** ; accueil = **mur des samples** ; **retirer** les 32 samples sur pistes coupées et les 5 sons parlés. « Code tout » = go pour tout le plan. | validé → code |
 | U11 | **Codé (27/11)** : données (254 samples, 50 entrées recalées, 8 extraits refaits, 30 pochettes, 68 noms ; `D1_FAIT.md`), moteur (ton morceau joué dans le moteur des samples, effets à chaque passage, mesures Aucune · 2 · 4, pause casque, retour d'arrière-plan, fin de liste ; `M_FAIT.md`), interface (mur des samples, deux pochettes qui s'échangent, plus d'A cappella, iPhone sans débordement). Tests verts, essai navigateur son coupé. Fusionné dans `codex/beta-site` (`78c70a4`), version audiofix488 préparée **non commitée** ; **push refusé par le garde-fou, attend le oui d'INFRA**. Patch Worker : `_private/docs/worker-samples-pass-20261127.patch` (non déployé). | prêt, pas en ligne |
+
+## V. Demande d'INFRA (29/11, Claude) : Samples en mode recherche plus lisibles — maquette, rien codé
+
+Référence lue : `~/Desktop/UI-UX-Animation` (guide INFRA, Jakub « make-interfaces-feel-better », Emil). Capture du vrai site faite avant la maquette.
+Maquette : `DOCS/maquettes/MAQUETTE_SAMPLES_LECTURE_V1_20261129.html` (vraies pochettes, exemple Beyond Destiny → MISTRAL).
+
+| # | Demande / proposition | Statut |
+|---|---|---|
+| V1 | Retravailler l'UI des Samples en mode recherche pour **mieux comprendre** d'où vient le son, en s'inspirant du dossier UI-UX-Animation. | maquette V1 à valider |
+| V2 | Plein écran : bloc **« Comment c'est fait »** — passages pris (bande de l'original), demi-tons en mots (« plus aigu »), entrée dans ton morceau (bande + repère). Données déjà dans `samples.json` (`p`/`s0-s1`, `dt`, `bpm`, `at`, `go`). | maquette |
+| V3 | Plein écran : légendes **« L'original · année »** et **« Ton morceau »** sous les deux pochettes. | maquette |
+| V4 | « À suivre » : pochette **du sample** (pas celle d'INFRA), titre sur 2 lignes sans « … », « dans MORCEAU », BPM nommé. | maquette |
+| V5 | iPhone : « Comment c'est fait » replié en une ligne, se déplie d'un toucher. | maquette |
+| V6 | Mur des samples : une ligne **↳ ton morceau** sous chaque pochette. | maquette |
+| V7 | Inchangé (validé T47/T50/T59) : barre en deux parties, légende, commandes, page album A. | gardé |
+| V8 | Non montré dans la maquette : durée totale de l'original et de ton morceau (pas dans les données) → bandes en proportion du passage, pas du disque entier. | limite |
+| V9 | (29/11) « Oui, go code ». Codé dans la copie `.claude/worktrees/samples-lecture` (branche `samples-lecture-1129`) : bloc « Comment c'est fait » (replié sur téléphone, ouvert sur ordinateur), légendes L'original / Ton morceau, « À suivre » avec pochettes des samples et « dans MORCEAU », BPM nommé. Tests verts, essai navigateur son coupé (ordinateur et taille iPhone). Pas en ligne. | codé, à essayer |
+| V10 | « Pas que pour le plein écran, aussi pour le **mode navigation** » : mur = ↳ ton morceau + résumé court (« plus grave · ralenti ») ; page d'album = résumé sous « dès le début ». | codé, à essayer |
+| V11 | Le Mix (validé) ne change pas : tout ça seulement en Samples. Événement `samples_how` (ouvrir/fermer le pli) ajouté à la télémétrie. | fait |

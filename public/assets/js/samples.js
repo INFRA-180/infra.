@@ -438,6 +438,87 @@
     return [i.a, i.an].filter(Boolean).join(" · ");
   }
 
+  // ---------- « Comment c'est fait » (INFRA, 29/11, V1-V10) ----------
+  // Les données du sample dites en mots simples : ce qui a été pris dans l'original, comment c'est
+  // changé, où ça entre dans ton morceau. Plein écran (bloc), mur et page d'album (une ligne courte).
+  function passesOf(i) {
+    return (i.p && i.p.length ? i.p : [[i.s0, i.s1]]).filter(function (q) {
+      return isFinite(q[0]) && isFinite(q[1]) && q[1] > q[0];
+    });
+  }
+  function pitchWords(i) {
+    if (!i.dt) return null;
+    var n = Math.abs(i.dt),
+      dt = n + " demi-ton" + (n > 1 ? "s" : "");
+    return i.dt > 0
+      ? { short: "plus aigu", long: "Monté de <b>" + dt + "</b>", sub: "Plus aigu que l’original" }
+      : { short: "plus grave", long: "Descendu de <b>" + dt + "</b>", sub: "Plus grave que l’original" };
+  }
+  function tempoWords(i) {
+    var b = i.bpm;
+    if (!b || !b[0] || !b[1] || Math.abs(b[0] - b[1]) <= 2) return null;
+    var slow = b[1] < b[0];
+    return {
+      short: slow ? "ralenti" : "accéléré",
+      long: (slow ? "Ralenti" : "Accéléré") + ' : <b class="sx-num">' + b[0] + " → " + b[1] + " BPM</b>",
+    };
+  }
+  function howShort(i) {
+    var n = passesOf(i).length,
+      pw = pitchWords(i),
+      tw = tempoWords(i);
+    return [n > 1 ? n + " passages" : "", pw && pw.short, tw && tw.short].filter(Boolean).join(" · ");
+  }
+  var HOW_IC = {
+    cut: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6 20 16M8.6 16.4 20 8"/></svg>',
+    up: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M6 10l6-6 6 6"/></svg>',
+    down: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>',
+    tempo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20h8L13.5 4h-3zM12 15l5-7"/></svg>',
+    in: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v8a5 5 0 0 0 5 5h9M15 12l4 4-4 4"/></svg>',
+    more: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
+  };
+  // k : passage entendu en ce moment (-1 : aucun, on est dans ton morceau)
+  function howRows(i, k) {
+    var ps = passesOf(i),
+      rows = "";
+    if (ps.length) {
+      var a = ps[0][0],
+        z = ps[ps.length - 1][1],
+        span = Math.max(1, z - a),
+        zones = ps
+          .map(function (q, qi) {
+            return (
+              '<i class="' + (qi === k ? "on" : "") + '" style="left:' +
+              (((q[0] - a) / span) * 100).toFixed(2) + "%;width:" +
+              Math.max(1.5, ((q[1] - q[0]) / span) * 100).toFixed(2) + '%"></i>'
+            );
+          })
+          .join("");
+      rows +=
+        '<div class="sx-hr">' + HOW_IC.cut + "<div>Pris : <b>" +
+        (ps.length > 1 ? ps.length + " passages" : "1 passage") +
+        "</b> de l’original" +
+        '<div class="sx-band" aria-hidden="true">' + zones + "</div>" +
+        '<div class="sx-bt sx-num"><span>' + mmss(a) + "</span><span>" + mmss(z) + "</span></div></div></div>";
+    }
+    var pw = pitchWords(i);
+    if (pw)
+      rows += '<div class="sx-hr">' + (i.dt > 0 ? HOW_IC.up : HOW_IC.down) + "<div>" + pw.long + "<small>" + pw.sub + "</small></div></div>";
+    var tw = tempoWords(i);
+    if (tw) rows += '<div class="sx-hr">' + HOW_IC.tempo + "<div>" + tw.long + "</div></div>";
+    if (i.track)
+      rows +=
+        '<div class="sx-hr">' + HOW_IC.in + "<div>Entre dans <b dir=\"auto\">" + esc(i.track) + "</b> " +
+        '<span class="sx-num">' + entre(i.at) + "</span>" +
+        (isFinite(i.go) && i.go - (i.at || 0) >= 4 ? ', fort à <b class="sx-num">' + mmss(i.go) + "</b>" : "") +
+        "</div></div>";
+    return rows;
+  }
+  var howOpen = false;
+  try {
+    howOpen = localStorage.getItem("infra.samples.how") === "1";
+  } catch (_e) {}
+
   // ---------- Pictos (sans rond ni carré derrière) ----------
   function svg(body, extra) {
     return (
@@ -832,7 +913,14 @@
                   esc(it.t) +
                   '</b><small dir="auto">' +
                   esc([it.a, it.an].filter(Boolean).join(" · ")) +
-                  "</small></button></li>"
+                  // 29/11 (V6, V10) : dans quel morceau le sample est pris, et comment, en court
+                  '</small><small class="sx-wtk" dir="auto">' +
+                  HOOK +
+                  "<span>" +
+                  esc(it.track) +
+                  "</span></small>" +
+                  (howShort(it) ? '<small class="sx-wh2">' + esc(howShort(it)) + "</small>" : "") +
+                  "</button></li>"
                 );
               })
               .join("") +
@@ -998,6 +1086,7 @@
           (i.an ? " · " + yearSpan(i.an) : "") +
           '</small></span><span class="sx-lir">' +
           (isFinite(i.at) ? entre(i.at) : "") +
+          (howShort(i) ? "<small>" + esc(howShort(i)) + "</small>" : "") +
           "</span></button>";
       });
       html +=
@@ -1310,10 +1399,14 @@
       '<div class="sx-xf" data-sx-xf aria-hidden="true"><img alt=""><span class="sx-xf-edge"><i class="sx-xf-fx"></i></span></div></div>' +
       '<button type="button" class="sx-next" data-smp-jump="1" hidden title="Aller à ton morceau"><span class="sx-hook">' +
       HOOK +
-      '</span><img alt="" data-smp-nextcov></button>' +
+      '</span><img alt="" data-smp-nextcov><small class="sx-ncap" data-smp-ncap></small></button>' +
       '<div class="sx-meta"><div class="sx-mt"><span class="sx-tag" data-smp-tag></span><b class="sx-title" data-smp-t dir="auto"></b>' +
       '<small data-smp-a dir="auto"></small></div>' +
       '<div class="sx-bpm" data-smp-bpm title="Tempo du morceau"><b></b><small>BPM</small></div></div>' +
+      // « Comment c'est fait » (29/11) : rempli dans paintNowRaw ; replié sur téléphone, un toucher l'ouvre
+      '<div class="sx-how" data-smp-how hidden><button type="button" class="sx-howf" data-smp-howf aria-expanded="false">' +
+      '<span>Comment c’est fait</span><small data-smp-howsum></small>' + HOW_IC.more + '</button>' +
+      '<div class="sx-howb" data-smp-howb></div></div>' +
       '<div class="sx-bar" data-smp-bar role="slider" aria-label="Position" tabindex="0"><div class="sx-trk" data-smp-trk></div><i class="sx-knob" data-smp-knob></i></div>' +
       '<div class="sx-times"><span data-smp-t0>0:00</span><span data-smp-t1></span></div>' +
       '<div class="sx-leg" data-smp-leg></div>' +
@@ -1815,7 +1908,11 @@
           esc(i.track) +
           "</li>";
       }
-      var sub = st.mix
+      // Samples (29/11) : la vraie pochette du sample, l'artiste et l'année, puis « dans TON MORCEAU »
+      var rq = st.mix && st.sec !== "mix";
+      var sub = rq
+        ? [who(i), "dans " + i.track]
+        : st.mix
         ? [st.scope === "album" ? "" : i.album, transfo(i)]
         : [
             st.scope === "album" ? who(i) : i.a,
@@ -1824,19 +1921,20 @@
       html +=
         '<li><button type="button" class="smp-row' +
         (idx === st.pos ? " on" : "") +
+        (rq ? " rq" : "") +
         '" data-smp-i="' +
         idx +
         '"' +
         (idx === st.pos ? ' aria-current="true"' : "") +
         '><img src="' +
-        (st.mix
+        (st.mix && !rq
           ? esc(assetUrl(i.cover))
           : i.c
             ? esc(assetUrl("assets/samples/" + i.y + ".webp"))
             : "https://i.ytimg.com/vi/" + esc(i.y) + "/mqdefault.jpg") +
         '" alt="" loading="lazy" decoding="async"><span><b dir="auto">' +
         esc(i.t) +
-        (st.mix ? " → " + esc(i.track) : "") +
+        (st.mix && !rq ? " → " + esc(i.track) : "") +
         // A6 (audit 27/11) : chaque morceau de texte isolé, un album arabe n'inverse plus la ligne
         "</b><small>" +
         sub
@@ -1848,6 +1946,7 @@
         "</small></span>" +
         '<span class="sx-rb" title="BPM">' +
         (bpmOf(i) || "") +
+        (rq && bpmOf(i) ? "<small>BPM</small>" : "") +
         "</span>" +
         (st.mix ? "<em>" + mmss((i.S || i.s1 - i.s0) + TRACK) + "</em>" : "") +
         "</button></li>";
@@ -1956,15 +2055,18 @@
     var inTrack = trackPhase(),
       smp = curSample() || cur;
     $("[data-smp-t]", sheet).textContent = inTrack ? cur.track : smp.t;
-    var tag = $("[data-smp-tag]", sheet);
+    var tag = $("[data-smp-tag]", sheet),
+      rech = st.sec !== "mix"; // mode recherche (Samples) : on explique ; le Mix validé ne change pas
     // F2 : fin de la liste dite à l'écran ; la toucher rejoue depuis le début
     tag.innerHTML = st.ended
       ? '<button type="button" class="sx-yr sx-end" data-smp-replay>' +
         (st.mix && st.sec === "mix" ? "Fin du Mix" : "Fin de la liste") +
         " · rejouer</button>"
       : inTrack
-      ? ""
-      : "Sample" +
+      ? rech
+        ? "Ton morceau"
+        : ""
+      : (rech ? "L’original" + (smp.an ? " ·" : "") : "Sample") +
         (smp.an
           ? ' <span class="sx-yr" role="button" tabindex="0" data-smp-year="' +
             esc(smp.an) +
@@ -2007,7 +2109,7 @@
     $("[data-smp-sp]", sheet).href = "https://open.spotify.com/search/" + q;
     $("[data-smp-am]", sheet).href = "https://music.apple.com/search?term=" + q;
     $("[data-smp-a]", sheet).textContent = inTrack
-      ? ["INFRA", cur.album, transfo(smp)].filter(Boolean).join(" · ")
+      ? ["INFRA", cur.album, rech ? "" : transfo(smp)].filter(Boolean).join(" · ")
       : [
           who(smp) + (smp.v ? (who(smp) ? " · " : "") + "voix" : ""),
           // en Samples, « Puis TON MORCEAU, qui le reprend à 0:10 » le dit déjà sous la barre
@@ -2032,7 +2134,35 @@
         "on",
         li === leg.length - 1 ? inTrack : !inTrack && li === ciNow,
       );
+    var ncap = $("[data-smp-ncap]", sheet);
+    ncap.textContent = rech && st.mix ? (inTrack ? "L’original" : "Ton morceau") : "";
+    ncap.hidden = !ncap.textContent;
+    paintHow(cur, smp, inTrack, sgNow);
     paintBar();
+  }
+  // « Comment c'est fait » du sample entendu (ou du dernier entendu, pendant ton morceau)
+  function paintHow(cur, smp, inTrack, sgNow) {
+    var box = $("[data-smp-how]", sheet);
+    box.hidden = st.sec === "mix" || st.ended;
+    if (box.hidden) return;
+    var k = -1;
+    if (!inTrack) {
+      if (cur.segs && sgNow) {
+        var mine = cur.segs.filter(function (sg) {
+          return sg.ci === sgNow.ci;
+        });
+        k = Math.max(0, mine.indexOf(sgNow));
+      } else if (eng.cur && eng.cur.item === cur && isFinite(eng.cur.k)) k = eng.cur.k;
+      else k = 0;
+    }
+    var key = smp.y + ":" + k + ":" + (smp.track || cur.track);
+    if (box._k === key) return;
+    box._k = key;
+    var it = smp.track ? smp : Object.assign({}, smp, { track: cur.track, at: cur.at, go: cur.go });
+    $("[data-smp-howb]", sheet).innerHTML = howRows(it, k);
+    $("[data-smp-howsum]", sheet).textContent = howShort(it);
+    box.classList.toggle("open", howOpen);
+    $("[data-smp-howf]", sheet).setAttribute("aria-expanded", howOpen ? "true" : "false");
   }
   function audioEl() {
     return (
@@ -5430,6 +5560,17 @@
     if (t.closest("[data-smp-next]")) return step(1);
     if (t.closest("[data-smp-pp]") || t.closest("[data-smp-replay]")) return toggle();
     if (t.closest("[data-smp-goto]")) return goToTrack(st.list[st.pos]);
+    if (t.closest("[data-smp-howf]")) {
+      howOpen = !howOpen;
+      try {
+        localStorage.setItem("infra.samples.how", howOpen ? "1" : "0");
+      } catch (_e) {}
+      var hb = $("[data-smp-how]", sheet);
+      hb.classList.toggle("open", howOpen);
+      t.closest("[data-smp-howf]").setAttribute("aria-expanded", howOpen ? "true" : "false");
+      track("samples_how", { to: howOpen ? "open" : "closed" });
+      return;
+    }
     var yr = t.closest("[data-smp-year]");
     if (yr && st.album) return openYears(st.album, yr.getAttribute("data-smp-year"), yr);
     // « Sample » : le sample reprend au début ; nom du morceau : saut à ton morceau (INFRA, 19/11).

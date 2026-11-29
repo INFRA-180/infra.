@@ -11,6 +11,7 @@
     "samples_audio_fail",
     "samples_unavailable",
     "samples_goto",
+    "samples_how",
     "samples_swipe_close",
     // Samples (20/11/2026) : passages et Mix, auparavant jetés faute d'être listés ici.
     "samples_part",
@@ -134,6 +135,7 @@
     "samples_audio_fail",
     "samples_unavailable",
     "samples_goto",
+    "samples_how",
     "samples_swipe_close",
     // Samples (20/11/2026) : passages et Mix, auparavant jetés faute d'être listés ici.
     "samples_part",

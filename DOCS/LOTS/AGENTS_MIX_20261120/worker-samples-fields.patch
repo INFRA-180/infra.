@@ -1,0 +1,35 @@
+--- a/index.js	2026-11-20 20:25:23
++++ b/index.js	2026-11-20 20:25:30
+@@ -65,7 +65,9 @@
+   "home_restore_mode", "previous_launch_build", "previous_launch_route_kind",
+   "interaction_id", "target", "route_before", "route_after", "state_before",
+   "state_after", "variant", "cache_status", "fallback", "incident_code", "severity",
+-  "resource_kind", "startup_mode", "checkpoint", "dom_reconstruction", "network_result"
++  "resource_kind", "startup_mode", "checkpoint", "dom_reconstruction", "network_result",
++  // Samples / Mix (20/11/2026) : réglages compacts, jamais de titre ni d'adresse.
++  "sec", "sort", "scope", "to", "fx", "opt", "choice", "tab"
+ ]);
+ const LOG_NUMBER_FIELDS = new Set([
+   "timestamp_ms", "delta_ms", "duration_before_play_ms", "duration_ms", "delay_ms",
+@@ -151,7 +153,9 @@
+   "scripts_ms", "service_worker_ms", "indexed_db_ms", "catalog_local_ms", "catalog_cache_ms",
+   "catalog_live_ms", "hydration_ms", "visible_covers_ms", "player_ms", "media_session_ms",
+   "startup_complete_ms", "slow_frame_count", "event_loop_stall_count", "event_loop_stall_max_ms",
+-  "expected_progress_ms", "actual_progress_ms"
++  "expected_progress_ms", "actual_progress_ms",
++  // Samples / Mix (20/11/2026) : passage, BPM, entrée de la voix, durée et écart de tempo.
++  "n", "k", "bpm", "at", "bpm_gap", "dur_s"
+ ]);
+ const LOG_BOOLEAN_FIELDS = new Set([
+   "fine_event", "navigator_on_line", "auto", "error", "health_session_active",
+@@ -175,7 +179,9 @@
+   "source_retained_until_promote", "source_detached_after_promote",
+   "layout_hit_test", "source_hidden_while_ghost", "theme_tokens_frozen",
+   "route_host_has_current", "cache_hit", "cache_miss", "empty_render", "duplicate_fetch",
+-  "fallback_unexpected", "dom_reconstructed", "resource_error"
++  "fallback_unexpected", "dom_reconstructed", "resource_error",
++  // Samples / Mix (20/11/2026) : morceau préchargé, fondu possible.
++  "pre", "fade"
+ ]);
+ 
+ function canonicalize(value) {

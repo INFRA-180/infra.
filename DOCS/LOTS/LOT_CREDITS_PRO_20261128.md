@@ -1,7 +1,7 @@
 ---
 date: 2026-11-28
 type: LOT
-état: codé en local, tests verts — attend le oui d'INFRA pour la mise en ligne
+état: en ligne v491 (681b8d3), 28/11 après le oui d'INFRA
 agent: Claude (session « Crédits complets »)
 ---
 
@@ -39,3 +39,7 @@ long « Crédits », et dans une **section Crédits** du site.
 - Site : `credits.js` (V26 + page de l'onglet), `bibliotheque.js` (vue `credits`), `styles.css`, `index.html` (onglet), test `test-bibliotheque.js` (7 onglets).
 - Vérifié dans le navigateur local : onglet, crédits d'album, de morceau, clic droit, largeur iPhone. Pas d'essai sur un vrai iPhone.
 - Limites : instruments seulement si la piste joue vraiment ; liens des voix : 26 prouvés, les autres trouvés automatiquement ; « Depuis 2022 » vient du plus vieux projet (H2o, prises de 2022 reprises).
+- **Fait (v492, INFRA « oui, branche-le »)** : la session (début, dernière session, Ableton, pistes, instruments joués) vient du catalogue commun. Reste au catalogue : ordre des effets par piste, chaîne du Master, sons Splice — demandé à la session Catalogue. Avant : `SITE_INFRA./CATALOGUE_MUSIQUE/catalogue.json` (354 projets, session « Catalogue Ableton », 28/11) au lieu des fichiers figés du 28/11, pour que les crédits se mettent à jour seuls.
+- **v495 (28/11, « go » d'INFRA)** : AKIRA ← AKIRA 4 VOIX, EVOLUTION ← MITSUBISHI EVOLUTION, ΜΑΣΣΑΛΙΑ ← LA BONNE MERE, FREQUENTATION ← MAL FREQUENTER (choisis par INFRA, durée identique à la seconde). Catalogue relu au nouveau format (confiance, « MIDI »), doublon CONNECTE réglé. **Reste 14** sans projet : PKK, غَضَبٌ, Haut Do Brasil, LIME, 335I, ASTATE, URANUS, CENTAURUS A, LITCHI, DECOLLAGE, GAMETE, Crypto, Design 2, 花咲耶姫 → **chercher sur le disque SAVE 1** (INFRA d'accord ; disque non branché le 28/11).
+- **v497 (29/11, oui d'INFRA)** : faux crédits de LIN (cyberpunk 3) et SENTIR (trou noir 1) retirés — projet trop court, vérifié à l'écoute par la session Mix ; un morceau relié seulement à un projet douteux du catalogue ne publie plus de crédits ; Splice découpé reconnu (catalogue). Restent 16 sans projet (les 14 + LIN, SENTIR).
+- 29/11 : SENTIR (trou noir 1) ← SENTIR-1.als, choisi et vérifié à l'écoute (catalogue « exact », 191 s) ; MOREMI AJASORO 3 était déjà juste. **en ligne v499** (fea7bd85, 29/11, déploiement vert, vérifié en ligne). Restent 15 sans projet (les 14 + LIN) → disque SAVE 1.

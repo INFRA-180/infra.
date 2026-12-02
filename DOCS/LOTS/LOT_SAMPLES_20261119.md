@@ -396,3 +396,4 @@ Registre (rien codé avant le oui d'INFRA sur les causes) :
 2. « Revois aussi les transitions qui ne sont pas au petit oignon, retravaille tout » — ouvert.
 3. « La qualité audio en mode sample me semble mauvaise, éclaire ma lanterne » — ouvert, explication demandée.
 4. « Va sur les sites, web vs local, envoie des agents, je veux quelque chose de parfait » — en cours (3 agents : web, code, chaîne du son).
+5. 02/12 : causes trouvées en lecture seule (rien écouté) → fiche `DOCS/ENGINE/SAVOIR_MIX_SAMPLES.md`. File : la liste entière est redessinée depuis le début. Son : volume monté sans marge puis raboté par le limiteur ; 131 sources déjà compressées. Transitions : plus de marge avant l'entrée depuis les extraits V3 → entrée à plein volume, pas de vrai fondu croisé. Corrections proposées, **attendent le oui d'INFRA**.

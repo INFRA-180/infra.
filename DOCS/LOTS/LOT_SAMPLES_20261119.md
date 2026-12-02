@@ -389,3 +389,10 @@ Limite : iPhone sans survol → piles simples (l'appui long reste le menu ⋯). 
 13. 29/11 INFRA : **maquettes validées** (« Yes, approved »), à coder sur le site. Copie de travail `.claude/worktrees/album-samples`.
 14. 29/11 INFRA : face à face « sur les deux pages » (onglet Samples + page de l'album). **Codé** dans `.claude/worktrees/album-samples` (branche `album-samples-1129`, rien commité) : `samples.js` (pairsHtml, pairClick/openPair, API albumPairs/hasAlbum, plein écran : point + légendes, sample toujours à gauche), `samples-mix.css`, `styles.css` (bouton Titres | Samples), `src/js/album-player-ui.js` (bouton, seulement si l'album a des samples ; choix retenu), `audio-telemetry.js` (+ samples_pair). Essayé son coupé, Mac + iPhone : sample, point, « pris à 2:59 », « apparaît à 2:05 », point du plein écran (aller-retour), Titres, ALEXANDRIA sans bouton. `npm test` vert. **Attend le oui d'INFRA** avant commit (commit = mise en ligne) ; numéro de version à monter au commit.
 15. 29/11 INFRA : « Yes, put it online » → **en ligne v502** (`32a29e16`), déploiement vert, relu en ligne (bouton, 9 lignes, aucune erreur). Reste : essai iPhone par INFRA.
+
+## Y. Demande d'INFRA (02/12, Claude, session « Mix parfait ») : file d'attente, transitions, qualité du son — lecture seule d'abord
+Registre (rien codé avant le oui d'INFRA sur les causes) :
+1. « La file d'attente en mode Sample mix ne se met pas à jour, ça laisse les premières tracks » — ouvert, cause à prouver.
+2. « Revois aussi les transitions qui ne sont pas au petit oignon, retravaille tout » — ouvert.
+3. « La qualité audio en mode sample me semble mauvaise, éclaire ma lanterne » — ouvert, explication demandée.
+4. « Va sur les sites, web vs local, envoie des agents, je veux quelque chose de parfait » — en cours (3 agents : web, code, chaîne du son).

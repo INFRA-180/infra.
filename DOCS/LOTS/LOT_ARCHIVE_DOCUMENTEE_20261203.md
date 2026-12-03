@@ -25,7 +25,7 @@ INFRA : « go pour les autres étapes, étape par étape » (03/12). Plan d'orig
 | 8 | llms.txt + index JSON léger + fiche par morceau | **en ligne v509** (`036c5a9a`) |
 | 9 | Flux audio pour outils externes | **en attente d'une décision** : publier les adresses directes ouvre le téléchargement en masse (quota Cloudflare, limites du Worker) |
 | 10 | Philosophie de production (intention, pas mesure) | à faire, dictée par INFRA |
-| 11 | Mode technique sur la page du morceau | **maquette V1** (`DOCS/maquettes/mode-technique/`) : bloc « Son » replié dans la fiche Crédits — **validée par INFRA (« parfait », 03/12)** ; lien privé https://claude.ai/artifact/RtGcbvpkJmkDv5WfffiVrc ; code : au prochain « go » |
+| 11 | Mode technique sur la page du morceau | **maquette V1** (`DOCS/maquettes/mode-technique/`) : bloc « Son » replié dans la fiche Crédits — **validée par INFRA (« parfait », 03/12)** ; lien privé https://claude.ai/artifact/RtGcbvpkJmkDv5WfffiVrc ; **codé et en ligne v511** (`1f921432`, INFRA : « go pour coder le mode technique ») |
 
 ## Étape 1 — plugins (prototype)
 
@@ -193,3 +193,16 @@ le MP3 publié (2:45) est identique à **Akira 4 Master** (ressemblance 0,98, m�
 - Téléchargements : champ iTunes `LABEL` = ANEMARE (FFmpeg ne l'écrit pas → `_private/tools/tag-label.py`, mutagen
   dans `acoustique/.venv`) ; ℗ gardé tel que validé (« ℗ <année> INFRA. »). Renvoi R2 lancé le 03/12.
 - Proposé, sans réponse : disque 1/1, BPM du projet, ReplayGain, mention « explicite » (liste à donner par INFRA).
+
+## Étape 6 — mode technique en ligne (v511, 03/12)
+
+- `public/assets/js/credits.js` : bloc replié « Son » dans la fiche Crédits d'un morceau, identique à la maquette V1
+  (style repris de la fiche, couleurs du thème pour le bouton A/B appuyé). Fiche `llm/morceaux/<album>/<NN>.json`
+  demandée à l'ouverture de la fiche Crédits du morceau (le résumé du bloc en a besoin), contenu rendu à l'ouverture du bloc.
+- A/B : Morceau = flux AAC publié à la position de la fenêtre ; Sample = extrait déjà publié (Samples), calé sur le
+  passage ; relais A↔B au même endroit ; « Même volume » baisse le plus fort ; un seul `new Audio()` créé au toucher,
+  lecteur principal mis en pause, arrêt à la fermeture / au changement de vue ; fin automatique après la fenêtre.
+- `build-llm.py` : `passage_du_sample_s` et `lecture_courte` par fenêtre.
+- Vérifié : local (Mac 440 px et iPhone 375 px, sans débordement ; A/B testé muet : morceau à 2:08, sample au même
+  endroit, rappui = pause, lecteur principal en pause), puis en ligne v511 (bloc rempli, mêmes lectures). Pas d'essai
+  sur un vrai iPhone : à faire par INFRA. Télémétrie : `credits_son`, `credits_ab`.

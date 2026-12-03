@@ -1,6 +1,6 @@
 {
-  "version": "audiofix507-20261203",
-  "generatedAt": "2026-11-19",
+  "version": "audiofix508-20261203",
+  "generatedAt": "2026-12-03",
   "source": "Music macOS masters AAC 320 R2",
   "audioPrefix": "mixed",
   "audioPrefixes": [
@@ -23,7 +23,8 @@
     "assets/music/streams/v20261104T222428Z-ce60d2fdb9",
     "assets/music/streams/v20261105T214910Z-32b24f8477",
     "assets/music/streams/v20261111T211331Z-722e73c3af",
-    "assets/music/streams/v20261118T225731Z-2f53a49691"
+    "assets/music/streams/v20261118T225731Z-2f53a49691",
+    "assets/music/streams/v20261203T134511Z-776f47817c"
   ],
   "albums": [
     {
@@ -42,9 +43,9 @@
         {
           "index": 2,
           "title": "AKIRA",
-          "src": "assets/music/streams/v20261118T225731Z-2f53a49691/alexandria/02-akira.m4a",
+          "src": "assets/music/streams/v20261203T134511Z-776f47817c/alexandria/02-akira.m4a",
           "duration": "2:45",
-          "seconds": 165.376
+          "seconds": 165.398
         },
         {
           "index": 3,

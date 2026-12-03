@@ -168,3 +168,6 @@ le MP3 publié (2:45) est identique à **Akira 4 Master** (ressemblance 0,98, m�
 - Synchro auto bloquée à la publication d'ALEXANDRIA (AKIRA) : les pages ATRIUM (30/11) n'étaient pas mises à
   jour au changement de version → audit en échec. Corrigé dans `sync-itunes-r2-catalog.js`
   (`updateAppRuntimeAssets` traite `apps/` et `atrium/`) ; audit v508 vert, reprise automatique en cours.
+- **Analyse acoustique complète (03/12)** : 302 morceaux sur 303 (manque H 1.008 n° 6, fichier absent de Music).
+  Loudness médiane −10 LUFS (−17,4 à −5,2). Au-dessus de 0 dBTP : AKIRA (+2,5, dans le master), TOKAMAK, Pedicure,
+  PROMESSE (+0,1). Tempo d'accord avec le projet Ableton : 209 / 266. Part médiane 40–70 Hz : 32 %.

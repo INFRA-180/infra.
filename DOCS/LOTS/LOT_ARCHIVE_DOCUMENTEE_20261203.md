@@ -21,7 +21,7 @@ INFRA : « go pour les autres étapes, étape par étape » (03/12). Plan d'orig
 | 4 | Plugins : comparer aux templates Ableton | fait dans le prototype (template le plus ressemblant parmi 29) |
 | 5 | Plugins : généraliser au catalogue et corriger les crédits du site | **en ligne v504** (`df972506`) — INFRA : « oui mais enlève ceux qui sont inactifs » : les inactifs ne sont plus affichés du tout |
 | 6 | Analyse acoustique locale (niveau, crête, graves 40-70 Hz, stéréo, tempo, tonalité…) | **prototype fait** sur H2o, AKIRA, MARJOLAINE (INFRA : « go, installe les outils ») — tout le catalogue : à lancer |
-| 7 | Comparaison sample / production (niveaux d'origine et égalisés) | à faire — s'appuie sur l'alignement déjà dans `samples.json` |
+| 7 | Comparaison sample / production (niveaux d'origine et égalisés) | **prototype fait** sur MARJOLAINE, LOUISIANA, H2o (`compare.py`) — généralisation : à décider |
 | 8 | llms.txt + index JSON léger + fiche par morceau | à faire |
 | 9 | Flux audio pour outils externes | **en attente d'une décision** : publier les adresses directes ouvre le téléchargement en masse (quota Cloudflare, limites du Worker) |
 | 10 | Philosophie de production (intention, pas mesure) | à faire, dictée par INFRA |
@@ -118,3 +118,26 @@ Piège : FFmpeg 8 ne sort les mesures par 100 ms qu'avec `-v verbose`.
   - Flux d'écoute : inchangés (choix d'INFRA).
 - À reprendre : `check-audio-catalog.js` signale 40 écarts sur la grille de l'accueil, identiques avant ce lot
   (contrôle ancien, hors `npm test`).
+
+## Étape 4 — comparaison sample / production (prototype, 03/12)
+
+INFRA : « continue avec la comparaison » ; « t'as pas les vrais masters sur le site, moi c'est de l'AIFF » ;
+« des fois je duplique le sample et isole la basse pour avoir les hauts sans, et sur la basse je traite » (méthode
+déclarée, rangée aussi dans la philosophie de production).
+
+Outil : `_private/tools/acoustique/compare.py` (lecture seule). Sources locales seulement : original du sample
+(manifeste des extraits) et master AIFF de la bibliothèque Music — jamais les AAC du site. Le passage est rejoué
+comme dans Ableton (clip du projet : warp → étirement au tempo + transposition ; sans warp → vitesse et hauteur
+liées), recalé par corrélation (sinon position du projet, signalée), comparé sur deux fenêtres : entrée du sample
+et passage le plus fort du morceau. Niveaux d'origine + niveaux égalisés en loudness (gain unique, pas de compression).
+Lecture (estimation) d'après les pistes qui jouent, les plugins actifs, et le doublage du sample sur la piste 808.
+
+| Morceau | Lecture principale |
+|---|---|
+| MARJOLAINE (Buster) | passage fort : graves +10 dB (sample doublé en 808), 1–4 kHz −6 dB (sample en retrait sous la voix), stéréo plus étroite |
+| LOUISIANA (Reg Guest Syndicate) | graves ≈ sample : la basse est le sample lui-même (copie 808) ; attaques ×1,7 (hihat, perc) |
+| H2o (Núñez & Cabrujas) | sample mono, recalage incertain → marqué « peu fiable » |
+
+Sortie privée : `_private/acoustique/comparaisons/<album>/<NN>-<id>.json` (schéma `infra-comparaison/1`). Rien publié.
+Limite : sample transformé par calcul (pas le rendu d'Ableton) ; pistes MIDI sans horaires.
+À voir : AKIRA est un MP3 dans la bibliothèque Music alors que des exports AIFF existent (« Akira 6.aif ») — lequel est le master ?

@@ -208,3 +208,8 @@ le MP3 publié (2:45) est identique à **Akira 4 Master** (ressemblance 0,98, m�
   sur un vrai iPhone : à faire par INFRA. Télémétrie : `credits_son`, `credits_ab`.
 - Téléchargements avec LABEL ANEMARE : 33 albums envoyés, aucune erreur ; vérifié en téléchargeant le zip
   d'ALEXANDRIA en ligne : AKIRA (master Akira 4, 2:45) porte LABEL=ANEMARE, genre, date, NAFAS, ℗.
+- **Genre = NAFAS** (INFRA, 03/12 : « non, le genre c'était un genre qu'on avait créé »). Source commune : `genre`
+  NAFAS + `genre_proche` Hip-Hop/Rap (instrumental : Hip-Hop instrumental). Pages : genre [NAFAS, Hip-Hop/Rap] ;
+  fichiers : genre NAFAS (regroupement NAFAS gardé) ; fiches, llms.txt, méthode, schéma mis à jour. **En ligne v512**
+  (`886da7f7`, déploiement relancé après l'erreur passagère GitHub « No artifacts named github-pages »).
+  Renvoi des téléchargements lancé.

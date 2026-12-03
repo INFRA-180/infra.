@@ -1,7 +1,7 @@
 ---
 date: 2026-12-03
 type: LOT
-état: en_cours — étape 1 (plugins) en ligne v504 ; étape suivante : analyse acoustique (attend l'accord pour installer)
+état: en_cours — étape 1 (plugins) en ligne v504 ; étape 2 (analyse acoustique) prototype fait sur 3 morceaux, rien publié
 agent: Claude (session « Archive musicale documentée »)
 ---
 
@@ -20,7 +20,7 @@ INFRA : « go pour les autres étapes, étape par étape » (03/12). Plan d'orig
 | 3 | Plugins : présent / éteint / piste qui joue / automatisé / réglé autrement que le template / incidence | **fait** : prototype sur 3 morceaux puis tout le catalogue |
 | 4 | Plugins : comparer aux templates Ableton | fait dans le prototype (template le plus ressemblant parmi 29) |
 | 5 | Plugins : généraliser au catalogue et corriger les crédits du site | **en ligne v504** (`df972506`) — INFRA : « oui mais enlève ceux qui sont inactifs » : les inactifs ne sont plus affichés du tout |
-| 6 | Analyse acoustique locale (niveau, crête, graves 40-70 Hz, stéréo, tempo, tonalité…) | à faire — installer librosa/scipy demande l'accord d'INFRA |
+| 6 | Analyse acoustique locale (niveau, crête, graves 40-70 Hz, stéréo, tempo, tonalité…) | **prototype fait** sur H2o, AKIRA, MARJOLAINE (INFRA : « go, installe les outils ») — tout le catalogue : à lancer |
 | 7 | Comparaison sample / production (niveaux d'origine et égalisés) | à faire — s'appuie sur l'alignement déjà dans `samples.json` |
 | 8 | llms.txt + index JSON léger + fiche par morceau | à faire |
 | 9 | Flux audio pour outils externes | **en attente d'une décision** : publier les adresses directes ouvre le téléchargement en masse (quota Cloudflare, limites du Worker) |
@@ -62,3 +62,26 @@ projets (aujourd'hui l'état est calculé à part, dans `plugins-etat.py`).
 - `build-credits.py` lit maintenant `plugins-etat.py` (cache privé `plugins-etat-cache.json`) : la mise à jour automatique garde le filtre ;
   un projet n'est relu que s'il a changé (date + taille).
 - Tests : release-audit 27 contrôles verts, frontière publique OK, ΣΦΡΑΓΙΣ OK.
+
+## Étape 2 — analyse acoustique (prototype, 03/12)
+
+Outils installés avec l'accord d'INFRA, dans `_private/tools/acoustique/.venv` (Python 3.11, numpy, scipy, librosa ;
+privé, hors Git). FFmpeg 8 (Homebrew) pour le niveau EBU R128. Analyseur : `_private/tools/acoustique/analyse.py`.
+Source : le fichier publié de la bibliothèque Music (lecture seule) ; 302 morceaux sur 303 retrouvés (manque H 1.008 n° 6).
+Sortie : `_private/acoustique/<album>/<NN>.json`, ≈ 50 Ko par morceau, schéma `infra-acoustique/1`, avec unités,
+méthodes, nature (mesure / estimation), limites, version, date et sha256 du fichier. Rien de publié pour l'instant.
+Incrémental : un morceau n'est refait que si son fichier ou la version de l'analyseur change. ≈ 15 s par morceau.
+
+| Morceau | LUFS intégré | True peak | LRA | Part 40-70 Hz | Tempo estimé / projet | Tonalité (confiance) |
+|---|---|---|---|---|---|---|
+| H2o | -7,9 | -0,1 | 3,2 | 32 % | 129,2 / 130 | ré mineur (0,18) |
+| AKIRA | -15,4 | **+2,5** | 13,3 | 48 % | 117,5 / 119 | mi mineur (0,06, faible) |
+| MARJOLAINE | -9,1 | -0,1 | 11,9 | 32 % | 123 / 120 | do♯ mineur (0,07, faible) |
+
+Constats : AKIRA publié est un **MP3 qui dépasse 0 dBFS au décodage** (+2,5 dBTP) — ancien master, à signaler à INFRA.
+Graves sous 120 Hz quasi mono partout (corrélation ≥ 0,99 sous 70 Hz). Sections de MARJOLAINE toutes les ≈ 32 s
+(16 mesures à 120 BPM : cohérent avec les samples longs).
+
+Limites (écrites dans chaque fiche) : pas de séparation de sources (zones de fréquences, pas d'instruments) ; tempo
+au double/à la moitié possible ; tonalité souvent peu sûre ; sections = estimation ; un MP3 est mesuré tel quel.
+Piège : FFmpeg 8 ne sort les mesures par 100 ms qu'avec `-v verbose`.

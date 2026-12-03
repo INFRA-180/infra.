@@ -1,0 +1,606 @@
+{
+ "schema": "infra-llm-morceau/1",
+ "generateur": "infra-llm 1.0.0",
+ "morceau": {
+  "artiste": "INFRA.",
+  "album": "ADC13",
+  "album_slug": "adc-13",
+  "n": 5,
+  "titre": "Choqué",
+  "duree_s": 196.843,
+  "page": "https://infra-180.github.io/infra./music/adc-13-infra.html",
+  "date_de_sortie": "2025-06-08",
+  "genre": "Hip-Hop/Rap",
+  "regroupement": "NAFAS",
+  "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs"
+ },
+ "faits": {
+  "ableton_version": "11.3.42",
+  "projet_debut": "2025-06-05 22:54",
+  "projet_derniere_session": "2025-06-08 17:00",
+  "tempo_projet_bpm": 139,
+  "pistes": {
+   "audio": 11,
+   "midi": 0,
+   "retours": 6
+  },
+  "plugins_actifs": {
+   "regle": "seulement les plugins allumés sur une piste qui joue (état lu dans le projet)",
+   "master": [
+    "Pro-Q 3",
+    "Pro-MB",
+    "Pro-C 2",
+    "Saturator",
+    "Saturn 2",
+    "Pro-L 2",
+    "Oxford Inflator",
+    "StandardCLIP"
+   ],
+   "pistes": [
+    {
+     "piste": "Sample 1",
+     "plugins": [
+      "Pro-Q 3",
+      "Pro-C 2",
+      "Decapitator"
+     ]
+    },
+    {
+     "piste": "Sample 1",
+     "plugins": [
+      "Pro-Q 3",
+      "Pro-C 2",
+      "Decapitator"
+     ]
+    },
+    {
+     "piste": "Drum",
+     "plugins": [
+      "StandardCLIP"
+     ]
+    },
+    {
+     "piste": "Drum Break",
+     "plugins": [
+      "Pro-MB",
+      "Glue Compressor"
+     ]
+    },
+    {
+     "piste": "Kick",
+     "plugins": [
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "Vocal",
+     "plugins": [
+      "Pro-DS",
+      "Pro-G",
+      "Pro-G",
+      "Pro-Q 3",
+      "Pro-MB",
+      "StandardCLIP"
+     ]
+    },
+    {
+     "piste": "A-ValhallaVintageVerb",
+     "plugins": [
+      "ValhallaVintageVerb"
+     ]
+    }
+   ]
+  },
+  "banques_de_sons": [
+   {
+    "label": "Origin Sound",
+    "pack": "VINTAGE VIBES 2",
+    "sons": 1
+   },
+   {
+    "label": "Multiton Bits",
+    "pack": "Melted Hip Hop & Trap",
+    "sons": 1
+   },
+   {
+    "label": "Renraku",
+    "pack": "Memphis Trap",
+    "sons": 1
+   },
+   {
+    "label": "Sample Magic",
+    "pack": "Ambient Textures 3",
+    "sons": 1
+   },
+   {
+    "label": "Sample Magic",
+    "pack": "Melodic Trap Aesthetics",
+    "sons": 1
+   }
+  ],
+  "samples": [
+   {
+    "titre": "Concerto for Shino Flute and Rock Band - Second movement",
+    "artiste": "Suisho Tosha & Norio Maeda",
+    "annee": "2025",
+    "youtube": "https://www.youtube.com/watch?v=2WEzwev45YM",
+    "passage_original_s": [
+     0.6,
+     23.5
+    ],
+    "tempo_original_vers_morceau_bpm": [
+     83,
+     139
+    ]
+   }
+  ]
+ },
+ "mesures": {
+  "source": {
+   "role": "master publié (AIFF d’INFRA), lu en local",
+   "sha256": "6b3821e3091cf545ab3125f694e79f5cb35347c40faf14f208abeea29a0f7e8f",
+   "codec": "pcm_s24be",
+   "frequence_hz": 48000,
+   "bits": 24,
+   "canaux": 2,
+   "analyseur": "infra-acoustique 1.0.1",
+   "date": "2026-12-03T13:49:36+00:00"
+  },
+  "niveau": {
+   "lufs_integre": -12.9,
+   "lra": 4.8,
+   "true_peak": -0.5,
+   "lufs_momentane_max": -8.4,
+   "lufs_court_terme_max": -10.3,
+   "crete_echantillon": -0.47,
+   "rms": -13.9,
+   "facteur_de_crete": 13.43,
+   "plr": 12.4
+  },
+  "graves": {
+   "part_20_40": 0.52,
+   "part_40_70": 59.04,
+   "part_70_120": 5.62,
+   "rapport_40_70_sur_70_120_db": 10.2,
+   "regularite_40_70_db": 26.95,
+   "side_sur_mid_sous_120_db": -37.9
+  },
+  "spectre": {
+   "bandes_part": {
+    "20-40": 0.52,
+    "40-70": 59.04,
+    "70-120": 5.62,
+    "120-250": 11.8,
+    "250-500": 7.84,
+    "500-1000": 5.56,
+    "1000-2000": 4.76,
+    "2000-4000": 1.66,
+    "4000-8000": 1.13,
+    "8000-16000": 0.51,
+    "16000-20000": 0.0
+   },
+   "bandes_db": {
+    "20-40": -20.6,
+    "40-70": 0.0,
+    "70-120": -10.2,
+    "120-250": -7.0,
+    "250-500": -8.8,
+    "500-1000": -10.3,
+    "1000-2000": -10.9,
+    "2000-4000": -15.5,
+    "4000-8000": -17.2,
+    "8000-16000": -20.6,
+    "16000-20000": -41.8
+   },
+   "spectre_tiers_octave": {
+    "centres_hz": [
+     25,
+     31.5,
+     40,
+     50,
+     63,
+     80,
+     100,
+     125,
+     160,
+     200,
+     250,
+     315,
+     400,
+     500,
+     630,
+     800,
+     1000,
+     1250,
+     1600,
+     2000,
+     2500,
+     3150,
+     4000,
+     5000,
+     6300,
+     8000,
+     10000,
+     12500,
+     16000
+    ],
+    "db": [
+     -37.8,
+     -23.6,
+     -13.9,
+     0.0,
+     -9.7,
+     -11.6,
+     -13.8,
+     -14.6,
+     -11.6,
+     -9.7,
+     -10.4,
+     -12.2,
+     -12.3,
+     -13.7,
+     -15.4,
+     -14.2,
+     -11.2,
+     -12.3,
+     -16.5,
+     -16.9,
+     -18.1,
+     -19.6,
+     -21.3,
+     -20.4,
+     -20.3,
+     -21.1,
+     -22.6,
+     -25.4,
+     -33.5
+    ]
+   },
+   "side_sur_mid": -10.9,
+   "side_sur_mid_par_bande": {
+    "20-40": -38.3,
+    "40-70": -47.4,
+    "70-120": -27.9,
+    "120-250": -6.8,
+    "250-500": -4.5,
+    "500-1000": -8.2,
+    "1000-2000": -6.9,
+    "2000-4000": -6.9,
+    "4000-8000": -4.0,
+    "8000-16000": -4.0,
+    "16000-20000": -5.6
+   }
+  },
+  "stereo": {
+   "correlation": 0.852,
+   "correlation_par_bande": {
+    "20-40": 1.0,
+    "40-70": 1.0,
+    "70-120": 0.997,
+    "120-250": 0.663,
+    "250-500": 0.503,
+    "500-1000": 0.714,
+    "1000-2000": 0.68,
+    "2000-4000": 0.652,
+    "4000-8000": 0.42,
+    "8000-16000": 0.435,
+    "16000-20000": 0.55
+   }
+  },
+  "lufs_court_terme_par_seconde": [
+   null,
+   null,
+   -21.0,
+   -20.7,
+   -20.8,
+   -20.9,
+   -21.5,
+   -21.1,
+   -20.0,
+   -18.7,
+   -18.3,
+   -18.1,
+   -18.1,
+   -17.2,
+   -14.4,
+   -13.2,
+   -11.5,
+   -11.4,
+   -11.3,
+   -11.5,
+   -11.8,
+   -11.6,
+   -11.7,
+   -12.1,
+   -12.3,
+   -12.1,
+   -12.3,
+   -11.4,
+   -11.2,
+   -11.2,
+   -11.5,
+   -11.5,
+   -11.3,
+   -11.5,
+   -11.8,
+   -11.7,
+   -12.0,
+   -12.0,
+   -12.1,
+   -12.1,
+   -12.4,
+   -12.1,
+   -12.3,
+   -12.4,
+   -13.8,
+   -14.5,
+   -14.9,
+   -15.2,
+   -15.4,
+   -14.9,
+   -14.7,
+   -14.3,
+   -14.6,
+   -14.7,
+   -15.3,
+   -15.3,
+   -15.1,
+   -15.0,
+   -14.2,
+   -14.7,
+   -14.8,
+   -15.3,
+   -15.2,
+   -14.9,
+   -14.8,
+   -14.2,
+   -14.8,
+   -14.7,
+   -15.8,
+   -15.6,
+   -14.1,
+   -12.8,
+   -12.8,
+   -12.5,
+   -12.6,
+   -12.4,
+   -11.5,
+   -11.4,
+   -11.5,
+   -12.0,
+   -12.9,
+   -12.8,
+   -12.7,
+   -11.9,
+   -11.7,
+   -11.3,
+   -11.0,
+   -10.9,
+   -11.1,
+   -11.5,
+   -10.7,
+   -10.7,
+   -10.9,
+   -11.4,
+   -11.8,
+   -12.0,
+   -11.4,
+   -11.1,
+   -11.0,
+   -11.3,
+   -11.3,
+   -11.2,
+   -11.3,
+   -11.5,
+   -11.4,
+   -11.7,
+   -12.0,
+   -12.2,
+   -12.1,
+   -12.3,
+   -11.2,
+   -11.1,
+   -11.1,
+   -11.5,
+   -11.3,
+   -11.3,
+   -11.3,
+   -11.6,
+   -11.5,
+   -11.9,
+   -12.1,
+   -12.1,
+   -12.1,
+   -12.5,
+   -12.1,
+   -12.5,
+   -12.7,
+   -14.5,
+   -14.8,
+   -14.7,
+   -15.2,
+   -15.0,
+   -14.9,
+   -14.9,
+   -14.5,
+   -14.9,
+   -14.9,
+   -15.7,
+   -15.7,
+   -15.8,
+   -15.1,
+   -14.7,
+   -15.1,
+   -15.4,
+   -15.9,
+   -15.7,
+   -15.3,
+   -15.0,
+   -14.6,
+   -14.5,
+   -14.6,
+   -16.1,
+   -14.1,
+   -12.8,
+   -11.1,
+   -10.8,
+   -10.7,
+   -10.9,
+   -11.3,
+   -10.4,
+   -10.3,
+   -10.6,
+   -11.1,
+   -11.6,
+   -11.8,
+   -11.4,
+   -11.1,
+   -10.9,
+   -11.1,
+   -10.9,
+   -10.7,
+   -10.9,
+   -11.2,
+   -10.5,
+   -10.4,
+   -10.7,
+   -11.3,
+   -11.7,
+   -11.9,
+   -11.1,
+   -11.2,
+   -11.3,
+   -12.0,
+   -11.9,
+   -11.9,
+   -12.3,
+   -12.9,
+   -12.6,
+   -13.3,
+   -13.3,
+   -13.5,
+   -13.5,
+   -13.9,
+   -13.5,
+   -14.4,
+   -15.2
+  ],
+  "unites": {
+   "lufs_integre": "LUFS",
+   "lufs_momentane_max": "LUFS",
+   "lufs_court_terme_max": "LUFS",
+   "lra": "LU",
+   "true_peak": "dBTP",
+   "crete_echantillon": "dBFS",
+   "rms": "dBFS",
+   "facteur_de_crete": "dB",
+   "plr": "dB",
+   "bandes_part": "% de l’énergie 20 Hz–20 kHz",
+   "bandes_db": "dB relatifs à la bande la plus forte",
+   "spectre_tiers_octave": "dB relatifs (0 = bande la plus forte)",
+   "side_sur_mid": "dB",
+   "correlation": "coefficient de -1 à +1",
+   "tempo": "BPM",
+   "attaques_par_seconde": "attaques/s",
+   "evolution_bandes": "dB relatifs, une ligne par seconde",
+   "lufs_court_terme_par_seconde": "LUFS",
+   "forme_d_onde": "crête par tranche, 0–100 % de la pleine échelle",
+   "spectrogramme": "octets 0–255 = -80…0 dB"
+  },
+  "methodes": {
+   "loudness": "FFmpeg ebur128 (EBU R128 / ITU-R BS.1770-4), peak=true ; momentané 400 ms, court terme 3 s",
+   "rms_crete": "signal décodé en flottant 44,1 kHz ; RMS et crête sur les deux canaux ; facteur de crête = crête − RMS ; PLR = true peak − LUFS intégré",
+   "spectre": "Welch (fenêtre de Hann, 16 384 points, 50 %) sur le mid (L+R)/2",
+   "bandes": "énergie intégrée de la densité spectrale par bande ; part = bande / total 20 Hz–20 kHz",
+   "evolution": "STFT 4 096 points, énergie par bande moyennée par seconde",
+   "stereo": "mid = (L+R)/2, side = (L−R)/2 ; corrélation de Pearson L/R, globale, par bande (filtres de Butterworth ordre 4) et par seconde",
+   "tempo": "librosa beat_track (22 050 Hz) ; confiance = part des trames dont le tempo local est à ±4 % du tempo global ou de son double/moitié",
+   "tonalite": "chroma CQT moyen corrélé aux profils de Krumhansl-Schmuckler (24 tonalités) ; confiance = écart entre les deux meilleures corrélations",
+   "attaques": "librosa onset_detect, global et par zone (grave 40–150 Hz, claquement 1,5–5 kHz) : ce sont des zones de fréquences, pas des instruments",
+   "structure": "segmentation librosa (chroma + MFCC synchronisés sur les temps, regroupement agglomératif), étiquettes par ressemblance des sections",
+   "forme_d_onde": "1 000 tranches, crête absolue du mid",
+   "spectrogramme": "mel 64 bandes, 2 colonnes par seconde, dB ramenés sur 0–255"
+  }
+ },
+ "estimations": {
+  "tempo": {
+   "bpm": 136.0,
+   "confiance": 0.7,
+   "autres_lectures": [
+    68.0,
+    272.0
+   ]
+  },
+  "tonalite": {
+   "estimation": "sol mineur",
+   "correlation": 0.526,
+   "deuxieme": "fa majeur",
+   "confiance": 0.223
+  },
+  "attaques": {
+   "par_seconde": 4.47,
+   "zone_grave_40_150": {
+    "par_seconde": 1.8,
+    "force_mediane": 8.76
+   },
+   "zone_claquement_1500_5000": {
+    "par_seconde": 4.38,
+    "force_mediane": 5.88
+   }
+  },
+  "structure": [
+   {
+    "debut_s": 0.0,
+    "fin_s": 13.9,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 13.9,
+    "fin_s": 42.0,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 42.0,
+    "fin_s": 69.2,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 69.2,
+    "fin_s": 83.0,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 83.0,
+    "fin_s": 124.9,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 124.9,
+    "fin_s": 152.0,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 152.0,
+    "fin_s": 181.4,
+    "etiquette": "B"
+   },
+   {
+    "debut_s": 181.4,
+    "fin_s": 196.8,
+    "etiquette": "B"
+   }
+  ]
+ },
+ "limites": [
+  "Un master stéréo ne permet pas de dire « ceci est la caisse claire » ou « ceci est la voix » : les zones de fréquences mélangent tous les instruments (aucune séparation de sources ici).",
+  "Le tempo peut sortir au double ou à la moitié ; la tonalité peut sortir en relative (majeur/mineur).",
+  "Les sections sont une estimation à partir des ressemblances, pas les repères du projet Ableton.",
+  "Si le fichier publié est compressé (MP3/AAC), les mesures portent sur ce fichier, pas sur l’export WAV."
+ ],
+ "nature": {
+  "faits": "extraits des projets Ableton, des crédits et des fichiers",
+  "mesures": "calculées sur le master (valeurs reproductibles)",
+  "estimations": "algorithmes (tempo, tonalité, sections, lecture des comparaisons) : peuvent se tromper",
+  "intentions": "voir https://infra-180.github.io/infra./llm/methode.md (déclarées par INFRA, pas mesurées)"
+ }
+}

@@ -1,0 +1,580 @@
+{
+ "schema": "infra-llm-morceau/1",
+ "generateur": "infra-llm 1.0.0",
+ "morceau": {
+  "artiste": "INFRA.",
+  "album": "ABRICOTS",
+  "album_slug": "abricot",
+  "n": 10,
+  "titre": "Atlanta",
+  "duree_s": 129.238,
+  "page": "https://infra-180.github.io/infra./music/abricot-infra.html",
+  "date_de_sortie": "2025-07-08",
+  "genre": "Hip-Hop/Rap",
+  "regroupement": "NAFAS",
+  "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs"
+ },
+ "faits": {
+  "ableton_version": "11.3.42",
+  "projet_debut": "2025-07-01 12:43",
+  "projet_derniere_session": "2025-07-07 20:55",
+  "tempo_projet_bpm": 104,
+  "pistes": {
+   "audio": 11,
+   "midi": 0,
+   "retours": 5
+  },
+  "plugins_actifs": {
+   "regle": "seulement les plugins allumés sur une piste qui joue (état lu dans le projet)",
+   "master": [
+    "UADx API 2500 Bus Compressor",
+    "Pro-Q 3",
+    "Pro-MB",
+    "Pro-C 2",
+    "Saturn 2",
+    "Oxford Inflator",
+    "StandardCLIP",
+    "Pro-L 2"
+   ],
+   "pistes": [
+    {
+     "piste": "Sample 1",
+     "plugins": [
+      "Pro-Q 3",
+      "Pro-C 2",
+      "Decapitator",
+      "Auto Filter",
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "808",
+     "plugins": [
+      "Pro-Q 3",
+      "LOVEND"
+     ]
+    },
+    {
+     "piste": "Vocal",
+     "plugins": [
+      "UADx Century Tube Channel Strip",
+      "Pro-Q 3",
+      "Pro-DS",
+      "Pro-DS",
+      "Pro-C 2",
+      "Samplex3",
+      "StandardCLIP"
+     ]
+    },
+    {
+     "piste": "A-UADx Lexicon 224 Digital Reverb",
+     "plugins": [
+      "UADx Lexicon 224 Digital Reverb"
+     ]
+    }
+   ]
+  },
+  "banques_de_sons": [
+   {
+    "label": "One Stop Shop",
+    "pack": "Blue Dreams Vol.1",
+    "sons": 1
+   },
+   {
+    "label": "RARE Percussion",
+    "pack": "Rare Ingredients Vol. 2",
+    "sons": 1
+   }
+  ],
+  "voix_d_origine": [
+   {
+    "titre": "Da Art of Storytellin' (Part 1)",
+    "artiste": "OutKast",
+    "youtube": "https://www.youtube.com/watch?v=lRKinDVjoo8"
+   },
+   {
+    "titre": "Da Art of Story Telling Part 1",
+    "artiste": "Outkast"
+   }
+  ],
+  "samples": [
+   {
+    "titre": "I Was The Life Of The Party",
+    "artiste": "The Dramatics",
+    "annee": "1975",
+    "youtube": "https://www.youtube.com/watch?v=9TPyEiIQ8Eo",
+    "passage_original_s": [
+     180.2,
+     205.3
+    ],
+    "transposition_demi_tons": -7
+   }
+  ]
+ },
+ "mesures": {
+  "source": {
+   "role": "master publié (AIFF d’INFRA), lu en local",
+   "sha256": "8a3bcaa338dd7048666e122b3a3d702f6fb44187849678c3c778acb5d10d559d",
+   "codec": "pcm_s24be",
+   "frequence_hz": 48000,
+   "bits": 24,
+   "canaux": 2,
+   "analyseur": "infra-acoustique 1.0.1",
+   "date": "2026-12-03T13:52:14+00:00"
+  },
+  "niveau": {
+   "lufs_integre": -7.4,
+   "lra": 4.2,
+   "true_peak": -0.0,
+   "lufs_momentane_max": -4.2,
+   "lufs_court_terme_max": -5.2,
+   "crete_echantillon": -0.0,
+   "rms": -9.44,
+   "facteur_de_crete": 9.44,
+   "plr": 7.4
+  },
+  "graves": {
+   "part_20_40": 1.05,
+   "part_40_70": 27.58,
+   "part_70_120": 8.46,
+   "rapport_40_70_sur_70_120_db": 5.1,
+   "regularite_40_70_db": 8.8,
+   "side_sur_mid_sous_120_db": -30.2
+  },
+  "spectre": {
+   "bandes_part": {
+    "20-40": 1.05,
+    "40-70": 27.58,
+    "70-120": 8.46,
+    "120-250": 8.24,
+    "250-500": 14.64,
+    "500-1000": 26.15,
+    "1000-2000": 8.36,
+    "2000-4000": 1.96,
+    "4000-8000": 0.55,
+    "8000-16000": 0.11,
+    "16000-20000": 0.0
+   },
+   "bandes_db": {
+    "20-40": -14.2,
+    "40-70": 0.0,
+    "70-120": -5.1,
+    "120-250": -5.2,
+    "250-500": -2.7,
+    "500-1000": -0.2,
+    "1000-2000": -5.2,
+    "2000-4000": -11.5,
+    "4000-8000": -17.0,
+    "8000-16000": -24.0,
+    "16000-20000": -51.3
+   },
+   "spectre_tiers_octave": {
+    "centres_hz": [
+     25,
+     31.5,
+     40,
+     50,
+     63,
+     80,
+     100,
+     125,
+     160,
+     200,
+     250,
+     315,
+     400,
+     500,
+     630,
+     800,
+     1000,
+     1250,
+     1600,
+     2000,
+     2500,
+     3150,
+     4000,
+     5000,
+     6300,
+     8000,
+     10000,
+     12500,
+     16000
+    ],
+    "db": [
+     -31.1,
+     -14.1,
+     -10.6,
+     -1.9,
+     0.0,
+     -8.1,
+     -5.0,
+     -6.4,
+     -7.7,
+     -8.0,
+     -4.8,
+     -5.2,
+     -4.7,
+     -2.1,
+     -5.2,
+     -0.2,
+     -4.0,
+     -6.5,
+     -9.5,
+     -10.6,
+     -12.4,
+     -15.1,
+     -15.9,
+     -19.2,
+     -18.4,
+     -20.8,
+     -25.3,
+     -26.7,
+     -39.0
+    ]
+   },
+   "side_sur_mid": -14.2,
+   "side_sur_mid_par_bande": {
+    "20-40": -35.0,
+    "40-70": -32.4,
+    "70-120": -23.1,
+    "120-250": -16.3,
+    "250-500": -12.2,
+    "500-1000": -12.2,
+    "1000-2000": -9.8,
+    "2000-4000": -13.0,
+    "4000-8000": -8.8,
+    "8000-16000": -6.6,
+    "16000-20000": -3.0
+   }
+  },
+  "stereo": {
+   "correlation": 0.927,
+   "correlation_par_bande": {
+    "20-40": 0.999,
+    "40-70": 0.999,
+    "70-120": 0.993,
+    "120-250": 0.961,
+    "250-500": 0.887,
+    "500-1000": 0.885,
+    "1000-2000": 0.812,
+    "2000-4000": 0.902,
+    "4000-8000": 0.77,
+    "8000-16000": 0.678,
+    "16000-20000": 0.402
+   }
+  },
+  "lufs_court_terme_par_seconde": [
+   null,
+   null,
+   -9.4,
+   -8.9,
+   -8.2,
+   -7.6,
+   -7.9,
+   -8.4,
+   -8.8,
+   -8.6,
+   -8.8,
+   -8.8,
+   -8.3,
+   -8.2,
+   -8.2,
+   -9.5,
+   -11.5,
+   -12.0,
+   -9.6,
+   -9.1,
+   -8.7,
+   -9.2,
+   -8.5,
+   -7.7,
+   -7.7,
+   -8.3,
+   -8.4,
+   -8.9,
+   -8.6,
+   -9.3,
+   -8.5,
+   -8.2,
+   -8.1,
+   -8.7,
+   -10.8,
+   -12.3,
+   -9.7,
+   -7.9,
+   -6.3,
+   -6.0,
+   -5.7,
+   -5.6,
+   -5.6,
+   -5.7,
+   -6.0,
+   -6.0,
+   -5.7,
+   -5.9,
+   -5.8,
+   -5.6,
+   -5.6,
+   -5.7,
+   -6.3,
+   -7.0,
+   -6.9,
+   -6.0,
+   -5.8,
+   -5.8,
+   -5.9,
+   -5.7,
+   -5.6,
+   -5.8,
+   -5.8,
+   -5.8,
+   -5.7,
+   -5.8,
+   -5.9,
+   -5.7,
+   -5.4,
+   -5.2,
+   -5.8,
+   -6.6,
+   -6.9,
+   -6.0,
+   -5.8,
+   -5.7,
+   -5.7,
+   -5.7,
+   -5.6,
+   -5.6,
+   -5.9,
+   -5.8,
+   -5.8,
+   -5.5,
+   -6.0,
+   -6.6,
+   -6.8,
+   -6.9,
+   -7.1,
+   -8.5,
+   -9.5,
+   -9.1,
+   -7.6,
+   -7.6,
+   -7.5,
+   -7.7,
+   -7.2,
+   -6.9,
+   -7.0,
+   -7.5,
+   -7.5,
+   -7.2,
+   -7.4,
+   -7.6,
+   -7.4,
+   -7.1,
+   -6.9,
+   -8.0,
+   -9.6,
+   -9.8,
+   -7.8,
+   -7.5,
+   -7.6,
+   -8.2,
+   -8.3,
+   -7.3,
+   -7.0,
+   -6.7,
+   -7.0,
+   -7.8,
+   -9.0,
+   -8.8,
+   -8.2,
+   -8.1,
+   -8.8,
+   -10.2,
+   -12.5,
+   -16.7,
+   -22.6
+  ],
+  "unites": {
+   "lufs_integre": "LUFS",
+   "lufs_momentane_max": "LUFS",
+   "lufs_court_terme_max": "LUFS",
+   "lra": "LU",
+   "true_peak": "dBTP",
+   "crete_echantillon": "dBFS",
+   "rms": "dBFS",
+   "facteur_de_crete": "dB",
+   "plr": "dB",
+   "bandes_part": "% de l’énergie 20 Hz–20 kHz",
+   "bandes_db": "dB relatifs à la bande la plus forte",
+   "spectre_tiers_octave": "dB relatifs (0 = bande la plus forte)",
+   "side_sur_mid": "dB",
+   "correlation": "coefficient de -1 à +1",
+   "tempo": "BPM",
+   "attaques_par_seconde": "attaques/s",
+   "evolution_bandes": "dB relatifs, une ligne par seconde",
+   "lufs_court_terme_par_seconde": "LUFS",
+   "forme_d_onde": "crête par tranche, 0–100 % de la pleine échelle",
+   "spectrogramme": "octets 0–255 = -80…0 dB"
+  },
+  "methodes": {
+   "loudness": "FFmpeg ebur128 (EBU R128 / ITU-R BS.1770-4), peak=true ; momentané 400 ms, court terme 3 s",
+   "rms_crete": "signal décodé en flottant 44,1 kHz ; RMS et crête sur les deux canaux ; facteur de crête = crête − RMS ; PLR = true peak − LUFS intégré",
+   "spectre": "Welch (fenêtre de Hann, 16 384 points, 50 %) sur le mid (L+R)/2",
+   "bandes": "énergie intégrée de la densité spectrale par bande ; part = bande / total 20 Hz–20 kHz",
+   "evolution": "STFT 4 096 points, énergie par bande moyennée par seconde",
+   "stereo": "mid = (L+R)/2, side = (L−R)/2 ; corrélation de Pearson L/R, globale, par bande (filtres de Butterworth ordre 4) et par seconde",
+   "tempo": "librosa beat_track (22 050 Hz) ; confiance = part des trames dont le tempo local est à ±4 % du tempo global ou de son double/moitié",
+   "tonalite": "chroma CQT moyen corrélé aux profils de Krumhansl-Schmuckler (24 tonalités) ; confiance = écart entre les deux meilleures corrélations",
+   "attaques": "librosa onset_detect, global et par zone (grave 40–150 Hz, claquement 1,5–5 kHz) : ce sont des zones de fréquences, pas des instruments",
+   "structure": "segmentation librosa (chroma + MFCC synchronisés sur les temps, regroupement agglomératif), étiquettes par ressemblance des sections",
+   "forme_d_onde": "1 000 tranches, crête absolue du mid",
+   "spectrogramme": "mel 64 bandes, 2 colonnes par seconde, dB ramenés sur 0–255"
+  }
+ },
+ "estimations": {
+  "tempo": {
+   "bpm": 103.4,
+   "confiance": 0.65,
+   "autres_lectures": [
+    51.7,
+    206.7
+   ],
+   "tempo_projet_ableton": 104.0,
+   "accord_avec_le_projet": true
+  },
+  "tonalite": {
+   "estimation": "do♯ majeur",
+   "correlation": 0.719,
+   "deuxieme": "fa♯ majeur",
+   "confiance": 0.131
+  },
+  "attaques": {
+   "par_seconde": 2.52,
+   "zone_grave_40_150": {
+    "par_seconde": 1.45,
+    "force_mediane": 7.84
+   },
+   "zone_claquement_1500_5000": {
+    "par_seconde": 2.21,
+    "force_mediane": 6.07
+   }
+  },
+  "structure": [
+   {
+    "debut_s": 0.0,
+    "fin_s": 19.1,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 19.1,
+    "fin_s": 27.8,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 27.8,
+    "fin_s": 36.4,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 36.4,
+    "fin_s": 93.0,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 93.0,
+    "fin_s": 129.2,
+    "etiquette": "A"
+   }
+  ],
+  "comparaisons_sample_morceau": {
+   "note": "écart égalisé = morceau − sample après un gain unique (loudness égale, aucune compression) ; > 0 : plus présent dans le morceau",
+   "comparaisons": [
+    {
+     "sample": {
+      "titre": "I Was The Life Of The Party",
+      "artiste": "The Dramatics",
+      "annee": "1975"
+     },
+     "sample_double_sur_piste_808": true,
+     "plugins_actifs_sur_les_pistes_du_sample": [
+      "Pro-Q 3",
+      "Pro-C 2",
+      "Decapitator",
+      "Auto Filter",
+      "LOVEND"
+     ],
+     "fenetres": [
+      {
+       "fenetre": "entrée du sample",
+       "position_s": 0.05,
+       "duree_s": 18.5,
+       "transformation": "sans warp (comme un disque) : vitesse ×0.681, hauteur -6.7 demi-tons",
+       "recalage": "recalé par corrélation",
+       "niveaux_originaux_lufs": {
+        "sample": -15.9,
+        "morceau": -9.3
+       },
+       "ecart_egalise_par_bande_db": {
+        "20-40": 3.4,
+        "40-70": 5.1,
+        "70-120": -0.8,
+        "120-250": -8.3,
+        "250-500": 0.7,
+        "500-1000": 0.6,
+        "1000-2000": 1.9,
+        "2000-4000": 1.0,
+        "4000-8000": 2.1,
+        "8000-16000": 2.8,
+        "16000-20000": 65.1
+       },
+       "lecture": [
+        "Graves proches du sample : le sample est doublé sur la piste 808 (méthode déclarée par INFRA : copie aigus + copie basse isolée et traitée), la basse du morceau est celle du sample"
+       ]
+      },
+      {
+       "fenetre": "passage le plus fort",
+       "position_s": 55.42,
+       "duree_s": 18.5,
+       "transformation": "sans warp (comme un disque) : vitesse ×0.681, hauteur -6.7 demi-tons",
+       "recalage": "recalé par corrélation",
+       "niveaux_originaux_lufs": {
+        "sample": -15.9,
+        "morceau": -6.0
+       },
+       "ecart_egalise_par_bande_db": {
+        "20-40": 3.4,
+        "40-70": 5.7,
+        "70-120": -1.8,
+        "120-250": -4.2,
+        "250-500": -0.8,
+        "500-1000": -0.6,
+        "1000-2000": 3.1,
+        "2000-4000": 7.6,
+        "4000-8000": 5.7,
+        "8000-16000": 15.4,
+        "16000-20000": 85.5
+       },
+       "lecture": [
+        "Graves proches du sample : le sample est doublé sur la piste 808 (méthode déclarée par INFRA : copie aigus + copie basse isolée et traitée), la basse du morceau est celle du sample",
+        "Médiums-aigus 1–4 kHz : +5 dB et une voix joue → voix ajoutée probable",
+        "Attaques : 2.55 → 6.55 par seconde ; pistes perc → batterie ajoutée probable"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "limites": [
+  "Un master stéréo ne permet pas de dire « ceci est la caisse claire » ou « ceci est la voix » : les zones de fréquences mélangent tous les instruments (aucune séparation de sources ici).",
+  "Le tempo peut sortir au double ou à la moitié ; la tonalité peut sortir en relative (majeur/mineur).",
+  "Les sections sont une estimation à partir des ressemblances, pas les repères du projet Ableton.",
+  "Si le fichier publié est compressé (MP3/AAC), les mesures portent sur ce fichier, pas sur l’export WAV."
+ ],
+ "nature": {
+  "faits": "extraits des projets Ableton, des crédits et des fichiers",
+  "mesures": "calculées sur le master (valeurs reproductibles)",
+  "estimations": "algorithmes (tempo, tonalité, sections, lecture des comparaisons) : peuvent se tromper",
+  "intentions": "voir https://infra-180.github.io/infra./llm/methode.md (déclarées par INFRA, pas mesurées)"
+ }
+}

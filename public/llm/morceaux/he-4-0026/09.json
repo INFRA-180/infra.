@@ -1,0 +1,518 @@
+{
+ "schema": "infra-llm-morceau/1",
+ "generateur": "infra-llm 1.0.0",
+ "morceau": {
+  "artiste": "INFRA.",
+  "album": "He 4.0026",
+  "album_slug": "he-4-0026",
+  "n": 9,
+  "titre": "PHI",
+  "duree_s": 65.156,
+  "page": "https://infra-180.github.io/infra./music/he-4-0026-infra.html",
+  "date_de_sortie": "2026-08-06",
+  "genre": "Hip-Hop/Rap",
+  "regroupement": "NAFAS",
+  "droits": "℗ 2026 INFRA. · Non commercial · Samples et voix : © leurs auteurs"
+ },
+ "faits": {
+  "ableton_version": "11.3.43",
+  "projet_debut": "2026-06-14 02:18",
+  "projet_derniere_session": "2026-06-14 02:25",
+  "tempo_projet_bpm": 140,
+  "pistes": {
+   "audio": 9,
+   "midi": 2,
+   "retours": 3
+  },
+  "plugins_actifs": {
+   "regle": "seulement les plugins allumés sur une piste qui joue (état lu dans le projet)",
+   "master": [
+    "UADx API 2500 Bus Compressor",
+    "Pro-Q 3",
+    "Pro-MB",
+    "Pro-C 2",
+    "Saturn 2",
+    "UADx Ampex ATR-102 Master Tape",
+    "Oxford Inflator",
+    "StandardCLIP",
+    "Pro-L 2"
+   ],
+   "pistes": [
+    {
+     "piste": "SAMPLE",
+     "plugins": [
+      "Pro-C 2",
+      "SketchCassette II",
+      "Pro-Q 3",
+      "Glue Compressor",
+      "Trackspacer 2.5"
+     ]
+    },
+    {
+     "piste": "DRUM",
+     "plugins": [
+      "UADx Studer A800 Tape Recorder"
+     ]
+    },
+    {
+     "piste": "SNARE",
+     "plugins": [
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "HHIHAT",
+     "plugins": [
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "808",
+     "plugins": [
+      "EQ Eight",
+      "LOVEND",
+      "Filterverse",
+      "Glue Compressor"
+     ]
+    },
+    {
+     "piste": "Vocal",
+     "plugins": [
+      "Pro-Q 3",
+      "Pro-C 2",
+      "Maag EQ4",
+      "Maag MAGNUM-K",
+      "Pro-Q 3",
+      "Weiss Deess",
+      "Trackspacer 2.5"
+     ]
+    },
+    {
+     "piste": "A-UADx Pure Plate Reverb | Pro-C 2 | Pro-DS | REVERBE CALCULATOR",
+     "plugins": [
+      "UADx Pure Plate Reverb",
+      "Pro-C 2",
+      "Pro-DS",
+      "REVERBE CALCULATOR"
+     ]
+    }
+   ]
+  },
+  "voix_d_origine": [
+   {
+    "titre": "MOISSANITE",
+    "artiste": "Freeze Corleone",
+    "youtube": "https://www.youtube.com/watch?v=aJGTuhZufgY"
+   }
+  ],
+  "samples": [
+   {
+    "titre": "In Da Club Before Eleven O' Clock",
+    "artiste": "DJ Rashad",
+    "annee": "2007",
+    "youtube": "https://www.youtube.com/watch?v=gG6TS6mJfy0",
+    "passage_original_s": [
+     72.1,
+     78.5
+    ],
+    "transposition_demi_tons": -2
+   }
+  ]
+ },
+ "mesures": {
+  "source": {
+   "role": "master publié (AIFF d’INFRA), lu en local",
+   "sha256": "61efdce6acf905c482cebe6084c54ac19be18432dcbc461f819dda97e68d9cd3",
+   "codec": "pcm_s24be",
+   "frequence_hz": 44100,
+   "bits": 24,
+   "canaux": 2,
+   "analyseur": "infra-acoustique 1.0.1",
+   "date": "2026-12-03T13:10:39+00:00"
+  },
+  "niveau": {
+   "lufs_integre": -8.3,
+   "lra": 1.8,
+   "true_peak": -0.2,
+   "lufs_momentane_max": -5.2,
+   "lufs_court_terme_max": -7.1,
+   "crete_echantillon": -0.26,
+   "rms": -9.49,
+   "facteur_de_crete": 9.23,
+   "plr": 8.1
+  },
+  "graves": {
+   "part_20_40": 0.51,
+   "part_40_70": 52.42,
+   "part_70_120": 13.58,
+   "rapport_40_70_sur_70_120_db": 5.9,
+   "regularite_40_70_db": 17.74,
+   "side_sur_mid_sous_120_db": -48.6
+  },
+  "spectre": {
+   "bandes_part": {
+    "20-40": 0.51,
+    "40-70": 52.42,
+    "70-120": 13.58,
+    "120-250": 11.12,
+    "250-500": 7.27,
+    "500-1000": 6.22,
+    "1000-2000": 2.31,
+    "2000-4000": 1.7,
+    "4000-8000": 0.66,
+    "8000-16000": 0.33,
+    "16000-20000": 0.0
+   },
+   "bandes_db": {
+    "20-40": -20.1,
+    "40-70": 0.0,
+    "70-120": -5.9,
+    "120-250": -6.7,
+    "250-500": -8.6,
+    "500-1000": -9.3,
+    "1000-2000": -13.6,
+    "2000-4000": -14.9,
+    "4000-8000": -19.0,
+    "8000-16000": -22.0,
+    "16000-20000": -42.5
+   },
+   "spectre_tiers_octave": {
+    "centres_hz": [
+     25,
+     31.5,
+     40,
+     50,
+     63,
+     80,
+     100,
+     125,
+     160,
+     200,
+     250,
+     315,
+     400,
+     500,
+     630,
+     800,
+     1000,
+     1250,
+     1600,
+     2000,
+     2500,
+     3150,
+     4000,
+     5000,
+     6300,
+     8000,
+     10000,
+     12500,
+     16000
+    ],
+    "db": [
+     -36.8,
+     -22.1,
+     -7.3,
+     -2.2,
+     0.0,
+     -4.6,
+     -8.8,
+     -8.0,
+     -7.8,
+     -8.9,
+     -13.1,
+     -10.4,
+     -8.3,
+     -11.2,
+     -10.3,
+     -11.8,
+     -12.1,
+     -15.2,
+     -17.0,
+     -16.3,
+     -17.2,
+     -16.4,
+     -17.4,
+     -21.0,
+     -20.3,
+     -20.6,
+     -22.0,
+     -25.8,
+     -32.6
+    ]
+   },
+   "side_sur_mid": -26.1,
+   "side_sur_mid_par_bande": {
+    "20-40": -49.0,
+    "40-70": -55.3,
+    "70-120": -41.6,
+    "120-250": -33.6,
+    "250-500": -25.2,
+    "500-1000": -22.6,
+    "1000-2000": -16.7,
+    "2000-4000": -18.0,
+    "4000-8000": -12.4,
+    "8000-16000": -6.9,
+    "16000-20000": -1.8
+   }
+  },
+  "stereo": {
+   "correlation": 0.995,
+   "correlation_par_bande": {
+    "20-40": 1.0,
+    "40-70": 1.0,
+    "70-120": 1.0,
+    "120-250": 0.999,
+    "250-500": 0.994,
+    "500-1000": 0.989,
+    "1000-2000": 0.956,
+    "2000-4000": 0.969,
+    "4000-8000": 0.906,
+    "8000-16000": 0.652,
+    "16000-20000": 0.403
+   }
+  },
+  "lufs_court_terme_par_seconde": [
+   null,
+   null,
+   -12.6,
+   -11.7,
+   -9.9,
+   -9.2,
+   -8.3,
+   -8.3,
+   -8.4,
+   -8.1,
+   -7.4,
+   -7.6,
+   -7.9,
+   -8.4,
+   -8.4,
+   -8.3,
+   -8.3,
+   -8.2,
+   -8.1,
+   -8.5,
+   -8.2,
+   -8.3,
+   -7.9,
+   -7.7,
+   -7.4,
+   -7.5,
+   -7.9,
+   -8.3,
+   -8.4,
+   -8.1,
+   -8.3,
+   -8.3,
+   -8.1,
+   -7.9,
+   -7.9,
+   -7.8,
+   -7.7,
+   -8.2,
+   -8.6,
+   -8.6,
+   -8.2,
+   -8.1,
+   -7.9,
+   -8.0,
+   -8.4,
+   -8.5,
+   -7.9,
+   -7.3,
+   -7.1,
+   -7.1,
+   -7.2,
+   -7.3,
+   -7.4,
+   -7.5,
+   -7.3,
+   -7.1,
+   -7.1,
+   -7.3,
+   -7.4,
+   -8.3,
+   -10.5,
+   -16.6,
+   -27.7,
+   -40.5,
+   -51.3
+  ],
+  "unites": {
+   "lufs_integre": "LUFS",
+   "lufs_momentane_max": "LUFS",
+   "lufs_court_terme_max": "LUFS",
+   "lra": "LU",
+   "true_peak": "dBTP",
+   "crete_echantillon": "dBFS",
+   "rms": "dBFS",
+   "facteur_de_crete": "dB",
+   "plr": "dB",
+   "bandes_part": "% de l’énergie 20 Hz–20 kHz",
+   "bandes_db": "dB relatifs à la bande la plus forte",
+   "spectre_tiers_octave": "dB relatifs (0 = bande la plus forte)",
+   "side_sur_mid": "dB",
+   "correlation": "coefficient de -1 à +1",
+   "tempo": "BPM",
+   "attaques_par_seconde": "attaques/s",
+   "evolution_bandes": "dB relatifs, une ligne par seconde",
+   "lufs_court_terme_par_seconde": "LUFS",
+   "forme_d_onde": "crête par tranche, 0–100 % de la pleine échelle",
+   "spectrogramme": "octets 0–255 = -80…0 dB"
+  },
+  "methodes": {
+   "loudness": "FFmpeg ebur128 (EBU R128 / ITU-R BS.1770-4), peak=true ; momentané 400 ms, court terme 3 s",
+   "rms_crete": "signal décodé en flottant 44,1 kHz ; RMS et crête sur les deux canaux ; facteur de crête = crête − RMS ; PLR = true peak − LUFS intégré",
+   "spectre": "Welch (fenêtre de Hann, 16 384 points, 50 %) sur le mid (L+R)/2",
+   "bandes": "énergie intégrée de la densité spectrale par bande ; part = bande / total 20 Hz–20 kHz",
+   "evolution": "STFT 4 096 points, énergie par bande moyennée par seconde",
+   "stereo": "mid = (L+R)/2, side = (L−R)/2 ; corrélation de Pearson L/R, globale, par bande (filtres de Butterworth ordre 4) et par seconde",
+   "tempo": "librosa beat_track (22 050 Hz) ; confiance = part des trames dont le tempo local est à ±4 % du tempo global ou de son double/moitié",
+   "tonalite": "chroma CQT moyen corrélé aux profils de Krumhansl-Schmuckler (24 tonalités) ; confiance = écart entre les deux meilleures corrélations",
+   "attaques": "librosa onset_detect, global et par zone (grave 40–150 Hz, claquement 1,5–5 kHz) : ce sont des zones de fréquences, pas des instruments",
+   "structure": "segmentation librosa (chroma + MFCC synchronisés sur les temps, regroupement agglomératif), étiquettes par ressemblance des sections",
+   "forme_d_onde": "1 000 tranches, crête absolue du mid",
+   "spectrogramme": "mel 64 bandes, 2 colonnes par seconde, dB ramenés sur 0–255"
+  }
+ },
+ "estimations": {
+  "tempo": {
+   "bpm": 136.0,
+   "confiance": 0.72,
+   "autres_lectures": [
+    68.0,
+    272.0
+   ],
+   "tempo_projet_ableton": 140.0,
+   "accord_avec_le_projet": true
+  },
+  "tonalite": {
+   "estimation": "fa mineur",
+   "correlation": 0.462,
+   "deuxieme": "fa majeur",
+   "confiance": 0.15
+  },
+  "attaques": {
+   "par_seconde": 3.5,
+   "zone_grave_40_150": {
+    "par_seconde": 3.71,
+    "force_mediane": 7.5
+   },
+   "zone_claquement_1500_5000": {
+    "par_seconde": 2.29,
+    "force_mediane": 7.08
+   }
+  },
+  "structure": [
+   {
+    "debut_s": 0.0,
+    "fin_s": 30.9,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 30.9,
+    "fin_s": 43.4,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 43.4,
+    "fin_s": 65.1,
+    "etiquette": "A"
+   }
+  ],
+  "comparaisons_sample_morceau": {
+   "note": "écart égalisé = morceau − sample après un gain unique (loudness égale, aucune compression) ; > 0 : plus présent dans le morceau",
+   "comparaisons": [
+    {
+     "sample": {
+      "titre": "In Da Club Before Eleven O' Clock",
+      "artiste": "DJ Rashad",
+      "annee": "2007"
+     },
+     "sample_double_sur_piste_808": true,
+     "plugins_actifs_sur_les_pistes_du_sample": [
+      "Pro-C 2",
+      "SketchCassette II",
+      "Pro-Q 3",
+      "Glue Compressor",
+      "Trackspacer 2.5",
+      "EQ Eight",
+      "LOVEND",
+      "Filterverse"
+     ],
+     "fenetres": [
+      {
+       "fenetre": "entrée du sample",
+       "position_s": 0.05,
+       "duree_s": 1.7,
+       "transformation": "sans warp (comme un disque) : vitesse ×0.876, hauteur -2.3 demi-tons",
+       "recalage": "recalé par corrélation",
+       "niveaux_originaux_lufs": {
+        "sample": -13.6,
+        "morceau": -12.8
+       },
+       "ecart_egalise_par_bande_db": {
+        "20-40": -1.4,
+        "40-70": 3.2,
+        "70-120": 3.6,
+        "120-250": 3.4,
+        "250-500": 3.7,
+        "500-1000": -1.3,
+        "1000-2000": -2.7,
+        "2000-4000": -0.9,
+        "4000-8000": -1.5,
+        "8000-16000": -2.2,
+        "16000-20000": -9.8
+       },
+       "lecture": [
+        "Graves 40–120 Hz : +3 dB dans le morceau ; le sample est doublé sur la piste 808 — méthode déclarée par INFRA : une copie garde les aigus, l'autre isole la basse du sample et la traite (la basse vient donc en partie du sample lui-même) ; pistes 808/basse, kick actives dans le morceau → ajout de basse/kick probable",
+        "Attaques : 4.67 → 6.42 par seconde ; pistes snare/clap, hihat, kick → batterie ajoutée probable"
+       ]
+      },
+      {
+       "fenetre": "passage le plus fort",
+       "position_s": 46.33,
+       "duree_s": 1.7,
+       "transformation": "sans warp (comme un disque) : vitesse ×0.876, hauteur -2.3 demi-tons",
+       "recalage": "recalé par corrélation",
+       "niveaux_originaux_lufs": {
+        "sample": -13.5,
+        "morceau": -7.0
+       },
+       "ecart_egalise_par_bande_db": {
+        "20-40": 45.1,
+        "40-70": 51.3,
+        "70-120": 38.8,
+        "120-250": 31.3,
+        "250-500": -4.8,
+        "500-1000": -8.3,
+        "1000-2000": -13.6,
+        "2000-4000": -11.6,
+        "4000-8000": -11.1,
+        "8000-16000": -10.2,
+        "16000-20000": -17.2
+       },
+       "lecture": [
+        "Graves 40–120 Hz : +45 dB dans le morceau ; le sample est doublé sur la piste 808 — méthode déclarée par INFRA : une copie garde les aigus, l'autre isole la basse du sample et la traite (la basse vient donc en partie du sample lui-même) ; pistes 808/basse, kick actives dans le morceau → ajout de basse/kick probable",
+        "Médiums-aigus 1–4 kHz : -13 dB → sample mis en retrait dans la zone de la voix",
+        "Largeur stéréo : -11 dB de côtés (side) par rapport au sample"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "limites": [
+  "Un master stéréo ne permet pas de dire « ceci est la caisse claire » ou « ceci est la voix » : les zones de fréquences mélangent tous les instruments (aucune séparation de sources ici).",
+  "Le tempo peut sortir au double ou à la moitié ; la tonalité peut sortir en relative (majeur/mineur).",
+  "Les sections sont une estimation à partir des ressemblances, pas les repères du projet Ableton.",
+  "Si le fichier publié est compressé (MP3/AAC), les mesures portent sur ce fichier, pas sur l’export WAV."
+ ],
+ "nature": {
+  "faits": "extraits des projets Ableton, des crédits et des fichiers",
+  "mesures": "calculées sur le master (valeurs reproductibles)",
+  "estimations": "algorithmes (tempo, tonalité, sections, lecture des comparaisons) : peuvent se tromper",
+  "intentions": "voir https://infra-180.github.io/infra./llm/methode.md (déclarées par INFRA, pas mesurées)"
+ }
+}

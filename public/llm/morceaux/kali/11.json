@@ -1,0 +1,736 @@
+{
+ "schema": "infra-llm-morceau/1",
+ "generateur": "infra-llm 1.0.0",
+ "morceau": {
+  "artiste": "INFRA.",
+  "album": "KALI",
+  "album_slug": "kali",
+  "n": 11,
+  "titre": "SAO",
+  "duree_s": 225.234,
+  "page": "https://infra-180.github.io/infra./music/kali-infra.html",
+  "date_de_sortie": "2026-04-06",
+  "genre": "Hip-Hop/Rap",
+  "regroupement": "NAFAS",
+  "droits": "℗ 2026 INFRA. · Non commercial · Samples et voix : © leurs auteurs"
+ },
+ "faits": {
+  "ableton_version": "11.3.43",
+  "projet_debut": "2026-03-31 01:45",
+  "projet_derniere_session": "2026-04-06 20:07",
+  "tempo_projet_bpm": 130,
+  "pistes": {
+   "audio": 10,
+   "midi": 1,
+   "retours": 5
+  },
+  "plugins_actifs": {
+   "regle": "seulement les plugins allumés sur une piste qui joue (état lu dans le projet)",
+   "master": [
+    "UADx API 2500 Bus Compressor",
+    "Pro-Q 3",
+    "Pro-MB",
+    "Pro-C 2",
+    "Saturn 2",
+    "UADx Ampex ATR-102 Master Tape",
+    "Oxford Inflator",
+    "StandardCLIP",
+    "Pro-L 2"
+   ],
+   "pistes": [
+    {
+     "piste": "The longest dream - Detente",
+     "plugins": [
+      "EQ Eight",
+      "Pro-C 2",
+      "Pro-Q 3",
+      "Glue Compressor",
+      "Trackspacer 2.5"
+     ]
+    },
+    {
+     "piste": "DRUM",
+     "plugins": [
+      "UADx Studer A800 Tape Recorder"
+     ]
+    },
+    {
+     "piste": "KICK",
+     "plugins": [
+      "LOVEND"
+     ]
+    },
+    {
+     "piste": "HHIHAT",
+     "plugins": [
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "PERC",
+     "plugins": [
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "PERC 2",
+     "plugins": [
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "808",
+     "plugins": [
+      "EQ Eight",
+      "LOVEND",
+      "Filterverse",
+      "Pro-Q 3",
+      "Glue Compressor",
+      "Pro-L 2"
+     ]
+    },
+    {
+     "piste": "Vocal",
+     "plugins": [
+      "Pro-Q 3",
+      "Pro-C 2",
+      "Maag EQ4",
+      "Maag MAGNUM-K",
+      "Pro-Q 3",
+      "UADx Studer A800 Tape Recorder",
+      "Weiss Deess",
+      "Trackspacer 2.5",
+      "Chorus DIMENSION-D"
+     ]
+    },
+    {
+     "piste": "A-UADx Pure Plate Reverb | Pro-C 2 | Pro-DS | REVERBE CALCULATOR",
+     "plugins": [
+      "UADx Pure Plate Reverb",
+      "Pro-C 2",
+      "Pro-DS",
+      "REVERBE CALCULATOR"
+     ]
+    },
+    {
+     "piste": "E-UADx Empirical Labs Distressor",
+     "plugins": [
+      "UADx Empirical Labs Distressor"
+     ]
+    }
+   ]
+  },
+  "voix_d_origine": [
+   {
+    "titre": "Set Ajc 2",
+    "artiste": "AJULLIACOSTA",
+    "youtube": "https://www.youtube.com/watch?v=hpOcK-DGd_E"
+   }
+  ],
+  "samples": [
+   {
+    "titre": "The longest dream",
+    "artiste": "Detente",
+    "annee": "2024",
+    "youtube": "https://www.youtube.com/watch?v=aw6teVop00g",
+    "passage_original_s": [
+     0.2,
+     45.2
+    ],
+    "transposition_demi_tons": -1
+   }
+  ]
+ },
+ "mesures": {
+  "source": {
+   "role": "master publié (AIFF d’INFRA), lu en local",
+   "sha256": "a430bb50ae5cd6605a8db8461f85bc6919d8728cecb643c607638853fe848a0c",
+   "codec": "pcm_s24be",
+   "frequence_hz": 44100,
+   "bits": 24,
+   "canaux": 2,
+   "analyseur": "infra-acoustique 1.0.1",
+   "date": "2026-12-03T13:15:02+00:00"
+  },
+  "niveau": {
+   "lufs_integre": -8.9,
+   "lra": 6.0,
+   "true_peak": -0.3,
+   "lufs_momentane_max": -4.7,
+   "lufs_court_terme_max": -5.9,
+   "crete_echantillon": -0.35,
+   "rms": -10.17,
+   "facteur_de_crete": 9.82,
+   "plr": 8.6
+  },
+  "graves": {
+   "part_20_40": 1.4,
+   "part_40_70": 45.68,
+   "part_70_120": 17.52,
+   "rapport_40_70_sur_70_120_db": 4.2,
+   "regularite_40_70_db": 25.52,
+   "side_sur_mid_sous_120_db": -26.5
+  },
+  "spectre": {
+   "bandes_part": {
+    "20-40": 1.4,
+    "40-70": 45.68,
+    "70-120": 17.52,
+    "120-250": 10.17,
+    "250-500": 7.91,
+    "500-1000": 6.65,
+    "1000-2000": 2.32,
+    "2000-4000": 0.79,
+    "4000-8000": 0.35,
+    "8000-16000": 0.59,
+    "16000-20000": 0.0
+   },
+   "bandes_db": {
+    "20-40": -15.1,
+    "40-70": 0.0,
+    "70-120": -4.2,
+    "120-250": -6.5,
+    "250-500": -7.6,
+    "500-1000": -8.4,
+    "1000-2000": -12.9,
+    "2000-4000": -17.6,
+    "4000-8000": -21.1,
+    "8000-16000": -18.9,
+    "16000-20000": -40.6
+   },
+   "spectre_tiers_octave": {
+    "centres_hz": [
+     25,
+     31.5,
+     40,
+     50,
+     63,
+     80,
+     100,
+     125,
+     160,
+     200,
+     250,
+     315,
+     400,
+     500,
+     630,
+     800,
+     1000,
+     1250,
+     1600,
+     2000,
+     2500,
+     3150,
+     4000,
+     5000,
+     6300,
+     8000,
+     10000,
+     12500,
+     16000
+    ],
+    "db": [
+     -28.6,
+     -15.2,
+     -6.5,
+     -1.8,
+     0.0,
+     -4.3,
+     -5.8,
+     -11.8,
+     -14.4,
+     -5.1,
+     -12.6,
+     -17.8,
+     -8.4,
+     -5.7,
+     -8.5,
+     -14.2,
+     -12.9,
+     -14.8,
+     -14.0,
+     -18.8,
+     -19.2,
+     -19.4,
+     -20.3,
+     -22.8,
+     -23.9,
+     -22.0,
+     -18.4,
+     -20.6,
+     -30.0
+    ]
+   },
+   "side_sur_mid": -10.8,
+   "side_sur_mid_par_bande": {
+    "20-40": -34.7,
+    "40-70": -29.9,
+    "70-120": -14.8,
+    "120-250": -4.0,
+    "250-500": -9.3,
+    "500-1000": -7.0,
+    "1000-2000": -4.5,
+    "2000-4000": -6.1,
+    "4000-8000": -7.0,
+    "8000-16000": -8.8,
+    "16000-20000": -4.8
+   }
+  },
+  "stereo": {
+   "correlation": 0.848,
+   "correlation_par_bande": {
+    "20-40": 0.999,
+    "40-70": 0.998,
+    "70-120": 0.94,
+    "120-250": 0.421,
+    "250-500": 0.77,
+    "500-1000": 0.662,
+    "1000-2000": 0.468,
+    "2000-4000": 0.582,
+    "4000-8000": 0.667,
+    "8000-16000": 0.776,
+    "16000-20000": 0.485
+   }
+  },
+  "lufs_court_terme_par_seconde": [
+   null,
+   null,
+   -30.7,
+   -25.3,
+   -20.4,
+   -17.5,
+   -15.6,
+   -14.8,
+   -14.5,
+   -14.5,
+   -14.3,
+   -12.9,
+   -10.9,
+   -10.3,
+   -10.1,
+   -10.7,
+   -12.1,
+   -13.2,
+   -12.6,
+   -11.2,
+   -10.6,
+   -10.4,
+   -11.0,
+   -12.0,
+   -12.9,
+   -12.3,
+   -11.1,
+   -10.0,
+   -9.5,
+   -9.7,
+   -10.9,
+   -12.1,
+   -11.0,
+   -10.9,
+   -10.0,
+   -9.4,
+   -8.9,
+   -9.2,
+   -9.7,
+   -10.7,
+   -10.6,
+   -9.9,
+   -9.2,
+   -9.0,
+   -9.1,
+   -9.8,
+   -10.7,
+   -10.9,
+   -9.9,
+   -9.2,
+   -8.8,
+   -9.0,
+   -9.7,
+   -10.2,
+   -10.7,
+   -10.1,
+   -9.4,
+   -8.9,
+   -8.8,
+   -8.7,
+   -8.5,
+   -8.6,
+   -8.7,
+   -7.8,
+   -7.1,
+   -6.9,
+   -7.4,
+   -7.7,
+   -8.2,
+   -8.4,
+   -8.0,
+   -7.2,
+   -6.8,
+   -7.0,
+   -7.3,
+   -7.8,
+   -8.6,
+   -8.3,
+   -7.4,
+   -6.9,
+   -6.9,
+   -7.3,
+   -7.6,
+   -8.4,
+   -8.3,
+   -7.5,
+   -7.1,
+   -7.0,
+   -7.8,
+   -7.5,
+   -7.0,
+   -6.3,
+   -6.6,
+   -7.0,
+   -6.8,
+   -6.4,
+   -6.2,
+   -5.9,
+   -6.1,
+   -6.3,
+   -7.3,
+   -6.9,
+   -6.5,
+   -6.6,
+   -7.4,
+   -8.0,
+   -8.5,
+   -8.6,
+   -8.0,
+   -7.5,
+   -7.4,
+   -7.8,
+   -7.9,
+   -8.3,
+   -8.3,
+   -8.1,
+   -7.7,
+   -7.4,
+   -7.6,
+   -8.4,
+   -9.1,
+   -9.7,
+   -9.4,
+   -9.2,
+   -9.0,
+   -9.0,
+   -9.7,
+   -10.5,
+   -11.6,
+   -11.6,
+   -10.5,
+   -10.1,
+   -9.9,
+   -10.6,
+   -12.2,
+   -12.5,
+   -11.6,
+   -10.4,
+   -10.1,
+   -9.8,
+   -10.1,
+   -10.8,
+   -11.5,
+   -11.8,
+   -11.0,
+   -9.9,
+   -9.4,
+   -9.3,
+   -8.9,
+   -8.6,
+   -8.4,
+   -8.4,
+   -7.8,
+   -7.4,
+   -7.3,
+   -7.8,
+   -8.0,
+   -8.5,
+   -8.6,
+   -8.1,
+   -7.8,
+   -7.6,
+   -7.7,
+   -7.9,
+   -8.1,
+   -8.5,
+   -8.0,
+   -7.6,
+   -7.5,
+   -7.6,
+   -7.9,
+   -8.2,
+   -8.4,
+   -8.3,
+   -7.7,
+   -7.3,
+   -7.4,
+   -7.8,
+   -7.3,
+   -7.1,
+   -7.0,
+   -7.6,
+   -7.3,
+   -7.1,
+   -6.9,
+   -6.8,
+   -6.7,
+   -7.1,
+   -7.7,
+   -8.0,
+   -7.7,
+   -7.2,
+   -7.4,
+   -8.1,
+   -8.9,
+   -9.8,
+   -9.5,
+   -8.8,
+   -8.3,
+   -8.3,
+   -8.9,
+   -9.4,
+   -9.7,
+   -9.8,
+   -8.9,
+   -8.4,
+   -8.2,
+   -9.2,
+   -11.3,
+   -15.1,
+   -20.7,
+   -22.4,
+   -24.4,
+   -25.5,
+   -24.8,
+   -24.7,
+   -24.7,
+   -28.1,
+   -31.6,
+   -33.5,
+   -34.5,
+   -35.9,
+   -39.8,
+   -41.7,
+   -47.2
+  ],
+  "unites": {
+   "lufs_integre": "LUFS",
+   "lufs_momentane_max": "LUFS",
+   "lufs_court_terme_max": "LUFS",
+   "lra": "LU",
+   "true_peak": "dBTP",
+   "crete_echantillon": "dBFS",
+   "rms": "dBFS",
+   "facteur_de_crete": "dB",
+   "plr": "dB",
+   "bandes_part": "% de l’énergie 20 Hz–20 kHz",
+   "bandes_db": "dB relatifs à la bande la plus forte",
+   "spectre_tiers_octave": "dB relatifs (0 = bande la plus forte)",
+   "side_sur_mid": "dB",
+   "correlation": "coefficient de -1 à +1",
+   "tempo": "BPM",
+   "attaques_par_seconde": "attaques/s",
+   "evolution_bandes": "dB relatifs, une ligne par seconde",
+   "lufs_court_terme_par_seconde": "LUFS",
+   "forme_d_onde": "crête par tranche, 0–100 % de la pleine échelle",
+   "spectrogramme": "octets 0–255 = -80…0 dB"
+  },
+  "methodes": {
+   "loudness": "FFmpeg ebur128 (EBU R128 / ITU-R BS.1770-4), peak=true ; momentané 400 ms, court terme 3 s",
+   "rms_crete": "signal décodé en flottant 44,1 kHz ; RMS et crête sur les deux canaux ; facteur de crête = crête − RMS ; PLR = true peak − LUFS intégré",
+   "spectre": "Welch (fenêtre de Hann, 16 384 points, 50 %) sur le mid (L+R)/2",
+   "bandes": "énergie intégrée de la densité spectrale par bande ; part = bande / total 20 Hz–20 kHz",
+   "evolution": "STFT 4 096 points, énergie par bande moyennée par seconde",
+   "stereo": "mid = (L+R)/2, side = (L−R)/2 ; corrélation de Pearson L/R, globale, par bande (filtres de Butterworth ordre 4) et par seconde",
+   "tempo": "librosa beat_track (22 050 Hz) ; confiance = part des trames dont le tempo local est à ±4 % du tempo global ou de son double/moitié",
+   "tonalite": "chroma CQT moyen corrélé aux profils de Krumhansl-Schmuckler (24 tonalités) ; confiance = écart entre les deux meilleures corrélations",
+   "attaques": "librosa onset_detect, global et par zone (grave 40–150 Hz, claquement 1,5–5 kHz) : ce sont des zones de fréquences, pas des instruments",
+   "structure": "segmentation librosa (chroma + MFCC synchronisés sur les temps, regroupement agglomératif), étiquettes par ressemblance des sections",
+   "forme_d_onde": "1 000 tranches, crête absolue du mid",
+   "spectrogramme": "mel 64 bandes, 2 colonnes par seconde, dB ramenés sur 0–255"
+  }
+ },
+ "estimations": {
+  "tempo": {
+   "bpm": 129.2,
+   "confiance": 0.59,
+   "autres_lectures": [
+    64.6,
+    258.4
+   ],
+   "tempo_projet_ableton": 130.0,
+   "accord_avec_le_projet": true
+  },
+  "tonalite": {
+   "estimation": "si mineur",
+   "correlation": 0.725,
+   "deuxieme": "fa♯ mineur",
+   "confiance": 0.175
+  },
+  "attaques": {
+   "par_seconde": 3.24,
+   "zone_grave_40_150": {
+    "par_seconde": 0.9,
+    "force_mediane": 5.69
+   },
+   "zone_claquement_1500_5000": {
+    "par_seconde": 2.8,
+    "force_mediane": 4.78
+   }
+  },
+  "structure": [
+   {
+    "debut_s": 0.0,
+    "fin_s": 34.7,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 34.7,
+    "fin_s": 58.7,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 58.7,
+    "fin_s": 89.2,
+    "etiquette": "B"
+   },
+   {
+    "debut_s": 89.2,
+    "fin_s": 103.5,
+    "etiquette": "C"
+   },
+   {
+    "debut_s": 103.5,
+    "fin_s": 118.2,
+    "etiquette": "D"
+   },
+   {
+    "debut_s": 118.2,
+    "fin_s": 129.8,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 129.8,
+    "fin_s": 147.7,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 147.7,
+    "fin_s": 181.5,
+    "etiquette": "B"
+   },
+   {
+    "debut_s": 181.5,
+    "fin_s": 207.3,
+    "etiquette": "D"
+   },
+   {
+    "debut_s": 207.3,
+    "fin_s": 225.2,
+    "etiquette": "E"
+   }
+  ],
+  "comparaisons_sample_morceau": {
+   "note": "écart égalisé = morceau − sample après un gain unique (loudness égale, aucune compression) ; > 0 : plus présent dans le morceau",
+   "comparaisons": [
+    {
+     "sample": {
+      "titre": "The longest dream",
+      "artiste": "Detente",
+      "annee": "2024"
+     },
+     "sample_double_sur_piste_808": true,
+     "plugins_actifs_sur_les_pistes_du_sample": [
+      "EQ Eight",
+      "Pro-C 2",
+      "Pro-Q 3",
+      "Glue Compressor",
+      "Trackspacer 2.5",
+      "LOVEND",
+      "Filterverse",
+      "Pro-L 2"
+     ],
+     "fenetres": [
+      {
+       "fenetre": "entrée du sample",
+       "position_s": 0.05,
+       "duree_s": 28.8,
+       "transformation": "sans warp (comme un disque) : vitesse ×0.940, hauteur -1.1 demi-tons",
+       "recalage": "recalé par corrélation",
+       "niveaux_originaux_lufs": {
+        "sample": -11.6,
+        "morceau": -12.2
+       },
+       "ecart_egalise_par_bande_db": {
+        "20-40": 4.0,
+        "40-70": 13.7,
+        "70-120": 15.6,
+        "120-250": 0.2,
+        "250-500": -2.7,
+        "500-1000": 0.9,
+        "1000-2000": 0.6,
+        "2000-4000": 1.3,
+        "4000-8000": 2.5,
+        "8000-16000": 19.5,
+        "16000-20000": 12.5
+       },
+       "lecture": [
+        "Graves 40–120 Hz : +15 dB dans le morceau ; le sample est doublé sur la piste 808 — méthode déclarée par INFRA : une copie garde les aigus, l'autre isole la basse du sample et la traite (la basse vient donc en partie du sample lui-même) ; pistes 808/basse, kick actives dans le morceau → ajout de basse/kick probable",
+        "Attaques : 0.07 → 4.23 par seconde ; pistes hihat, perc, kick → batterie ajoutée probable",
+        "Le niveau des médiums bouge plus dans le morceau (3.2 → 5.7 dB) ; sur la piste du sample, actifs : Pro-C 2, Glue Compressor, Trackspacer 2.5 → sidechain probable"
+       ]
+      },
+      {
+       "fenetre": "passage le plus fort",
+       "position_s": 88.67,
+       "duree_s": 14.3,
+       "transformation": "sans warp (comme un disque) : vitesse ×0.925, hauteur -1.3 demi-tons",
+       "recalage": "position du projet (corrélation faible)",
+       "niveaux_originaux_lufs": {
+        "sample": -10.0,
+        "morceau": -6.7
+       },
+       "ecart_egalise_par_bande_db": {
+        "20-40": -0.7,
+        "40-70": 5.6,
+        "70-120": 7.0,
+        "120-250": -5.3,
+        "250-500": -8.2,
+        "500-1000": -0.8,
+        "1000-2000": -1.8,
+        "2000-4000": -0.3,
+        "4000-8000": 1.9,
+        "8000-16000": 8.9,
+        "16000-20000": 22.6
+       },
+       "lecture": [
+        "Recalage incertain : lecture peu fiable pour cette fenêtre",
+        "Graves 40–120 Hz : +6 dB dans le morceau ; le sample est doublé sur la piste 808 — méthode déclarée par INFRA : une copie garde les aigus, l'autre isole la basse du sample et la traite (la basse vient donc en partie du sample lui-même) ; pistes 808/basse, kick actives dans le morceau → ajout de basse/kick probable",
+        "Largeur stéréo : -8 dB de côtés (side) par rapport au sample"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "limites": [
+  "Un master stéréo ne permet pas de dire « ceci est la caisse claire » ou « ceci est la voix » : les zones de fréquences mélangent tous les instruments (aucune séparation de sources ici).",
+  "Le tempo peut sortir au double ou à la moitié ; la tonalité peut sortir en relative (majeur/mineur).",
+  "Les sections sont une estimation à partir des ressemblances, pas les repères du projet Ableton.",
+  "Si le fichier publié est compressé (MP3/AAC), les mesures portent sur ce fichier, pas sur l’export WAV."
+ ],
+ "nature": {
+  "faits": "extraits des projets Ableton, des crédits et des fichiers",
+  "mesures": "calculées sur le master (valeurs reproductibles)",
+  "estimations": "algorithmes (tempo, tonalité, sections, lecture des comparaisons) : peuvent se tromper",
+  "intentions": "voir https://infra-180.github.io/infra./llm/methode.md (déclarées par INFRA, pas mesurées)"
+ }
+}

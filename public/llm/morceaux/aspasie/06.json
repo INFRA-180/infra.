@@ -1,0 +1,655 @@
+{
+ "schema": "infra-llm-morceau/1",
+ "generateur": "infra-llm 1.0.0",
+ "morceau": {
+  "artiste": "INFRA.",
+  "album": "ASPASIE",
+  "album_slug": "aspasie",
+  "n": 6,
+  "titre": "Seul a la mort",
+  "duree_s": 142.422,
+  "page": "https://infra-180.github.io/infra./music/aspasie-infra.html",
+  "date_de_sortie": "2025-09-06",
+  "genre": "Hip-Hop/Rap",
+  "regroupement": "NAFAS",
+  "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs"
+ },
+ "faits": {
+  "ableton_version": "11.3.42",
+  "projet_debut": "2025-07-07 20:27",
+  "projet_derniere_session": "2025-09-30 05:47",
+  "tempo_projet_bpm": 91,
+  "pistes": {
+   "audio": 11,
+   "midi": 0,
+   "retours": 5
+  },
+  "plugins_actifs": {
+   "regle": "seulement les plugins allumés sur une piste qui joue (état lu dans le projet)",
+   "master": [
+    "UADx API 2500 Bus Compressor",
+    "Pro-Q 3",
+    "Pro-MB",
+    "Pro-C 2",
+    "Saturn 2",
+    "UADx Ampex ATR-102 Master Tape",
+    "Oxford Inflator",
+    "StandardCLIP",
+    "Pro-L 2"
+   ],
+   "pistes": [
+    {
+     "piste": "Sample 1",
+     "plugins": [
+      "Pro-Q 3",
+      "Pro-C 2",
+      "Decapitator",
+      "UADx Pultec EQP-1A EQ",
+      "Samplex3",
+      "UADx Century Tube Channel Strip",
+      "UADx Pultec EQP-1A EQ",
+      "UADx Pultec EQP-1A EQ",
+      "UADx Oxide Tape Recorder",
+      "Chorus DIMENSION-D",
+      "UADx Hitsville EQ",
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "Sample 2",
+     "plugins": [
+      "ShaperBox 3",
+      "Auto Filter",
+      "Pro-C 2",
+      "Decapitator",
+      "Samplex3",
+      "UADx Century Tube Channel Strip",
+      "UADx Pultec EQP-1A EQ",
+      "UADx Pultec EQP-1A EQ",
+      "UADx Oxide Tape Recorder",
+      "Chorus DIMENSION-D",
+      "UADx Hitsville EQ",
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "Drum",
+     "plugins": [
+      "StandardCLIP",
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "Kick",
+     "plugins": [
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "Hihat",
+     "plugins": [
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "808",
+     "plugins": [
+      "Saturn 2",
+      "LOVEND",
+      "Glue Compressor"
+     ]
+    },
+    {
+     "piste": "Vocal",
+     "plugins": [
+      "Decapitator",
+      "UADx SSL E Channel Strip",
+      "Pro-DS",
+      "Pro-DS",
+      "UADx Century Tube Channel Strip",
+      "Pro-MB",
+      "UADx 175-B Compressor",
+      "Pro-C 2",
+      "Pro-Q 3",
+      "UADx Hitsville EQ",
+      "Pro-Q 3",
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "A-UADx Lexicon 224 Digital Reverb",
+     "plugins": [
+      "UADx Lexicon 224 Digital Reverb"
+     ]
+    }
+   ]
+  },
+  "banques_de_sons": [
+   {
+    "label": "Production Master",
+    "pack": "Celestial Reggaeton Pop",
+    "sons": 1
+   },
+   {
+    "label": "Splice Originals",
+    "pack": "Afromystic",
+    "sons": 1
+   },
+   {
+    "label": "Splice Sessions",
+    "pack": "Caribbean Afro Dancehall",
+    "sons": 1
+   },
+   {
+    "label": "That Sound",
+    "pack": "Re: Taped",
+    "sons": 1
+   },
+   {
+    "label": "Touch Loops",
+    "pack": "Cubism_87",
+    "sons": 1
+   }
+  ],
+  "samples": [
+   {
+    "titre": "Nisyan",
+    "artiste": "Ahmed Fakroun",
+    "annee": "2014",
+    "youtube": "https://www.youtube.com/watch?v=VOKM7-QQ75A",
+    "passage_original_s": [
+     14.7,
+     19.6
+    ],
+    "tempo_original_vers_morceau_bpm": [
+     98,
+     91
+    ]
+   }
+  ]
+ },
+ "mesures": {
+  "source": {
+   "role": "master publié (AIFF d’INFRA), lu en local",
+   "sha256": "f99df10e7f91cc31683546937c3089c7489107fcdabba263ce16619cfa858bee",
+   "codec": "pcm_s24be",
+   "frequence_hz": 48000,
+   "bits": 24,
+   "canaux": 2,
+   "analyseur": "infra-acoustique 1.0.1",
+   "date": "2026-12-03T13:41:28+00:00"
+  },
+  "niveau": {
+   "lufs_integre": -11.2,
+   "lra": 7.1,
+   "true_peak": -0.0,
+   "lufs_momentane_max": -7.6,
+   "lufs_court_terme_max": -9.4,
+   "crete_echantillon": -0.03,
+   "rms": -12.67,
+   "facteur_de_crete": 12.64,
+   "plr": 11.2
+  },
+  "graves": {
+   "part_20_40": 4.47,
+   "part_40_70": 27.82,
+   "part_70_120": 27.53,
+   "rapport_40_70_sur_70_120_db": 0.0,
+   "regularite_40_70_db": 21.62,
+   "side_sur_mid_sous_120_db": -43.5
+  },
+  "spectre": {
+   "bandes_part": {
+    "20-40": 4.47,
+    "40-70": 27.82,
+    "70-120": 27.53,
+    "120-250": 14.44,
+    "250-500": 9.88,
+    "500-1000": 2.55,
+    "1000-2000": 1.87,
+    "2000-4000": 1.24,
+    "4000-8000": 0.83,
+    "8000-16000": 1.28,
+    "16000-20000": 0.02
+   },
+   "bandes_db": {
+    "20-40": -7.9,
+    "40-70": 0.0,
+    "70-120": -0.0,
+    "120-250": -2.8,
+    "250-500": -4.5,
+    "500-1000": -10.4,
+    "1000-2000": -11.7,
+    "2000-4000": -13.5,
+    "4000-8000": -15.3,
+    "8000-16000": -13.4,
+    "16000-20000": -32.1
+   },
+   "spectre_tiers_octave": {
+    "centres_hz": [
+     25,
+     31.5,
+     40,
+     50,
+     63,
+     80,
+     100,
+     125,
+     160,
+     200,
+     250,
+     315,
+     400,
+     500,
+     630,
+     800,
+     1000,
+     1250,
+     1600,
+     2000,
+     2500,
+     3150,
+     4000,
+     5000,
+     6300,
+     8000,
+     10000,
+     12500,
+     16000
+    ],
+    "db": [
+     -37.0,
+     -10.2,
+     -4.4,
+     -6.9,
+     0.0,
+     -0.8,
+     -3.1,
+     -3.3,
+     -6.2,
+     -6.7,
+     -9.9,
+     -6.6,
+     -6.3,
+     -11.7,
+     -13.2,
+     -13.3,
+     -15.1,
+     -15.1,
+     -14.3,
+     -14.3,
+     -15.9,
+     -16.0,
+     -18.3,
+     -18.7,
+     -17.8,
+     -15.7,
+     -14.5,
+     -16.4,
+     -24.8
+    ]
+   },
+   "side_sur_mid": -13.8,
+   "side_sur_mid_par_bande": {
+    "20-40": -47.0,
+    "40-70": -44.3,
+    "70-120": -39.1,
+    "120-250": -13.7,
+    "250-500": -9.3,
+    "500-1000": -5.7,
+    "1000-2000": -5.4,
+    "2000-4000": -3.0,
+    "4000-8000": -5.7,
+    "8000-16000": -5.9,
+    "16000-20000": -2.7
+   }
+  },
+  "stereo": {
+   "correlation": 0.919,
+   "correlation_par_bande": {
+    "20-40": 1.0,
+    "40-70": 1.0,
+    "70-120": 1.0,
+    "120-250": 0.919,
+    "250-500": 0.791,
+    "500-1000": 0.574,
+    "1000-2000": 0.572,
+    "2000-4000": 0.336,
+    "4000-8000": 0.582,
+    "8000-16000": 0.589,
+    "16000-20000": 0.291
+   }
+  },
+  "lufs_court_terme_par_seconde": [
+   null,
+   null,
+   -17.8,
+   -17.0,
+   -16.6,
+   -16.8,
+   -16.5,
+   -16.3,
+   -16.6,
+   -16.0,
+   -15.0,
+   -12.9,
+   -11.8,
+   -11.2,
+   -11.2,
+   -11.4,
+   -11.5,
+   -11.4,
+   -11.3,
+   -11.2,
+   -11.2,
+   -11.0,
+   -10.9,
+   -10.7,
+   -10.7,
+   -10.7,
+   -10.8,
+   -10.7,
+   -10.4,
+   -10.8,
+   -10.7,
+   -10.7,
+   -10.8,
+   -10.8,
+   -10.9,
+   -10.6,
+   -10.5,
+   -10.6,
+   -11.0,
+   -10.8,
+   -10.9,
+   -10.8,
+   -10.4,
+   -10.0,
+   -9.5,
+   -9.5,
+   -9.5,
+   -9.6,
+   -9.6,
+   -9.5,
+   -9.7,
+   -9.6,
+   -9.5,
+   -9.5,
+   -9.4,
+   -9.5,
+   -9.6,
+   -9.6,
+   -9.7,
+   -10.7,
+   -12.4,
+   -12.7,
+   -11.3,
+   -10.2,
+   -10.3,
+   -10.5,
+   -10.7,
+   -10.8,
+   -10.7,
+   -10.4,
+   -10.1,
+   -10.2,
+   -10.5,
+   -10.7,
+   -10.7,
+   -10.9,
+   -11.1,
+   -11.7,
+   -11.9,
+   -12.0,
+   -11.9,
+   -11.6,
+   -12.0,
+   -11.9,
+   -11.7,
+   -11.0,
+   -10.7,
+   -10.5,
+   -10.6,
+   -10.7,
+   -10.6,
+   -10.5,
+   -10.6,
+   -10.5,
+   -10.7,
+   -10.3,
+   -10.2,
+   -10.0,
+   -10.1,
+   -10.3,
+   -10.2,
+   -10.1,
+   -9.9,
+   -9.9,
+   -9.9,
+   -9.9,
+   -9.8,
+   -9.7,
+   -9.8,
+   -10.0,
+   -9.9,
+   -9.9,
+   -9.7,
+   -9.8,
+   -10.0,
+   -10.2,
+   -10.1,
+   -10.1,
+   -10.0,
+   -10.0,
+   -10.0,
+   -10.0,
+   -9.9,
+   -9.8,
+   -10.0,
+   -10.1,
+   -10.1,
+   -11.1,
+   -12.7,
+   -16.6,
+   -20.1,
+   -19.8,
+   -19.4,
+   -19.1,
+   -19.5,
+   -20.0,
+   -19.9,
+   -19.7,
+   -20.5,
+   -23.2,
+   -31.5,
+   null
+  ],
+  "unites": {
+   "lufs_integre": "LUFS",
+   "lufs_momentane_max": "LUFS",
+   "lufs_court_terme_max": "LUFS",
+   "lra": "LU",
+   "true_peak": "dBTP",
+   "crete_echantillon": "dBFS",
+   "rms": "dBFS",
+   "facteur_de_crete": "dB",
+   "plr": "dB",
+   "bandes_part": "% de l’énergie 20 Hz–20 kHz",
+   "bandes_db": "dB relatifs à la bande la plus forte",
+   "spectre_tiers_octave": "dB relatifs (0 = bande la plus forte)",
+   "side_sur_mid": "dB",
+   "correlation": "coefficient de -1 à +1",
+   "tempo": "BPM",
+   "attaques_par_seconde": "attaques/s",
+   "evolution_bandes": "dB relatifs, une ligne par seconde",
+   "lufs_court_terme_par_seconde": "LUFS",
+   "forme_d_onde": "crête par tranche, 0–100 % de la pleine échelle",
+   "spectrogramme": "octets 0–255 = -80…0 dB"
+  },
+  "methodes": {
+   "loudness": "FFmpeg ebur128 (EBU R128 / ITU-R BS.1770-4), peak=true ; momentané 400 ms, court terme 3 s",
+   "rms_crete": "signal décodé en flottant 44,1 kHz ; RMS et crête sur les deux canaux ; facteur de crête = crête − RMS ; PLR = true peak − LUFS intégré",
+   "spectre": "Welch (fenêtre de Hann, 16 384 points, 50 %) sur le mid (L+R)/2",
+   "bandes": "énergie intégrée de la densité spectrale par bande ; part = bande / total 20 Hz–20 kHz",
+   "evolution": "STFT 4 096 points, énergie par bande moyennée par seconde",
+   "stereo": "mid = (L+R)/2, side = (L−R)/2 ; corrélation de Pearson L/R, globale, par bande (filtres de Butterworth ordre 4) et par seconde",
+   "tempo": "librosa beat_track (22 050 Hz) ; confiance = part des trames dont le tempo local est à ±4 % du tempo global ou de son double/moitié",
+   "tonalite": "chroma CQT moyen corrélé aux profils de Krumhansl-Schmuckler (24 tonalités) ; confiance = écart entre les deux meilleures corrélations",
+   "attaques": "librosa onset_detect, global et par zone (grave 40–150 Hz, claquement 1,5–5 kHz) : ce sont des zones de fréquences, pas des instruments",
+   "structure": "segmentation librosa (chroma + MFCC synchronisés sur les temps, regroupement agglomératif), étiquettes par ressemblance des sections",
+   "forme_d_onde": "1 000 tranches, crête absolue du mid",
+   "spectrogramme": "mel 64 bandes, 2 colonnes par seconde, dB ramenés sur 0–255"
+  }
+ },
+ "estimations": {
+  "tempo": {
+   "bpm": 92.3,
+   "confiance": 0.53,
+   "autres_lectures": [
+    46.1,
+    184.6
+   ],
+   "tempo_projet_ableton": 91.0,
+   "accord_avec_le_projet": true
+  },
+  "tonalite": {
+   "estimation": "la majeur",
+   "correlation": 0.579,
+   "deuxieme": "ré mineur",
+   "confiance": 0.127
+  },
+  "attaques": {
+   "par_seconde": 4.8,
+   "zone_grave_40_150": {
+    "par_seconde": 3.2,
+    "force_mediane": 7.53
+   },
+   "zone_claquement_1500_5000": {
+    "par_seconde": 4.14,
+    "force_mediane": 5.74
+   }
+  },
+  "structure": [
+   {
+    "debut_s": 0.0,
+    "fin_s": 11.0,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 11.0,
+    "fin_s": 42.6,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 42.6,
+    "fin_s": 58.4,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 58.4,
+    "fin_s": 85.1,
+    "etiquette": "B"
+   },
+   {
+    "debut_s": 85.1,
+    "fin_s": 142.4,
+    "etiquette": "B"
+   }
+  ],
+  "comparaisons_sample_morceau": {
+   "note": "écart égalisé = morceau − sample après un gain unique (loudness égale, aucune compression) ; > 0 : plus présent dans le morceau",
+   "comparaisons": [
+    {
+     "sample": {
+      "titre": "Nisyan",
+      "artiste": "Ahmed Fakroun",
+      "annee": "2014"
+     },
+     "sample_double_sur_piste_808": false,
+     "plugins_actifs_sur_les_pistes_du_sample": [
+      "Pro-Q 3",
+      "Pro-C 2",
+      "Decapitator",
+      "UADx Pultec EQP-1A EQ",
+      "Samplex3",
+      "UADx Century Tube Channel Strip",
+      "UADx Oxide Tape Recorder",
+      "Chorus DIMENSION-D",
+      "UADx Hitsville EQ"
+     ],
+     "fenetres": [
+      {
+       "fenetre": "entrée du sample",
+       "position_s": 0.06,
+       "duree_s": 5.3,
+       "transformation": "warp : 98.5 → 91.0 BPM, transposition -0.805 demi-tons (réglée à part)",
+       "recalage": "recalé par corrélation",
+       "niveaux_originaux_lufs": {
+        "sample": -17.1,
+        "morceau": -17.2
+       },
+       "ecart_egalise_par_bande_db": {
+        "20-40": -23.3,
+        "40-70": -22.9,
+        "70-120": -23.5,
+        "120-250": -7.4,
+        "250-500": 7.8,
+        "500-1000": 7.7,
+        "1000-2000": 7.6,
+        "2000-4000": 6.8,
+        "4000-8000": 1.1,
+        "8000-16000": -5.5,
+        "16000-20000": -16.1
+       },
+       "lecture": [
+        "Graves 40–120 Hz : -23 dB → graves du sample allégés (filtre, égaliseur ou sidechain)",
+        "Médiums-aigus 1–4 kHz : +7 dB et une voix joue → voix ajoutée probable",
+        "Largeur stéréo : -3 dB de côtés (side) par rapport au sample"
+       ]
+      },
+      {
+       "fenetre": "passage le plus fort",
+       "position_s": 52.8,
+       "duree_s": 5.3,
+       "transformation": "warp : 98.5 → 91.0 BPM, transposition -0.805 demi-tons (réglée à part)",
+       "recalage": "recalé par corrélation",
+       "niveaux_originaux_lufs": {
+        "sample": -17.1,
+        "morceau": -9.8
+       },
+       "ecart_egalise_par_bande_db": {
+        "20-40": 11.3,
+        "40-70": 5.8,
+        "70-120": 6.4,
+        "120-250": -2.4,
+        "250-500": 4.2,
+        "500-1000": 2.7,
+        "1000-2000": 4.0,
+        "2000-4000": 1.2,
+        "4000-8000": 2.5,
+        "8000-16000": 3.8,
+        "16000-20000": 10.8
+       },
+       "lecture": [
+        "Graves 40–120 Hz : +6 dB dans le morceau ; pistes 808/basse, kick actives dans le morceau → ajout de basse/kick probable",
+        "Largeur stéréo : -14 dB de côtés (side) par rapport au sample"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "limites": [
+  "Un master stéréo ne permet pas de dire « ceci est la caisse claire » ou « ceci est la voix » : les zones de fréquences mélangent tous les instruments (aucune séparation de sources ici).",
+  "Le tempo peut sortir au double ou à la moitié ; la tonalité peut sortir en relative (majeur/mineur).",
+  "Les sections sont une estimation à partir des ressemblances, pas les repères du projet Ableton.",
+  "Si le fichier publié est compressé (MP3/AAC), les mesures portent sur ce fichier, pas sur l’export WAV."
+ ],
+ "nature": {
+  "faits": "extraits des projets Ableton, des crédits et des fichiers",
+  "mesures": "calculées sur le master (valeurs reproductibles)",
+  "estimations": "algorithmes (tempo, tonalité, sections, lecture des comparaisons) : peuvent se tromper",
+  "intentions": "voir https://infra-180.github.io/infra./llm/methode.md (déclarées par INFRA, pas mesurées)"
+ }
+}

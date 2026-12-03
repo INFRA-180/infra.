@@ -1,0 +1,737 @@
+{
+ "schema": "infra-llm-morceau/1",
+ "generateur": "infra-llm 1.0.0",
+ "morceau": {
+  "artiste": "INFRA.",
+  "album": "BALLADES",
+  "album_slug": "ballades",
+  "n": 3,
+  "titre": "GOBELET EN PLASTIQUE",
+  "duree_s": 234.383,
+  "page": "https://infra-180.github.io/infra./music/ballades-infra.html",
+  "date_de_sortie": "2026-02-21",
+  "genre": "Hip-Hop/Rap",
+  "regroupement": "NAFAS",
+  "droits": "℗ 2026 INFRA. · Non commercial · Samples et voix : © leurs auteurs"
+ },
+ "faits": {
+  "ableton_version": "11.3.43",
+  "projet_debut": "2025-12-14 23:33",
+  "projet_derniere_session": "2025-12-24 01:03",
+  "tempo_projet_bpm": 128,
+  "pistes": {
+   "audio": 7,
+   "midi": 0,
+   "retours": 5
+  },
+  "plugins_actifs": {
+   "regle": "seulement les plugins allumés sur une piste qui joue (état lu dans le projet)",
+   "master": [
+    "UADx API 2500 Bus Compressor",
+    "Pro-Q 3",
+    "Pro-MB",
+    "Pro-C 2",
+    "Saturn 2",
+    "UADx Ampex ATR-102 Master Tape",
+    "Oxford Inflator",
+    "StandardCLIP",
+    "Pro-L 2"
+   ],
+   "pistes": [
+    {
+     "piste": "SAMPLE",
+     "plugins": [
+      "Pro-Q 3",
+      "SketchCassette II",
+      "Auto Filter",
+      "UADx Studer A800 Tape Recorder",
+      "Pro-Q 3",
+      "Glue Compressor"
+     ]
+    },
+    {
+     "piste": "DRUM",
+     "plugins": [
+      "UADx Studer A800 Tape Recorder"
+     ]
+    },
+    {
+     "piste": "KICK",
+     "plugins": [
+      "StandardCLIP"
+     ]
+    },
+    {
+     "piste": "808",
+     "plugins": [
+      "Pro-Q 3",
+      "LOVEND",
+      "Auto Filter"
+     ]
+    },
+    {
+     "piste": "808",
+     "plugins": [
+      "Pro-Q 3",
+      "LOVEND",
+      "Auto Filter"
+     ]
+    },
+    {
+     "piste": "Vocal",
+     "plugins": [
+      "Overdrive",
+      "Pro-DS",
+      "Pro-Q 3",
+      "BritPre",
+      "UADx SSL E Channel Strip",
+      "UADx Hitsville EQ",
+      "UADx Pultec EQP-1A EQ",
+      "Pro-C 2",
+      "UADx Studer A800 Tape Recorder"
+     ]
+    },
+    {
+     "piste": "A-UADx Pure Plate Reverb",
+     "plugins": [
+      "UADx Pure Plate Reverb"
+     ]
+    }
+   ]
+  },
+  "banques_de_sons": [
+   {
+    "label": "Field & Foley",
+    "pack": "Spatial Audio",
+    "sons": 1
+   },
+   {
+    "label": "Jazzfeezy",
+    "pack": "Loop Kit - Hi-Hat Edition",
+    "sons": 1
+   },
+   {
+    "label": "Origin Sound",
+    "pack": "Trinity. - a day in the life",
+    "sons": 1
+   },
+   {
+    "label": "Prime Loops",
+    "pack": "Midnight R&B Gold",
+    "sons": 1
+   }
+  ],
+  "voix_d_origine": [
+   {
+    "titre": "Binks",
+    "artiste": "Kaaris"
+   }
+  ],
+  "samples": [
+   {
+    "titre": "Cupid Come",
+    "artiste": "My Bloody Valentine",
+    "annee": "1998",
+    "youtube": "https://www.youtube.com/watch?v=j4CQvLJOV9I",
+    "passage_original_s": [
+     0.3,
+     36.1
+    ],
+    "tempo_original_vers_morceau_bpm": [
+     108,
+     128
+    ]
+   }
+  ]
+ },
+ "mesures": {
+  "source": {
+   "role": "master publié (AIFF d’INFRA), lu en local",
+   "sha256": "865cdf48540f42aef4dc7fa3cc8700955e78b28a4061ae7a59cfca3f54250d41",
+   "codec": "pcm_s16be",
+   "frequence_hz": 44100,
+   "bits": 16,
+   "canaux": 2,
+   "analyseur": "infra-acoustique 1.0.1",
+   "date": "2026-12-03T13:28:08+00:00"
+  },
+  "niveau": {
+   "lufs_integre": -9.3,
+   "lra": 4.1,
+   "true_peak": -0.0,
+   "lufs_momentane_max": -6.6,
+   "lufs_court_terme_max": -7.5,
+   "crete_echantillon": -0.03,
+   "rms": -12.74,
+   "facteur_de_crete": 12.71,
+   "plr": 9.3
+  },
+  "graves": {
+   "part_20_40": 0.63,
+   "part_40_70": 12.91,
+   "part_70_120": 14.01,
+   "rapport_40_70_sur_70_120_db": -0.4,
+   "regularite_40_70_db": 18.15,
+   "side_sur_mid_sous_120_db": -23.9
+  },
+  "spectre": {
+   "bandes_part": {
+    "20-40": 0.63,
+    "40-70": 12.91,
+    "70-120": 14.01,
+    "120-250": 12.45,
+    "250-500": 10.01,
+    "500-1000": 9.18,
+    "1000-2000": 11.35,
+    "2000-4000": 16.51,
+    "4000-8000": 6.66,
+    "8000-16000": 0.95,
+    "16000-20000": 0.0
+   },
+   "bandes_db": {
+    "20-40": -14.2,
+    "40-70": -1.1,
+    "70-120": -0.7,
+    "120-250": -1.2,
+    "250-500": -2.2,
+    "500-1000": -2.5,
+    "1000-2000": -1.6,
+    "2000-4000": 0.0,
+    "4000-8000": -3.9,
+    "8000-16000": -12.4,
+    "16000-20000": -38.0
+   },
+   "spectre_tiers_octave": {
+    "centres_hz": [
+     25,
+     31.5,
+     40,
+     50,
+     63,
+     80,
+     100,
+     125,
+     160,
+     200,
+     250,
+     315,
+     400,
+     500,
+     630,
+     800,
+     1000,
+     1250,
+     1600,
+     2000,
+     2500,
+     3150,
+     4000,
+     5000,
+     6300,
+     8000,
+     10000,
+     12500,
+     16000
+    ],
+    "db": [
+     -28.9,
+     -18.2,
+     -2.0,
+     -7.3,
+     -3.1,
+     -1.0,
+     -4.3,
+     0.0,
+     -5.6,
+     -9.0,
+     -5.8,
+     -8.6,
+     -6.6,
+     -1.5,
+     -7.2,
+     -3.8,
+     -4.4,
+     -3.8,
+     -3.2,
+     -5.1,
+     -1.7,
+     -1.9,
+     -5.3,
+     -4.8,
+     -7.0,
+     -10.7,
+     -12.9,
+     -18.7,
+     -29.4
+    ]
+   },
+   "side_sur_mid": -9.0,
+   "side_sur_mid_par_bande": {
+    "20-40": -31.0,
+    "40-70": -27.6,
+    "70-120": -13.1,
+    "120-250": -9.7,
+    "250-500": -7.2,
+    "500-1000": -7.7,
+    "1000-2000": -5.3,
+    "2000-4000": -7.5,
+    "4000-8000": -11.7,
+    "8000-16000": -13.2,
+    "16000-20000": -5.0
+   }
+  },
+  "stereo": {
+   "correlation": 0.776,
+   "correlation_par_bande": {
+    "20-40": 0.999,
+    "40-70": 0.997,
+    "70-120": 0.914,
+    "120-250": 0.796,
+    "250-500": 0.721,
+    "500-1000": 0.704,
+    "1000-2000": 0.546,
+    "2000-4000": 0.702,
+    "4000-8000": 0.882,
+    "8000-16000": 0.91,
+    "16000-20000": 0.508
+   }
+  },
+  "lufs_court_terme_par_seconde": [
+   null,
+   null,
+   -8.6,
+   -8.0,
+   -8.0,
+   -8.1,
+   -8.2,
+   -8.5,
+   -8.4,
+   -8.4,
+   -8.4,
+   -8.5,
+   -8.5,
+   -8.5,
+   -8.8,
+   -9.2,
+   -9.4,
+   -9.6,
+   -9.8,
+   -10.0,
+   -10.3,
+   -10.6,
+   -10.9,
+   -11.1,
+   -11.6,
+   -12.0,
+   -12.5,
+   -12.8,
+   -13.0,
+   -13.4,
+   -12.9,
+   -10.9,
+   -9.7,
+   -9.4,
+   -9.5,
+   -9.6,
+   -9.5,
+   -9.2,
+   -9.5,
+   -9.6,
+   -9.4,
+   -9.2,
+   -9.2,
+   -9.3,
+   -9.4,
+   -9.3,
+   -9.6,
+   -9.5,
+   -9.2,
+   -9.4,
+   -9.4,
+   -9.7,
+   -9.2,
+   -9.6,
+   -9.4,
+   -9.5,
+   -8.9,
+   -9.1,
+   -9.0,
+   -9.4,
+   -9.4,
+   -9.3,
+   -8.9,
+   -8.4,
+   -8.5,
+   -8.5,
+   -8.7,
+   -8.3,
+   -8.7,
+   -8.6,
+   -8.7,
+   -8.4,
+   -8.6,
+   -8.7,
+   -8.9,
+   -8.7,
+   -8.9,
+   -8.7,
+   -8.2,
+   -8.4,
+   -8.7,
+   -8.8,
+   -8.3,
+   -8.7,
+   -8.7,
+   -9.3,
+   -9.2,
+   -9.0,
+   -9.0,
+   -9.4,
+   -10.0,
+   -11.1,
+   -12.0,
+   -12.9,
+   -12.8,
+   -12.6,
+   -12.6,
+   -13.6,
+   -12.3,
+   -11.8,
+   -11.7,
+   -12.0,
+   -11.8,
+   -11.8,
+   -12.0,
+   -12.8,
+   -12.2,
+   -11.5,
+   -11.0,
+   -10.6,
+   -10.2,
+   -9.9,
+   -9.7,
+   -9.5,
+   -9.1,
+   -8.9,
+   -8.6,
+   -8.4,
+   -8.2,
+   -8.2,
+   -8.3,
+   -8.3,
+   -8.0,
+   -8.0,
+   -8.0,
+   -7.9,
+   -7.9,
+   -8.2,
+   -8.1,
+   -8.1,
+   -8.2,
+   -8.2,
+   -8.2,
+   -8.3,
+   -8.2,
+   -8.3,
+   -8.4,
+   -8.4,
+   -8.4,
+   -8.3,
+   -8.3,
+   -8.2,
+   -8.3,
+   -8.4,
+   -8.5,
+   -8.3,
+   -8.3,
+   -8.4,
+   -8.2,
+   -7.9,
+   -8.7,
+   -10.7,
+   -12.0,
+   -9.6,
+   -8.5,
+   -8.6,
+   -8.8,
+   -8.8,
+   -8.7,
+   -8.4,
+   -8.6,
+   -8.3,
+   -8.4,
+   -8.2,
+   -8.1,
+   -8.4,
+   -8.3,
+   -8.4,
+   -8.7,
+   -8.8,
+   -8.7,
+   -8.9,
+   -8.7,
+   -8.6,
+   -8.4,
+   -8.9,
+   -9.4,
+   -9.7,
+   -9.6,
+   -9.2,
+   -8.8,
+   -8.5,
+   -8.5,
+   -9.3,
+   -10.3,
+   -12.2,
+   -11.7,
+   -11.6,
+   -11.7,
+   -12.6,
+   -11.7,
+   -11.4,
+   -11.5,
+   -11.8,
+   -11.6,
+   -11.6,
+   -11.9,
+   -12.6,
+   -11.8,
+   -11.3,
+   -10.8,
+   -10.3,
+   -9.6,
+   -9.3,
+   -8.9,
+   -8.7,
+   -8.5,
+   -8.4,
+   -8.5,
+   -8.5,
+   -8.3,
+   -8.3,
+   -8.5,
+   -8.7,
+   -8.3,
+   -7.6,
+   -7.5,
+   -7.7,
+   -8.0,
+   -8.4,
+   -8.4,
+   -8.4,
+   -8.7,
+   -8.5,
+   -8.2,
+   -8.2,
+   -8.2,
+   -8.5,
+   -8.2,
+   -7.9,
+   -7.6,
+   -7.6,
+   -7.6,
+   -8.0
+  ],
+  "unites": {
+   "lufs_integre": "LUFS",
+   "lufs_momentane_max": "LUFS",
+   "lufs_court_terme_max": "LUFS",
+   "lra": "LU",
+   "true_peak": "dBTP",
+   "crete_echantillon": "dBFS",
+   "rms": "dBFS",
+   "facteur_de_crete": "dB",
+   "plr": "dB",
+   "bandes_part": "% de l’énergie 20 Hz–20 kHz",
+   "bandes_db": "dB relatifs à la bande la plus forte",
+   "spectre_tiers_octave": "dB relatifs (0 = bande la plus forte)",
+   "side_sur_mid": "dB",
+   "correlation": "coefficient de -1 à +1",
+   "tempo": "BPM",
+   "attaques_par_seconde": "attaques/s",
+   "evolution_bandes": "dB relatifs, une ligne par seconde",
+   "lufs_court_terme_par_seconde": "LUFS",
+   "forme_d_onde": "crête par tranche, 0–100 % de la pleine échelle",
+   "spectrogramme": "octets 0–255 = -80…0 dB"
+  },
+  "methodes": {
+   "loudness": "FFmpeg ebur128 (EBU R128 / ITU-R BS.1770-4), peak=true ; momentané 400 ms, court terme 3 s",
+   "rms_crete": "signal décodé en flottant 44,1 kHz ; RMS et crête sur les deux canaux ; facteur de crête = crête − RMS ; PLR = true peak − LUFS intégré",
+   "spectre": "Welch (fenêtre de Hann, 16 384 points, 50 %) sur le mid (L+R)/2",
+   "bandes": "énergie intégrée de la densité spectrale par bande ; part = bande / total 20 Hz–20 kHz",
+   "evolution": "STFT 4 096 points, énergie par bande moyennée par seconde",
+   "stereo": "mid = (L+R)/2, side = (L−R)/2 ; corrélation de Pearson L/R, globale, par bande (filtres de Butterworth ordre 4) et par seconde",
+   "tempo": "librosa beat_track (22 050 Hz) ; confiance = part des trames dont le tempo local est à ±4 % du tempo global ou de son double/moitié",
+   "tonalite": "chroma CQT moyen corrélé aux profils de Krumhansl-Schmuckler (24 tonalités) ; confiance = écart entre les deux meilleures corrélations",
+   "attaques": "librosa onset_detect, global et par zone (grave 40–150 Hz, claquement 1,5–5 kHz) : ce sont des zones de fréquences, pas des instruments",
+   "structure": "segmentation librosa (chroma + MFCC synchronisés sur les temps, regroupement agglomératif), étiquettes par ressemblance des sections",
+   "forme_d_onde": "1 000 tranches, crête absolue du mid",
+   "spectrogramme": "mel 64 bandes, 2 colonnes par seconde, dB ramenés sur 0–255"
+  }
+ },
+ "estimations": {
+  "tempo": {
+   "bpm": 129.2,
+   "confiance": 0.8,
+   "autres_lectures": [
+    64.6,
+    258.4
+   ],
+   "tempo_projet_ableton": 128.0,
+   "accord_avec_le_projet": true
+  },
+  "tonalite": {
+   "estimation": "si majeur",
+   "correlation": 0.67,
+   "deuxieme": "mi majeur",
+   "confiance": 0.017
+  },
+  "attaques": {
+   "par_seconde": 1.48,
+   "zone_grave_40_150": {
+    "par_seconde": 2.76,
+    "force_mediane": 5.75
+   },
+   "zone_claquement_1500_5000": {
+    "par_seconde": 0.69,
+    "force_mediane": 6.06
+   }
+  },
+  "structure": [
+   {
+    "debut_s": 0.0,
+    "fin_s": 30.6,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 30.6,
+    "fin_s": 60.6,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 60.6,
+    "fin_s": 89.2,
+    "etiquette": "B"
+   },
+   {
+    "debut_s": 89.2,
+    "fin_s": 109.3,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 109.3,
+    "fin_s": 149.7,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 149.7,
+    "fin_s": 177.3,
+    "etiquette": "B"
+   },
+   {
+    "debut_s": 177.3,
+    "fin_s": 201.2,
+    "etiquette": "B"
+   },
+   {
+    "debut_s": 201.2,
+    "fin_s": 234.4,
+    "etiquette": "A"
+   }
+  ],
+  "comparaisons_sample_morceau": {
+   "note": "écart égalisé = morceau − sample après un gain unique (loudness égale, aucune compression) ; > 0 : plus présent dans le morceau",
+   "comparaisons": [
+    {
+     "sample": {
+      "titre": "Cupid Come",
+      "artiste": "My Bloody Valentine",
+      "annee": "1998"
+     },
+     "sample_double_sur_piste_808": true,
+     "plugins_actifs_sur_les_pistes_du_sample": [
+      "Pro-Q 3",
+      "SketchCassette II",
+      "Auto Filter",
+      "UADx Studer A800 Tape Recorder",
+      "Glue Compressor",
+      "LOVEND"
+     ],
+     "fenetres": [
+      {
+       "fenetre": "entrée du sample",
+       "position_s": 0.0,
+       "duree_s": 30.3,
+       "transformation": "warp : 108.2 → 128.0 BPM, transposition +0 demi-tons (réglée à part)",
+       "recalage": "position du projet (corrélation faible)",
+       "niveaux_originaux_lufs": {
+        "sample": -17.7,
+        "morceau": -9.8
+       },
+       "ecart_egalise_par_bande_db": {
+        "20-40": -16.6,
+        "40-70": -9.6,
+        "70-120": -14.5,
+        "120-250": -12.9,
+        "250-500": 4.2,
+        "500-1000": 5.0,
+        "1000-2000": 4.0,
+        "2000-4000": 3.2,
+        "4000-8000": 2.7,
+        "8000-16000": -1.0,
+        "16000-20000": -11.9
+       },
+       "lecture": [
+        "Recalage incertain : lecture peu fiable pour cette fenêtre",
+        "Graves proches du sample : le sample est doublé sur la piste 808 (méthode déclarée par INFRA : copie aigus + copie basse isolée et traitée), la basse du morceau est celle du sample",
+        "Médiums-aigus 1–4 kHz : +4 dB et une voix joue → voix ajoutée probable"
+       ]
+      },
+      {
+       "fenetre": "passage le plus fort",
+       "position_s": 211.88,
+       "duree_s": 22.5,
+       "transformation": "warp : 108.2 → 128.0 BPM, transposition +0 demi-tons (réglée à part)",
+       "recalage": "position du projet (corrélation faible)",
+       "niveaux_originaux_lufs": {
+        "sample": -17.9,
+        "morceau": -8.4
+       },
+       "ecart_egalise_par_bande_db": {
+        "20-40": -4.1,
+        "40-70": -2.5,
+        "70-120": -2.2,
+        "120-250": -6.5,
+        "250-500": 1.8,
+        "500-1000": 3.8,
+        "1000-2000": 2.7,
+        "2000-4000": 3.5,
+        "4000-8000": 6.7,
+        "8000-16000": 4.7,
+        "16000-20000": -2.9
+       },
+       "lecture": [
+        "Recalage incertain : lecture peu fiable pour cette fenêtre",
+        "Graves proches du sample : le sample est doublé sur la piste 808 (méthode déclarée par INFRA : copie aigus + copie basse isolée et traitée), la basse du morceau est celle du sample",
+        "Médiums-aigus 1–4 kHz : +3 dB et une voix joue → voix ajoutée probable",
+        "Largeur stéréo : -4 dB de côtés (side) par rapport au sample"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "limites": [
+  "Un master stéréo ne permet pas de dire « ceci est la caisse claire » ou « ceci est la voix » : les zones de fréquences mélangent tous les instruments (aucune séparation de sources ici).",
+  "Le tempo peut sortir au double ou à la moitié ; la tonalité peut sortir en relative (majeur/mineur).",
+  "Les sections sont une estimation à partir des ressemblances, pas les repères du projet Ableton.",
+  "Si le fichier publié est compressé (MP3/AAC), les mesures portent sur ce fichier, pas sur l’export WAV."
+ ],
+ "nature": {
+  "faits": "extraits des projets Ableton, des crédits et des fichiers",
+  "mesures": "calculées sur le master (valeurs reproductibles)",
+  "estimations": "algorithmes (tempo, tonalité, sections, lecture des comparaisons) : peuvent se tromper",
+  "intentions": "voir https://infra-180.github.io/infra./llm/methode.md (déclarées par INFRA, pas mesurées)"
+ }
+}

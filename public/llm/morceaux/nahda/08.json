@@ -1,0 +1,596 @@
+{
+ "schema": "infra-llm-morceau/1",
+ "generateur": "infra-llm 1.0.0",
+ "morceau": {
+  "artiste": "INFRA.",
+  "album": "نهضة",
+  "album_slug": "nahda",
+  "n": 8,
+  "titre": "PLASMA",
+  "duree_s": 121.325,
+  "page": "https://infra-180.github.io/infra./music/nahda-infra.html",
+  "date_de_sortie": "2026-06-21",
+  "genre": "Hip-Hop/Rap",
+  "regroupement": "NAFAS",
+  "droits": "℗ 2026 INFRA. · Non commercial · Samples et voix : © leurs auteurs"
+ },
+ "faits": {
+  "ableton_version": "11.3.43",
+  "projet_debut": "2026-03-01 01:55",
+  "projet_derniere_session": "2026-03-01 05:40",
+  "tempo_projet_bpm": 91,
+  "pistes": {
+   "audio": 8,
+   "midi": 3,
+   "retours": 5
+  },
+  "instruments": [
+   {
+    "nom": "Instrument Rack",
+    "editeur": "Ableton"
+   },
+   {
+    "nom": "Drum Rack",
+    "editeur": "Ableton"
+   },
+   {
+    "nom": "Simpler",
+    "editeur": "Ableton"
+   },
+   {
+    "nom": "Polysix",
+    "editeur": "Korg"
+   }
+  ],
+  "plugins_actifs": {
+   "regle": "seulement les plugins allumés sur une piste qui joue (état lu dans le projet)",
+   "master": [
+    "UADx API 2500 Bus Compressor",
+    "Pro-Q 3",
+    "Pro-MB",
+    "Pro-C 2",
+    "Saturn 2",
+    "UADx Ampex ATR-102 Master Tape",
+    "Oxford Inflator",
+    "StandardCLIP",
+    "Pro-L 2"
+   ],
+   "pistes": [
+    {
+     "piste": "SAMPLE",
+     "plugins": [
+      "EQ Eight",
+      "Pro-C 2",
+      "SketchCassette II",
+      "Pro-Q 3",
+      "Glue Compressor",
+      "Trackspacer 2.5",
+      "Auto Filter"
+     ]
+    },
+    {
+     "piste": "DRUM",
+     "plugins": [
+      "UADx Empirical Labs Distressor",
+      "UADx Studer A800 Tape Recorder"
+     ]
+    },
+    {
+     "piste": "Group",
+     "plugins": [
+      "Auto Filter",
+      "Phaser-Flanger"
+     ]
+    },
+    {
+     "piste": "SNARE",
+     "plugins": [
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "HHIHAT",
+     "plugins": [
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "C78 Substance Kit",
+     "plugins": [
+      "Simpler",
+      "Simpler",
+      "Simpler",
+      "Saturator",
+      "Delay",
+      "Simpler",
+      "Simpler",
+      "Simpler",
+      "Simpler",
+      "Simpler",
+      "Simpler",
+      "Simpler",
+      "Simpler",
+      "Simpler",
+      "Simpler",
+      "Simpler",
+      "Simpler",
+      "Simpler",
+      "Simpler",
+      "Auto Filter",
+      "Saturator",
+      "Compressor",
+      "Delay",
+      "Compressor",
+      "Limiter",
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "PERC 2",
+     "plugins": [
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "808 MIDI",
+     "plugins": [
+      "Polysix",
+      "LOVEND",
+      "Filterverse",
+      "Pro-Q 3",
+      "Glue Compressor",
+      "UADx Empirical Labs Distressor"
+     ]
+    },
+    {
+     "piste": "Vocal",
+     "plugins": [
+      "Pro-Q 3",
+      "Pro-DS",
+      "Pro-C 2",
+      "Pro-Q 3",
+      "UADx LA-2A Tube Compressor",
+      "UADx Studer A800 Tape Recorder",
+      "Chorus DIMENSION-D"
+     ]
+    },
+    {
+     "piste": "A-UADx Pure Plate Reverb | Pro-C 2 | Pro-DS | REVERBE CALCULATOR",
+     "plugins": [
+      "UADx Pure Plate Reverb",
+      "Pro-C 2",
+      "Pro-DS",
+      "REVERBE CALCULATOR"
+     ]
+    },
+    {
+     "piste": "E-UADx Empirical Labs Distressor",
+     "plugins": [
+      "UADx Empirical Labs Distressor"
+     ]
+    }
+   ]
+  },
+  "banques_de_sons": [
+   {
+    "label": "Neon Wave",
+    "pack": "Midnight Euphoria - Chillsynth",
+    "sons": 1
+   },
+   {
+    "label": "Neon Wave",
+    "pack": "Midnight Swim - Lo-Fi Synthwave",
+    "sons": 1
+   },
+   {
+    "label": "Neon Wave",
+    "pack": "Night Drive: Retrowave Essentials",
+    "sons": 1
+   },
+   {
+    "label": "Splice",
+    "pack": "Oliver: Power Tools Sample Pack III",
+    "sons": 1
+   }
+  ],
+  "voix_d_origine": [
+   {
+    "titre": "HORROR SHOW",
+    "artiste": "Lesram",
+    "youtube": "https://www.youtube.com/watch?v=p1yOj9uBJwk"
+   }
+  ],
+  "samples": [
+   {
+    "titre": "late 90s ambient ⧸ atmospheric jungle ⧸ drum and bass mix",
+    "artiste": "jungle atmospherics",
+    "youtube": "https://www.youtube.com/watch?v=z70z6BS4CfE",
+    "passage_original_s": [
+     280.4,
+     309.5
+    ],
+    "transposition_demi_tons": 2
+   }
+  ]
+ },
+ "mesures": {
+  "source": {
+   "role": "master publié (AIFF d’INFRA), lu en local",
+   "sha256": "c7e273f2f11d551d623909fcaffb1b2a0589f91a33f6c1af17bb2898d5d4a403",
+   "codec": "pcm_s24be",
+   "frequence_hz": 44100,
+   "bits": 24,
+   "canaux": 2,
+   "analyseur": "infra-acoustique 1.0.1",
+   "date": "2026-12-03T13:22:27+00:00"
+  },
+  "niveau": {
+   "lufs_integre": -9.2,
+   "lra": 6.2,
+   "true_peak": -0.0,
+   "lufs_momentane_max": -5.0,
+   "lufs_court_terme_max": -6.7,
+   "crete_echantillon": -0.2,
+   "rms": -11.36,
+   "facteur_de_crete": 11.16,
+   "plr": 9.2
+  },
+  "graves": {
+   "part_20_40": 0.25,
+   "part_40_70": 21.77,
+   "part_70_120": 26.53,
+   "rapport_40_70_sur_70_120_db": -0.9,
+   "regularite_40_70_db": 23.42,
+   "side_sur_mid_sous_120_db": -14.7
+  },
+  "spectre": {
+   "bandes_part": {
+    "20-40": 0.25,
+    "40-70": 21.77,
+    "70-120": 26.53,
+    "120-250": 11.35,
+    "250-500": 18.19,
+    "500-1000": 6.86,
+    "1000-2000": 6.0,
+    "2000-4000": 2.81,
+    "4000-8000": 2.33,
+    "8000-16000": 1.93,
+    "16000-20000": 0.04
+   },
+   "bandes_db": {
+    "20-40": -20.2,
+    "40-70": -0.9,
+    "70-120": 0.0,
+    "120-250": -3.7,
+    "250-500": -1.6,
+    "500-1000": -5.9,
+    "1000-2000": -6.5,
+    "2000-4000": -9.8,
+    "4000-8000": -10.6,
+    "8000-16000": -11.4,
+    "16000-20000": -28.2
+   },
+   "spectre_tiers_octave": {
+    "centres_hz": [
+     25,
+     31.5,
+     40,
+     50,
+     63,
+     80,
+     100,
+     125,
+     160,
+     200,
+     250,
+     315,
+     400,
+     500,
+     630,
+     800,
+     1000,
+     1250,
+     1600,
+     2000,
+     2500,
+     3150,
+     4000,
+     5000,
+     6300,
+     8000,
+     10000,
+     12500,
+     16000
+    ],
+    "db": [
+     -41.8,
+     -22.7,
+     -14.3,
+     -8.8,
+     0.0,
+     -1.0,
+     -2.8,
+     -5.3,
+     -7.4,
+     -12.7,
+     -5.2,
+     -5.3,
+     -3.8,
+     -6.1,
+     -8.2,
+     -10.4,
+     -9.0,
+     -7.7,
+     -10.0,
+     -14.0,
+     -12.8,
+     -12.2,
+     -12.7,
+     -13.0,
+     -14.1,
+     -12.5,
+     -14.0,
+     -14.9,
+     -19.5
+    ]
+   },
+   "side_sur_mid": -9.1,
+   "side_sur_mid_par_bande": {
+    "20-40": -27.2,
+    "40-70": -11.2,
+    "70-120": -5.7,
+    "120-250": -7.5,
+    "250-500": -17.0,
+    "500-1000": -15.6,
+    "1000-2000": -14.8,
+    "2000-4000": -9.8,
+    "4000-8000": -11.9,
+    "8000-16000": -11.8,
+    "16000-20000": -14.2
+   }
+  },
+  "stereo": {
+   "correlation": 0.783,
+   "correlation_par_bande": {
+    "20-40": 0.997,
+    "40-70": 0.866,
+    "70-120": 0.584,
+    "120-250": 0.696,
+    "250-500": 0.962,
+    "500-1000": 0.948,
+    "1000-2000": 0.939,
+    "2000-4000": 0.813,
+    "4000-8000": 0.878,
+    "8000-16000": 0.876,
+    "16000-20000": 0.924
+   }
+  },
+  "lufs_court_terme_par_seconde": [
+   null,
+   null,
+   -29.7,
+   -26.5,
+   -23.9,
+   -20.9,
+   -18.4,
+   -16.3,
+   -15.1,
+   -14.1,
+   -13.5,
+   -13.1,
+   -12.9,
+   -12.8,
+   -13.1,
+   -13.3,
+   -13.3,
+   -12.9,
+   -12.5,
+   -11.0,
+   -9.5,
+   -8.5,
+   -8.1,
+   -8.1,
+   -8.0,
+   -8.2,
+   -8.1,
+   -8.0,
+   -7.9,
+   -7.8,
+   -7.5,
+   -7.3,
+   -7.3,
+   -7.3,
+   -7.9,
+   -8.2,
+   -8.4,
+   -8.0,
+   -7.8,
+   -7.8,
+   -7.3,
+   -6.8,
+   -6.8,
+   -7.4,
+   -8.9,
+   -11.0,
+   -10.9,
+   -10.9,
+   -11.3,
+   -11.2,
+   -11.1,
+   -10.7,
+   -10.0,
+   -9.5,
+   -9.0,
+   -9.0,
+   -9.0,
+   -8.7,
+   -8.5,
+   -8.3,
+   -8.2,
+   -8.0,
+   -8.1,
+   -8.9,
+   -8.8,
+   -8.3,
+   -8.1,
+   -8.0,
+   -8.0,
+   -7.9,
+   -7.9,
+   -7.9,
+   -7.4,
+   -7.1,
+   -7.3,
+   -8.0,
+   -9.6,
+   -11.0,
+   -10.9,
+   -10.9,
+   -10.9,
+   -10.9,
+   -10.7,
+   -10.3,
+   -10.3,
+   -10.3,
+   -10.2,
+   -10.2,
+   -9.9,
+   -9.8,
+   -10.2,
+   -10.2,
+   -10.4,
+   -9.5,
+   -8.9,
+   -8.1,
+   -8.1,
+   -8.3,
+   -8.3,
+   -8.1,
+   -7.7,
+   -7.7,
+   -7.7,
+   -7.6,
+   -6.8,
+   -6.7,
+   -6.7,
+   -7.3,
+   -8.5,
+   -8.8,
+   -8.7,
+   -8.4,
+   -8.4,
+   -8.0,
+   -7.6,
+   -6.9,
+   -7.0,
+   -7.9,
+   -9.9,
+   -13.3,
+   -14.7
+  ],
+  "unites": {
+   "lufs_integre": "LUFS",
+   "lufs_momentane_max": "LUFS",
+   "lufs_court_terme_max": "LUFS",
+   "lra": "LU",
+   "true_peak": "dBTP",
+   "crete_echantillon": "dBFS",
+   "rms": "dBFS",
+   "facteur_de_crete": "dB",
+   "plr": "dB",
+   "bandes_part": "% de l’énergie 20 Hz–20 kHz",
+   "bandes_db": "dB relatifs à la bande la plus forte",
+   "spectre_tiers_octave": "dB relatifs (0 = bande la plus forte)",
+   "side_sur_mid": "dB",
+   "correlation": "coefficient de -1 à +1",
+   "tempo": "BPM",
+   "attaques_par_seconde": "attaques/s",
+   "evolution_bandes": "dB relatifs, une ligne par seconde",
+   "lufs_court_terme_par_seconde": "LUFS",
+   "forme_d_onde": "crête par tranche, 0–100 % de la pleine échelle",
+   "spectrogramme": "octets 0–255 = -80…0 dB"
+  },
+  "methodes": {
+   "loudness": "FFmpeg ebur128 (EBU R128 / ITU-R BS.1770-4), peak=true ; momentané 400 ms, court terme 3 s",
+   "rms_crete": "signal décodé en flottant 44,1 kHz ; RMS et crête sur les deux canaux ; facteur de crête = crête − RMS ; PLR = true peak − LUFS intégré",
+   "spectre": "Welch (fenêtre de Hann, 16 384 points, 50 %) sur le mid (L+R)/2",
+   "bandes": "énergie intégrée de la densité spectrale par bande ; part = bande / total 20 Hz–20 kHz",
+   "evolution": "STFT 4 096 points, énergie par bande moyennée par seconde",
+   "stereo": "mid = (L+R)/2, side = (L−R)/2 ; corrélation de Pearson L/R, globale, par bande (filtres de Butterworth ordre 4) et par seconde",
+   "tempo": "librosa beat_track (22 050 Hz) ; confiance = part des trames dont le tempo local est à ±4 % du tempo global ou de son double/moitié",
+   "tonalite": "chroma CQT moyen corrélé aux profils de Krumhansl-Schmuckler (24 tonalités) ; confiance = écart entre les deux meilleures corrélations",
+   "attaques": "librosa onset_detect, global et par zone (grave 40–150 Hz, claquement 1,5–5 kHz) : ce sont des zones de fréquences, pas des instruments",
+   "structure": "segmentation librosa (chroma + MFCC synchronisés sur les temps, regroupement agglomératif), étiquettes par ressemblance des sections",
+   "forme_d_onde": "1 000 tranches, crête absolue du mid",
+   "spectrogramme": "mel 64 bandes, 2 colonnes par seconde, dB ramenés sur 0–255"
+  }
+ },
+ "estimations": {
+  "tempo": {
+   "bpm": 123.0,
+   "confiance": 0.53,
+   "autres_lectures": [
+    61.5,
+    246.1
+   ],
+   "tempo_projet_ableton": 91.0,
+   "accord_avec_le_projet": false
+  },
+  "tonalite": {
+   "estimation": "fa♯ mineur",
+   "correlation": 0.516,
+   "deuxieme": "la majeur",
+   "confiance": 0.085
+  },
+  "attaques": {
+   "par_seconde": 5.14,
+   "zone_grave_40_150": {
+    "par_seconde": 5.03,
+    "force_mediane": 4.27
+   },
+   "zone_claquement_1500_5000": {
+    "par_seconde": 4.06,
+    "force_mediane": 3.88
+   }
+  },
+  "structure": [
+   {
+    "debut_s": 0.0,
+    "fin_s": 10.7,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 10.7,
+    "fin_s": 53.2,
+    "etiquette": "B"
+   },
+   {
+    "debut_s": 53.2,
+    "fin_s": 62.4,
+    "etiquette": "C"
+   },
+   {
+    "debut_s": 62.4,
+    "fin_s": 116.5,
+    "etiquette": "B"
+   },
+   {
+    "debut_s": 116.5,
+    "fin_s": 121.3,
+    "etiquette": "A"
+   }
+  ]
+ },
+ "limites": [
+  "Un master stéréo ne permet pas de dire « ceci est la caisse claire » ou « ceci est la voix » : les zones de fréquences mélangent tous les instruments (aucune séparation de sources ici).",
+  "Le tempo peut sortir au double ou à la moitié ; la tonalité peut sortir en relative (majeur/mineur).",
+  "Les sections sont une estimation à partir des ressemblances, pas les repères du projet Ableton.",
+  "Si le fichier publié est compressé (MP3/AAC), les mesures portent sur ce fichier, pas sur l’export WAV."
+ ],
+ "nature": {
+  "faits": "extraits des projets Ableton, des crédits et des fichiers",
+  "mesures": "calculées sur le master (valeurs reproductibles)",
+  "estimations": "algorithmes (tempo, tonalité, sections, lecture des comparaisons) : peuvent se tromper",
+  "intentions": "voir https://infra-180.github.io/infra./llm/methode.md (déclarées par INFRA, pas mesurées)"
+ }
+}

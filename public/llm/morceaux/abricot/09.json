@@ -1,0 +1,620 @@
+{
+ "schema": "infra-llm-morceau/1",
+ "generateur": "infra-llm 1.0.0",
+ "morceau": {
+  "artiste": "INFRA.",
+  "album": "ABRICOTS",
+  "album_slug": "abricot",
+  "n": 9,
+  "titre": "Mot Doux",
+  "duree_s": 141.504,
+  "page": "https://infra-180.github.io/infra./music/abricot-infra.html",
+  "date_de_sortie": "2025-07-08",
+  "genre": "Hip-Hop/Rap",
+  "regroupement": "NAFAS",
+  "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs"
+ },
+ "faits": {
+  "ableton_version": "11.3.42",
+  "projet_debut": "2025-06-11 03:34",
+  "projet_derniere_session": "2025-06-11 04:38",
+  "tempo_projet_bpm": 134,
+  "pistes": {
+   "audio": 10,
+   "midi": 0,
+   "retours": 5
+  },
+  "plugins_actifs": {
+   "regle": "seulement les plugins allumés sur une piste qui joue (état lu dans le projet)",
+   "master": [
+    "Pro-Q 3",
+    "Pro-MB",
+    "Pro-C 2",
+    "Saturator",
+    "Saturn 2",
+    "Pro-L 2",
+    "Oxford Inflator",
+    "StandardCLIP"
+   ],
+   "pistes": [
+    {
+     "piste": "Sample 2",
+     "plugins": [
+      "Pro-Q 3",
+      "Pro-C 2",
+      "Decapitator",
+      "Distox",
+      "Samplex3",
+      "ShaperBox 3"
+     ]
+    },
+    {
+     "piste": "Drum",
+     "plugins": [
+      "StandardCLIP"
+     ]
+    },
+    {
+     "piste": "808",
+     "plugins": [
+      "LOVEND",
+      "Pro-MB"
+     ]
+    },
+    {
+     "piste": "Vocal",
+     "plugins": [
+      "LALA",
+      "Pro-Q 3",
+      "Pro-G",
+      "Pro-DS",
+      "Pro-C 2",
+      "Chorus DIMENSION-D",
+      "Pro-MB"
+     ]
+    },
+    {
+     "piste": "D-Room041",
+     "plugins": [
+      "Room041"
+     ]
+    }
+   ]
+  },
+  "banques_de_sons": [
+   {
+    "label": "Function Loops",
+    "pack": "Baile Funk",
+    "sons": 2
+   },
+   {
+    "label": "Global Residency: São Paulo",
+    "pack": "Valentina Facury -  Baile De Ouro - Brazilian Percussion",
+    "sons": 1
+   },
+   {
+    "label": "Global Residency: São Paulo",
+    "pack": "BADSISTA: Brazilian Rave",
+    "sons": 1
+   },
+   {
+    "label": "Splice",
+    "pack": "JLZ Malado Drumkit",
+    "sons": 1
+   },
+   {
+    "label": "Splice",
+    "pack": "WondaGurl Sample Pack",
+    "sons": 1
+   }
+  ],
+  "voix_d_origine": [
+   {
+    "titre": "Rocket Ship",
+    "artiste": "Future",
+    "youtube": "https://www.youtube.com/watch?v=PRTs9OkejoI"
+   }
+  ],
+  "samples": [
+   {
+    "titre": "February",
+    "artiste": "Gianni Marchetti",
+    "annee": "1978",
+    "youtube": "https://www.youtube.com/watch?v=pzynlj2Hgtk",
+    "passage_original_s": [
+     35.2,
+     65.2
+    ],
+    "transposition_demi_tons": -2
+   }
+  ]
+ },
+ "mesures": {
+  "source": {
+   "role": "master publié (AIFF d’INFRA), lu en local",
+   "sha256": "39c555b199924e5f6aa335222577224e81d2407755d2c178c7148cd1763ff5d4",
+   "codec": "pcm_s24be",
+   "frequence_hz": 48000,
+   "bits": 24,
+   "canaux": 2,
+   "analyseur": "infra-acoustique 1.0.1",
+   "date": "2026-12-03T13:52:07+00:00"
+  },
+  "niveau": {
+   "lufs_integre": -6.3,
+   "lra": 3.7,
+   "true_peak": -0.4,
+   "lufs_momentane_max": -3.9,
+   "lufs_court_terme_max": -5.1,
+   "crete_echantillon": -0.37,
+   "rms": -8.76,
+   "facteur_de_crete": 8.39,
+   "plr": 5.9
+  },
+  "graves": {
+   "part_20_40": 4.83,
+   "part_40_70": 9.14,
+   "part_70_120": 6.86,
+   "rapport_40_70_sur_70_120_db": 1.2,
+   "regularite_40_70_db": 14.41,
+   "side_sur_mid_sous_120_db": -22.5
+  },
+  "spectre": {
+   "bandes_part": {
+    "20-40": 4.83,
+    "40-70": 9.14,
+    "70-120": 6.86,
+    "120-250": 24.17,
+    "250-500": 24.61,
+    "500-1000": 16.14,
+    "1000-2000": 8.04,
+    "2000-4000": 2.62,
+    "4000-8000": 0.99,
+    "8000-16000": 0.19,
+    "16000-20000": 0.0
+   },
+   "bandes_db": {
+    "20-40": -7.1,
+    "40-70": -4.3,
+    "70-120": -5.5,
+    "120-250": -0.1,
+    "250-500": 0.0,
+    "500-1000": -1.8,
+    "1000-2000": -4.9,
+    "2000-4000": -9.7,
+    "4000-8000": -14.0,
+    "8000-16000": -21.1,
+    "16000-20000": -42.0
+   },
+   "spectre_tiers_octave": {
+    "centres_hz": [
+     25,
+     31.5,
+     40,
+     50,
+     63,
+     80,
+     100,
+     125,
+     160,
+     200,
+     250,
+     315,
+     400,
+     500,
+     630,
+     800,
+     1000,
+     1250,
+     1600,
+     2000,
+     2500,
+     3150,
+     4000,
+     5000,
+     6300,
+     8000,
+     10000,
+     12500,
+     16000
+    ],
+    "db": [
+     -14.6,
+     -10.7,
+     -16.8,
+     -8.0,
+     -8.1,
+     -8.0,
+     -10.4,
+     -10.3,
+     -8.7,
+     -6.4,
+     0.0,
+     -4.7,
+     -5.8,
+     -6.9,
+     -5.4,
+     -7.7,
+     -7.9,
+     -8.9,
+     -9.8,
+     -10.8,
+     -13.8,
+     -16.7,
+     -17.3,
+     -18.4,
+     -18.4,
+     -21.1,
+     -24.3,
+     -29.8,
+     -37.1
+    ]
+   },
+   "side_sur_mid": -8.7,
+   "side_sur_mid_par_bande": {
+    "20-40": -29.0,
+    "40-70": -23.7,
+    "70-120": -14.9,
+    "120-250": -7.8,
+    "250-500": -7.3,
+    "500-1000": -8.1,
+    "1000-2000": -9.1,
+    "2000-4000": -8.7,
+    "4000-8000": -6.8,
+    "8000-16000": -6.5,
+    "16000-20000": -7.7
+   }
+  },
+  "stereo": {
+   "correlation": 0.764,
+   "correlation_par_bande": {
+    "20-40": 0.998,
+    "40-70": 0.992,
+    "70-120": 0.938,
+    "120-250": 0.737,
+    "250-500": 0.705,
+    "500-1000": 0.738,
+    "1000-2000": 0.772,
+    "2000-4000": 0.76,
+    "4000-8000": 0.647,
+    "8000-16000": 0.623,
+    "16000-20000": 0.704
+   }
+  },
+  "lufs_court_terme_par_seconde": [
+   null,
+   null,
+   -15.7,
+   -12.4,
+   -8.6,
+   -7.3,
+   -6.8,
+   -6.8,
+   -8.2,
+   -10.5,
+   -13.4,
+   -12.7,
+   -8.9,
+   -7.8,
+   -7.7,
+   -8.7,
+   -9.3,
+   -7.8,
+   -7.6,
+   -8.1,
+   -9.6,
+   -9.6,
+   -7.2,
+   -6.2,
+   -5.8,
+   -5.8,
+   -5.8,
+   -5.7,
+   -5.7,
+   -5.8,
+   -5.6,
+   -5.5,
+   -5.7,
+   -5.8,
+   -5.8,
+   -6.2,
+   -6.5,
+   -5.9,
+   -5.4,
+   -5.4,
+   -5.3,
+   -5.3,
+   -5.3,
+   -5.5,
+   -5.3,
+   -5.2,
+   -5.3,
+   -5.3,
+   -5.2,
+   -5.1,
+   -5.8,
+   -6.0,
+   -6.2,
+   -6.3,
+   -7.0,
+   -6.5,
+   -6.4,
+   -6.8,
+   -6.8,
+   -6.1,
+   -5.8,
+   -5.4,
+   -5.2,
+   -5.1,
+   -5.3,
+   -5.4,
+   -5.3,
+   -5.3,
+   -5.3,
+   -5.2,
+   -5.1,
+   -5.2,
+   -5.8,
+   -6.7,
+   -7.1,
+   -6.3,
+   -5.9,
+   -6.1,
+   -6.1,
+   -6.0,
+   -6.1,
+   -6.0,
+   -6.0,
+   -6.0,
+   -6.1,
+   -6.1,
+   -6.1,
+   -6.0,
+   -6.1,
+   -6.3,
+   -6.5,
+   -6.8,
+   -6.6,
+   -6.8,
+   -6.8,
+   -7.3,
+   -7.4,
+   -6.7,
+   -5.9,
+   -5.4,
+   -5.7,
+   -5.6,
+   -5.4,
+   -5.3,
+   -5.5,
+   -5.4,
+   -5.3,
+   -5.4,
+   -5.4,
+   -5.4,
+   -5.7,
+   -6.3,
+   -5.8,
+   -5.3,
+   -5.3,
+   -5.2,
+   -5.1,
+   -5.1,
+   -5.2,
+   -5.2,
+   -5.2,
+   -5.2,
+   -5.2,
+   -5.2,
+   -5.1,
+   -5.2,
+   -5.8,
+   -6.7,
+   -7.8,
+   -6.8,
+   -6.3,
+   -6.1,
+   -6.3,
+   -7.0,
+   -7.1,
+   -7.0,
+   -7.4,
+   -8.0,
+   -9.0,
+   -10.3,
+   -12.2
+  ],
+  "unites": {
+   "lufs_integre": "LUFS",
+   "lufs_momentane_max": "LUFS",
+   "lufs_court_terme_max": "LUFS",
+   "lra": "LU",
+   "true_peak": "dBTP",
+   "crete_echantillon": "dBFS",
+   "rms": "dBFS",
+   "facteur_de_crete": "dB",
+   "plr": "dB",
+   "bandes_part": "% de l’énergie 20 Hz–20 kHz",
+   "bandes_db": "dB relatifs à la bande la plus forte",
+   "spectre_tiers_octave": "dB relatifs (0 = bande la plus forte)",
+   "side_sur_mid": "dB",
+   "correlation": "coefficient de -1 à +1",
+   "tempo": "BPM",
+   "attaques_par_seconde": "attaques/s",
+   "evolution_bandes": "dB relatifs, une ligne par seconde",
+   "lufs_court_terme_par_seconde": "LUFS",
+   "forme_d_onde": "crête par tranche, 0–100 % de la pleine échelle",
+   "spectrogramme": "octets 0–255 = -80…0 dB"
+  },
+  "methodes": {
+   "loudness": "FFmpeg ebur128 (EBU R128 / ITU-R BS.1770-4), peak=true ; momentané 400 ms, court terme 3 s",
+   "rms_crete": "signal décodé en flottant 44,1 kHz ; RMS et crête sur les deux canaux ; facteur de crête = crête − RMS ; PLR = true peak − LUFS intégré",
+   "spectre": "Welch (fenêtre de Hann, 16 384 points, 50 %) sur le mid (L+R)/2",
+   "bandes": "énergie intégrée de la densité spectrale par bande ; part = bande / total 20 Hz–20 kHz",
+   "evolution": "STFT 4 096 points, énergie par bande moyennée par seconde",
+   "stereo": "mid = (L+R)/2, side = (L−R)/2 ; corrélation de Pearson L/R, globale, par bande (filtres de Butterworth ordre 4) et par seconde",
+   "tempo": "librosa beat_track (22 050 Hz) ; confiance = part des trames dont le tempo local est à ±4 % du tempo global ou de son double/moitié",
+   "tonalite": "chroma CQT moyen corrélé aux profils de Krumhansl-Schmuckler (24 tonalités) ; confiance = écart entre les deux meilleures corrélations",
+   "attaques": "librosa onset_detect, global et par zone (grave 40–150 Hz, claquement 1,5–5 kHz) : ce sont des zones de fréquences, pas des instruments",
+   "structure": "segmentation librosa (chroma + MFCC synchronisés sur les temps, regroupement agglomératif), étiquettes par ressemblance des sections",
+   "forme_d_onde": "1 000 tranches, crête absolue du mid",
+   "spectrogramme": "mel 64 bandes, 2 colonnes par seconde, dB ramenés sur 0–255"
+  }
+ },
+ "estimations": {
+  "tempo": {
+   "bpm": 136.0,
+   "confiance": 0.58,
+   "autres_lectures": [
+    68.0,
+    272.0
+   ],
+   "tempo_projet_ableton": 134.0,
+   "accord_avec_le_projet": true
+  },
+  "tonalite": {
+   "estimation": "mi mineur",
+   "correlation": 0.725,
+   "deuxieme": "sol majeur",
+   "confiance": 0.15
+  },
+  "attaques": {
+   "par_seconde": 3.67,
+   "zone_grave_40_150": {
+    "par_seconde": 3.55,
+    "force_mediane": 2.98
+   },
+   "zone_claquement_1500_5000": {
+    "par_seconde": 3.68,
+    "force_mediane": 5.67
+   }
+  },
+  "structure": [
+   {
+    "debut_s": 0.0,
+    "fin_s": 4.2,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 4.2,
+    "fin_s": 22.0,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 22.0,
+    "fin_s": 59.2,
+    "etiquette": "B"
+   },
+   {
+    "debut_s": 59.2,
+    "fin_s": 88.3,
+    "etiquette": "B"
+   },
+   {
+    "debut_s": 88.3,
+    "fin_s": 97.2,
+    "etiquette": "B"
+   },
+   {
+    "debut_s": 97.2,
+    "fin_s": 125.9,
+    "etiquette": "B"
+   },
+   {
+    "debut_s": 125.9,
+    "fin_s": 141.5,
+    "etiquette": "C"
+   }
+  ],
+  "comparaisons_sample_morceau": {
+   "note": "écart égalisé = morceau − sample après un gain unique (loudness égale, aucune compression) ; > 0 : plus présent dans le morceau",
+   "comparaisons": [
+    {
+     "sample": {
+      "titre": "February",
+      "artiste": "Gianni Marchetti",
+      "annee": "1978"
+     },
+     "sample_double_sur_piste_808": false,
+     "plugins_actifs_sur_les_pistes_du_sample": [
+      "Pro-Q 3",
+      "Pro-C 2",
+      "Decapitator",
+      "Distox",
+      "Samplex3",
+      "ShaperBox 3"
+     ],
+     "fenetres": [
+      {
+       "fenetre": "entrée du sample",
+       "position_s": 0.03,
+       "duree_s": 20.6,
+       "transformation": "sans warp (comme un disque) : vitesse ×0.872, hauteur -2.4 demi-tons",
+       "recalage": "recalé par corrélation",
+       "niveaux_originaux_lufs": {
+        "sample": -16.4,
+        "morceau": -9.1
+       },
+       "ecart_egalise_par_bande_db": {
+        "20-40": -9.1,
+        "40-70": 0.6,
+        "70-120": 1.1,
+        "120-250": 1.1,
+        "250-500": 0.2,
+        "500-1000": 0.6,
+        "1000-2000": -0.1,
+        "2000-4000": -0.4,
+        "4000-8000": -0.2,
+        "8000-16000": 2.1,
+        "16000-20000": -9.1
+       },
+       "lecture": []
+      },
+      {
+       "fenetre": "passage le plus fort",
+       "position_s": 69.88,
+       "duree_s": 1.8,
+       "transformation": "sans warp (comme un disque) : vitesse ×0.872, hauteur -2.4 demi-tons",
+       "recalage": "position du projet (corrélation faible)",
+       "niveaux_originaux_lufs": {
+        "sample": -18.1,
+        "morceau": -5.3
+       },
+       "ecart_egalise_par_bande_db": {
+        "20-40": -3.3,
+        "40-70": 19.1,
+        "70-120": -2.6,
+        "120-250": -2.8,
+        "250-500": 3.3,
+        "500-1000": 2.7,
+        "1000-2000": 5.1,
+        "2000-4000": 8.4,
+        "4000-8000": 9.3,
+        "8000-16000": 21.3,
+        "16000-20000": 22.1
+       },
+       "lecture": [
+        "Recalage incertain : lecture peu fiable pour cette fenêtre",
+        "Graves 40–120 Hz : +8 dB dans le morceau ; pistes 808/basse, kick actives dans le morceau → ajout de basse/kick probable",
+        "Médiums-aigus 1–4 kHz : +7 dB et une voix joue → voix ajoutée probable",
+        "Attaques : 3.35 → 5.59 par seconde ; pistes snare/clap, hihat, perc, kick → batterie ajoutée probable"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "limites": [
+  "Un master stéréo ne permet pas de dire « ceci est la caisse claire » ou « ceci est la voix » : les zones de fréquences mélangent tous les instruments (aucune séparation de sources ici).",
+  "Le tempo peut sortir au double ou à la moitié ; la tonalité peut sortir en relative (majeur/mineur).",
+  "Les sections sont une estimation à partir des ressemblances, pas les repères du projet Ableton.",
+  "Si le fichier publié est compressé (MP3/AAC), les mesures portent sur ce fichier, pas sur l’export WAV."
+ ],
+ "nature": {
+  "faits": "extraits des projets Ableton, des crédits et des fichiers",
+  "mesures": "calculées sur le master (valeurs reproductibles)",
+  "estimations": "algorithmes (tempo, tonalité, sections, lecture des comparaisons) : peuvent se tromper",
+  "intentions": "voir https://infra-180.github.io/infra./llm/methode.md (déclarées par INFRA, pas mesurées)"
+ }
+}

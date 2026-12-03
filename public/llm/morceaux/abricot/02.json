@@ -1,0 +1,615 @@
+{
+ "schema": "infra-llm-morceau/1",
+ "generateur": "infra-llm 1.0.0",
+ "morceau": {
+  "artiste": "INFRA.",
+  "album": "ABRICOTS",
+  "album_slug": "abricot",
+  "n": 2,
+  "titre": "OUI",
+  "duree_s": 188.31,
+  "page": "https://infra-180.github.io/infra./music/abricot-infra.html",
+  "date_de_sortie": "2025-07-08",
+  "genre": "Hip-Hop/Rap",
+  "regroupement": "NAFAS",
+  "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs"
+ },
+ "faits": {
+  "ableton_version": "11.3.42",
+  "projet_debut": "2025-05-21 21:03",
+  "projet_derniere_session": "2025-05-25 02:37",
+  "tempo_projet_bpm": 130,
+  "pistes": {
+   "audio": 15,
+   "midi": 0,
+   "retours": 8
+  },
+  "plugins_actifs": {
+   "regle": "seulement les plugins allumés sur une piste qui joue (état lu dans le projet)",
+   "master": [
+    "Pro-Q 3",
+    "Pro-MB",
+    "Saturator",
+    "Saturn 2",
+    "Pro-L 2",
+    "Oxford Inflator",
+    "StandardCLIP"
+   ],
+   "pistes": [
+    {
+     "piste": "Sample 3",
+     "plugins": [
+      "Pro-Q 3",
+      "Pro-C 2",
+      "Pro-MB",
+      "Phaser-Flanger",
+      "Auto Filter",
+      "Samplex3"
+     ]
+    },
+    {
+     "piste": "Drum",
+     "plugins": [
+      "StandardCLIP"
+     ]
+    },
+    {
+     "piste": "Travis Scott ft. Future & Metro Boomin - Cindirella (130 bpm Acapella)",
+     "plugins": [
+      "Pro-DS",
+      "Pro-C 2",
+      "Pro-Q 3",
+      "Saturator",
+      "Pro-MB",
+      "Chorus DIMENSION-D",
+      "Samplex3",
+      "Saturn 2",
+      "StandardCLIP"
+     ]
+    },
+    {
+     "piste": "Snare",
+     "plugins": [
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "FL_BF_Carauari_Drum_Loop_Top_Percussive_130",
+     "plugins": [
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "Perc",
+     "plugins": [
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "808",
+     "plugins": [
+      "LOVEND",
+      "Saturn 2",
+      "StandardCLIP"
+     ]
+    },
+    {
+     "piste": "A-ValhallaVintageVerb",
+     "plugins": [
+      "ValhallaVintageVerb"
+     ]
+    }
+   ]
+  },
+  "banques_de_sons": [
+   {
+    "label": "Function Loops",
+    "pack": "Baile Funk",
+    "sons": 2
+   },
+   {
+    "label": "Sample Magic",
+    "pack": "Future Skies",
+    "sons": 1
+   },
+   {
+    "label": "Splice",
+    "pack": "JLZ Malado Drumkit",
+    "sons": 1
+   },
+   {
+    "label": "Splice",
+    "pack": "Sabor Vhoor Drum Kit",
+    "sons": 1
+   },
+   {
+    "label": "Splice",
+    "pack": "DKVPZ, sample pack",
+    "sons": 1
+   },
+   {
+    "label": "Splice Originals",
+    "pack": "Favela Funk",
+    "sons": 1
+   }
+  ],
+  "voix_d_origine": [
+   {
+    "titre": "A cappella",
+    "artiste": "Travis Scott",
+    "youtube": "https://www.youtube.com/watch?v=orryfn8pMqA"
+   },
+   {
+    "titre": "Life We Live",
+    "artiste": "Project Pat",
+    "youtube": "https://www.youtube.com/watch?v=PvNJIutw52s"
+   },
+   {
+    "titre": "Cindirella",
+    "artiste": "Travis Scott ft. Future & Metro Boomin"
+   }
+  ]
+ },
+ "mesures": {
+  "source": {
+   "role": "master publié (AIFF d’INFRA), lu en local",
+   "sha256": "ac877c9177b07192a1b0ed40b1e4d3a384d776a59d81009ffccc9a70d9b51eea",
+   "codec": "pcm_s24be",
+   "frequence_hz": 48000,
+   "bits": 24,
+   "canaux": 2,
+   "analyseur": "infra-acoustique 1.0.1",
+   "date": "2026-12-03T13:50:55+00:00"
+  },
+  "niveau": {
+   "lufs_integre": -7.6,
+   "lra": 4.9,
+   "true_peak": -0.4,
+   "lufs_momentane_max": -5.1,
+   "lufs_court_terme_max": -5.9,
+   "crete_echantillon": -0.44,
+   "rms": -8.75,
+   "facteur_de_crete": 8.31,
+   "plr": 7.2
+  },
+  "graves": {
+   "part_20_40": 0.06,
+   "part_40_70": 54.86,
+   "part_70_120": 5.99,
+   "rapport_40_70_sur_70_120_db": 9.6,
+   "regularite_40_70_db": 17.79,
+   "side_sur_mid_sous_120_db": -27.9
+  },
+  "spectre": {
+   "bandes_part": {
+    "20-40": 0.06,
+    "40-70": 54.86,
+    "70-120": 5.99,
+    "120-250": 10.3,
+    "250-500": 10.91,
+    "500-1000": 9.22,
+    "1000-2000": 5.17,
+    "2000-4000": 1.26,
+    "4000-8000": 0.33,
+    "8000-16000": 0.11,
+    "16000-20000": 0.0
+   },
+   "bandes_db": {
+    "20-40": -29.8,
+    "40-70": 0.0,
+    "70-120": -9.6,
+    "120-250": -7.3,
+    "250-500": -7.0,
+    "500-1000": -7.7,
+    "1000-2000": -10.3,
+    "2000-4000": -16.4,
+    "4000-8000": -22.2,
+    "8000-16000": -27.2,
+    "16000-20000": -47.5
+   },
+   "spectre_tiers_octave": {
+    "centres_hz": [
+     25,
+     31.5,
+     40,
+     50,
+     63,
+     80,
+     100,
+     125,
+     160,
+     200,
+     250,
+     315,
+     400,
+     500,
+     630,
+     800,
+     1000,
+     1250,
+     1600,
+     2000,
+     2500,
+     3150,
+     4000,
+     5000,
+     6300,
+     8000,
+     10000,
+     12500,
+     16000
+    ],
+    "db": [
+     -40.7,
+     -31.3,
+     -5.5,
+     0.0,
+     -3.4,
+     -9.2,
+     -10.2,
+     -11.4,
+     -7.8,
+     -8.2,
+     -9.7,
+     -8.2,
+     -7.6,
+     -7.3,
+     -8.5,
+     -10.8,
+     -12.6,
+     -11.3,
+     -11.2,
+     -14.5,
+     -16.4,
+     -18.7,
+     -20.9,
+     -22.7,
+     -24.1,
+     -24.9,
+     -26.9,
+     -30.9,
+     -39.5
+    ]
+   },
+   "side_sur_mid": -14.4,
+   "side_sur_mid_par_bande": {
+    "20-40": -17.1,
+    "40-70": -40.1,
+    "70-120": -26.4,
+    "120-250": -13.3,
+    "250-500": -11.4,
+    "500-1000": -9.3,
+    "1000-2000": -7.7,
+    "2000-4000": -6.9,
+    "4000-8000": -6.1,
+    "8000-16000": -5.3,
+    "16000-20000": -4.6
+   }
+  },
+  "stereo": {
+   "correlation": 0.93,
+   "correlation_par_bande": {
+    "20-40": 0.993,
+    "40-70": 1.0,
+    "70-120": 0.996,
+    "120-250": 0.91,
+    "250-500": 0.867,
+    "500-1000": 0.79,
+    "1000-2000": 0.712,
+    "2000-4000": 0.673,
+    "4000-8000": 0.609,
+    "8000-16000": 0.549,
+    "16000-20000": 0.482
+   }
+  },
+  "lufs_court_terme_par_seconde": [
+   null,
+   null,
+   -29.7,
+   -23.8,
+   -14.5,
+   -13.1,
+   -12.4,
+   -12.4,
+   -12.2,
+   -11.7,
+   -11.1,
+   -11.1,
+   -10.6,
+   -10.6,
+   -10.8,
+   -10.1,
+   -9.3,
+   -8.5,
+   -8.7,
+   -8.3,
+   -8.7,
+   -8.9,
+   -9.5,
+   -9.7,
+   -9.7,
+   -9.5,
+   -9.3,
+   -8.9,
+   -8.8,
+   -9.0,
+   -8.7,
+   -8.6,
+   -8.1,
+   -8.3,
+   -8.0,
+   -7.9,
+   -7.7,
+   -7.5,
+   -7.3,
+   -7.1,
+   -7.0,
+   -7.0,
+   -7.1,
+   -7.5,
+   -7.7,
+   -7.3,
+   -6.7,
+   -6.4,
+   -6.4,
+   -6.5,
+   -6.2,
+   -6.2,
+   -6.1,
+   -6.4,
+   -6.6,
+   -6.5,
+   -6.5,
+   -6.6,
+   -6.6,
+   -6.8,
+   -7.1,
+   -7.7,
+   -7.6,
+   -7.9,
+   -7.8,
+   -7.8,
+   -7.6,
+   -7.5,
+   -7.6,
+   -7.6,
+   -7.8,
+   -7.8,
+   -7.9,
+   -7.6,
+   -7.6,
+   -7.5,
+   -7.3,
+   -7.1,
+   -7.5,
+   -7.6,
+   -7.6,
+   -7.6,
+   -7.6,
+   -7.6,
+   -7.5,
+   -7.9,
+   -8.3,
+   -8.7,
+   -8.6,
+   -7.6,
+   -7.1,
+   -6.6,
+   -6.7,
+   -6.9,
+   -7.1,
+   -6.9,
+   -6.9,
+   -6.8,
+   -6.7,
+   -6.6,
+   -6.6,
+   -6.7,
+   -6.9,
+   -6.9,
+   -7.2,
+   -7.5,
+   -7.4,
+   -6.9,
+   -7.0,
+   -6.6,
+   -6.5,
+   -6.3,
+   -6.3,
+   -6.1,
+   -6.0,
+   -6.1,
+   -6.1,
+   -6.0,
+   -6.1,
+   -6.0,
+   -6.4,
+   -6.4,
+   -6.4,
+   -6.3,
+   -6.3,
+   -6.1,
+   -6.0,
+   -6.0,
+   -6.1,
+   -6.3,
+   -6.3,
+   -6.0,
+   -5.9,
+   -6.0,
+   -6.0,
+   -6.4,
+   -6.5,
+   -6.4,
+   -6.4,
+   -6.1,
+   -6.1,
+   -6.2,
+   -6.5,
+   -6.9,
+   -6.9,
+   -7.0,
+   -6.8,
+   -6.8,
+   -7.0,
+   -7.4,
+   -7.7,
+   -7.6,
+   -7.8,
+   -7.9,
+   -7.7,
+   -7.6,
+   -7.5,
+   -7.8,
+   -7.7,
+   -7.8,
+   -7.8,
+   -7.8,
+   -7.6,
+   -7.5,
+   -7.4,
+   -7.1,
+   -7.3,
+   -7.5,
+   -7.9,
+   -7.6,
+   -7.6,
+   -7.6,
+   -7.7,
+   -7.5,
+   -8.0,
+   -8.5,
+   -8.7,
+   -8.7,
+   -9.7,
+   -11.4,
+   -14.6,
+   -15.7,
+   -16.7,
+   -17.8,
+   -19.0,
+   -23.1,
+   -25.3,
+   -26.4
+  ],
+  "unites": {
+   "lufs_integre": "LUFS",
+   "lufs_momentane_max": "LUFS",
+   "lufs_court_terme_max": "LUFS",
+   "lra": "LU",
+   "true_peak": "dBTP",
+   "crete_echantillon": "dBFS",
+   "rms": "dBFS",
+   "facteur_de_crete": "dB",
+   "plr": "dB",
+   "bandes_part": "% de l’énergie 20 Hz–20 kHz",
+   "bandes_db": "dB relatifs à la bande la plus forte",
+   "spectre_tiers_octave": "dB relatifs (0 = bande la plus forte)",
+   "side_sur_mid": "dB",
+   "correlation": "coefficient de -1 à +1",
+   "tempo": "BPM",
+   "attaques_par_seconde": "attaques/s",
+   "evolution_bandes": "dB relatifs, une ligne par seconde",
+   "lufs_court_terme_par_seconde": "LUFS",
+   "forme_d_onde": "crête par tranche, 0–100 % de la pleine échelle",
+   "spectrogramme": "octets 0–255 = -80…0 dB"
+  },
+  "methodes": {
+   "loudness": "FFmpeg ebur128 (EBU R128 / ITU-R BS.1770-4), peak=true ; momentané 400 ms, court terme 3 s",
+   "rms_crete": "signal décodé en flottant 44,1 kHz ; RMS et crête sur les deux canaux ; facteur de crête = crête − RMS ; PLR = true peak − LUFS intégré",
+   "spectre": "Welch (fenêtre de Hann, 16 384 points, 50 %) sur le mid (L+R)/2",
+   "bandes": "énergie intégrée de la densité spectrale par bande ; part = bande / total 20 Hz–20 kHz",
+   "evolution": "STFT 4 096 points, énergie par bande moyennée par seconde",
+   "stereo": "mid = (L+R)/2, side = (L−R)/2 ; corrélation de Pearson L/R, globale, par bande (filtres de Butterworth ordre 4) et par seconde",
+   "tempo": "librosa beat_track (22 050 Hz) ; confiance = part des trames dont le tempo local est à ±4 % du tempo global ou de son double/moitié",
+   "tonalite": "chroma CQT moyen corrélé aux profils de Krumhansl-Schmuckler (24 tonalités) ; confiance = écart entre les deux meilleures corrélations",
+   "attaques": "librosa onset_detect, global et par zone (grave 40–150 Hz, claquement 1,5–5 kHz) : ce sont des zones de fréquences, pas des instruments",
+   "structure": "segmentation librosa (chroma + MFCC synchronisés sur les temps, regroupement agglomératif), étiquettes par ressemblance des sections",
+   "forme_d_onde": "1 000 tranches, crête absolue du mid",
+   "spectrogramme": "mel 64 bandes, 2 colonnes par seconde, dB ramenés sur 0–255"
+  }
+ },
+ "estimations": {
+  "tempo": {
+   "bpm": 129.2,
+   "confiance": 0.54,
+   "autres_lectures": [
+    64.6,
+    258.4
+   ],
+   "tempo_projet_ableton": 130.0,
+   "accord_avec_le_projet": true
+  },
+  "tonalite": {
+   "estimation": "fa mineur",
+   "correlation": 0.629,
+   "deuxieme": "fa majeur",
+   "confiance": 0.275
+  },
+  "attaques": {
+   "par_seconde": 4.12,
+   "zone_grave_40_150": {
+    "par_seconde": 2.4,
+    "force_mediane": 4.12
+   },
+   "zone_claquement_1500_5000": {
+    "par_seconde": 3.92,
+    "force_mediane": 5.42
+   }
+  },
+  "structure": [
+   {
+    "debut_s": 0.0,
+    "fin_s": 4.2,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 4.2,
+    "fin_s": 11.6,
+    "etiquette": "B"
+   },
+   {
+    "debut_s": 11.6,
+    "fin_s": 44.8,
+    "etiquette": "B"
+   },
+   {
+    "debut_s": 44.8,
+    "fin_s": 59.6,
+    "etiquette": "B"
+   },
+   {
+    "debut_s": 59.6,
+    "fin_s": 89.2,
+    "etiquette": "C"
+   },
+   {
+    "debut_s": 89.2,
+    "fin_s": 110.8,
+    "etiquette": "C"
+   },
+   {
+    "debut_s": 110.8,
+    "fin_s": 148.2,
+    "etiquette": "C"
+   },
+   {
+    "debut_s": 148.2,
+    "fin_s": 188.3,
+    "etiquette": "C"
+   }
+  ]
+ },
+ "limites": [
+  "Un master stéréo ne permet pas de dire « ceci est la caisse claire » ou « ceci est la voix » : les zones de fréquences mélangent tous les instruments (aucune séparation de sources ici).",
+  "Le tempo peut sortir au double ou à la moitié ; la tonalité peut sortir en relative (majeur/mineur).",
+  "Les sections sont une estimation à partir des ressemblances, pas les repères du projet Ableton.",
+  "Si le fichier publié est compressé (MP3/AAC), les mesures portent sur ce fichier, pas sur l’export WAV."
+ ],
+ "nature": {
+  "faits": "extraits des projets Ableton, des crédits et des fichiers",
+  "mesures": "calculées sur le master (valeurs reproductibles)",
+  "estimations": "algorithmes (tempo, tonalité, sections, lecture des comparaisons) : peuvent se tromper",
+  "intentions": "voir https://infra-180.github.io/infra./llm/methode.md (déclarées par INFRA, pas mesurées)"
+ }
+}

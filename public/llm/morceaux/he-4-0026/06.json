@@ -1,0 +1,657 @@
+{
+ "schema": "infra-llm-morceau/1",
+ "generateur": "infra-llm 1.0.0",
+ "morceau": {
+  "artiste": "INFRA.",
+  "album": "He 4.0026",
+  "album_slug": "he-4-0026",
+  "n": 6,
+  "titre": "F = mω²r",
+  "duree_s": 166.673,
+  "page": "https://infra-180.github.io/infra./music/he-4-0026-infra.html",
+  "date_de_sortie": "2026-08-06",
+  "genre": "Hip-Hop/Rap",
+  "regroupement": "NAFAS",
+  "droits": "℗ 2026 INFRA. · Non commercial · Samples et voix : © leurs auteurs"
+ },
+ "faits": {
+  "ableton_version": "11.3.43",
+  "projet_debut": "2026-05-29 18:13",
+  "projet_derniere_session": "2026-06-04 11:32",
+  "tempo_projet_bpm": 144,
+  "pistes": {
+   "audio": 12,
+   "midi": 2,
+   "retours": 3
+  },
+  "plugins_actifs": {
+   "regle": "seulement les plugins allumés sur une piste qui joue (état lu dans le projet)",
+   "master": [
+    "UADx API 2500 Bus Compressor",
+    "Pro-Q 3",
+    "Pro-MB",
+    "Pro-C 2",
+    "Saturn 2",
+    "UADx Ampex ATR-102 Master Tape",
+    "Oxford Inflator",
+    "StandardCLIP",
+    "Pro-L 2"
+   ],
+   "pistes": [
+    {
+     "piste": "SAMPLE",
+     "plugins": [
+      "EQ Eight",
+      "Pro-Q 3",
+      "Pro-C 2",
+      "SketchCassette II",
+      "Pro-Q 3",
+      "Glue Compressor",
+      "Trackspacer 2.5"
+     ]
+    },
+    {
+     "piste": "DRUM",
+     "plugins": [
+      "UADx Studer A800 Tape Recorder"
+     ]
+    },
+    {
+     "piste": "SNARE",
+     "plugins": [
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "SNARE",
+     "plugins": [
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "HHIHAT",
+     "plugins": [
+      "Pro-Q 3",
+      "Trackspacer"
+     ]
+    },
+    {
+     "piste": "HHIHAT",
+     "plugins": [
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "PERC",
+     "plugins": [
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "808",
+     "plugins": [
+      "EQ Eight",
+      "LOVEND",
+      "Filterverse",
+      "Glue Compressor"
+     ]
+    },
+    {
+     "piste": "Vocal",
+     "plugins": [
+      "Pro-Q 3",
+      "Pro-C 2",
+      "Maag EQ4",
+      "Maag MAGNUM-K",
+      "Pro-Q 3",
+      "Weiss Deess",
+      "Trackspacer 2.5"
+     ]
+    },
+    {
+     "piste": "Vocal",
+     "plugins": [
+      "Pro-Q 3",
+      "Pro-C 2",
+      "Maag EQ4",
+      "Maag MAGNUM-K",
+      "Pro-Q 3",
+      "Weiss Deess",
+      "Trackspacer 2.5",
+      "Chorus DIMENSION-D",
+      "Overdrive"
+     ]
+    },
+    {
+     "piste": "A-UADx Pure Plate Reverb | Pro-C 2 | Pro-DS | REVERBE CALCULATOR",
+     "plugins": [
+      "UADx Pure Plate Reverb",
+      "Pro-C 2",
+      "Pro-DS",
+      "REVERBE CALCULATOR"
+     ]
+    },
+    {
+     "piste": "B-Delay | Delay ETERNITY",
+     "plugins": [
+      "Delay",
+      "Delay ETERNITY"
+     ]
+    },
+    {
+     "piste": "C-UADx Empirical Labs Distressor",
+     "plugins": [
+      "UADx Empirical Labs Distressor"
+     ]
+    }
+   ]
+  },
+  "voix_d_origine": [
+   {
+    "titre": "GUIZ CORLEONE",
+    "artiste": "Guizmo",
+    "youtube": "https://www.youtube.com/watch?v=p2y2oNLWruc"
+   }
+  ],
+  "samples": [
+   {
+    "titre": "Contemplation",
+    "artiste": "日向敏文 Toshifumi Hinata",
+    "annee": "1993",
+    "youtube": "https://www.youtube.com/watch?v=6MyaWNj-uB4",
+    "passage_original_s": [
+     0,
+     23.2
+    ],
+    "transposition_demi_tons": 3
+   }
+  ]
+ },
+ "mesures": {
+  "source": {
+   "role": "master publié (AIFF d’INFRA), lu en local",
+   "sha256": "a59bc79fa2b1d77a8fe53eac39ac3e3bde37f15e13ccbecaaed2725bec72b5e5",
+   "codec": "pcm_s24be",
+   "frequence_hz": 44100,
+   "bits": 24,
+   "canaux": 2,
+   "analyseur": "infra-acoustique 1.0.1",
+   "date": "2026-12-03T13:10:10+00:00"
+  },
+  "niveau": {
+   "lufs_integre": -10.2,
+   "lra": 3.2,
+   "true_peak": -0.1,
+   "lufs_momentane_max": -7.1,
+   "lufs_court_terme_max": -8.6,
+   "crete_echantillon": -0.14,
+   "rms": -11.32,
+   "facteur_de_crete": 11.18,
+   "plr": 10.1
+  },
+  "graves": {
+   "part_20_40": 39.26,
+   "part_40_70": 15.52,
+   "part_70_120": 8.43,
+   "rapport_40_70_sur_70_120_db": 2.7,
+   "regularite_40_70_db": 19.45,
+   "side_sur_mid_sous_120_db": -35.7
+  },
+  "spectre": {
+   "bandes_part": {
+    "20-40": 39.26,
+    "40-70": 15.52,
+    "70-120": 8.43,
+    "120-250": 7.68,
+    "250-500": 11.58,
+    "500-1000": 8.16,
+    "1000-2000": 3.76,
+    "2000-4000": 1.29,
+    "4000-8000": 0.64,
+    "8000-16000": 0.54,
+    "16000-20000": 0.01
+   },
+   "bandes_db": {
+    "20-40": 0.0,
+    "40-70": -4.0,
+    "70-120": -6.7,
+    "120-250": -7.1,
+    "250-500": -5.3,
+    "500-1000": -6.8,
+    "1000-2000": -10.2,
+    "2000-4000": -14.8,
+    "4000-8000": -17.9,
+    "8000-16000": -18.6,
+    "16000-20000": -35.7
+   },
+   "spectre_tiers_octave": {
+    "centres_hz": [
+     25,
+     31.5,
+     40,
+     50,
+     63,
+     80,
+     100,
+     125,
+     160,
+     200,
+     250,
+     315,
+     400,
+     500,
+     630,
+     800,
+     1000,
+     1250,
+     1600,
+     2000,
+     2500,
+     3150,
+     4000,
+     5000,
+     6300,
+     8000,
+     10000,
+     12500,
+     16000
+    ],
+    "db": [
+     -16.3,
+     0.0,
+     -9.7,
+     -9.4,
+     -4.9,
+     -10.3,
+     -7.7,
+     -10.5,
+     -9.6,
+     -11.4,
+     -12.3,
+     -9.8,
+     -6.6,
+     -10.3,
+     -9.3,
+     -11.8,
+     -11.4,
+     -13.4,
+     -16.4,
+     -16.4,
+     -17.4,
+     -19.4,
+     -20.8,
+     -21.0,
+     -21.3,
+     -20.7,
+     -20.4,
+     -22.4,
+     -29.2
+    ]
+   },
+   "side_sur_mid": -11.3,
+   "side_sur_mid_par_bande": {
+    "20-40": -51.5,
+    "40-70": -43.6,
+    "70-120": -12.1,
+    "120-250": -8.2,
+    "250-500": -7.2,
+    "500-1000": -4.9,
+    "1000-2000": -8.3,
+    "2000-4000": -10.3,
+    "4000-8000": -9.1,
+    "8000-16000": -8.3,
+    "16000-20000": -7.0
+   }
+  },
+  "stereo": {
+   "correlation": 0.863,
+   "correlation_par_bande": {
+    "20-40": 1.0,
+    "40-70": 1.0,
+    "70-120": 0.884,
+    "120-250": 0.736,
+    "250-500": 0.683,
+    "500-1000": 0.519,
+    "1000-2000": 0.735,
+    "2000-4000": 0.83,
+    "4000-8000": 0.789,
+    "8000-16000": 0.745,
+    "16000-20000": 0.661
+   }
+  },
+  "lufs_court_terme_par_seconde": [
+   null,
+   null,
+   -13.2,
+   -12.8,
+   -12.6,
+   -12.4,
+   -12.3,
+   -11.7,
+   -11.6,
+   -11.6,
+   -11.9,
+   -12.3,
+   -12.1,
+   -12.1,
+   -12.0,
+   -12.0,
+   -12.1,
+   -11.9,
+   -11.8,
+   -11.7,
+   -11.4,
+   -11.3,
+   -11.2,
+   -11.8,
+   -11.2,
+   -9.7,
+   -8.8,
+   -8.8,
+   -8.6,
+   -8.7,
+   -8.9,
+   -9.1,
+   -8.8,
+   -9.0,
+   -8.6,
+   -8.6,
+   -8.7,
+   -8.7,
+   -9.3,
+   -9.4,
+   -9.5,
+   -9.3,
+   -9.4,
+   -9.4,
+   -9.2,
+   -9.6,
+   -9.4,
+   -9.1,
+   -8.9,
+   -9.2,
+   -9.8,
+   -10.4,
+   -10.0,
+   -9.8,
+   -10.0,
+   -10.1,
+   -10.4,
+   -10.3,
+   -10.2,
+   -10.6,
+   -10.6,
+   -10.5,
+   -10.2,
+   -9.9,
+   -10.1,
+   -10.0,
+   -9.8,
+   -9.8,
+   -9.7,
+   -9.8,
+   -9.6,
+   -9.7,
+   -9.9,
+   -10.0,
+   -9.6,
+   -9.6,
+   -9.7,
+   -9.7,
+   -9.5,
+   -9.2,
+   -9.2,
+   -8.9,
+   -9.2,
+   -9.2,
+   -9.3,
+   -9.7,
+   -9.5,
+   -9.0,
+   -8.9,
+   -9.1,
+   -9.2,
+   -9.8,
+   -9.3,
+   -9.4,
+   -9.0,
+   -9.1,
+   -8.9,
+   -9.0,
+   -9.3,
+   -9.2,
+   -9.2,
+   -8.8,
+   -9.1,
+   -9.6,
+   -10.2,
+   -10.9,
+   -11.2,
+   -11.2,
+   -11.2,
+   -11.3,
+   -11.5,
+   -11.7,
+   -11.8,
+   -12.0,
+   -13.3,
+   -15.7,
+   -17.8,
+   -14.2,
+   -11.6,
+   -10.4,
+   -10.3,
+   -10.0,
+   -10.0,
+   -10.0,
+   -10.0,
+   -10.5,
+   -10.3,
+   -9.9,
+   -9.6,
+   -9.7,
+   -9.9,
+   -10.6,
+   -10.2,
+   -10.3,
+   -9.8,
+   -9.9,
+   -9.9,
+   -9.9,
+   -10.4,
+   -10.2,
+   -10.3,
+   -9.8,
+   -9.9,
+   -10.3,
+   -11.4,
+   -14.1,
+   -22.1,
+   -37.6,
+   -38.2,
+   -40.9,
+   -43.5,
+   -54.1,
+   -55.4,
+   -56.0,
+   -57.1,
+   -66.7,
+   -67.0,
+   -67.7,
+   -69.9,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "unites": {
+   "lufs_integre": "LUFS",
+   "lufs_momentane_max": "LUFS",
+   "lufs_court_terme_max": "LUFS",
+   "lra": "LU",
+   "true_peak": "dBTP",
+   "crete_echantillon": "dBFS",
+   "rms": "dBFS",
+   "facteur_de_crete": "dB",
+   "plr": "dB",
+   "bandes_part": "% de l’énergie 20 Hz–20 kHz",
+   "bandes_db": "dB relatifs à la bande la plus forte",
+   "spectre_tiers_octave": "dB relatifs (0 = bande la plus forte)",
+   "side_sur_mid": "dB",
+   "correlation": "coefficient de -1 à +1",
+   "tempo": "BPM",
+   "attaques_par_seconde": "attaques/s",
+   "evolution_bandes": "dB relatifs, une ligne par seconde",
+   "lufs_court_terme_par_seconde": "LUFS",
+   "forme_d_onde": "crête par tranche, 0–100 % de la pleine échelle",
+   "spectrogramme": "octets 0–255 = -80…0 dB"
+  },
+  "methodes": {
+   "loudness": "FFmpeg ebur128 (EBU R128 / ITU-R BS.1770-4), peak=true ; momentané 400 ms, court terme 3 s",
+   "rms_crete": "signal décodé en flottant 44,1 kHz ; RMS et crête sur les deux canaux ; facteur de crête = crête − RMS ; PLR = true peak − LUFS intégré",
+   "spectre": "Welch (fenêtre de Hann, 16 384 points, 50 %) sur le mid (L+R)/2",
+   "bandes": "énergie intégrée de la densité spectrale par bande ; part = bande / total 20 Hz–20 kHz",
+   "evolution": "STFT 4 096 points, énergie par bande moyennée par seconde",
+   "stereo": "mid = (L+R)/2, side = (L−R)/2 ; corrélation de Pearson L/R, globale, par bande (filtres de Butterworth ordre 4) et par seconde",
+   "tempo": "librosa beat_track (22 050 Hz) ; confiance = part des trames dont le tempo local est à ±4 % du tempo global ou de son double/moitié",
+   "tonalite": "chroma CQT moyen corrélé aux profils de Krumhansl-Schmuckler (24 tonalités) ; confiance = écart entre les deux meilleures corrélations",
+   "attaques": "librosa onset_detect, global et par zone (grave 40–150 Hz, claquement 1,5–5 kHz) : ce sont des zones de fréquences, pas des instruments",
+   "structure": "segmentation librosa (chroma + MFCC synchronisés sur les temps, regroupement agglomératif), étiquettes par ressemblance des sections",
+   "forme_d_onde": "1 000 tranches, crête absolue du mid",
+   "spectrogramme": "mel 64 bandes, 2 colonnes par seconde, dB ramenés sur 0–255"
+  }
+ },
+ "estimations": {
+  "tempo": {
+   "bpm": 95.7,
+   "confiance": 0.45,
+   "autres_lectures": [
+    47.9,
+    191.4
+   ],
+   "tempo_projet_ableton": 144.0,
+   "accord_avec_le_projet": false
+  },
+  "tonalite": {
+   "estimation": "do mineur",
+   "correlation": 0.846,
+   "deuxieme": "la♭ majeur",
+   "confiance": 0.275
+  },
+  "attaques": {
+   "par_seconde": 2.41,
+   "zone_grave_40_150": {
+    "par_seconde": 0.55,
+    "force_mediane": 11.38
+   },
+   "zone_claquement_1500_5000": {
+    "par_seconde": 2.21,
+    "force_mediane": 5.44
+   }
+  },
+  "structure": [
+   {
+    "debut_s": 0.0,
+    "fin_s": 25.9,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 25.9,
+    "fin_s": 37.6,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 37.6,
+    "fin_s": 64.1,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 64.1,
+    "fin_s": 104.4,
+    "etiquette": "B"
+   },
+   {
+    "debut_s": 104.4,
+    "fin_s": 116.7,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 116.7,
+    "fin_s": 143.9,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 143.9,
+    "fin_s": 166.7,
+    "etiquette": "C"
+   }
+  ],
+  "comparaisons_sample_morceau": {
+   "note": "écart égalisé = morceau − sample après un gain unique (loudness égale, aucune compression) ; > 0 : plus présent dans le morceau",
+   "comparaisons": [
+    {
+     "sample": {
+      "titre": "Contemplation",
+      "artiste": "日向敏文 Toshifumi Hinata",
+      "annee": "1993"
+     },
+     "sample_double_sur_piste_808": false,
+     "plugins_actifs_sur_les_pistes_du_sample": [
+      "EQ Eight",
+      "Pro-Q 3",
+      "Pro-C 2",
+      "SketchCassette II",
+      "Glue Compressor",
+      "Trackspacer 2.5"
+     ],
+     "fenetres": [
+      {
+       "fenetre": "entrée du sample",
+       "position_s": 20.53,
+       "duree_s": 52.7,
+       "transformation": "sans warp (comme un disque) : vitesse ×1.201, hauteur +3.2 demi-tons",
+       "recalage": "recalé par corrélation",
+       "niveaux_originaux_lufs": {
+        "sample": -14.5,
+        "morceau": -9.8
+       },
+       "ecart_egalise_par_bande_db": {
+        "20-40": 37.1,
+        "40-70": 30.1,
+        "70-120": 1.1,
+        "120-250": -0.2,
+        "250-500": -3.4,
+        "500-1000": -1.4,
+        "1000-2000": 2.9,
+        "2000-4000": 15.8,
+        "4000-8000": 29.3,
+        "8000-16000": 39.4,
+        "16000-20000": 28.8
+       },
+       "lecture": [
+        "Graves 40–120 Hz : +16 dB dans le morceau ; pistes 808/basse, kick actives dans le morceau → ajout de basse/kick probable",
+        "Médiums-aigus 1–4 kHz : +9 dB et une voix joue → voix ajoutée probable",
+        "Largeur stéréo : -6 dB de côtés (side) par rapport au sample"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "limites": [
+  "Un master stéréo ne permet pas de dire « ceci est la caisse claire » ou « ceci est la voix » : les zones de fréquences mélangent tous les instruments (aucune séparation de sources ici).",
+  "Le tempo peut sortir au double ou à la moitié ; la tonalité peut sortir en relative (majeur/mineur).",
+  "Les sections sont une estimation à partir des ressemblances, pas les repères du projet Ableton.",
+  "Si le fichier publié est compressé (MP3/AAC), les mesures portent sur ce fichier, pas sur l’export WAV."
+ ],
+ "nature": {
+  "faits": "extraits des projets Ableton, des crédits et des fichiers",
+  "mesures": "calculées sur le master (valeurs reproductibles)",
+  "estimations": "algorithmes (tempo, tonalité, sections, lecture des comparaisons) : peuvent se tromper",
+  "intentions": "voir https://infra-180.github.io/infra./llm/methode.md (déclarées par INFRA, pas mesurées)"
+ }
+}

@@ -1,0 +1,597 @@
+{
+ "schema": "infra-llm-morceau/1",
+ "generateur": "infra-llm 1.0.0",
+ "morceau": {
+  "artiste": "INFRA.",
+  "album": "ABRICOTS",
+  "album_slug": "abricot",
+  "n": 3,
+  "titre": "Eau Claire",
+  "duree_s": 168,
+  "page": "https://infra-180.github.io/infra./music/abricot-infra.html",
+  "date_de_sortie": "2025-07-08",
+  "genre": "Hip-Hop/Rap",
+  "regroupement": "NAFAS",
+  "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs"
+ },
+ "faits": {
+  "ableton_version": "11.3.42",
+  "projet_debut": "2025-06-04 02:13",
+  "projet_derniere_session": "2025-06-06 13:54",
+  "tempo_projet_bpm": 130,
+  "pistes": {
+   "audio": 10,
+   "midi": 0,
+   "retours": 8
+  },
+  "plugins_actifs": {
+   "regle": "seulement les plugins allumés sur une piste qui joue (état lu dans le projet)",
+   "master": [
+    "Pro-Q 3",
+    "Pro-MB",
+    "Pro-C 2",
+    "Saturator",
+    "Saturn 2",
+    "Pro-L 2",
+    "Oxford Inflator",
+    "StandardCLIP"
+   ],
+   "pistes": [
+    {
+     "piste": "Sample 2",
+     "plugins": [
+      "Pro-Q 3",
+      "Pro-C 2",
+      "Decapitator",
+      "Pro-MB",
+      "Phaser-Flanger",
+      "Auto Filter",
+      "Samplex3",
+      "Glue Compressor"
+     ]
+    },
+    {
+     "piste": "Sample 2",
+     "plugins": [
+      "Pro-Q 3",
+      "Pro-C 2",
+      "Decapitator",
+      "Pro-MB",
+      "Phaser-Flanger",
+      "Auto Filter",
+      "Samplex3"
+     ]
+    },
+    {
+     "piste": "Drum",
+     "plugins": [
+      "Pro-Q 3",
+      "Glue Compressor",
+      "StandardCLIP"
+     ]
+    },
+    {
+     "piste": "Kick",
+     "plugins": [
+      "Pro-Q 3",
+      "Pro-MB"
+     ]
+    },
+    {
+     "piste": "Snare",
+     "plugins": [
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "21 Savage - Glock In My Lap (feat. Metro Boomin) _ Acapella (Vocals Only)",
+     "plugins": [
+      "Overdrive",
+      "Pro-C 2",
+      "Pro-G",
+      "Pro-DS",
+      "Pro-MB",
+      "Phaser-Flanger",
+      "Samplex3",
+      "Chorus DIMENSION-D",
+      "StandardCLIP"
+     ]
+    },
+    {
+     "piste": "A-ValhallaVintageVerb",
+     "plugins": [
+      "ValhallaVintageVerb"
+     ]
+    }
+   ]
+  },
+  "banques_de_sons": [
+   {
+    "label": "ModeAudio",
+    "pack": "Melt - LoFi Hip Hop Drum Loops",
+    "sons": 1
+   },
+   {
+    "label": "Sample Magic",
+    "pack": "Future Skies",
+    "sons": 1
+   },
+   {
+    "label": "Sample Magic",
+    "pack": "Dream Pop",
+    "sons": 1
+   },
+   {
+    "label": "Splice",
+    "pack": "Sabor Vhoor Drum Kit",
+    "sons": 1
+   },
+   {
+    "label": "Splice Originals",
+    "pack": "Dreamgaze",
+    "sons": 1
+   }
+  ],
+  "voix_d_origine": [
+   {
+    "titre": "Glock in My Lap",
+    "artiste": "21 Savage",
+    "youtube": "https://www.youtube.com/watch?v=i6NfqaK7HVs"
+   }
+  ],
+  "samples": [
+   {
+    "titre": "I know you care",
+    "artiste": "Ethel Beatty",
+    "annee": "2025",
+    "youtube": "https://www.youtube.com/watch?v=wyDZr_iPbUY",
+    "passage_original_s": [
+     1.1,
+     12.1
+    ],
+    "transposition_demi_tons": -5
+   }
+  ]
+ },
+ "mesures": {
+  "source": {
+   "role": "master publié (AIFF d’INFRA), lu en local",
+   "sha256": "44fd01f73fdb4f66f530d5a33d9698bcece0484be0f06f8ab333919863ca8d7a",
+   "codec": "pcm_s24be",
+   "frequence_hz": 48000,
+   "bits": 24,
+   "canaux": 2,
+   "analyseur": "infra-acoustique 1.0.1",
+   "date": "2026-12-03T13:51:05+00:00"
+  },
+  "niveau": {
+   "lufs_integre": -12.0,
+   "lra": 4.7,
+   "true_peak": -0.5,
+   "lufs_momentane_max": -7.3,
+   "lufs_court_terme_max": -10.0,
+   "crete_echantillon": -0.47,
+   "rms": -13.96,
+   "facteur_de_crete": 13.49,
+   "plr": 11.5
+  },
+  "graves": {
+   "part_20_40": 4.14,
+   "part_40_70": 14.7,
+   "part_70_120": 17.42,
+   "rapport_40_70_sur_70_120_db": -0.7,
+   "regularite_40_70_db": 13.96,
+   "side_sur_mid_sous_120_db": -23.1
+  },
+  "spectre": {
+   "bandes_part": {
+    "20-40": 4.14,
+    "40-70": 14.7,
+    "70-120": 17.42,
+    "120-250": 21.36,
+    "250-500": 15.92,
+    "500-1000": 6.77,
+    "1000-2000": 3.45,
+    "2000-4000": 3.27,
+    "4000-8000": 1.65,
+    "8000-16000": 0.35,
+    "16000-20000": 0.0
+   },
+   "bandes_db": {
+    "20-40": -7.1,
+    "40-70": -1.6,
+    "70-120": -0.9,
+    "120-250": 0.0,
+    "250-500": -1.3,
+    "500-1000": -5.0,
+    "1000-2000": -7.9,
+    "2000-4000": -8.2,
+    "4000-8000": -11.1,
+    "8000-16000": -17.9,
+    "16000-20000": -41.1
+   },
+   "spectre_tiers_octave": {
+    "centres_hz": [
+     25,
+     31.5,
+     40,
+     50,
+     63,
+     80,
+     100,
+     125,
+     160,
+     200,
+     250,
+     315,
+     400,
+     500,
+     630,
+     800,
+     1000,
+     1250,
+     1600,
+     2000,
+     2500,
+     3150,
+     4000,
+     5000,
+     6300,
+     8000,
+     10000,
+     12500,
+     16000
+    ],
+    "db": [
+     -14.0,
+     -10.5,
+     -9.6,
+     -9.2,
+     -0.2,
+     0.0,
+     -5.5,
+     -6.5,
+     -3.4,
+     -1.4,
+     -0.2,
+     -3.5,
+     -6.4,
+     -5.4,
+     -6.5,
+     -10.0,
+     -9.9,
+     -10.6,
+     -10.5,
+     -9.2,
+     -10.1,
+     -10.9,
+     -11.4,
+     -12.8,
+     -14.3,
+     -15.7,
+     -19.1,
+     -22.9,
+     -32.6
+    ]
+   },
+   "side_sur_mid": -9.8,
+   "side_sur_mid_par_bande": {
+    "20-40": -32.2,
+    "40-70": -24.0,
+    "70-120": -13.1,
+    "120-250": -8.6,
+    "250-500": -6.8,
+    "500-1000": -6.0,
+    "1000-2000": -8.5,
+    "2000-4000": -8.9,
+    "4000-8000": -6.4,
+    "8000-16000": -7.7,
+    "16000-20000": -5.5
+   }
+  },
+  "stereo": {
+   "correlation": 0.81,
+   "correlation_par_bande": {
+    "20-40": 0.999,
+    "40-70": 0.989,
+    "70-120": 0.918,
+    "120-250": 0.756,
+    "250-500": 0.644,
+    "500-1000": 0.6,
+    "1000-2000": 0.761,
+    "2000-4000": 0.769,
+    "4000-8000": 0.63,
+    "8000-16000": 0.717,
+    "16000-20000": 0.565
+   }
+  },
+  "lufs_court_terme_par_seconde": [
+   null,
+   null,
+   -16.5,
+   -16.3,
+   -16.1,
+   -16.1,
+   -17.1,
+   -17.4,
+   -16.5,
+   -16.0,
+   -15.6,
+   -15.1,
+   -15.0,
+   -15.5,
+   -14.8,
+   -13.4,
+   -12.8,
+   -11.6,
+   -11.4,
+   -11.0,
+   -11.1,
+   -11.7,
+   -11.6,
+   -11.2,
+   -11.3,
+   -11.4,
+   -10.8,
+   -10.8,
+   -11.5,
+   -11.9,
+   -11.6,
+   -11.5,
+   -11.0,
+   -10.3,
+   -10.1,
+   -10.2,
+   -11.0,
+   -10.8,
+   -10.2,
+   -10.2,
+   -10.1,
+   -10.1,
+   -10.1,
+   -11.0,
+   -12.2,
+   -12.1,
+   -11.6,
+   -11.5,
+   -11.2,
+   -11.2,
+   -11.8,
+   -12.5,
+   -12.2,
+   -11.6,
+   -11.4,
+   -11.2,
+   -11.2,
+   -11.5,
+   -11.9,
+   -14.3,
+   -14.0,
+   -12.9,
+   -12.3,
+   -12.1,
+   -12.1,
+   -12.6,
+   -12.5,
+   -11.8,
+   -11.0,
+   -10.8,
+   -10.5,
+   -10.6,
+   -11.2,
+   -11.7,
+   -12.1,
+   -11.8,
+   -11.1,
+   -10.4,
+   -10.2,
+   -10.2,
+   -10.8,
+   -10.9,
+   -10.4,
+   -10.2,
+   -10.2,
+   -10.0,
+   -10.0,
+   -10.7,
+   -11.8,
+   -12.3,
+   -12.1,
+   -11.1,
+   -10.5,
+   -10.3,
+   -10.6,
+   -11.2,
+   -11.2,
+   -10.9,
+   -10.7,
+   -10.4,
+   -10.1,
+   -10.2,
+   -10.7,
+   -11.5,
+   -12.4,
+   -12.5,
+   -12.6,
+   -12.3,
+   -12.4,
+   -12.7,
+   -13.6,
+   -13.6,
+   -12.5,
+   -12.1,
+   -12.2,
+   -12.5,
+   -13.2,
+   -14.2,
+   -13.4,
+   -12.7,
+   -12.0,
+   -11.6,
+   -11.1,
+   -11.0,
+   -11.6,
+   -11.6,
+   -11.5,
+   -11.3,
+   -11.4,
+   -11.2,
+   -10.9,
+   -11.2,
+   -11.6,
+   -11.4,
+   -11.2,
+   -11.6,
+   -11.5,
+   -11.2,
+   -11.1,
+   -11.8,
+   -11.8,
+   -11.4,
+   -11.4,
+   -11.6,
+   -11.1,
+   -11.0,
+   -11.4,
+   -12.8,
+   -13.8,
+   -12.4,
+   -11.4,
+   -11.0,
+   -11.1,
+   -11.3,
+   -12.2,
+   -12.9,
+   -12.0,
+   -11.2,
+   -11.0,
+   -10.8,
+   -11.1,
+   -11.6,
+   -12.5,
+   -14.4,
+   -16.6,
+   -20.4,
+   -24.6
+  ],
+  "unites": {
+   "lufs_integre": "LUFS",
+   "lufs_momentane_max": "LUFS",
+   "lufs_court_terme_max": "LUFS",
+   "lra": "LU",
+   "true_peak": "dBTP",
+   "crete_echantillon": "dBFS",
+   "rms": "dBFS",
+   "facteur_de_crete": "dB",
+   "plr": "dB",
+   "bandes_part": "% de l’énergie 20 Hz–20 kHz",
+   "bandes_db": "dB relatifs à la bande la plus forte",
+   "spectre_tiers_octave": "dB relatifs (0 = bande la plus forte)",
+   "side_sur_mid": "dB",
+   "correlation": "coefficient de -1 à +1",
+   "tempo": "BPM",
+   "attaques_par_seconde": "attaques/s",
+   "evolution_bandes": "dB relatifs, une ligne par seconde",
+   "lufs_court_terme_par_seconde": "LUFS",
+   "forme_d_onde": "crête par tranche, 0–100 % de la pleine échelle",
+   "spectrogramme": "octets 0–255 = -80…0 dB"
+  },
+  "methodes": {
+   "loudness": "FFmpeg ebur128 (EBU R128 / ITU-R BS.1770-4), peak=true ; momentané 400 ms, court terme 3 s",
+   "rms_crete": "signal décodé en flottant 44,1 kHz ; RMS et crête sur les deux canaux ; facteur de crête = crête − RMS ; PLR = true peak − LUFS intégré",
+   "spectre": "Welch (fenêtre de Hann, 16 384 points, 50 %) sur le mid (L+R)/2",
+   "bandes": "énergie intégrée de la densité spectrale par bande ; part = bande / total 20 Hz–20 kHz",
+   "evolution": "STFT 4 096 points, énergie par bande moyennée par seconde",
+   "stereo": "mid = (L+R)/2, side = (L−R)/2 ; corrélation de Pearson L/R, globale, par bande (filtres de Butterworth ordre 4) et par seconde",
+   "tempo": "librosa beat_track (22 050 Hz) ; confiance = part des trames dont le tempo local est à ±4 % du tempo global ou de son double/moitié",
+   "tonalite": "chroma CQT moyen corrélé aux profils de Krumhansl-Schmuckler (24 tonalités) ; confiance = écart entre les deux meilleures corrélations",
+   "attaques": "librosa onset_detect, global et par zone (grave 40–150 Hz, claquement 1,5–5 kHz) : ce sont des zones de fréquences, pas des instruments",
+   "structure": "segmentation librosa (chroma + MFCC synchronisés sur les temps, regroupement agglomératif), étiquettes par ressemblance des sections",
+   "forme_d_onde": "1 000 tranches, crête absolue du mid",
+   "spectrogramme": "mel 64 bandes, 2 colonnes par seconde, dB ramenés sur 0–255"
+  }
+ },
+ "estimations": {
+  "tempo": {
+   "bpm": 129.2,
+   "confiance": 0.59,
+   "autres_lectures": [
+    64.6,
+    258.4
+   ],
+   "tempo_projet_ableton": 130.0,
+   "accord_avec_le_projet": true
+  },
+  "tonalite": {
+   "estimation": "ré mineur",
+   "correlation": 0.716,
+   "deuxieme": "sol mineur",
+   "confiance": 0.144
+  },
+  "attaques": {
+   "par_seconde": 4.0,
+   "zone_grave_40_150": {
+    "par_seconde": 2.54,
+    "force_mediane": 4.75
+   },
+   "zone_claquement_1500_5000": {
+    "par_seconde": 4.11,
+    "force_mediane": 6.26
+   }
+  },
+  "structure": [
+   {
+    "debut_s": 0.0,
+    "fin_s": 4.7,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 4.7,
+    "fin_s": 30.1,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 30.1,
+    "fin_s": 59.6,
+    "etiquette": "B"
+   },
+   {
+    "debut_s": 59.6,
+    "fin_s": 84.5,
+    "etiquette": "B"
+   },
+   {
+    "debut_s": 84.5,
+    "fin_s": 103.9,
+    "etiquette": "B"
+   },
+   {
+    "debut_s": 103.9,
+    "fin_s": 116.8,
+    "etiquette": "C"
+   },
+   {
+    "debut_s": 116.8,
+    "fin_s": 148.2,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 148.2,
+    "fin_s": 168.0,
+    "etiquette": "B"
+   }
+  ]
+ },
+ "limites": [
+  "Un master stéréo ne permet pas de dire « ceci est la caisse claire » ou « ceci est la voix » : les zones de fréquences mélangent tous les instruments (aucune séparation de sources ici).",
+  "Le tempo peut sortir au double ou à la moitié ; la tonalité peut sortir en relative (majeur/mineur).",
+  "Les sections sont une estimation à partir des ressemblances, pas les repères du projet Ableton.",
+  "Si le fichier publié est compressé (MP3/AAC), les mesures portent sur ce fichier, pas sur l’export WAV."
+ ],
+ "nature": {
+  "faits": "extraits des projets Ableton, des crédits et des fichiers",
+  "mesures": "calculées sur le master (valeurs reproductibles)",
+  "estimations": "algorithmes (tempo, tonalité, sections, lecture des comparaisons) : peuvent se tromper",
+  "intentions": "voir https://infra-180.github.io/infra./llm/methode.md (déclarées par INFRA, pas mesurées)"
+ }
+}

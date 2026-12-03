@@ -1,0 +1,2844 @@
+{
+ "schema": "infra-llm-index/1",
+ "generateur": "infra-llm 1.0.0",
+ "artiste": "INFRA.",
+ "site": "https://infra-180.github.io/infra./",
+ "documentation": "https://infra-180.github.io/infra./llms.txt",
+ "schemas": "https://infra-180.github.io/infra./llm/schema.md",
+ "methode": "https://infra-180.github.io/infra./llm/methode.md",
+ "regroupement": "NAFAS",
+ "albums": [
+  {
+   "slug": "alexandria",
+   "titre": "ALEXANDRIA",
+   "page": "https://infra-180.github.io/infra./music/alexandria-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/alexandria-25f43a8a-cover-1200.webp",
+   "date_de_sortie": "2025-11-10",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "335I",
+     "duree_s": 86.635,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/alexandria/01.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 2,
+     "titre": "AKIRA",
+     "duree_s": 165.398,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/alexandria/02.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 3,
+     "titre": "LIME",
+     "duree_s": 82.774,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/alexandria/03.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 4,
+     "titre": "ENSEMBLE",
+     "duree_s": 116.758,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/alexandria/04.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 5,
+     "titre": "BARACUDA",
+     "duree_s": 146.667,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/alexandria/05.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 6,
+     "titre": "FACILE",
+     "duree_s": 225.558,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/alexandria/06.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 7,
+     "titre": "QUE DES MOTS",
+     "duree_s": 213.334,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/alexandria/07.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 8,
+     "titre": "DEGUN",
+     "duree_s": 233.43,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/alexandria/08.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 9,
+     "titre": "POUR L'AMOUR",
+     "duree_s": 130.923,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/alexandria/09.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 10,
+     "titre": "GLASS",
+     "duree_s": 128,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/alexandria/10.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 11,
+     "titre": "BANDIDO",
+     "duree_s": 198.059,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/alexandria/11.json",
+     "samples": 0,
+     "voix": 1
+    }
+   ]
+  },
+  {
+   "slug": "d-2-0141",
+   "titre": "D 2.0141",
+   "page": "https://infra-180.github.io/infra./music/d-2-0141-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/d-2-0141-9947b3d6-cover-1200.webp",
+   "date_de_sortie": "2026-11-12",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2026 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "MARJOLAINE",
+     "duree_s": 160.009,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/d-2-0141/01.json",
+     "samples": 1,
+     "voix": 2
+    },
+    {
+     "n": 2,
+     "titre": "SOLVABLE",
+     "duree_s": 156.456,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/d-2-0141/02.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 3,
+     "titre": "78Pt",
+     "duree_s": 196.209,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/d-2-0141/03.json",
+     "samples": 1,
+     "voix": 3
+    },
+    {
+     "n": 4,
+     "titre": "CANDANA",
+     "duree_s": 375.653,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/d-2-0141/04.json",
+     "samples": 2,
+     "voix": 1
+    },
+    {
+     "n": 5,
+     "titre": "SI",
+     "duree_s": 147.703,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/d-2-0141/05.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 6,
+     "titre": "SAKURAI",
+     "duree_s": 218.547,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/d-2-0141/06.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 7,
+     "titre": "SHKADOV",
+     "duree_s": 195.141,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/d-2-0141/07.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 8,
+     "titre": "Mn 54.938",
+     "duree_s": 181.836,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/d-2-0141/08.json",
+     "samples": 0,
+     "voix": 0
+    }
+   ]
+  },
+  {
+   "slug": "v-23pi56",
+   "titre": "V-23π56",
+   "page": "https://infra-180.github.io/infra./music/v-23pi56-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/v-23pi56-cover-1200.webp",
+   "date_de_sortie": "2026-07-10",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2026 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "LAVERNA",
+     "duree_s": 240.002,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/v-23pi56/01.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 2,
+     "titre": "DURGA",
+     "duree_s": 216.782,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/v-23pi56/02.json",
+     "samples": 1,
+     "voix": 3
+    },
+    {
+     "n": 3,
+     "titre": "AIRE",
+     "duree_s": 250.265,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/v-23pi56/03.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 4,
+     "titre": "VENUS",
+     "duree_s": 139.483,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/v-23pi56/04.json",
+     "samples": 1,
+     "voix": 2
+    },
+    {
+     "n": 5,
+     "titre": "ETNA",
+     "duree_s": 140.156,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/v-23pi56/05.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 6,
+     "titre": "LIMONE",
+     "duree_s": 144.961,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/v-23pi56/06.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 7,
+     "titre": "STROMBOLI",
+     "duree_s": 177.796,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/v-23pi56/07.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 8,
+     "titre": "PANAREA",
+     "duree_s": 238.33,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/v-23pi56/08.json",
+     "samples": 1,
+     "voix": 3
+    },
+    {
+     "n": 9,
+     "titre": "AMIATA",
+     "duree_s": 245.296,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/v-23pi56/09.json",
+     "samples": 1,
+     "voix": 4
+    },
+    {
+     "n": 10,
+     "titre": "MgFeSiO-T>Tliq",
+     "duree_s": 153.461,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/v-23pi56/10.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 11,
+     "titre": "MAGGIORE",
+     "duree_s": 134.839,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/v-23pi56/11.json",
+     "samples": 1,
+     "voix": 1
+    }
+   ]
+  },
+  {
+   "slug": "he-4-0026",
+   "titre": "He 4.0026",
+   "page": "https://infra-180.github.io/infra./music/he-4-0026-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/he-4-0026-cover-1200.webp",
+   "date_de_sortie": "2026-08-06",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2026 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "FUJIN",
+     "duree_s": 161.147,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/he-4-0026/01.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 2,
+     "titre": "NYQUIST",
+     "duree_s": 202.827,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/he-4-0026/02.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 3,
+     "titre": "PHARMAKON",
+     "duree_s": 160.659,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/he-4-0026/03.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 4,
+     "titre": "VESTA",
+     "duree_s": 393.602,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/he-4-0026/04.json",
+     "samples": 2,
+     "voix": 2
+    },
+    {
+     "n": 5,
+     "titre": "Co27",
+     "duree_s": 264.452,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/he-4-0026/05.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 6,
+     "titre": "F = mω²r",
+     "duree_s": 166.673,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/he-4-0026/06.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 7,
+     "titre": "ΜΑΣΣΑΛΙΑ",
+     "duree_s": 231.132,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/he-4-0026/07.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 8,
+     "titre": "MARSELHA",
+     "duree_s": 284.282,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/he-4-0026/08.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 9,
+     "titre": "PHI",
+     "duree_s": 65.156,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/he-4-0026/09.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 10,
+     "titre": "CDM",
+     "duree_s": 157.199,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/he-4-0026/10.json",
+     "samples": 1,
+     "voix": 5
+    },
+    {
+     "n": 11,
+     "titre": "H2o",
+     "duree_s": 177.238,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/he-4-0026/11.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 12,
+     "titre": "LUNE DE SANG",
+     "duree_s": 179.676,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/he-4-0026/12.json",
+     "samples": 1,
+     "voix": 2
+    }
+   ]
+  },
+  {
+   "slug": "h-1-008",
+   "titre": "H 1.008",
+   "page": "https://infra-180.github.io/infra./music/h-1-008-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/h-1-008-cover-1200.webp",
+   "date_de_sortie": "2026-04-25",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2026 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "YOSHIMITSU",
+     "duree_s": 197.091,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/h-1-008/01.json",
+     "samples": 2,
+     "voix": 1
+    },
+    {
+     "n": 2,
+     "titre": "KENGAN ASHURA",
+     "duree_s": 137.695,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/h-1-008/02.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 3,
+     "titre": "FANKA",
+     "duree_s": 222.61,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/h-1-008/03.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 4,
+     "titre": "LULO",
+     "duree_s": 179.166,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/h-1-008/04.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 5,
+     "titre": "H",
+     "duree_s": 112.989,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/h-1-008/05.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 6,
+     "titre": "22 A 6",
+     "duree_s": 158.918,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/h-1-008/06.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 7,
+     "titre": "NaOH",
+     "duree_s": 129.545,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/h-1-008/07.json",
+     "samples": 1,
+     "voix": 2
+    },
+    {
+     "n": 8,
+     "titre": "MISTRAL",
+     "duree_s": 285.559,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/h-1-008/08.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 9,
+     "titre": "BRUCE LEE",
+     "duree_s": 127.873,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/h-1-008/09.json",
+     "samples": 1,
+     "voix": 2
+    },
+    {
+     "n": 10,
+     "titre": "DEIMOS",
+     "duree_s": 450.63,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/h-1-008/10.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 11,
+     "titre": "IRIS",
+     "duree_s": 345.606,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/h-1-008/11.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 12,
+     "titre": "GABIAN",
+     "duree_s": 333.067,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/h-1-008/12.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 13,
+     "titre": "FRIOUL",
+     "duree_s": 217.432,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/h-1-008/13.json",
+     "samples": 1,
+     "voix": 1
+    }
+   ]
+  },
+  {
+   "slug": "kali",
+   "titre": "KALI",
+   "page": "https://infra-180.github.io/infra./music/kali-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/kali-cover-1200.webp",
+   "date_de_sortie": "2026-04-06",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2026 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "COCO",
+     "duree_s": 241.79,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/kali/01.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 2,
+     "titre": "OIZYS",
+     "duree_s": 95.179,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/kali/02.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 3,
+     "titre": "ISFET",
+     "duree_s": 186.224,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/kali/03.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 4,
+     "titre": "YACATECUHTLI",
+     "duree_s": 147.703,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/kali/04.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 5,
+     "titre": "XOCHIPILLI",
+     "duree_s": 170.969,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/kali/05.json",
+     "samples": 1,
+     "voix": 2
+    },
+    {
+     "n": 6,
+     "titre": "EVOLUTION",
+     "duree_s": 182.161,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/kali/06.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 7,
+     "titre": "MOKONZI",
+     "duree_s": 157.989,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/kali/07.json",
+     "samples": 2,
+     "voix": 1
+    },
+    {
+     "n": 8,
+     "titre": "GALERA",
+     "duree_s": 181.627,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/kali/08.json",
+     "samples": 1,
+     "voix": 2
+    },
+    {
+     "n": 9,
+     "titre": "DE BOA",
+     "duree_s": 188.012,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/kali/09.json",
+     "samples": 1,
+     "voix": 2
+    },
+    {
+     "n": 10,
+     "titre": "SEREIA DO MAR",
+     "duree_s": 154.506,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/kali/10.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 11,
+     "titre": "SAO",
+     "duree_s": 225.234,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/kali/11.json",
+     "samples": 1,
+     "voix": 1
+    }
+   ]
+  },
+  {
+   "slug": "asase-yaa",
+   "titre": "ASASE YAA",
+   "page": "https://infra-180.github.io/infra./music/asase-yaa-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/asase-yaa-cover-1200.webp",
+   "date_de_sortie": "2026-03-17",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2026 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "LINGUERE",
+     "duree_s": 174.87,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/asase-yaa/01.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 2,
+     "titre": "OYÁ",
+     "duree_s": 119.142,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/asase-yaa/02.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 3,
+     "titre": "OXALA",
+     "duree_s": 178.074,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/asase-yaa/03.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 4,
+     "titre": "IKÚ",
+     "duree_s": 192.006,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/asase-yaa/04.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 5,
+     "titre": "MONETA",
+     "duree_s": 236.054,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/asase-yaa/05.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 6,
+     "titre": "SUIJIN",
+     "duree_s": 147.703,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/asase-yaa/06.json",
+     "samples": 1,
+     "voix": 2
+    },
+    {
+     "n": 7,
+     "titre": "MIZUHANOME",
+     "duree_s": 159.173,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/asase-yaa/07.json",
+     "samples": 1,
+     "voix": 2
+    },
+    {
+     "n": 8,
+     "titre": "MAHSATI GANJAVI",
+     "duree_s": 192.006,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/asase-yaa/08.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 9,
+     "titre": "SHAJAR AL-DURR",
+     "duree_s": 240.002,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/asase-yaa/09.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 10,
+     "titre": "TAKEMIKASUCHI",
+     "duree_s": 162.47,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/asase-yaa/10.json",
+     "samples": 0,
+     "voix": 2
+    }
+   ]
+  },
+  {
+   "slug": "anunnaki",
+   "titre": "𒀭𒉣𒆠",
+   "page": "https://infra-180.github.io/infra./music/anunnaki-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/anunnaki-cover-1200.webp",
+   "date_de_sortie": "2026-03-26",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2026 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "XAMIDIMURA",
+     "duree_s": 120.512,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/anunnaki/01.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 2,
+     "titre": "KITHARA",
+     "duree_s": 130.914,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/anunnaki/02.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 3,
+     "titre": "NZAMBICI",
+     "duree_s": 200.017,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/anunnaki/03.json",
+     "samples": 2,
+     "voix": 1
+    },
+    {
+     "n": 4,
+     "titre": "OSUN",
+     "duree_s": 211.209,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/anunnaki/04.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 5,
+     "titre": "IEMANJA",
+     "duree_s": 186.48,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/anunnaki/05.json",
+     "samples": 2,
+     "voix": 1
+    },
+    {
+     "n": 6,
+     "titre": "MEDEE",
+     "duree_s": 178.724,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/anunnaki/06.json",
+     "samples": 1,
+     "voix": 3
+    },
+    {
+     "n": 7,
+     "titre": "ARRIANE",
+     "duree_s": 162.47,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/anunnaki/07.json",
+     "samples": 1,
+     "voix": 3
+    }
+   ]
+  },
+  {
+   "slug": "anunnaki-instru",
+   "titre": "𒁀𒆷𒂵 𒈜",
+   "page": "https://infra-180.github.io/infra./music/anunnaki-instru-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/anunnaki-instru-6a799ef0-cover-1200.webp",
+   "date_de_sortie": "2026-03-26",
+   "genre": "Hip-Hop instrumental",
+   "droits": "℗ 2026 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "XAMIDIMURA_INSTRU",
+     "duree_s": 124.506,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/anunnaki-instru/01.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 2,
+     "titre": "KITHARA_INSTRU",
+     "duree_s": 130.914,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/anunnaki-instru/02.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 3,
+     "titre": "NZAMBICI_INSTRU",
+     "duree_s": 200.017,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/anunnaki-instru/03.json",
+     "samples": 2,
+     "voix": 1
+    },
+    {
+     "n": 4,
+     "titre": "IEMANJA_INSTRU",
+     "duree_s": 186.48,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/anunnaki-instru/04.json",
+     "samples": 2,
+     "voix": 1
+    },
+    {
+     "n": 5,
+     "titre": "OSUN_INSTRU",
+     "duree_s": 211.209,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/anunnaki-instru/05.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 6,
+     "titre": "MEDEE INSTRU",
+     "duree_s": 176.193,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/anunnaki-instru/06.json",
+     "samples": 1,
+     "voix": 2
+    },
+    {
+     "n": 7,
+     "titre": "ARRIANE_INSTRU",
+     "duree_s": 162.47,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/anunnaki-instru/07.json",
+     "samples": 1,
+     "voix": 1
+    }
+   ]
+  },
+  {
+   "slug": "impression",
+   "titre": "IMPRESSION",
+   "page": "https://infra-180.github.io/infra./music/impression-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/impression-cover-1200.webp",
+   "date_de_sortie": "2026-05-09",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2026 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "CONTEMPLATION",
+     "duree_s": 125.226,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/impression/01.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 2,
+     "titre": "VAPEUR",
+     "duree_s": 150.001,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/impression/02.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 3,
+     "titre": "BONHEUR",
+     "duree_s": 177.981,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/impression/03.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 4,
+     "titre": "HECATE",
+     "duree_s": 139.204,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/impression/04.json",
+     "samples": 1,
+     "voix": 2
+    },
+    {
+     "n": 5,
+     "titre": "ORANGE",
+     "duree_s": 302.556,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/impression/05.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 6,
+     "titre": "WACK",
+     "duree_s": 342.866,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/impression/06.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 7,
+     "titre": "SANTA ANA",
+     "duree_s": 196.209,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/impression/07.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 8,
+     "titre": "H2",
+     "duree_s": 204.638,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/impression/08.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 9,
+     "titre": "HORUS",
+     "duree_s": 282.354,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/impression/09.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 10,
+     "titre": "GALLIUM",
+     "duree_s": 251.844,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/impression/10.json",
+     "samples": 1,
+     "voix": 1
+    }
+   ]
+  },
+  {
+   "slug": "nahda",
+   "titre": "نهضة",
+   "page": "https://infra-180.github.io/infra./music/nahda-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/nahda-cover-1200.webp",
+   "date_de_sortie": "2026-06-21",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2026 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "DELOS",
+     "duree_s": 405.189,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/nahda/01.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 2,
+     "titre": "COMETE",
+     "duree_s": 154.297,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/nahda/02.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 3,
+     "titre": "NOUN",
+     "duree_s": 98.825,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/nahda/03.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 4,
+     "titre": "R-PROCESS",
+     "duree_s": 96.015,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/nahda/04.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 5,
+     "titre": "PELE",
+     "duree_s": 111.317,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/nahda/05.json",
+     "samples": 1,
+     "voix": 2
+    },
+    {
+     "n": 6,
+     "titre": "ATHENA",
+     "duree_s": 305.459,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/nahda/06.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 7,
+     "titre": "MICROGRAVITE",
+     "duree_s": 128.012,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/nahda/07.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 8,
+     "titre": "PLASMA",
+     "duree_s": 121.325,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/nahda/08.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 9,
+     "titre": "VOSTOK 1",
+     "duree_s": 167.672,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/nahda/09.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 10,
+     "titre": "TELLER ULAM",
+     "duree_s": 198.113,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/nahda/10.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 11,
+     "titre": "ASTATE",
+     "duree_s": 128.825,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/nahda/11.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 12,
+     "titre": "SUPERNOVA",
+     "duree_s": 140.319,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/nahda/12.json",
+     "samples": 1,
+     "voix": 1
+    }
+   ]
+  },
+  {
+   "slug": "etoiles",
+   "titre": "ETOILES",
+   "page": "https://infra-180.github.io/infra./music/etoiles-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/etoiles-cover-1200.webp",
+   "date_de_sortie": "2026-03-08",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2026 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "URANUS",
+     "duree_s": 164.142,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/etoiles/01.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 2,
+     "titre": "CENTAURUS A",
+     "duree_s": 136.209,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/etoiles/02.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 3,
+     "titre": "ALBEDRIO",
+     "duree_s": 113.616,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/etoiles/03.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 4,
+     "titre": "TOKAMAK",
+     "duree_s": 232.734,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/etoiles/04.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 5,
+     "titre": "RHEA",
+     "duree_s": 140.017,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/etoiles/05.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 6,
+     "titre": "HYDRA",
+     "duree_s": 151.58,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/etoiles/06.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 7,
+     "titre": "MORPHEA",
+     "duree_s": 133.12,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/etoiles/07.json",
+     "samples": 2,
+     "voix": 1
+    },
+    {
+     "n": 8,
+     "titre": "ANTARES",
+     "duree_s": 170.783,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/etoiles/08.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 9,
+     "titre": "ERIS",
+     "duree_s": 313.865,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/etoiles/09.json",
+     "samples": 1,
+     "voix": 2
+    },
+    {
+     "n": 10,
+     "titre": "CERES",
+     "duree_s": 164.792,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/etoiles/10.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 11,
+     "titre": "ARASY",
+     "duree_s": 150.977,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/etoiles/11.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 12,
+     "titre": "NOMMO",
+     "duree_s": 129.034,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/etoiles/12.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 13,
+     "titre": "TECHNETIUM",
+     "duree_s": 176.751,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/etoiles/13.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 14,
+     "titre": "ESENGO",
+     "duree_s": 190.543,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/etoiles/14.json",
+     "samples": 1,
+     "voix": 1
+    }
+   ]
+  },
+  {
+   "slug": "salam",
+   "titre": "سَلام",
+   "page": "https://infra-180.github.io/infra./music/salam-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/salam-cover-1200.webp",
+   "date_de_sortie": "2025-12-27",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "خَدِيجَة",
+     "duree_s": 209.375,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/salam/01.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 2,
+     "titre": "غَضَبٌ",
+     "duree_s": 168.02,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/salam/02.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 3,
+     "titre": "أمازيغ",
+     "duree_s": 133.654,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/salam/03.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 4,
+     "titre": "الصحراء الكبرى",
+     "duree_s": 106.812,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/salam/04.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 5,
+     "titre": "زيتون",
+     "duree_s": 168.902,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/salam/05.json",
+     "samples": 0,
+     "voix": 1
+    }
+   ]
+  },
+  {
+   "slug": "fond-diffus",
+   "titre": "FOND DIFFUS",
+   "page": "https://infra-180.github.io/infra./music/fond-diffus-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/fond-diffus-e28f5aa2-cover-1200.webp",
+   "date_de_sortie": "2025-12-28",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "AMORE",
+     "duree_s": 187.711,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/fond-diffus/01.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 2,
+     "titre": "REVEILLE TOI",
+     "duree_s": 134.746,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/fond-diffus/02.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 3,
+     "titre": "JOLIE",
+     "duree_s": 232.107,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/fond-diffus/03.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 4,
+     "titre": "MIEL",
+     "duree_s": 71.309,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/fond-diffus/04.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 5,
+     "titre": "CHIAPAS",
+     "duree_s": 186.41,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/fond-diffus/05.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 6,
+     "titre": "CONNECTE",
+     "duree_s": 234.917,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/fond-diffus/06.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 7,
+     "titre": "VISION",
+     "duree_s": 154.297,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/fond-diffus/07.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 8,
+     "titre": "PIXEL",
+     "duree_s": 177.238,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/fond-diffus/08.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 9,
+     "titre": "DIAMANT",
+     "duree_s": 141.41,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/fond-diffus/09.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 10,
+     "titre": "DESIR",
+     "duree_s": 246.155,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/fond-diffus/10.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 11,
+     "titre": "CONCENTRE",
+     "duree_s": 157.501,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/fond-diffus/11.json",
+     "samples": 1,
+     "voix": 1
+    }
+   ]
+  },
+  {
+   "slug": "ballades",
+   "titre": "BALLADES",
+   "page": "https://infra-180.github.io/infra./music/ballades-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/ballades-cover-1200.webp",
+   "date_de_sortie": "2026-02-21",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2026 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "LIBERTA",
+     "duree_s": 277.34,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/ballades/01.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 2,
+     "titre": "PKK",
+     "duree_s": 289.321,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/ballades/02.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 3,
+     "titre": "GOBELET EN PLASTIQUE",
+     "duree_s": 234.383,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/ballades/03.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 4,
+     "titre": "LITCHI",
+     "duree_s": 76.533,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/ballades/04.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 5,
+     "titre": "CRISTAL",
+     "duree_s": 233.407,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/ballades/05.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 6,
+     "titre": "PLACE",
+     "duree_s": 168.02,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/ballades/06.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 7,
+     "titre": "UFO",
+     "duree_s": 191.402,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/ballades/07.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 8,
+     "titre": "MONOCYCLE",
+     "duree_s": 271.581,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/ballades/08.json",
+     "samples": 1,
+     "voix": 2
+    },
+    {
+     "n": 9,
+     "titre": "FRAZIER",
+     "duree_s": 259.785,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/ballades/09.json",
+     "samples": 2,
+     "voix": 1
+    },
+    {
+     "n": 10,
+     "titre": "INVESTISSEMENT",
+     "duree_s": 226.743,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/ballades/10.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 11,
+     "titre": "NEIGE",
+     "duree_s": 132.006,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/ballades/11.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 12,
+     "titre": "FLEXIBLE",
+     "duree_s": 168.02,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/ballades/12.json",
+     "samples": 2,
+     "voix": 0
+    }
+   ]
+  },
+  {
+   "slug": "trou-noir",
+   "titre": "TROU NOIR",
+   "page": "https://infra-180.github.io/infra./music/trou-noir-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/trou-noir-cover-1200.webp",
+   "date_de_sortie": "2025-12-15",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "SENTIR",
+     "duree_s": 191.126,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/trou-noir/01.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 2,
+     "titre": "BLEU",
+     "duree_s": 188.011,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/trou-noir/02.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 3,
+     "titre": "SUKI SUKI",
+     "duree_s": 208.957,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/trou-noir/03.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 4,
+     "titre": "PREGUNTAS",
+     "duree_s": 169.579,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/trou-noir/04.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 5,
+     "titre": "CHEQUE",
+     "duree_s": 177.238,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/trou-noir/05.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 6,
+     "titre": "GIGGS",
+     "duree_s": 215.342,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/trou-noir/06.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 7,
+     "titre": "ECRAN TITRE",
+     "duree_s": 294.806,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/trou-noir/07.json",
+     "samples": 2,
+     "voix": 1
+    },
+    {
+     "n": 8,
+     "titre": "POURPRE",
+     "duree_s": 178.957,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/trou-noir/08.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 9,
+     "titre": "LIT",
+     "duree_s": 202.827,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/trou-noir/09.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 10,
+     "titre": "H-He",
+     "duree_s": 145.473,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/trou-noir/10.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 11,
+     "titre": "VERDA",
+     "duree_s": 182.858,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/trou-noir/11.json",
+     "samples": 1,
+     "voix": 1
+    }
+   ]
+  },
+  {
+   "slug": "voyager",
+   "titre": "VOYAGER",
+   "page": "https://infra-180.github.io/infra./music/voyager-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/voyager-cover-1200.webp",
+   "date_de_sortie": "2025-11-16",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "DECOLLAGE",
+     "duree_s": 161.195,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/voyager/01.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 2,
+     "titre": "FRISSON",
+     "duree_s": 127.979,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/voyager/02.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 3,
+     "titre": "JULABES",
+     "duree_s": 104.363,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/voyager/03.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 4,
+     "titre": "MINTCH",
+     "duree_s": 113.792,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/voyager/04.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 5,
+     "titre": "CLIO",
+     "duree_s": 168.427,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/voyager/05.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 6,
+     "titre": "TWINGO",
+     "duree_s": 125.91,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/voyager/06.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 7,
+     "titre": "OU JE VEUX",
+     "duree_s": 365.014,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/voyager/07.json",
+     "samples": 1,
+     "voix": 1
+    }
+   ]
+  },
+  {
+   "slug": "sanguin",
+   "titre": "SANGUIN",
+   "page": "https://infra-180.github.io/infra./music/sanguin-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/sanguin-cover-1200.webp",
+   "date_de_sortie": "2025-11-02",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "BLOCK",
+     "duree_s": 108.011,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/sanguin/01.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 2,
+     "titre": "GAMETE",
+     "duree_s": 191.467,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/sanguin/02.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 3,
+     "titre": "IRRESPECT",
+     "duree_s": 153.6,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/sanguin/03.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 4,
+     "titre": "FREQUENTATION",
+     "duree_s": 204.8,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/sanguin/04.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 5,
+     "titre": "RECONTRE",
+     "duree_s": 164.224,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/sanguin/05.json",
+     "samples": 1,
+     "voix": 1
+    }
+   ]
+  },
+  {
+   "slug": "naviguer",
+   "titre": "NAVIGUER",
+   "page": "https://infra-180.github.io/infra./music/naviguer-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/naviguer-cover-1200.webp",
+   "date_de_sortie": "2025-10-09",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "TOUS LES JOURS",
+     "duree_s": 190.443,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/naviguer/01.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 2,
+     "titre": "SANTORO",
+     "duree_s": 158.187,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/naviguer/02.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 3,
+     "titre": "PROMESSE",
+     "duree_s": 211.008,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/naviguer/03.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 4,
+     "titre": "DEUX ROUES",
+     "duree_s": 181.142,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/naviguer/04.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 5,
+     "titre": "CATALAN",
+     "duree_s": 118.166,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/naviguer/05.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 6,
+     "titre": "RM",
+     "duree_s": 254.614,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/naviguer/06.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 7,
+     "titre": "CA IRA",
+     "duree_s": 245.056,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/naviguer/07.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 8,
+     "titre": "SALASTRE",
+     "duree_s": 316.907,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/naviguer/08.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 9,
+     "titre": "ARROSE",
+     "duree_s": 257.323,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/naviguer/09.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 10,
+     "titre": "A JEUN",
+     "duree_s": 160,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/naviguer/10.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 11,
+     "titre": "COMMENT ON FAIT _",
+     "duree_s": 128,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/naviguer/11.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 12,
+     "titre": "PAS BANDIT",
+     "duree_s": 176,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/naviguer/12.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 13,
+     "titre": "SENTIMENTS",
+     "duree_s": 183.446,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/naviguer/13.json",
+     "samples": 1,
+     "voix": 1
+    }
+   ]
+  },
+  {
+   "slug": "pbb",
+   "titre": "PBB",
+   "page": "https://infra-180.github.io/infra./music/pbb-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/pbb-cover-1200.webp",
+   "date_de_sortie": "2025-10-09",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "VOISIN",
+     "duree_s": 204.182,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/pbb/01.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 2,
+     "titre": "500",
+     "duree_s": 167.446,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/pbb/02.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 3,
+     "titre": "TANGER",
+     "duree_s": 192,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/pbb/03.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 4,
+     "titre": "FLACON ROUGE",
+     "duree_s": 199.126,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/pbb/04.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 5,
+     "titre": "MONSTER",
+     "duree_s": 231.958,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/pbb/05.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 6,
+     "titre": "NASCAR",
+     "duree_s": 100.886,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/pbb/06.json",
+     "samples": 1,
+     "voix": 1
+    }
+   ]
+  },
+  {
+   "slug": "rue-de-paris",
+   "titre": "RUE DE PARIS",
+   "page": "https://infra-180.github.io/infra./music/rue-de-paris-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/rue-de-paris-cover-1200.webp",
+   "date_de_sortie": "2025-09-23",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "L'AMOUR EST MORT",
+     "duree_s": 116.054,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/rue-de-paris/01.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 2,
+     "titre": "FILM",
+     "duree_s": 154.646,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/rue-de-paris/02.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 3,
+     "titre": "CROCO",
+     "duree_s": 166.976,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/rue-de-paris/03.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 4,
+     "titre": "X30",
+     "duree_s": 222.87,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/rue-de-paris/04.json",
+     "samples": 1,
+     "voix": 1
+    }
+   ]
+  },
+  {
+   "slug": "black-stallion",
+   "titre": "BLACK STALLION",
+   "page": "https://infra-180.github.io/infra./music/black-stallion-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/black-stallion-cover-1200.webp",
+   "date_de_sortie": "2025-10-23",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "LOUISIANA",
+     "duree_s": 149.334,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/black-stallion/01.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 2,
+     "titre": "DOUBLE JEU",
+     "duree_s": 165.163,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/black-stallion/02.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 3,
+     "titre": "PREMISSE",
+     "duree_s": 178.432,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/black-stallion/03.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 4,
+     "titre": "DECOUPE",
+     "duree_s": 172.459,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/black-stallion/04.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 5,
+     "titre": "STAR",
+     "duree_s": 154.091,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/black-stallion/05.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 6,
+     "titre": "INSIDE",
+     "duree_s": 187.84,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/black-stallion/06.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 7,
+     "titre": "REUSSI",
+     "duree_s": 176,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/black-stallion/07.json",
+     "samples": 4,
+     "voix": 2
+    }
+   ]
+  },
+  {
+   "slug": "osiris",
+   "titre": "OSIRIS",
+   "page": "https://infra-180.github.io/infra./music/osiris-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/osiris-cover-1200.webp",
+   "date_de_sortie": "2025-09-11",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "IMHOTEP",
+     "duree_s": 146.838,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/osiris/01.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 2,
+     "titre": "JACK",
+     "duree_s": 180.011,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/osiris/02.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 3,
+     "titre": "OMS",
+     "duree_s": 183.104,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/osiris/03.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 4,
+     "titre": "KILLU",
+     "duree_s": 135.019,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/osiris/04.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 5,
+     "titre": "120u",
+     "duree_s": 140.011,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/osiris/05.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 6,
+     "titre": "SALAIRE D'UN SUISSE",
+     "duree_s": 196.779,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/osiris/06.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 7,
+     "titre": "QUETES",
+     "duree_s": 190.443,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/osiris/07.json",
+     "samples": 1,
+     "voix": 3
+    },
+    {
+     "n": 8,
+     "titre": "BATEAU",
+     "duree_s": 190.848,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/osiris/08.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 9,
+     "titre": "SAOTOME",
+     "duree_s": 146.838,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/osiris/09.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 10,
+     "titre": "EMIRATS",
+     "duree_s": 167.254,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/osiris/10.json",
+     "samples": 1,
+     "voix": 1
+    }
+   ]
+  },
+  {
+   "slug": "cyberpunk",
+   "titre": "CYBERPUNK",
+   "page": "https://infra-180.github.io/infra./music/cyberpunk-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/cyberpunk-cover-1200.webp",
+   "date_de_sortie": "2025-09-22",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "Crypto",
+     "duree_s": 98.326,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/cyberpunk/01.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 2,
+     "titre": "Design 2",
+     "duree_s": 150.016,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/cyberpunk/02.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 3,
+     "titre": "LIN",
+     "duree_s": 198.879,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/cyberpunk/03.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 4,
+     "titre": "MUSIQUE MEURTRE",
+     "duree_s": 112,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/cyberpunk/04.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 5,
+     "titre": "X30",
+     "duree_s": 222.87,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/cyberpunk/05.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 6,
+     "titre": "PATISSERIE",
+     "duree_s": 187.072,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/cyberpunk/06.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 7,
+     "titre": "SAOTOME",
+     "duree_s": 146.838,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/cyberpunk/07.json",
+     "samples": 1,
+     "voix": 0
+    }
+   ]
+  },
+  {
+   "slug": "aspasie",
+   "titre": "ASPASIE",
+   "page": "https://infra-180.github.io/infra./music/aspasie-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/aspasie-cover-1200.webp",
+   "date_de_sortie": "2025-09-06",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "Ange de la Mort",
+     "duree_s": 186.006,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/aspasie/01.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 2,
+     "titre": "LOLITA",
+     "duree_s": 128.704,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/aspasie/02.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 3,
+     "titre": "Mañana",
+     "duree_s": 130.923,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/aspasie/03.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 4,
+     "titre": "Peinture",
+     "duree_s": 189.824,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/aspasie/04.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 5,
+     "titre": "Puedo",
+     "duree_s": 136.619,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/aspasie/05.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 6,
+     "titre": "Seul a la mort",
+     "duree_s": 142.422,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/aspasie/06.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 7,
+     "titre": "AQUI",
+     "duree_s": 120,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/aspasie/07.json",
+     "samples": 1,
+     "voix": 0
+    }
+   ]
+  },
+  {
+   "slug": "cerises",
+   "titre": "CERISES",
+   "page": "https://infra-180.github.io/infra./music/cerises-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/cerises-cover-1200.webp",
+   "date_de_sortie": "2025-09-10",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "Seul",
+     "duree_s": 166.848,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/cerises/01.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 2,
+     "titre": "baklava",
+     "duree_s": 185.302,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/cerises/02.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 3,
+     "titre": "Circonstance",
+     "duree_s": 140.502,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/cerises/03.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 4,
+     "titre": "Dans la nuit",
+     "duree_s": 177.238,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/cerises/04.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 5,
+     "titre": "Derrière toi",
+     "duree_s": 224,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/cerises/05.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 6,
+     "titre": "OKOCHA",
+     "duree_s": 186.667,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/cerises/06.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 7,
+     "titre": "Question avec réponse le zin",
+     "duree_s": 188.374,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/cerises/07.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 8,
+     "titre": "Tune",
+     "duree_s": 174.016,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/cerises/08.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 9,
+     "titre": "VENT",
+     "duree_s": 190.976,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/cerises/09.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 10,
+     "titre": "Wave",
+     "duree_s": 248.683,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/cerises/10.json",
+     "samples": 1,
+     "voix": 2
+    },
+    {
+     "n": 11,
+     "titre": "Yeux Orangea mos",
+     "duree_s": 162.667,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/cerises/11.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 12,
+     "titre": "14",
+     "duree_s": 198.464,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/cerises/12.json",
+     "samples": 1,
+     "voix": 0
+    }
+   ]
+  },
+  {
+   "slug": "ldc13",
+   "titre": "LDC13",
+   "page": "https://infra-180.github.io/infra./music/ldc13-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/ldc13-cover-1200.webp",
+   "date_de_sortie": "2025-06-30",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "Pedicure",
+     "duree_s": 127.894,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/ldc13/01.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 2,
+     "titre": "Connecté",
+     "duree_s": 257.408,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/ldc13/02.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 3,
+     "titre": "Andreï Markov",
+     "duree_s": 226.774,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/ldc13/03.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 4,
+     "titre": "Obscur",
+     "duree_s": 145.963,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/ldc13/04.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 5,
+     "titre": "Miniature",
+     "duree_s": 180.459,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/ldc13/05.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 6,
+     "titre": "SSX",
+     "duree_s": 158.806,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/ldc13/06.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 7,
+     "titre": "Deux Tours",
+     "duree_s": 189.206,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/ldc13/07.json",
+     "samples": 1,
+     "voix": 1
+    }
+   ]
+  },
+  {
+   "slug": "moremi-ajasoro",
+   "titre": "MOREMI AJASORO",
+   "page": "https://infra-180.github.io/infra./music/moremi-ajasoro-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/moremi-ajasoro-cover-1200.webp",
+   "date_de_sortie": "2025-06-24",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "HONNETE",
+     "duree_s": 89.707,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/moremi-ajasoro/01.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 2,
+     "titre": "MOOD",
+     "duree_s": 151.403,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/moremi-ajasoro/02.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 3,
+     "titre": "SENTIR",
+     "duree_s": 125.803,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/moremi-ajasoro/03.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 4,
+     "titre": "FAVORA",
+     "duree_s": 225.238,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/moremi-ajasoro/04.json",
+     "samples": 1,
+     "voix": 2
+    },
+    {
+     "n": 5,
+     "titre": "VOIR",
+     "duree_s": 121.856,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/moremi-ajasoro/05.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 6,
+     "titre": "REVE",
+     "duree_s": 289.323,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/moremi-ajasoro/06.json",
+     "samples": 1,
+     "voix": 1
+    }
+   ]
+  },
+  {
+   "slug": "gaia",
+   "titre": "GAIA",
+   "page": "https://infra-180.github.io/infra./music/gaia-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/gaia-cover-1200.webp",
+   "date_de_sortie": "2025-06-28",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "Aie aie aie",
+     "duree_s": 221.952,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/gaia/01.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 2,
+     "titre": "花咲耶姫",
+     "duree_s": 177.024,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/gaia/02.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 3,
+     "titre": "Flex",
+     "duree_s": 141.184,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/gaia/03.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 4,
+     "titre": "Houston",
+     "duree_s": 157.91,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/gaia/04.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 5,
+     "titre": "Hum",
+     "duree_s": 228.011,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/gaia/05.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 6,
+     "titre": "NATA",
+     "duree_s": 125.888,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/gaia/06.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 7,
+     "titre": "Ninitoutou",
+     "duree_s": 184.128,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/gaia/07.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 8,
+     "titre": "Posé",
+     "duree_s": 242.411,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/gaia/08.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 9,
+     "titre": "Donner",
+     "duree_s": 198.87,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/gaia/09.json",
+     "samples": 0,
+     "voix": 1
+    }
+   ]
+  },
+  {
+   "slug": "mami-wata",
+   "titre": "MAMI WATA",
+   "page": "https://infra-180.github.io/infra./music/mami-wata-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/mami-wata-cover-1200.webp",
+   "date_de_sortie": "2025-06-13",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "Bolide",
+     "duree_s": 157.718,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/mami-wata/01.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 2,
+     "titre": "Domicile",
+     "duree_s": 164.118,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/mami-wata/02.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 3,
+     "titre": "Lèvre",
+     "duree_s": 217.792,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/mami-wata/03.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 4,
+     "titre": "Mapessa",
+     "duree_s": 161.323,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/mami-wata/04.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 5,
+     "titre": "Pellicule",
+     "duree_s": 124.523,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/mami-wata/05.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 6,
+     "titre": "Pom pom",
+     "duree_s": 192,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/mami-wata/06.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 7,
+     "titre": "Reflexion",
+     "duree_s": 182.08,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/mami-wata/07.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 8,
+     "titre": "Trap Mama",
+     "duree_s": 177.792,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/mami-wata/08.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 9,
+     "titre": "YAYA",
+     "duree_s": 157.718,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/mami-wata/09.json",
+     "samples": 1,
+     "voix": 1
+    }
+   ]
+  },
+  {
+   "slug": "adc-13",
+   "titre": "ADC13",
+   "page": "https://infra-180.github.io/infra./music/adc-13-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/adc-13-6e983f31-cover-1200.webp",
+   "date_de_sortie": "2025-06-08",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "Moteur",
+     "duree_s": 269.27,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/adc-13/01.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 2,
+     "titre": "Machinal",
+     "duree_s": 212.672,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/adc-13/02.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 3,
+     "titre": "Effort",
+     "duree_s": 225.515,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/adc-13/03.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 4,
+     "titre": "ARMANI",
+     "duree_s": 160,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/adc-13/04.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 5,
+     "titre": "Choqué",
+     "duree_s": 196.843,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/adc-13/05.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 6,
+     "titre": "Pilote",
+     "duree_s": 144,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/adc-13/06.json",
+     "samples": 0,
+     "voix": 1
+    },
+    {
+     "n": 7,
+     "titre": "Indica",
+     "duree_s": 162.176,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/adc-13/07.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 8,
+     "titre": "PASQUA",
+     "duree_s": 217.856,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/adc-13/08.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 9,
+     "titre": "Ndrangheta",
+     "duree_s": 173.334,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/adc-13/09.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 10,
+     "titre": "Chaque jour de plus",
+     "duree_s": 186.667,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/adc-13/10.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 11,
+     "titre": "Guernesey",
+     "duree_s": 194.902,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/adc-13/11.json",
+     "samples": 1,
+     "voix": 0
+    }
+   ]
+  },
+  {
+   "slug": "abricot",
+   "titre": "ABRICOTS",
+   "page": "https://infra-180.github.io/infra./music/abricot-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/abricot-cover-1200.webp",
+   "date_de_sortie": "2025-07-08",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "Haut",
+     "duree_s": 179.755,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/abricot/01.json",
+     "samples": 1,
+     "voix": 0
+    },
+    {
+     "n": 2,
+     "titre": "OUI",
+     "duree_s": 188.31,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/abricot/02.json",
+     "samples": 0,
+     "voix": 3
+    },
+    {
+     "n": 3,
+     "titre": "Eau Claire",
+     "duree_s": 168,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/abricot/03.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 4,
+     "titre": "Limpide",
+     "duree_s": 176,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/abricot/04.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 5,
+     "titre": "Camelia",
+     "duree_s": 218.88,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/abricot/05.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 6,
+     "titre": "Chaire de poule V1",
+     "duree_s": 201.238,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/abricot/06.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 7,
+     "titre": "Chaire de poule V2",
+     "duree_s": 201.238,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/abricot/07.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 8,
+     "titre": "Ancien Jean Rocky",
+     "duree_s": 216.683,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/abricot/08.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 9,
+     "titre": "Mot Doux",
+     "duree_s": 141.504,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/abricot/09.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 10,
+     "titre": "Atlanta",
+     "duree_s": 129.238,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/abricot/10.json",
+     "samples": 1,
+     "voix": 2
+    },
+    {
+     "n": 11,
+     "titre": "Atlanta INSTRU",
+     "duree_s": 129.238,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/abricot/11.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 12,
+     "titre": "RAF",
+     "duree_s": 229.27,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/abricot/12.json",
+     "samples": 1,
+     "voix": 1
+    }
+   ]
+  },
+  {
+   "slug": "peches",
+   "titre": "PECHES",
+   "page": "https://infra-180.github.io/infra./music/peches-infra.html",
+   "pochette": "https://infra-180.github.io/infra./assets/music/responsive/peches-cover-1200.webp",
+   "date_de_sortie": "2025-05-25",
+   "genre": "Hip-Hop/Rap",
+   "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+   "morceaux": [
+    {
+     "n": 1,
+     "titre": "Soleil qui se leve",
+     "duree_s": 192,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/peches/01.json",
+     "samples": 2,
+     "voix": 0
+    },
+    {
+     "n": 2,
+     "titre": "Silence",
+     "duree_s": 256,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/peches/02.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 3,
+     "titre": "Haut Do Brasil",
+     "duree_s": 179.755,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/peches/03.json",
+     "samples": 0,
+     "voix": 0
+    },
+    {
+     "n": 4,
+     "titre": "Favora",
+     "duree_s": 225.238,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/peches/04.json",
+     "samples": 1,
+     "voix": 2
+    },
+    {
+     "n": 5,
+     "titre": "Soleil qui se couche",
+     "duree_s": 218.198,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/peches/05.json",
+     "samples": 1,
+     "voix": 1
+    },
+    {
+     "n": 6,
+     "titre": "Pas Bandit",
+     "duree_s": 176,
+     "fiche": "https://infra-180.github.io/infra./llm/morceaux/peches/06.json",
+     "samples": 1,
+     "voix": 0
+    }
+   ]
+  }
+ ],
+ "playlists": [
+  {
+   "slug": "infra-moon",
+   "nom": "INFRA ☾",
+   "page": "https://infra-180.github.io/infra./playlists/infra-moon.html",
+   "morceaux": 108
+  },
+  {
+   "slug": "infra-sun",
+   "nom": "INFRA ☀",
+   "page": "https://infra-180.github.io/infra./playlists/infra-sun.html",
+   "morceaux": 29
+  },
+  {
+   "slug": "infra-snow",
+   "nom": "INFRA ❄",
+   "page": "https://infra-180.github.io/infra./playlists/infra-snow.html",
+   "morceaux": 45
+  },
+  {
+   "slug": "infra-falcon",
+   "nom": "INFRA 𓅃",
+   "page": "https://infra-180.github.io/infra./playlists/infra-falcon.html",
+   "morceaux": 52
+  }
+ ],
+ "applications": [
+  {
+   "nom": "VIZU",
+   "page": "https://infra-180.github.io/infra./apps/vizu.html"
+  },
+  {
+   "nom": "REVERB TIME CALCULATOR",
+   "page": "https://infra-180.github.io/infra./apps/reverb-time-calculator.html"
+  },
+  {
+   "nom": "INFRA_EXTRACT",
+   "page": "https://infra-180.github.io/infra./apps/infra-extract.html"
+  }
+ ],
+ "compteurs": {
+  "albums": 33,
+  "morceaux": 303
+ },
+ "empreinte": "a50c4803444229a1"
+}

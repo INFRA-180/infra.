@@ -1,0 +1,705 @@
+{
+ "schema": "infra-llm-morceau/1",
+ "generateur": "infra-llm 1.0.0",
+ "morceau": {
+  "artiste": "INFRA.",
+  "album": "LDC13",
+  "album_slug": "ldc13",
+  "n": 2,
+  "titre": "Connecté",
+  "duree_s": 257.408,
+  "page": "https://infra-180.github.io/infra./music/ldc13-infra.html",
+  "date_de_sortie": "2025-06-30",
+  "genre": "Hip-Hop/Rap",
+  "regroupement": "NAFAS",
+  "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs"
+ },
+ "faits": {
+  "ableton_version": "11.3.43",
+  "projet_debut": "2025-12-15 02:02",
+  "projet_derniere_session": "2025-12-28 18:27",
+  "tempo_projet_bpm": 94,
+  "pistes": {
+   "audio": 5,
+   "midi": 1,
+   "retours": 5
+  },
+  "instruments": [
+   {
+    "nom": "Polysix",
+    "editeur": "Korg"
+   }
+  ],
+  "plugins_actifs": {
+   "regle": "seulement les plugins allumés sur une piste qui joue (état lu dans le projet)",
+   "master": [
+    "UADx API 2500 Bus Compressor",
+    "Pro-Q 3",
+    "Pro-MB",
+    "Pro-C 2",
+    "Saturn 2",
+    "UADx Ampex ATR-102 Master Tape",
+    "Oxford Inflator",
+    "StandardCLIP",
+    "Pro-L 2"
+   ],
+   "pistes": [
+    {
+     "piste": "SAMPLE",
+     "plugins": [
+      "Pro-Q 3",
+      "Pro-C 2",
+      "SketchCassette II",
+      "Auto Filter",
+      "UADx Studer A800 Tape Recorder",
+      "Pro-Q 3",
+      "Pro-Q 3",
+      "Glue Compressor",
+      "Fresh Air",
+      "UADx LA-2A Tube Compressor",
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "DRUM",
+     "plugins": [
+      "UADx API 2500 Bus Compressor",
+      "UADx Studer A800 Tape Recorder",
+      "Auto Filter"
+     ]
+    },
+    {
+     "piste": "KICK",
+     "plugins": [
+      "LOVEND",
+      "kHs Transient Shaper"
+     ]
+    },
+    {
+     "piste": "SNATRE",
+     "plugins": [
+      "kHs Transient Shaper"
+     ]
+    },
+    {
+     "piste": "BASS",
+     "plugins": [
+      "Polysix",
+      "LOVEND",
+      "Glue Compressor",
+      "StandardCLIP",
+      "EQ Eight"
+     ]
+    },
+    {
+     "piste": "Vocal",
+     "plugins": [
+      "Pro-DS",
+      "Pro-Q 3",
+      "UADx Empirical Labs Distressor",
+      "BritPre",
+      "UADx SSL E Channel Strip",
+      "UADx Hitsville EQ",
+      "UADx Pultec EQP-1A EQ",
+      "MidBoss",
+      "Pro-C 2",
+      "UADx Studer A800 Tape Recorder",
+      "Phaser-Flanger",
+      "Fresh Air"
+     ]
+    },
+    {
+     "piste": "A-UADx Pure Plate Reverb | Pro-C 2",
+     "plugins": [
+      "UADx Pure Plate Reverb",
+      "Pro-C 2"
+     ]
+    },
+    {
+     "piste": "B-UADx Pure Plate Reverb | Pro-C 2",
+     "plugins": [
+      "UADx Pure Plate Reverb",
+      "Pro-C 2"
+     ]
+    },
+    {
+     "piste": "C-Delay",
+     "plugins": [
+      "Delay"
+     ]
+    }
+   ]
+  },
+  "banques_de_sons": [
+   {
+    "label": "Afroplug",
+    "pack": "Dancehall Shatta Essentials",
+    "sons": 1
+   },
+   {
+    "label": "Global Residency: São Paulo",
+    "pack": "Evehive & Zaila: The Vogue Funk BR",
+    "sons": 1
+   },
+   {
+    "label": "Sample Tools by Cr2",
+    "pack": "Afro House & Vocals Vol. 2",
+    "sons": 1
+   }
+  ],
+  "samples": [
+   {
+    "titre": "HOURGLASS",
+    "artiste": "arcologies",
+    "youtube": "https://www.youtube.com/watch?v=org3q6kXgWc",
+    "passage_original_s": [
+     525.1,
+     570.1
+    ],
+    "tempo_original_vers_morceau_bpm": [
+     162,
+     94
+    ]
+   }
+  ]
+ },
+ "mesures": {
+  "source": {
+   "role": "master publié (AIFF d’INFRA), lu en local",
+   "sha256": "b80733daccf69f15281a63f54829cd96e9d86ecb89f4d322b54233cc1bbcf384",
+   "codec": "pcm_s24be",
+   "frequence_hz": 48000,
+   "bits": 24,
+   "canaux": 2,
+   "analyseur": "infra-acoustique 1.0.1",
+   "date": "2026-12-03T13:43:57+00:00"
+  },
+  "niveau": {
+   "lufs_integre": -12.3,
+   "lra": 2.6,
+   "true_peak": -5.8,
+   "lufs_momentane_max": -10.0,
+   "lufs_court_terme_max": -11.0,
+   "crete_echantillon": -5.73,
+   "rms": -14.22,
+   "facteur_de_crete": 8.49,
+   "plr": 6.5
+  },
+  "graves": {
+   "part_20_40": 0.39,
+   "part_40_70": 10.8,
+   "part_70_120": 38.79,
+   "rapport_40_70_sur_70_120_db": -5.6,
+   "regularite_40_70_db": 12.54,
+   "side_sur_mid_sous_120_db": -30.1
+  },
+  "spectre": {
+   "bandes_part": {
+    "20-40": 0.39,
+    "40-70": 10.8,
+    "70-120": 38.79,
+    "120-250": 12.57,
+    "250-500": 12.98,
+    "500-1000": 14.45,
+    "1000-2000": 5.55,
+    "2000-4000": 1.8,
+    "4000-8000": 0.53,
+    "8000-16000": 0.19,
+    "16000-20000": 0.0
+   },
+   "bandes_db": {
+    "20-40": -19.9,
+    "40-70": -5.6,
+    "70-120": 0.0,
+    "120-250": -4.9,
+    "250-500": -4.8,
+    "500-1000": -4.3,
+    "1000-2000": -8.4,
+    "2000-4000": -13.3,
+    "4000-8000": -18.6,
+    "8000-16000": -23.1,
+    "16000-20000": -44.2
+   },
+   "spectre_tiers_octave": {
+    "centres_hz": [
+     25,
+     31.5,
+     40,
+     50,
+     63,
+     80,
+     100,
+     125,
+     160,
+     200,
+     250,
+     315,
+     400,
+     500,
+     630,
+     800,
+     1000,
+     1250,
+     1600,
+     2000,
+     2500,
+     3150,
+     4000,
+     5000,
+     6300,
+     8000,
+     10000,
+     12500,
+     16000
+    ],
+    "db": [
+     -30.1,
+     -21.3,
+     -13.8,
+     -7.1,
+     -6.8,
+     0.0,
+     -2.6,
+     -7.3,
+     -3.9,
+     -10.5,
+     -7.0,
+     -8.8,
+     -6.2,
+     -4.4,
+     -7.7,
+     -7.3,
+     -8.4,
+     -9.1,
+     -12.5,
+     -13.3,
+     -15.0,
+     -15.7,
+     -18.7,
+     -19.0,
+     -22.0,
+     -23.9,
+     -23.8,
+     -24.4,
+     -35.9
+    ]
+   },
+   "side_sur_mid": -15.0,
+   "side_sur_mid_par_bande": {
+    "20-40": -29.4,
+    "40-70": -35.2,
+    "70-120": -25.8,
+    "120-250": -25.2,
+    "250-500": -9.1,
+    "500-1000": -11.6,
+    "1000-2000": -13.0,
+    "2000-4000": -13.1,
+    "4000-8000": -13.5,
+    "8000-16000": -14.7,
+    "16000-20000": -12.2
+   }
+  },
+  "stereo": {
+   "correlation": 0.939,
+   "correlation_par_bande": {
+    "20-40": 0.998,
+    "40-70": 0.999,
+    "70-120": 0.996,
+    "120-250": 0.994,
+    "250-500": 0.763,
+    "500-1000": 0.871,
+    "1000-2000": 0.901,
+    "2000-4000": 0.911,
+    "4000-8000": 0.915,
+    "8000-16000": 0.937,
+    "16000-20000": 0.887
+   }
+  },
+  "lufs_court_terme_par_seconde": [
+   null,
+   null,
+   -14.6,
+   -14.3,
+   -14.0,
+   -13.4,
+   -13.1,
+   -13.3,
+   -13.6,
+   -14.2,
+   -14.3,
+   -13.9,
+   -13.3,
+   -13.0,
+   -12.9,
+   -12.8,
+   -13.1,
+   -13.4,
+   -13.1,
+   -12.4,
+   -12.2,
+   -12.2,
+   -12.5,
+   -12.8,
+   -13.0,
+   -12.9,
+   -12.4,
+   -12.2,
+   -11.8,
+   -11.8,
+   -11.6,
+   -11.5,
+   -11.4,
+   -11.3,
+   -11.1,
+   -11.2,
+   -11.2,
+   -11.5,
+   -11.5,
+   -11.5,
+   -11.6,
+   -11.5,
+   -11.3,
+   -11.3,
+   -11.6,
+   -11.7,
+   -11.5,
+   -11.3,
+   -11.2,
+   -11.3,
+   -11.4,
+   -11.7,
+   -11.7,
+   -11.5,
+   -11.3,
+   -11.1,
+   -11.2,
+   -11.3,
+   -11.5,
+   -11.5,
+   -11.4,
+   -11.2,
+   -11.0,
+   -11.1,
+   -11.1,
+   -11.4,
+   -11.5,
+   -11.4,
+   -11.4,
+   -11.4,
+   -11.8,
+   -12.0,
+   -12.7,
+   -13.4,
+   -12.7,
+   -12.0,
+   -11.9,
+   -12.3,
+   -12.2,
+   -12.2,
+   -12.1,
+   -11.7,
+   -11.7,
+   -12.0,
+   -12.8,
+   -12.9,
+   -13.0,
+   -13.3,
+   -12.7,
+   -11.8,
+   -12.0,
+   -12.2,
+   -12.2,
+   -12.4,
+   -12.2,
+   -11.8,
+   -12.0,
+   -12.4,
+   -12.4,
+   -11.9,
+   -11.5,
+   -11.5,
+   -11.4,
+   -11.2,
+   -11.1,
+   -11.2,
+   -11.3,
+   -11.6,
+   -11.5,
+   -11.3,
+   -11.2,
+   -11.2,
+   -11.3,
+   -11.6,
+   -11.6,
+   -11.4,
+   -11.4,
+   -11.3,
+   -11.2,
+   -11.2,
+   -11.5,
+   -11.6,
+   -11.4,
+   -11.4,
+   -11.3,
+   -11.3,
+   -11.3,
+   -11.4,
+   -11.5,
+   -11.4,
+   -11.4,
+   -11.2,
+   -11.3,
+   -11.3,
+   -11.6,
+   -11.9,
+   -11.8,
+   -11.6,
+   -11.4,
+   -11.2,
+   -11.4,
+   -11.6,
+   -11.6,
+   -11.4,
+   -11.4,
+   -11.3,
+   -11.2,
+   -11.3,
+   -11.5,
+   -11.8,
+   -11.7,
+   -11.6,
+   -11.7,
+   -11.7,
+   -11.7,
+   -12.0,
+   -12.4,
+   -12.3,
+   -11.8,
+   -11.4,
+   -11.4,
+   -11.5,
+   -11.7,
+   -11.8,
+   -11.5,
+   -11.4,
+   -11.5,
+   -11.8,
+   -12.1,
+   -12.4,
+   -12.8,
+   -12.5,
+   -11.8,
+   -11.6,
+   -11.8,
+   -12.0,
+   -12.3,
+   -12.3,
+   -12.0,
+   -11.8,
+   -12.0,
+   -12.6,
+   -13.8,
+   -14.4,
+   -14.6,
+   -14.0,
+   -13.6,
+   -13.1,
+   -13.3,
+   -13.6,
+   -13.9,
+   -13.6,
+   -13.3,
+   -13.1,
+   -13.0,
+   -13.2,
+   -13.4,
+   -13.8,
+   -14.2,
+   -13.6,
+   -12.8,
+   -12.5,
+   -12.7,
+   -12.6,
+   -12.9,
+   -12.7,
+   -12.5,
+   -12.3,
+   -12.3,
+   -12.7,
+   -12.9,
+   -13.5,
+   -14.1,
+   -13.5,
+   -12.8,
+   -12.5,
+   -12.6,
+   -12.6,
+   -12.8,
+   -12.7,
+   -12.4,
+   -12.3,
+   -12.3,
+   -12.6,
+   -12.8,
+   -13.4,
+   -14.0,
+   -13.7,
+   -12.9,
+   -12.5,
+   -12.6,
+   -12.7,
+   -13.1,
+   -12.6,
+   -12.3,
+   -12.2,
+   -12.2,
+   -12.8,
+   -13.2,
+   -13.8,
+   -14.1,
+   -13.6,
+   -12.9,
+   -12.6,
+   -12.8,
+   -13.0,
+   -13.4,
+   -13.2,
+   -13.1,
+   -12.6,
+   -12.6,
+   -13.6,
+   -14.9,
+   -18.1,
+   -20.2,
+   -23.7,
+   -29.0
+  ],
+  "unites": {
+   "lufs_integre": "LUFS",
+   "lufs_momentane_max": "LUFS",
+   "lufs_court_terme_max": "LUFS",
+   "lra": "LU",
+   "true_peak": "dBTP",
+   "crete_echantillon": "dBFS",
+   "rms": "dBFS",
+   "facteur_de_crete": "dB",
+   "plr": "dB",
+   "bandes_part": "% de l’énergie 20 Hz–20 kHz",
+   "bandes_db": "dB relatifs à la bande la plus forte",
+   "spectre_tiers_octave": "dB relatifs (0 = bande la plus forte)",
+   "side_sur_mid": "dB",
+   "correlation": "coefficient de -1 à +1",
+   "tempo": "BPM",
+   "attaques_par_seconde": "attaques/s",
+   "evolution_bandes": "dB relatifs, une ligne par seconde",
+   "lufs_court_terme_par_seconde": "LUFS",
+   "forme_d_onde": "crête par tranche, 0–100 % de la pleine échelle",
+   "spectrogramme": "octets 0–255 = -80…0 dB"
+  },
+  "methodes": {
+   "loudness": "FFmpeg ebur128 (EBU R128 / ITU-R BS.1770-4), peak=true ; momentané 400 ms, court terme 3 s",
+   "rms_crete": "signal décodé en flottant 44,1 kHz ; RMS et crête sur les deux canaux ; facteur de crête = crête − RMS ; PLR = true peak − LUFS intégré",
+   "spectre": "Welch (fenêtre de Hann, 16 384 points, 50 %) sur le mid (L+R)/2",
+   "bandes": "énergie intégrée de la densité spectrale par bande ; part = bande / total 20 Hz–20 kHz",
+   "evolution": "STFT 4 096 points, énergie par bande moyennée par seconde",
+   "stereo": "mid = (L+R)/2, side = (L−R)/2 ; corrélation de Pearson L/R, globale, par bande (filtres de Butterworth ordre 4) et par seconde",
+   "tempo": "librosa beat_track (22 050 Hz) ; confiance = part des trames dont le tempo local est à ±4 % du tempo global ou de son double/moitié",
+   "tonalite": "chroma CQT moyen corrélé aux profils de Krumhansl-Schmuckler (24 tonalités) ; confiance = écart entre les deux meilleures corrélations",
+   "attaques": "librosa onset_detect, global et par zone (grave 40–150 Hz, claquement 1,5–5 kHz) : ce sont des zones de fréquences, pas des instruments",
+   "structure": "segmentation librosa (chroma + MFCC synchronisés sur les temps, regroupement agglomératif), étiquettes par ressemblance des sections",
+   "forme_d_onde": "1 000 tranches, crête absolue du mid",
+   "spectrogramme": "mel 64 bandes, 2 colonnes par seconde, dB ramenés sur 0–255"
+  }
+ },
+ "estimations": {
+  "tempo": {
+   "bpm": 136.0,
+   "confiance": 0.51,
+   "autres_lectures": [
+    68.0,
+    272.0
+   ]
+  },
+  "tonalite": {
+   "estimation": "la majeur",
+   "correlation": 0.751,
+   "deuxieme": "mi majeur",
+   "confiance": 0.073
+  },
+  "attaques": {
+   "par_seconde": 4.06,
+   "zone_grave_40_150": {
+    "par_seconde": 1.55,
+    "force_mediane": 5.86
+   },
+   "zone_claquement_1500_5000": {
+    "par_seconde": 3.89,
+    "force_mediane": 5.85
+   }
+  },
+  "structure": [
+   {
+    "debut_s": 0.0,
+    "fin_s": 14.2,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 14.2,
+    "fin_s": 28.3,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 28.3,
+    "fin_s": 67.5,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 67.5,
+    "fin_s": 97.5,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 97.5,
+    "fin_s": 171.9,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 171.9,
+    "fin_s": 184.9,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 184.9,
+    "fin_s": 195.3,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 195.3,
+    "fin_s": 236.6,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 236.6,
+    "fin_s": 250.9,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 250.9,
+    "fin_s": 257.4,
+    "etiquette": "B"
+   }
+  ]
+ },
+ "limites": [
+  "Un master stéréo ne permet pas de dire « ceci est la caisse claire » ou « ceci est la voix » : les zones de fréquences mélangent tous les instruments (aucune séparation de sources ici).",
+  "Le tempo peut sortir au double ou à la moitié ; la tonalité peut sortir en relative (majeur/mineur).",
+  "Les sections sont une estimation à partir des ressemblances, pas les repères du projet Ableton.",
+  "Si le fichier publié est compressé (MP3/AAC), les mesures portent sur ce fichier, pas sur l’export WAV."
+ ],
+ "nature": {
+  "faits": "extraits des projets Ableton, des crédits et des fichiers",
+  "mesures": "calculées sur le master (valeurs reproductibles)",
+  "estimations": "algorithmes (tempo, tonalité, sections, lecture des comparaisons) : peuvent se tromper",
+  "intentions": "voir https://infra-180.github.io/infra./llm/methode.md (déclarées par INFRA, pas mesurées)"
+ }
+}

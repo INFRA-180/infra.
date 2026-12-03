@@ -1,0 +1,620 @@
+{
+ "schema": "infra-llm-morceau/1",
+ "generateur": "infra-llm 1.0.0",
+ "morceau": {
+  "artiste": "INFRA.",
+  "album": "LDC13",
+  "album_slug": "ldc13",
+  "n": 4,
+  "titre": "Obscur",
+  "duree_s": 145.963,
+  "page": "https://infra-180.github.io/infra./music/ldc13-infra.html",
+  "date_de_sortie": "2025-06-30",
+  "genre": "Hip-Hop/Rap",
+  "regroupement": "NAFAS",
+  "droits": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs"
+ },
+ "faits": {
+  "ableton_version": "11.3.42",
+  "projet_debut": "2025-06-26 21:21",
+  "projet_derniere_session": "2025-06-28 10:32",
+  "tempo_projet_bpm": 74,
+  "pistes": {
+   "audio": 6,
+   "midi": 0,
+   "retours": 6
+  },
+  "plugins_actifs": {
+   "regle": "seulement les plugins allumés sur une piste qui joue (état lu dans le projet)",
+   "master": [
+    "UADx API 2500 Bus Compressor",
+    "Pro-Q 3",
+    "Pro-MB",
+    "Pro-C 2",
+    "Saturn 2",
+    "UADx Ampex ATR-102 Master Tape",
+    "Pro-L 2",
+    "Oxford Inflator",
+    "StandardCLIP"
+   ],
+   "pistes": [
+    {
+     "piste": "Sample 2",
+     "plugins": [
+      "Pro-Q 3",
+      "Pro-C 2",
+      "Decapitator",
+      "Pro-MB",
+      "Phaser-Flanger",
+      "Samplex3",
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "Perc 2",
+     "plugins": [
+      "Pro-Q 3"
+     ]
+    },
+    {
+     "piste": "808",
+     "plugins": [
+      "Pro-Q 3",
+      "Pro-G",
+      "LOVEND"
+     ]
+    },
+    {
+     "piste": "Vocal",
+     "plugins": [
+      "Pro-G",
+      "Pro-MB",
+      "Pro-DS",
+      "Pro-Q 3",
+      "Pro-C 2",
+      "Samplex3",
+      "UADx Century Tube Channel Strip",
+      "StandardCLIP"
+     ]
+    },
+    {
+     "piste": "A-UADx Lexicon 224 Digital Reverb",
+     "plugins": [
+      "UADx Lexicon 224 Digital Reverb"
+     ]
+    }
+   ]
+  },
+  "banques_de_sons": [
+   {
+    "label": "One Stop Shop",
+    "pack": "Blue Dreams Vol.2",
+    "sons": 1
+   },
+   {
+    "label": "RARE Percussion",
+    "pack": "PercussionGodz Vol. 1",
+    "sons": 1
+   },
+   {
+    "label": "RARE Percussion",
+    "pack": "Retro Soul Percussion vol.1",
+    "sons": 1
+   }
+  ],
+  "voix_d_origine": [
+   {
+    "titre": "Rap Catéchisme",
+    "artiste": "Freeze Corleone Feat. Alpha Wann"
+   }
+  ],
+  "samples": [
+   {
+    "titre": "What Are You Doing The Rest Of Your Life",
+    "artiste": "Brian Bennett's Collage",
+    "annee": "1973",
+    "youtube": "https://www.youtube.com/watch?v=xf2ILzAvLfE",
+    "passage_original_s": [
+     0.3,
+     22.9
+    ],
+    "transposition_demi_tons": 1
+   }
+  ]
+ },
+ "mesures": {
+  "source": {
+   "role": "master publié (AIFF d’INFRA), lu en local",
+   "sha256": "1cd557677ead516da00f36e31bbe1e1a80d172ec309951ce52847f042ffa5966",
+   "codec": "pcm_s24be",
+   "frequence_hz": 48000,
+   "bits": 24,
+   "canaux": 2,
+   "analyseur": "infra-acoustique 1.0.1",
+   "date": "2026-12-03T13:44:18+00:00"
+  },
+  "niveau": {
+   "lufs_integre": -7.6,
+   "lra": 3.4,
+   "true_peak": -0.3,
+   "lufs_momentane_max": -4.6,
+   "lufs_court_terme_max": -5.8,
+   "crete_echantillon": -0.35,
+   "rms": -9.6,
+   "facteur_de_crete": 9.25,
+   "plr": 7.3
+  },
+  "graves": {
+   "part_20_40": 1.51,
+   "part_40_70": 11.21,
+   "part_70_120": 33.38,
+   "rapport_40_70_sur_70_120_db": -4.7,
+   "regularite_40_70_db": 13.62,
+   "side_sur_mid_sous_120_db": -26.7
+  },
+  "spectre": {
+   "bandes_part": {
+    "20-40": 1.51,
+    "40-70": 11.21,
+    "70-120": 33.38,
+    "120-250": 13.06,
+    "250-500": 16.71,
+    "500-1000": 11.11,
+    "1000-2000": 6.56,
+    "2000-4000": 2.79,
+    "4000-8000": 0.76,
+    "8000-16000": 0.85,
+    "16000-20000": 0.0
+   },
+   "bandes_db": {
+    "20-40": -13.4,
+    "40-70": -4.7,
+    "70-120": 0.0,
+    "120-250": -4.1,
+    "250-500": -3.0,
+    "500-1000": -4.8,
+    "1000-2000": -7.1,
+    "2000-4000": -10.8,
+    "4000-8000": -16.4,
+    "8000-16000": -16.0,
+    "16000-20000": -45.5
+   },
+   "spectre_tiers_octave": {
+    "centres_hz": [
+     25,
+     31.5,
+     40,
+     50,
+     63,
+     80,
+     100,
+     125,
+     160,
+     200,
+     250,
+     315,
+     400,
+     500,
+     630,
+     800,
+     1000,
+     1250,
+     1600,
+     2000,
+     2500,
+     3150,
+     4000,
+     5000,
+     6300,
+     8000,
+     10000,
+     12500,
+     16000
+    ],
+    "db": [
+     -30.5,
+     -15.3,
+     -9.0,
+     -7.1,
+     -8.8,
+     -6.9,
+     0.0,
+     -11.0,
+     -6.9,
+     -7.1,
+     -5.8,
+     -9.3,
+     -4.8,
+     -5.2,
+     -6.0,
+     -9.7,
+     -8.6,
+     -9.2,
+     -11.9,
+     -11.6,
+     -13.7,
+     -13.7,
+     -18.4,
+     -19.8,
+     -19.2,
+     -18.7,
+     -17.6,
+     -18.0,
+     -33.1
+    ]
+   },
+   "side_sur_mid": -10.3,
+   "side_sur_mid_par_bande": {
+    "20-40": -31.4,
+    "40-70": -34.2,
+    "70-120": -14.4,
+    "120-250": -11.2,
+    "250-500": -5.8,
+    "500-1000": -8.5,
+    "1000-2000": -9.1,
+    "2000-4000": -9.0,
+    "4000-8000": -15.8,
+    "8000-16000": -23.5,
+    "16000-20000": -14.8
+   }
+  },
+  "stereo": {
+   "correlation": 0.829,
+   "correlation_par_bande": {
+    "20-40": 0.999,
+    "40-70": 0.999,
+    "70-120": 0.931,
+    "120-250": 0.863,
+    "250-500": 0.573,
+    "500-1000": 0.75,
+    "1000-2000": 0.781,
+    "2000-4000": 0.785,
+    "4000-8000": 0.952,
+    "8000-16000": 0.991,
+    "16000-20000": 0.936
+   }
+  },
+  "lufs_court_terme_par_seconde": [
+   null,
+   null,
+   -12.4,
+   -12.2,
+   -12.6,
+   -14.1,
+   -12.2,
+   -10.2,
+   -9.4,
+   -8.7,
+   -9.7,
+   -8.7,
+   -8.5,
+   -7.6,
+   -7.2,
+   -6.3,
+   -6.4,
+   -7.0,
+   -7.2,
+   -6.3,
+   -6.0,
+   -6.1,
+   -6.3,
+   -6.9,
+   -7.2,
+   -6.7,
+   -6.0,
+   -6.0,
+   -6.0,
+   -6.6,
+   -7.2,
+   -7.0,
+   -6.3,
+   -6.0,
+   -6.2,
+   -6.5,
+   -7.5,
+   -7.5,
+   -6.6,
+   -6.2,
+   -6.1,
+   -6.4,
+   -7.1,
+   -7.2,
+   -6.9,
+   -6.2,
+   -6.1,
+   -6.2,
+   -6.6,
+   -7.5,
+   -7.7,
+   -6.5,
+   -5.8,
+   -5.8,
+   -5.9,
+   -6.7,
+   -7.3,
+   -6.9,
+   -6.0,
+   -5.9,
+   -6.0,
+   -6.5,
+   -7.5,
+   -8.2,
+   -9.1,
+   -9.6,
+   -8.9,
+   -8.2,
+   -7.9,
+   -7.9,
+   -7.9,
+   -8.0,
+   -8.0,
+   -8.3,
+   -8.2,
+   -8.2,
+   -8.2,
+   -8.0,
+   -7.5,
+   -7.5,
+   -7.7,
+   -7.8,
+   -7.9,
+   -7.9,
+   -7.6,
+   -7.4,
+   -7.4,
+   -7.6,
+   -8.3,
+   -8.6,
+   -9.0,
+   -8.1,
+   -7.4,
+   -6.7,
+   -6.9,
+   -7.3,
+   -6.8,
+   -6.1,
+   -6.1,
+   -6.1,
+   -6.7,
+   -7.7,
+   -8.0,
+   -6.7,
+   -6.0,
+   -6.0,
+   -6.0,
+   -6.8,
+   -7.5,
+   -7.2,
+   -6.4,
+   -6.1,
+   -6.0,
+   -6.5,
+   -7.5,
+   -8.4,
+   -7.7,
+   -6.6,
+   -6.4,
+   -6.5,
+   -7.3,
+   -8.3,
+   -8.3,
+   -7.0,
+   -6.6,
+   -6.5,
+   -7.0,
+   -8.0,
+   -8.3,
+   -7.5,
+   -6.6,
+   -6.5,
+   -6.6,
+   -7.5,
+   -8.4,
+   -8.1,
+   -7.2,
+   -7.0,
+   -7.2,
+   -8.3,
+   -10.2,
+   -11.2,
+   -9.2,
+   -9.2,
+   -9.4
+  ],
+  "unites": {
+   "lufs_integre": "LUFS",
+   "lufs_momentane_max": "LUFS",
+   "lufs_court_terme_max": "LUFS",
+   "lra": "LU",
+   "true_peak": "dBTP",
+   "crete_echantillon": "dBFS",
+   "rms": "dBFS",
+   "facteur_de_crete": "dB",
+   "plr": "dB",
+   "bandes_part": "% de l’énergie 20 Hz–20 kHz",
+   "bandes_db": "dB relatifs à la bande la plus forte",
+   "spectre_tiers_octave": "dB relatifs (0 = bande la plus forte)",
+   "side_sur_mid": "dB",
+   "correlation": "coefficient de -1 à +1",
+   "tempo": "BPM",
+   "attaques_par_seconde": "attaques/s",
+   "evolution_bandes": "dB relatifs, une ligne par seconde",
+   "lufs_court_terme_par_seconde": "LUFS",
+   "forme_d_onde": "crête par tranche, 0–100 % de la pleine échelle",
+   "spectrogramme": "octets 0–255 = -80…0 dB"
+  },
+  "methodes": {
+   "loudness": "FFmpeg ebur128 (EBU R128 / ITU-R BS.1770-4), peak=true ; momentané 400 ms, court terme 3 s",
+   "rms_crete": "signal décodé en flottant 44,1 kHz ; RMS et crête sur les deux canaux ; facteur de crête = crête − RMS ; PLR = true peak − LUFS intégré",
+   "spectre": "Welch (fenêtre de Hann, 16 384 points, 50 %) sur le mid (L+R)/2",
+   "bandes": "énergie intégrée de la densité spectrale par bande ; part = bande / total 20 Hz–20 kHz",
+   "evolution": "STFT 4 096 points, énergie par bande moyennée par seconde",
+   "stereo": "mid = (L+R)/2, side = (L−R)/2 ; corrélation de Pearson L/R, globale, par bande (filtres de Butterworth ordre 4) et par seconde",
+   "tempo": "librosa beat_track (22 050 Hz) ; confiance = part des trames dont le tempo local est à ±4 % du tempo global ou de son double/moitié",
+   "tonalite": "chroma CQT moyen corrélé aux profils de Krumhansl-Schmuckler (24 tonalités) ; confiance = écart entre les deux meilleures corrélations",
+   "attaques": "librosa onset_detect, global et par zone (grave 40–150 Hz, claquement 1,5–5 kHz) : ce sont des zones de fréquences, pas des instruments",
+   "structure": "segmentation librosa (chroma + MFCC synchronisés sur les temps, regroupement agglomératif), étiquettes par ressemblance des sections",
+   "forme_d_onde": "1 000 tranches, crête absolue du mid",
+   "spectrogramme": "mel 64 bandes, 2 colonnes par seconde, dB ramenés sur 0–255"
+  }
+ },
+ "estimations": {
+  "tempo": {
+   "bpm": 143.6,
+   "confiance": 0.41,
+   "autres_lectures": [
+    71.8,
+    287.1
+   ],
+   "tempo_projet_ableton": 74.0,
+   "accord_avec_le_projet": false
+  },
+  "tonalite": {
+   "estimation": "fa♯ mineur",
+   "correlation": 0.485,
+   "deuxieme": "fa♯ majeur",
+   "confiance": 0.022
+  },
+  "attaques": {
+   "par_seconde": 4.13,
+   "zone_grave_40_150": {
+    "par_seconde": 2.08,
+    "force_mediane": 6.07
+   },
+   "zone_claquement_1500_5000": {
+    "par_seconde": 5.02,
+    "force_mediane": 4.17
+   }
+  },
+  "structure": [
+   {
+    "debut_s": 0.0,
+    "fin_s": 8.4,
+    "etiquette": "A"
+   },
+   {
+    "debut_s": 8.4,
+    "fin_s": 13.0,
+    "etiquette": "B"
+   },
+   {
+    "debut_s": 13.0,
+    "fin_s": 63.9,
+    "etiquette": "C"
+   },
+   {
+    "debut_s": 63.9,
+    "fin_s": 91.3,
+    "etiquette": "B"
+   },
+   {
+    "debut_s": 91.3,
+    "fin_s": 135.9,
+    "etiquette": "C"
+   },
+   {
+    "debut_s": 135.9,
+    "fin_s": 145.9,
+    "etiquette": "D"
+   }
+  ],
+  "comparaisons_sample_morceau": {
+   "note": "écart égalisé = morceau − sample après un gain unique (loudness égale, aucune compression) ; > 0 : plus présent dans le morceau",
+   "comparaisons": [
+    {
+     "sample": {
+      "titre": "What Are You Doing The Rest Of Your Life",
+      "artiste": "Brian Bennett's Collage",
+      "annee": "1973"
+     },
+     "sample_double_sur_piste_808": true,
+     "plugins_actifs_sur_les_pistes_du_sample": [
+      "Pro-Q 3",
+      "Pro-C 2",
+      "Decapitator",
+      "Pro-MB",
+      "Phaser-Flanger",
+      "Samplex3",
+      "Pro-G",
+      "LOVEND"
+     ],
+     "fenetres": [
+      {
+       "fenetre": "entrée du sample",
+       "position_s": 0.05,
+       "duree_s": 11.7,
+       "transformation": "sans warp (comme un disque) : vitesse ×1.042, hauteur +0.7 demi-tons",
+       "recalage": "recalé par corrélation",
+       "niveaux_originaux_lufs": {
+        "sample": -13.6,
+        "morceau": -10.9
+       },
+       "ecart_egalise_par_bande_db": {
+        "20-40": -0.3,
+        "40-70": 2.1,
+        "70-120": 5.6,
+        "120-250": -3.8,
+        "250-500": 0.0,
+        "500-1000": 1.7,
+        "1000-2000": 9.2,
+        "2000-4000": 14.7,
+        "4000-8000": 16.2,
+        "8000-16000": 30.6,
+        "16000-20000": 8.5
+       },
+       "lecture": [
+        "Graves 40–120 Hz : +4 dB dans le morceau ; le sample est doublé sur la piste 808 — méthode déclarée par INFRA : une copie garde les aigus, l'autre isole la basse du sample et la traite (la basse vient donc en partie du sample lui-même) ; pistes 808/basse, kick actives dans le morceau → ajout de basse/kick probable",
+        "Médiums-aigus 1–4 kHz : +12 dB et une voix joue → voix ajoutée probable",
+        "Attaques : 0.86 → 2.31 par seconde ; pistes perc, kick → batterie ajoutée probable",
+        "Largeur stéréo : -3 dB de côtés (side) par rapport au sample"
+       ]
+      },
+      {
+       "fenetre": "passage le plus fort",
+       "position_s": 51.94,
+       "duree_s": 6.2,
+       "transformation": "sans warp (comme un disque) : vitesse ×1.042, hauteur +0.7 demi-tons",
+       "recalage": "position du projet (corrélation faible)",
+       "niveaux_originaux_lufs": {
+        "sample": -14.1,
+        "morceau": -6.8
+       },
+       "ecart_egalise_par_bande_db": {
+        "20-40": 23.3,
+        "40-70": 24.4,
+        "70-120": 0.6,
+        "120-250": 1.0,
+        "250-500": -1.8,
+        "500-1000": 3.6,
+        "1000-2000": 5.7,
+        "2000-4000": 2.6,
+        "4000-8000": 9.2,
+        "8000-16000": 17.6,
+        "16000-20000": 11.9
+       },
+       "lecture": [
+        "Recalage incertain : lecture peu fiable pour cette fenêtre",
+        "Graves 40–120 Hz : +12 dB dans le morceau ; le sample est doublé sur la piste 808 — méthode déclarée par INFRA : une copie garde les aigus, l'autre isole la basse du sample et la traite (la basse vient donc en partie du sample lui-même) ; pistes 808/basse, kick actives dans le morceau → ajout de basse/kick probable",
+        "Médiums-aigus 1–4 kHz : +4 dB et une voix joue → voix ajoutée probable",
+        "Attaques : 2.89 → 7.4 par seconde ; pistes perc, kick → batterie ajoutée probable",
+        "Largeur stéréo : -9 dB de côtés (side) par rapport au sample"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "limites": [
+  "Un master stéréo ne permet pas de dire « ceci est la caisse claire » ou « ceci est la voix » : les zones de fréquences mélangent tous les instruments (aucune séparation de sources ici).",
+  "Le tempo peut sortir au double ou à la moitié ; la tonalité peut sortir en relative (majeur/mineur).",
+  "Les sections sont une estimation à partir des ressemblances, pas les repères du projet Ableton.",
+  "Si le fichier publié est compressé (MP3/AAC), les mesures portent sur ce fichier, pas sur l’export WAV."
+ ],
+ "nature": {
+  "faits": "extraits des projets Ableton, des crédits et des fichiers",
+  "mesures": "calculées sur le master (valeurs reproductibles)",
+  "estimations": "algorithmes (tempo, tonalité, sections, lecture des comparaisons) : peuvent se tromper",
+  "intentions": "voir https://infra-180.github.io/infra./llm/methode.md (déclarées par INFRA, pas mesurées)"
+ }
+}

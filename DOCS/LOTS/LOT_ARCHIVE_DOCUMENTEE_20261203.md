@@ -206,3 +206,5 @@ le MP3 publié (2:45) est identique à **Akira 4 Master** (ressemblance 0,98, m�
 - Vérifié : local (Mac 440 px et iPhone 375 px, sans débordement ; A/B testé muet : morceau à 2:08, sample au même
   endroit, rappui = pause, lecteur principal en pause), puis en ligne v511 (bloc rempli, mêmes lectures). Pas d'essai
   sur un vrai iPhone : à faire par INFRA. Télémétrie : `credits_son`, `credits_ab`.
+- Téléchargements avec LABEL ANEMARE : 33 albums envoyés, aucune erreur ; vérifié en téléchargeant le zip
+  d'ALEXANDRIA en ligne : AKIRA (master Akira 4, 2:45) porte LABEL=ANEMARE, genre, date, NAFAS, ℗.

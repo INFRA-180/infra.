@@ -160,3 +160,11 @@ le MP3 publié (2:45) est identique à **Akira 4 Master** (ressemblance 0,98, m�
   l'ancien MP3 est dans la corbeille. Music refermé (il était fermé). Réanalysé : le master lui-même monte à
   **+2,5 dBTP** (fichier flottant 32 bits) → saturation à la conversion AAC et chez les lecteurs : signalé à INFRA.
   La synchro automatique doit refaire le flux d'AKIRA.
+- **Comparaison sur tout le catalogue (03/12)** : 182 samples comparés (355 fenêtres, 209 recalées par corrélation,
+  les autres sur la position du projet et marquées). ≈ 70 samples sautés (original ou clip introuvable dans le
+  projet) — une relance de `compare.py --tout` les listera. 80 samples sont doublés sur une piste 808
+  (méthode déclarée par INFRA). Au passage le plus fort (78 fenêtres fiables), écart médian morceau − sample
+  égalisé : graves 40–70 Hz **+10 dB**, 1–2 kHz ≈ 0, 2–4 kHz +3 dB.
+- Synchro auto bloquée à la publication d'ALEXANDRIA (AKIRA) : les pages ATRIUM (30/11) n'étaient pas mises à
+  jour au changement de version → audit en échec. Corrigé dans `sync-itunes-r2-catalog.js`
+  (`updateAppRuntimeAssets` traite `apps/` et `atrium/`) ; audit v508 vert, reprise automatique en cours.

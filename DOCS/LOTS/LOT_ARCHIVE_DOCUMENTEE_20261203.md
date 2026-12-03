@@ -213,3 +213,4 @@ le MP3 publié (2:45) est identique à **Akira 4 Master** (ressemblance 0,98, m�
   fichiers : genre NAFAS (regroupement NAFAS gardé) ; fiches, llms.txt, méthode, schéma mis à jour. **En ligne v512**
   (`886da7f7`, déploiement relancé après l'erreur passagère GitHub « No artifacts named github-pages »).
   Renvoi des téléchargements lancé.
+  Téléchargements renvoyés (33 albums, aucune erreur) ; zip PECHES vérifié en ligne : genre=NAFAS, LABEL=ANEMARE.

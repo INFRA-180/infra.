@@ -25,7 +25,7 @@ INFRA : « go pour les autres étapes, étape par étape » (03/12). Plan d'orig
 | 8 | llms.txt + index JSON léger + fiche par morceau | **en ligne v509** (`036c5a9a`) |
 | 9 | Flux audio pour outils externes | **en attente d'une décision** : publier les adresses directes ouvre le téléchargement en masse (quota Cloudflare, limites du Worker) |
 | 10 | Philosophie de production (intention, pas mesure) | à faire, dictée par INFRA |
-| 11 | Mode technique sur la page du morceau | **maquette V1** (`DOCS/maquettes/mode-technique/`) : bloc « Son » replié dans la fiche Crédits — attend l'avis d'INFRA |
+| 11 | Mode technique sur la page du morceau | **maquette V1** (`DOCS/maquettes/mode-technique/`) : bloc « Son » replié dans la fiche Crédits — **validée par INFRA (« parfait », 03/12)** ; lien privé https://claude.ai/artifact/RtGcbvpkJmkDv5WfffiVrc ; code : au prochain « go » |
 
 ## Étape 1 — plugins (prototype)
 

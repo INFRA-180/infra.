@@ -1,7 +1,7 @@
 ---
 date: 2026-12-03
 type: LOT
-état: en_cours — étape 1 (plugins) prototype fait sur 3 morceaux, rien publié
+état: en_cours — étape 1 (plugins) en ligne v504 ; étape suivante : analyse acoustique (attend l'accord pour installer)
 agent: Claude (session « Archive musicale documentée »)
 ---
 
@@ -17,9 +17,9 @@ INFRA : « go pour les autres étapes, étape par étape » (03/12). Plan d'orig
 |---|---|---|
 | 1 | Audit de l'existant et proposition d'architecture | fait (03/12, lecture seule) |
 | 2 | ΣΦΡΑΓΙΣ : vérifier le déverrouillage | **fait** : en ligne, deux réponses acceptées, une formulation refusée (à décider par INFRA) ; contrôle anti-fuite OK |
-| 3 | Plugins : présent / éteint / piste qui joue / automatisé / réglé autrement que le template / incidence | **prototype fait sur 3 morceaux** (H2o, AKIRA, MARJOLAINE) — attend le regard d'INFRA |
+| 3 | Plugins : présent / éteint / piste qui joue / automatisé / réglé autrement que le template / incidence | **fait** : prototype sur 3 morceaux puis tout le catalogue |
 | 4 | Plugins : comparer aux templates Ableton | fait dans le prototype (template le plus ressemblant parmi 29) |
-| 5 | Plugins : généraliser au catalogue et corriger les crédits du site | attend le oui d'INFRA sur le prototype |
+| 5 | Plugins : généraliser au catalogue et corriger les crédits du site | **en ligne v504** (`df972506`) — INFRA : « oui mais enlève ceux qui sont inactifs » : les inactifs ne sont plus affichés du tout |
 | 6 | Analyse acoustique locale (niveau, crête, graves 40-70 Hz, stéréo, tempo, tonalité…) | à faire — installer librosa/scipy demande l'accord d'INFRA |
 | 7 | Comparaison sample / production (niveaux d'origine et égalisés) | à faire — s'appuie sur l'alignement déjà dans `samples.json` |
 | 8 | llms.txt + index JSON léger + fiche par morceau | à faire |
@@ -52,4 +52,13 @@ Limites : un plugin allumé mais réglé à plat n'est pas détecté ; « incide
 écouté) ; clips de session non comptés ; le template d'origine n'est pas écrit dans le .als.
 
 Suite proposée : le catalogue commun (`CATALOGUE_MUSIQUE`, autre session) devrait porter ces états pour tous les
-projets ; `build-credits.py` n'afficherait alors que les plugins actifs, avec un repli « autres plugins présents ».
+projets (aujourd'hui l'état est calculé à part, dans `plugins-etat.py`).
+
+## Étape 1 — en ligne (v504, 03/12)
+
+- 267 projets relus (aucune erreur) ; 288 morceaux vérifiés, aucun gardé sans vérification.
+- Crédits : 20 645 → 10 404 effets ; 4 715 → 2 923 pistes (muettes ou vides retirées) ; 166 → 140 plugins.
+- Jamais actifs nulle part, donc retirés : notamment Waves Tune (toutes versions), Rev PLATE-140, Phaser BI-TRON, BlackAsh SC-5, Vocal Rider (instruments : affichés à part, inchangés).
+- `build-credits.py` lit maintenant `plugins-etat.py` (cache privé `plugins-etat-cache.json`) : la mise à jour automatique garde le filtre ;
+  un projet n'est relu que s'il a changé (date + taille).
+- Tests : release-audit 27 contrôles verts, frontière publique OK, ΣΦΡΑΓΙΣ OK.

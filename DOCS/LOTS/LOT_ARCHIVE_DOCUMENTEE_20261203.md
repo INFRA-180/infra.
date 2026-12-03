@@ -85,3 +85,19 @@ Graves sous 120 Hz quasi mono partout (corrélation ≥ 0,99 sous 70 Hz). Sectio
 Limites (écrites dans chaque fiche) : pas de séparation de sources (zones de fréquences, pas d'instruments) ; tempo
 au double/à la moitié possible ; tonalité souvent peu sûre ; sections = estimation ; un MP3 est mesuré tel quel.
 Piège : FFmpeg 8 ne sort les mesures par 100 ms qu'avec `-v verbose`.
+
+## Étape 3 — voix et métadonnées (03/12)
+
+- INFRA : « Black Stallion, Osiris, PBB… y'a des voix ; mettre d'où viennent les a cappella, artiste, morceau ».
+  Cause : l'ancien relevé partait du classement des samples. Nouvel outil `_private/tools/credits/voix-projets.py`
+  (pistes au rôle « voix » qui jouent, fichier retrouvé par l'index des sons, étiquettes lues en lecture seule,
+  nettoyage des noms de chaînes/sites pris pour l'artiste). **En ligne v505** (`09865168`) : voix créditées sur
+  235 morceaux (121 avant). 85 voix « à vérifier » non publiées (fichiers « titre-acapella.wav » sans artiste),
+  6 boucles de banques de sons écartées. À reprendre : entrées de l'ancien relevé déjà en ligne et mal formées
+  (« 32 — BOULOT » inversé, « Veces Jxasito »).
+- Métadonnées « vraie sortie » validées par INFRA pour téléchargements + pages (flux d'écoute inchangés) :
+  date = fin du projet de la dernière piste (date isolée > 60 j écartée ; ASPASIE → 09/2025 ; 𒁀𒆷𒂵 𒈜 = date de 𒀭𒉣𒆠) ;
+  phrase « ℗ <année> INFRA. · Non commercial · Samples et voix : © leurs auteurs ».
+  Genre : toutes les pistes ont des voix → « Hip-Hop/Rap » partout, « Hip-Hop instrumental » pour 𒁀𒆷𒂵 𒈜 (à confirmer).
+- Idée d'INFRA (IDEES) : NAFAS — نَفَس, nom de son esthétique ; proposé en « regroupement » (champ Grouping) et
+  page de philosophie, pas en genre. Recherche rapide : pas d'artiste hip-hop connu de ce nom.

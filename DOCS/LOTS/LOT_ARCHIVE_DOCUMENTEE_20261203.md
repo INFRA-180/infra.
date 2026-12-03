@@ -155,3 +155,8 @@ Tous reprenables : une relance saute ce qui est déjà fait (empreinte du fichie
 INFRA : « Akira 6 V2, que tu vas remplacer dans Music ». Vérification avant de toucher à la bibliothèque :
 le MP3 publié (2:45) est identique à **Akira 4 Master** (ressemblance 0,98, même durée), pas à Akira 6 V2
 (2:21, ressemblance 0,57 : autre version). Remplacement suspendu jusqu'à confirmation.
+- **Fait (03/12)** — INFRA : « Akira 4 Master ». Copie de `Akira 4 Master.aif` (export d'origine intact) en
+  `Infra_/ALEXANDRIA/02 AKIRA.aif` ; le morceau de Music (même identifiant, titre, n°, pochette) pointe dessus ;
+  l'ancien MP3 est dans la corbeille. Music refermé (il était fermé). Réanalysé : le master lui-même monte à
+  **+2,5 dBTP** (fichier flottant 32 bits) → saturation à la conversion AAC et chez les lecteurs : signalé à INFRA.
+  La synchro automatique doit refaire le flux d'AKIRA.

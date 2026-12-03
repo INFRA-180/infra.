@@ -605,6 +605,14 @@
        "fenetre": "entrée du sample",
        "position_s": 0.06,
        "duree_s": 26.0,
+       "passage_du_sample_s": [
+        17.41,
+        46.94
+       ],
+       "lecture_courte": [
+        "Graves −23 dB · allégés",
+        "Zone de la voix +8 dB"
+       ],
        "transformation": "sans warp (comme un disque) : vitesse ×1.134, hauteur +2.2 demi-tons",
        "recalage": "recalé par corrélation",
        "niveaux_originaux_lufs": {
@@ -633,6 +641,16 @@
        "fenetre": "passage le plus fort",
        "position_s": 103.44,
        "duree_s": 26.0,
+       "passage_du_sample_s": [
+        17.41,
+        46.94
+       ],
+       "lecture_courte": [
+        "Calage incertain",
+        "Graves +19 dB",
+        "Zone de la voix +14 dB",
+        "Stéréo plus étroite"
+       ],
        "transformation": "sans warp (comme un disque) : vitesse ×1.134, hauteur +2.2 demi-tons",
        "recalage": "position du projet (corrélation faible)",
        "niveaux_originaux_lufs": {

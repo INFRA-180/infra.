@@ -725,6 +725,15 @@
        "fenetre": "entrée du sample",
        "position_s": 62.05,
        "duree_s": 33.0,
+       "passage_du_sample_s": [
+        9.3,
+        42.3
+       ],
+       "lecture_courte": [
+        "Zone de la voix +3 dB",
+        "Plus d'attaques · batterie",
+        "Stéréo plus large"
+       ],
        "transformation": "sans warp (comme un disque) : vitesse ×1.000, hauteur +0.0 demi-tons",
        "recalage": "recalé par corrélation",
        "niveaux_originaux_lufs": {
@@ -754,6 +763,15 @@
        "fenetre": "passage le plus fort",
        "position_s": 83.57,
        "duree_s": 4.0,
+       "passage_du_sample_s": [
+        11.3,
+        15.3
+       ],
+       "lecture_courte": [
+        "Zone de la voix +4 dB",
+        "Plus d'attaques · batterie",
+        "Stéréo plus large"
+       ],
        "transformation": "sans warp (comme un disque) : vitesse ×1.000, hauteur +0.0 demi-tons",
        "recalage": "recalé par corrélation",
        "niveaux_originaux_lufs": {
@@ -798,6 +816,16 @@
        "fenetre": "entrée du sample",
        "position_s": 64.02,
        "duree_s": 8.1,
+       "passage_du_sample_s": [
+        0.3,
+        8.68
+       ],
+       "lecture_courte": [
+        "Graves +9 dB",
+        "Zone de la voix +3 dB",
+        "Plus d'attaques · batterie",
+        "Stéréo plus large"
+       ],
        "transformation": "warp : 115.6 → 120.0 BPM, transposition +0 demi-tons (réglée à part)",
        "recalage": "recalé par corrélation",
        "niveaux_originaux_lufs": {
@@ -828,6 +856,15 @@
        "fenetre": "passage le plus fort",
        "position_s": 93.85,
        "duree_s": 3.0,
+       "passage_du_sample_s": [
+        17.08,
+        20.19
+       ],
+       "lecture_courte": [
+        "Graves +3 dB",
+        "Plus d'attaques · batterie",
+        "Sample mono à l’origine"
+       ],
        "transformation": "warp : 115.6 → 120.0 BPM, transposition +0 demi-tons (réglée à part)",
        "recalage": "recalé par corrélation",
        "niveaux_originaux_lufs": {
@@ -877,6 +914,15 @@
        "fenetre": "entrée du sample",
        "position_s": 0.02,
        "duree_s": 8.3,
+       "passage_du_sample_s": [
+        2.18,
+        13.42
+       ],
+       "lecture_courte": [
+        "Basse = sample doublé en 808",
+        "Zone de la voix +5 dB",
+        "Stéréo plus étroite"
+       ],
        "transformation": "warp : 88.6 → 120.0 BPM, transposition +0 demi-tons (réglée à part)",
        "recalage": "recalé par corrélation",
        "niveaux_originaux_lufs": {
@@ -906,6 +952,15 @@
        "fenetre": "passage le plus fort",
        "position_s": 37.96,
        "duree_s": 1.0,
+       "passage_du_sample_s": [
+        10.64,
+        12.03
+       ],
+       "lecture_courte": [
+        "Graves +8 dB · sample doublé en 808",
+        "Plus d'attaques · batterie",
+        "Stéréo plus étroite"
+       ],
        "transformation": "warp : 88.6 → 120.0 BPM, transposition +0 demi-tons (réglée à part)",
        "recalage": "recalé par corrélation",
        "niveaux_originaux_lufs": {
@@ -950,6 +1005,16 @@
        "fenetre": "entrée du sample",
        "position_s": 64.02,
        "duree_s": 8.1,
+       "passage_du_sample_s": [
+        0.3,
+        8.68
+       ],
+       "lecture_courte": [
+        "Graves +9 dB",
+        "Zone de la voix +3 dB",
+        "Plus d'attaques · batterie",
+        "Stéréo plus large"
+       ],
        "transformation": "warp : 115.6 → 120.0 BPM, transposition +0 demi-tons (réglée à part)",
        "recalage": "recalé par corrélation",
        "niveaux_originaux_lufs": {
@@ -980,6 +1045,15 @@
        "fenetre": "passage le plus fort",
        "position_s": 93.85,
        "duree_s": 3.0,
+       "passage_du_sample_s": [
+        17.08,
+        20.19
+       ],
+       "lecture_courte": [
+        "Graves +3 dB",
+        "Plus d'attaques · batterie",
+        "Sample mono à l’origine"
+       ],
        "transformation": "warp : 115.6 → 120.0 BPM, transposition +0 demi-tons (réglée à part)",
        "recalage": "recalé par corrélation",
        "niveaux_originaux_lufs": {

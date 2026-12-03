@@ -493,6 +493,13 @@
        "fenetre": "entrée du sample",
        "position_s": 13.95,
        "duree_s": 97.0,
+       "passage_du_sample_s": [
+        13.96,
+        111.0
+       ],
+       "lecture_courte": [
+        "Stéréo plus large"
+       ],
        "transformation": "warp : 138.0 → 138.0 BPM, transposition +0 demi-tons (réglée à part)",
        "recalage": "recalé par corrélation",
        "niveaux_originaux_lufs": {

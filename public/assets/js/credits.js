@@ -203,7 +203,31 @@
       ".icr-card{position:fixed;z-index:2147482999;width:220px;padding:12px;border-radius:12px;background:var(--icr-bg,#fff);color:var(--icr-ink,#111);box-shadow:0 10px 34px rgba(0,0,0,.2);font:400 13px/1.35 'Avenir Next','Avenir',Arial,sans-serif;pointer-events:none}",
       ".icr-card .shot{height:88px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,var(--vc),rgba(0,0,0,.55));color:#fff;font:800 26px/1 'Avenir Next','Avenir',Arial,sans-serif;margin-bottom:8px}",
       ".icr-card .t{font-weight:700}",
-      ".icr-card .x{opacity:.6;font-size:12px;margin-top:2px}"
+      ".icr-card .x{opacity:.6;font-size:12px;margin-top:2px}",
+      // Bloc « Son » (maquette mode technique V1, validée par INFRA le 03/12/2026)
+      ".icr .snd{padding:2px 0 14px}",
+      ".icr .snd-wait{opacity:.5;font-size:13px;padding:8px 0 14px}",
+      ".icr .est{opacity:.45;margin-right:2px}",
+      ".icr .bars,.icr .dlt{display:grid;grid-template-columns:64px minmax(0,1fr) 44px;gap:5px 10px;align-items:center;font-size:12px;font-variant-numeric:tabular-nums;margin:6px 0 2px}",
+      ".icr .bars .hz,.icr .dlt .hz{opacity:.5;text-align:right}",
+      ".icr .bars .v,.icr .dlt .v{opacity:.7;text-align:right}",
+      ".icr .bars .tr{height:8px;border-radius:4px;background:rgba(127,127,127,.14);overflow:hidden}",
+      ".icr .bars .fi{display:block;height:100%;border-radius:4px;background:currentColor;opacity:.55}",
+      ".icr .bars .hi .fi{background:#e0312b;opacity:1}",
+      ".icr .dlt .tr{position:relative;height:10px}",
+      ".icr .dlt .tr:before{content:\"\";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:rgba(127,127,127,.4)}",
+      ".icr .dlt .fi{position:absolute;top:1px;height:8px;border-radius:4px;background:currentColor;opacity:.55}",
+      ".icr .dlt .fi.up{background:#e0312b;opacity:1}",
+      ".icr .curve{display:block;width:100%;height:70px;margin:6px 0 0}",
+      ".icr .curve-x{display:flex;justify-content:space-between;font-size:11px;opacity:.45;font-variant-numeric:tabular-nums}",
+      ".icr .ab{display:flex;gap:8px;margin:8px 0 4px}",
+      ".icr .ab button{min-height:44px;flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:22px;box-shadow:inset 0 0 0 1px rgba(127,127,127,.3);font-size:13px;font-weight:600}",
+      ".icr .ab button[aria-pressed=true]{background:var(--icr-ink,#111);color:var(--icr-bg,#fff);box-shadow:none}",
+      ".icr .ab svg{width:14px;height:14px}",
+      ".icr .lect{font-size:13px;margin:8px 0 0;padding:0;list-style:none}",
+      ".icr .lect li{padding:4px 0}",
+      ".icr .fic{display:inline-flex;align-items:center;min-height:44px;font-size:12px;font-weight:600;margin-top:6px;color:inherit;text-decoration:none}",
+      "@media (hover:hover){.icr .ab button:hover{box-shadow:inset 0 0 0 1px rgba(127,127,127,.6)}.icr .fic:hover{text-decoration:underline;text-underline-offset:2px}}"
     ].join("\n");
     document.head.appendChild(s);
   }
@@ -228,6 +252,11 @@
     document.body.append(scrim, root);
     scrim.addEventListener("click", close);
     root.addEventListener("click", onClick);
+    // Bloc « Son » : rempli à son ouverture (l'événement toggle ne remonte pas : écouté à la capture)
+    root.addEventListener("toggle", function (e) {
+      var d = e.target;
+      if (d && d.matches && d.matches("details[data-son]") && d.open) sonOpen(d);
+    }, true);
     root.addEventListener("pointerover", function (e) {
       if (e.pointerType !== "mouse") return;
       var b = e.target.closest("[data-fx]");
@@ -298,8 +327,11 @@
     var view = stack[stack.length - 1];
     hideFx();
     var body = root.querySelector(".icr-body");
+    abStop();
     body.innerHTML = view.html();
     body.scrollTop = 0;
+    var son = body.querySelector("[data-son]");
+    if (son) sonPrime(son);
     root.querySelector("[data-icr-back]").hidden = stack.length < 2;
     root.setAttribute("aria-label", view.label);
     body.focus({ preventScroll: true });
@@ -312,6 +344,7 @@
   function close() {
     if (!root || root.hidden) return;
     hideFx();
+    abStop();
     stack = [];
     root.classList.remove("on");
     root.scrim.classList.remove("on");
@@ -438,6 +471,192 @@
     return fold(labelTrack === "Par morceau" ? "Plugins les plus utilisés" : "Plugins", plural(all.length, "plugin") + (eds.length ? " · " + eds.slice(0, 3).map(esc).join(", ") : ""), body);
   }
 
+  // ---------- Bloc « Son » (mode technique V1, maquette validée par INFRA le 03/12/2026) ----------
+  // Fiche du morceau llm/morceaux/<album>/<NN>.json (≈ 12 Ko), demandée à l'ouverture de la fiche Crédits du morceau
+  // (le résumé du bloc en a besoin), jamais préchargée ailleurs. Aucun calcul ici : tout est mesuré sur le Mac d'INFRA.
+  // Écoute A/B : ton flux et l'extrait du sample déjà publiés (rien de nouveau hébergé), un seul petit lecteur créé au
+  // premier toucher ; le lecteur principal est mis en pause ; fermer la fiche arrête l'écoute.
+  var AUDIO_BASE = "https://infra180-api.pages.dev/audio/";
+  var SON_BANDS = ["20-40", "40-70", "70-120", "120-250", "250-500", "500-1000", "1000-2000", "2000-4000", "4000-8000", "8000-16000"];
+  var SON_LAB = { "500-1000": "500–1 k", "1000-2000": "1–2 k", "2000-4000": "2–4 k", "4000-8000": "4–8 k", "8000-16000": "8–16 k" };
+  var sonCache = {}; // clé « slug:n » → promesse de la fiche
+  var ab = null; // { el, btn, start, end }
+  var EST = '<span class="est" title="Estimation (algorithme)">≈</span>';
+  function nf(x, d) {
+    return x == null || isNaN(x) ? "—" : Number(x).toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function hz(b) { return (SON_LAB[b] || b.replace("-", "–")) + " Hz"; }
+  function mmss(s) { s = Math.round(s || 0); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  function sonUrl(slug, n) { return siteRoot() + "llm/morceaux/" + slug + "/" + String(n).padStart(2, "0") + ".json?v=" + encodeURIComponent(BUILD); }
+  function sonGet(key) {
+    if (!sonCache[key]) {
+      var p = key.split(":");
+      sonCache[key] = fetch(sonUrl(p[0], Number(p[1])), { credentials: "same-origin" }).then(function (r) {
+        if (!r.ok) throw new Error("fiche " + r.status);
+        return r.json();
+      }).catch(function (e) { delete sonCache[key]; throw e; });
+    }
+    return sonCache[key];
+  }
+  function sonFold(slug, n) {
+    return '<details class="fold" data-son="' + esc(slug + ":" + n) + '"><summary><span style="min-width:0"><b>Son</b><span data-son-sum>Volume · graves · sample</span></span>' +
+      IC.chev + '</summary><div class="snd-wait" data-son-body>Chargement…</div></details>';
+  }
+  // À l'affichage de la fiche du morceau : le résumé du bloc
+  function sonPrime(d) {
+    var key = d.getAttribute("data-son");
+    sonGet(key).then(function (f) {
+      var s = d.querySelector("[data-son-sum]");
+      var m = f.mesures, e = f.estimations || {};
+      if (s && m) s.textContent = nf(m.niveau.lufs_integre, 1) + " LUFS · graves 40–70 Hz " + nf(m.graves.part_40_70, 0) + " %" + (e.tempo ? " · ≈ " + nf(e.tempo.bpm, 0) + " BPM" : "");
+      if (d.open) sonFill(d, f);
+    }, function () {
+      var b = d.querySelector("[data-son-body]");
+      if (b) b.textContent = "Fiche indisponible — réessayer plus tard";
+    });
+  }
+  function sonOpen(d) {
+    if (d.__done) return;
+    track("credits_son", {});
+    sonGet(d.getAttribute("data-son")).then(function (f) { sonFill(d, f); }, function () {});
+  }
+  function curveSvg(s, sec, dur) {
+    var v = (s || []).map(function (x) { return x == null ? -40 : x; });
+    if (v.length < 2) return "";
+    var lo = -30, hi = Math.max.apply(null, v), W = 400, H = 70, n = v.length;
+    if (hi <= lo) hi = lo + 1;
+    var pts = v.map(function (x, i) { return (i / (n - 1) * W).toFixed(1) + "," + (H - (Math.max(lo, x) - lo) / (hi - lo) * (H - 6) - 3).toFixed(1); }).join(" ");
+    var marks = (sec || []).slice(1).map(function (q) { var x = q.debut_s / dur * W; return '<line x1="' + x + '" x2="' + x + '" y1="0" y2="' + H + '" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="3 3"/>'; }).join("");
+    var labs = (sec || []).map(function (q) { return '<text x="' + (q.debut_s / dur * W + 4) + '" y="11" font-size="10" fill="currentColor" fill-opacity=".45">' + esc(q.etiquette) + "</text>"; }).join("");
+    return '<svg class="curve" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" role="img" aria-label="Volume dans le temps">' + marks +
+      '<polyline points="' + pts + '" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/>' + labs + "</svg>";
+  }
+  function cmpHtml(c, i) {
+    var ws = c.fenetres || [];
+    var wi = ws.length > 1 ? ws.length - 1 : 0; // « Passage fort » d'abord (maquette)
+    return '<div data-cmp="' + i + '" data-win="' + wi + '" data-lv="eq">' + cmpInner(c, i, wi, "eq") + "</div>";
+  }
+  function cmpInner(c, i, wi, lv) {
+    var ws = c.fenetres || [], w = ws[wi] || {};
+    var name = (WIN_NAMES[w.fenetre] || w.fenetre || "");
+    var seg = ws.length > 1 ? '<div class="seg" role="tablist">' + ws.map(function (x, k) {
+      return '<button type="button" role="tab" data-son-win="' + k + '" aria-selected="' + (k === wi) + '">' + esc(WIN_NAMES[x.fenetre] || x.fenetre) + "</button>";
+    }).join("") + "</div>" : "";
+    var d = w.ecart_egalise_par_bande_db || {}, L = w.niveaux_originaux_lufs || {};
+    var rows = lv === "eq" ? SON_BANDS.map(function (b) {
+      var v = d[b];
+      if (v == null) return "";
+      var x = Math.max(-15, Math.min(15, v)), pct = Math.abs(x) / 15 * 50;
+      return '<span class="hz">' + hz(b) + '</span><span class="tr"><span class="fi' + (v > 0 ? " up" : "") + '" style="' + (v >= 0 ? "left:50%" : "right:50%") + ";width:" + pct.toFixed(1) + '%"></span></span><span class="v">' + (v > 0 ? "+" : v < 0 ? "−" : "") + nf(Math.abs(v), 0) + "</span>";
+    }).join("") : '<span class="hz">Sample</span><span></span><span class="v">' + nf(L.sample, 1) + '</span><span class="hz">Morceau</span><span></span><span class="v">' + nf(L.morceau, 1) + "</span>";
+    var unit = lv === "eq" ? "" : '<div class="x" style="margin-top:2px">LUFS</div>';
+    return '<div class="lab">Sample · « ' + esc(c.sample.titre) + " »" + (c.sample.artiste ? " — " + esc(c.sample.artiste) : "") + "</div>" + seg +
+      '<div class="ab"><button type="button" data-son-ab="s" aria-pressed="false" aria-label="Écouter le sample d’origine (' + esc(name) + ')">' + IC.play + "Sample</button>" +
+      '<button type="button" data-son-ab="m" aria-pressed="false" aria-label="Écouter le morceau (' + esc(name) + ')">' + IC.play + "Morceau</button></div>" +
+      '<div class="seg" role="tablist"><button type="button" role="tab" data-son-lv="orig" aria-selected="' + (lv === "orig") + '">Niveaux d\'origine</button>' +
+      '<button type="button" role="tab" data-son-lv="eq" aria-selected="' + (lv === "eq") + '">Même volume</button></div>' +
+      '<div class="' + (lv === "eq" ? "dlt" : "bars") + '">' + rows + "</div>" + unit +
+      ((w.lecture_courte || []).length ? '<ul class="lect">' + w.lecture_courte.map(function (l) { return "<li>" + EST + esc(l) + "</li>"; }).join("") + "</ul>" : "") +
+      ((c.plugins_actifs_sur_les_pistes_du_sample || []).length ? '<div class="lab">Traitements du sample</div><div class="chain">' +
+        c.plugins_actifs_sur_les_pistes_du_sample.map(function (p) { return '<span class="fx v">' + esc(p) + "</span>"; }).join("<i>→</i>") + "</div>" : "");
+  }
+  var WIN_NAMES = { "entrée du sample": "Entrée", "passage le plus fort": "Passage fort" };
+  function sonFill(d, f) {
+    var b = d.querySelector("[data-son-body]");
+    if (!b || d.__done) return;
+    d.__done = true;
+    d.__fiche = f;
+    var m = f.mesures, e = f.estimations || {};
+    if (!m) { b.textContent = "Pas encore mesuré"; return; }
+    var part = m.spectre.bandes_part, max = 0;
+    SON_BANDS.forEach(function (k) { max = Math.max(max, part[k] || 0); });
+    var bars = SON_BANDS.slice(0, 5).map(function (k) {
+      return '<span class="hz">' + hz(k) + '</span><span class="tr' + (k === "40-70" ? " hi" : "") + '"><span class="fi" style="width:' + ((part[k] || 0) / (max || 1) * 100).toFixed(1) + '%"></span></span><span class="v">' + nf(part[k], 0) + " %</span>";
+    }).join("");
+    var cb = (m.stereo.correlation_par_bande || {})["40-70"];
+    var cmps = (e.comparaisons_sample_morceau || {}).comparaisons || [];
+    var dur = f.morceau.duree_s || (m.lufs_court_terme_par_seconde || []).length;
+    b.className = "snd";
+    // tableau propre au bloc : valeurs déjà échappées (nombres, ou texte passé par esc) + le signe ≈ des estimations
+    var dl = function (rows) {
+      return '<dl class="kv">' + rows.filter(function (r) { return r[1]; }).map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + r[1] + "</dd>"; }).join("") + "</dl>";
+    };
+    b.innerHTML = dl([
+      ["Volume", nf(m.niveau.lufs_integre, 1) + " LUFS"],
+      ["Crête", nf(m.niveau.true_peak, 1) + " dBTP"],
+      ["Écart calme / fort", nf(m.niveau.lra, 1) + " LU"],
+      ["Stéréo", nf(m.stereo.correlation, 2) + (cb >= 0.95 ? " · graves mono" : "")],
+      ["Tempo", e.tempo ? EST + nf(e.tempo.bpm, 0) + " BPM" + (f.faits && f.faits.tempo_projet_bpm ? ' <span style="opacity:.5">(projet ' + esc(f.faits.tempo_projet_bpm) + ")</span>" : "") : ""],
+      ["Tonalité", e.tonalite ? EST + esc(e.tonalite.estimation) + (e.tonalite.confiance < 0.1 ? ' <span style="opacity:.5">(peu sûr)</span>' : "") : ""]
+    ]) +
+      '<div class="lab">Graves</div><div class="bars">' + bars + "</div>" +
+      '<div class="lab">Volume dans le temps</div>' + curveSvg(m.lufs_court_terme_par_seconde, e.structure, dur) +
+      '<div class="curve-x"><span>0:00</span><span>' + mmss(dur) + "</span></div>" +
+      cmps.map(cmpHtml).join("") +
+      '<a class="fic" href="' + esc(sonUrl(f.morceau.album_slug, f.morceau.n).replace(/\?v=.*$/, "")) + '" target="_blank" rel="noopener">Fiche complète ↗</a>';
+  }
+  function cmpRefresh(box) {
+    var d = box.closest("[data-son]"), f = d && d.__fiche;
+    if (!f) return;
+    var i = Number(box.getAttribute("data-cmp")), c = f.estimations.comparaisons_sample_morceau.comparaisons[i];
+    abStop();
+    box.innerHTML = cmpInner(c, i, Number(box.getAttribute("data-win")), box.getAttribute("data-lv"));
+  }
+  // ---- écoute A/B ----
+  function abStop() {
+    if (!ab) return;
+    try { ab.el.pause(); } catch (_e) { /* rien */ }
+    if (ab.btn) ab.btn.setAttribute("aria-pressed", "false");
+    ab.btn = null;
+  }
+  function abPlay(btn) {
+    var box = btn.closest("[data-cmp]"), d = btn.closest("[data-son]"), f = d && d.__fiche;
+    if (!box || !f) return;
+    if (ab && ab.btn === btn) return abStop(); // rappuyer = pause
+    var c = f.estimations.comparaisons_sample_morceau.comparaisons[Number(box.getAttribute("data-cmp"))];
+    var w = c.fenetres[Number(box.getAttribute("data-win"))] || {};
+    var side = btn.getAttribute("data-son-ab"), url = "", start = 0;
+    var p = d.getAttribute("data-son").split(":"), album = albumBySlug(p[0]), tr = album && album.tracks[Number(p[1]) - 1];
+    if (side === "m") {
+      if (!tr || !tr.src) return;
+      url = AUDIO_BASE + tr.src;
+      start = w.position_s || 0;
+    } else {
+      var it = (album ? samplesOf(album.title, tr ? tr.title : "") : []).filter(function (x) { return same(x.t, c.sample.titre); })[0];
+      var x = it && Array.isArray(it.x) && it.x[0];
+      var name = x ? (Array.isArray(x) ? x[0] : x) : "";
+      if (!name) { btn.disabled = true; return; }
+      var mm = /_(\d+)-(\d+)$/.exec(name), from = mm ? Math.max(0, Number(mm[1]) / 10 - 4) : 0;
+      url = AUDIO_BASE + "assets/music/streams/samples/" + encodeURIComponent(name) + ".m4a";
+      start = Math.max(0, ((w.passage_du_sample_s || [])[0] || from) - from);
+    }
+    // relais A ↔ B au même endroit du passage
+    var rel = ab && ab.btn && !ab.el.paused ? Math.max(0, ab.el.currentTime - ab.start) : 0;
+    abStop();
+    if (!ab) {
+      var el = new Audio();
+      el.preload = "auto";
+      el.setAttribute("playsinline", "");
+      ab = { el: el, btn: null, start: 0, end: 0 };
+      el.addEventListener("timeupdate", function () { if (ab.btn && ab.end && el.currentTime >= ab.end) abStop(); });
+      el.addEventListener("ended", abStop);
+      el.addEventListener("error", abStop);
+    }
+    var main = document.getElementById("infraGlobalAudio") || document.querySelector("audio");
+    if (main && main !== ab.el && !main.paused) main.pause();
+    var L = w.niveaux_originaux_lufs || {}, diff = (L.morceau || 0) - (L.sample || 0);
+    var eq = box.getAttribute("data-lv") === "eq";
+    ab.el.volume = !eq ? 1 : Math.max(0.02, side === "m" ? (diff > 0 ? Math.pow(10, -diff / 20) : 1) : (diff < 0 ? Math.pow(10, diff / 20) : 1));
+    ab.start = start;
+    ab.end = start + (w.duree_s || 30) + 0.5;
+    ab.btn = btn;
+    btn.setAttribute("aria-pressed", "true");
+    ab.el.src = url + "#t=" + (start + rel).toFixed(2);
+    var go = ab.el.play();
+    if (go && go.catch) go.catch(function () { abStop(); });
+    track("credits_ab", { side: side, level: eq ? "eq" : "orig" });
+  }
+
   // ---------- Vues ----------
   function trackView(slug, n) {
     var album = albumBySlug(slug);
@@ -463,6 +682,7 @@
           (items.length ? '<h2 class="sec">Samples <span>' + items.length + "</span></h2>" + songs(items, album.title, title, true) : "") +
           voixFold(c && c.vx) +
           (full ? instFold(c.in) + masterBlock(c.m) + soundsFold(c) + chainFold(c.p, c.m) : "") +
+          sonFold(slug, n) +
           '<div class="gear">Écoute : ' + esc(data.credits.materiel) + "<br>Tout sur ordinateur, aucune prise de son.</div>";
       }
     };
@@ -551,6 +771,15 @@
     }
     var lis = t.closest("[data-listen]");
     if (lis) return listen(lis);
+    var sab = t.closest("[data-son-ab]");
+    if (sab) return abPlay(sab);
+    var swin = t.closest("[data-son-win]"), slv = t.closest("[data-son-lv]");
+    if (swin || slv) {
+      var cbox = (swin || slv).closest("[data-cmp]");
+      if (swin) cbox.setAttribute("data-win", swin.getAttribute("data-son-win"));
+      else cbox.setAttribute("data-lv", slv.getAttribute("data-son-lv"));
+      return cmpRefresh(cbox);
+    }
     var sx = t.closest("[data-sxgo]");
     if (sx) return seeSamples(sx);
     var all = t.closest("[data-seeall]");

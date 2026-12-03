@@ -652,6 +652,14 @@
        "fenetre": "entrée du sample",
        "position_s": 2.62,
        "duree_s": 1.7,
+       "passage_du_sample_s": [
+        1.81,
+        3.17
+       ],
+       "lecture_courte": [
+        "Graves +22 dB",
+        "Zone de la voix +11 dB"
+       ],
        "transformation": "warp : 177.7 → 139.0 BPM, transposition +0 demi-tons (réglée à part)",
        "recalage": "recalé par corrélation",
        "niveaux_originaux_lufs": {
@@ -680,6 +688,17 @@
        "fenetre": "passage le plus fort",
        "position_s": 31.97,
        "duree_s": 5.2,
+       "passage_du_sample_s": [
+        1.81,
+        5.87
+       ],
+       "lecture_courte": [
+        "Calage incertain",
+        "Graves +33 dB",
+        "Zone de la voix +8 dB",
+        "Plus d'attaques · batterie",
+        "Stéréo plus étroite"
+       ],
        "transformation": "warp : 177.7 → 139.0 BPM, transposition +0 demi-tons (réglée à part)",
        "recalage": "position du projet (corrélation faible)",
        "niveaux_originaux_lufs": {
@@ -725,6 +744,15 @@
        "fenetre": "entrée du sample",
        "position_s": 0.01,
        "duree_s": 24.2,
+       "passage_du_sample_s": [
+        30.84,
+        55.01
+       ],
+       "lecture_courte": [
+        "Graves −20 dB · allégés",
+        "Zone de la voix −13 dB · sample en retrait",
+        "Sample mono à l’origine"
+       ],
        "transformation": "sans warp (comme un disque) : vitesse ×1.000, hauteur +0.0 demi-tons",
        "recalage": "recalé par corrélation",
        "niveaux_originaux_lufs": {
@@ -756,6 +784,17 @@
        "fenetre": "passage le plus fort",
        "position_s": 27.64,
        "duree_s": 158.8,
+       "passage_du_sample_s": [
+        68.82,
+        227.67
+       ],
+       "lecture_courte": [
+        "Calage incertain",
+        "Graves +5 dB",
+        "Zone de la voix −7 dB · sample en retrait",
+        "Plus d'attaques · batterie",
+        "Sample mono à l’origine"
+       ],
        "transformation": "sans warp (comme un disque) : vitesse ×1.000, hauteur +0.0 demi-tons",
        "recalage": "position du projet (corrélation faible)",
        "niveaux_originaux_lufs": {

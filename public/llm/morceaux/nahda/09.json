@@ -554,6 +554,15 @@
        "fenetre": "entrée du sample",
        "position_s": 0.16,
        "duree_s": 88.7,
+       "passage_du_sample_s": [
+        0.4,
+        79.23
+       ],
+       "lecture_courte": [
+        "Zone de la voix +6 dB",
+        "Plus d'attaques · batterie",
+        "Stéréo plus étroite"
+       ],
        "transformation": "warp : 164.2 → 146.0 BPM, transposition +0 demi-tons (réglée à part)",
        "recalage": "recalé par corrélation",
        "niveaux_originaux_lufs": {

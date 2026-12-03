@@ -803,6 +803,16 @@
        "fenetre": "entrée du sample",
        "position_s": 22.59,
        "duree_s": 18.7,
+       "passage_du_sample_s": [
+        1.78,
+        18.15
+       ],
+       "lecture_courte": [
+        "Calage incertain",
+        "Graves +12 dB",
+        "Zone de la voix +34 dB",
+        "Stéréo plus étroite"
+       ],
        "transformation": "warp : 97.2 → 85.0 BPM, transposition +0 demi-tons (réglée à part)",
        "recalage": "position du projet (corrélation faible)",
        "niveaux_originaux_lufs": {
@@ -833,6 +843,16 @@
        "fenetre": "passage le plus fort",
        "position_s": 45.18,
        "duree_s": 79.8,
+       "passage_du_sample_s": [
+        19.25,
+        89.06
+       ],
+       "lecture_courte": [
+        "Calage incertain",
+        "Graves +35 dB",
+        "Zone de la voix +11 dB",
+        "Stéréo plus étroite"
+       ],
        "transformation": "warp : 97.2 → 85.0 BPM, transposition +0 demi-tons (réglée à part)",
        "recalage": "position du projet (corrélation faible)",
        "niveaux_originaux_lufs": {
@@ -884,6 +904,15 @@
        "fenetre": "entrée du sample",
        "position_s": 17.94,
        "duree_s": 33.7,
+       "passage_du_sample_s": [
+        5.25,
+        24.32
+       ],
+       "lecture_courte": [
+        "Zone de la voix +11 dB",
+        "Plus d'attaques · batterie",
+        "Stéréo plus étroite"
+       ],
        "transformation": "warp : 150.0 → 85.0 BPM, transposition +0 demi-tons (réglée à part)",
        "recalage": "recalé par corrélation",
        "niveaux_originaux_lufs": {
@@ -914,6 +943,17 @@
        "fenetre": "passage le plus fort",
        "position_s": 63.12,
        "duree_s": 11.3,
+       "passage_du_sample_s": [
+        17.92,
+        24.32
+       ],
+       "lecture_courte": [
+        "Calage incertain",
+        "Graves +4 dB",
+        "Zone de la voix +13 dB",
+        "Plus d'attaques · batterie",
+        "Stéréo plus étroite"
+       ],
        "transformation": "warp : 150.0 → 85.0 BPM, transposition +0 demi-tons (réglée à part)",
        "recalage": "position du projet (corrélation faible)",
        "niveaux_originaux_lufs": {

@@ -613,6 +613,15 @@
        "fenetre": "entrée du sample",
        "position_s": 20.53,
        "duree_s": 52.7,
+       "passage_du_sample_s": [
+        60.86,
+        124.2
+       ],
+       "lecture_courte": [
+        "Graves +16 dB",
+        "Zone de la voix +9 dB",
+        "Stéréo plus étroite"
+       ],
        "transformation": "sans warp (comme un disque) : vitesse ×1.201, hauteur +3.2 demi-tons",
        "recalage": "recalé par corrélation",
        "niveaux_originaux_lufs": {

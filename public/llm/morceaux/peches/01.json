@@ -653,6 +653,16 @@
        "fenetre": "entrée du sample",
        "position_s": 0.01,
        "duree_s": 14.8,
+       "passage_du_sample_s": [
+        0.48,
+        12.15
+       ],
+       "lecture_courte": [
+        "Calage incertain",
+        "Graves −26 dB · allégés",
+        "Zone de la voix +9 dB",
+        "Plus d'attaques · batterie"
+       ],
        "transformation": "warp : 82.2 → 65.0 BPM, transposition +0 demi-tons (réglée à part)",
        "recalage": "position du projet (corrélation faible)",
        "niveaux_originaux_lufs": {
@@ -683,6 +693,17 @@
        "fenetre": "passage le plus fort",
        "position_s": 147.71,
        "duree_s": 14.8,
+       "passage_du_sample_s": [
+        0.48,
+        12.15
+       ],
+       "lecture_courte": [
+        "Calage incertain",
+        "Graves +12 dB",
+        "Zone de la voix +7 dB",
+        "Plus d'attaques · batterie",
+        "Stéréo plus étroite"
+       ],
        "transformation": "warp : 82.2 → 65.0 BPM, transposition +0 demi-tons (réglée à part)",
        "recalage": "position du projet (corrélation faible)",
        "niveaux_originaux_lufs": {
@@ -732,6 +753,11 @@
        "fenetre": "entrée du sample",
        "position_s": 0.12,
        "duree_s": 14.8,
+       "passage_du_sample_s": [
+        1.28,
+        13.28
+       ],
+       "lecture_courte": [],
        "transformation": "warp : 80.0 → 65.0 BPM, transposition +0 demi-tons (réglée à part)",
        "recalage": "recalé par corrélation",
        "niveaux_originaux_lufs": {
@@ -757,6 +783,15 @@
        "fenetre": "passage le plus fort",
        "position_s": 147.81,
        "duree_s": 14.8,
+       "passage_du_sample_s": [
+        1.28,
+        13.28
+       ],
+       "lecture_courte": [
+        "Calage incertain",
+        "Graves +37 dB",
+        "Stéréo plus étroite"
+       ],
        "transformation": "warp : 80.0 → 65.0 BPM, transposition +0 demi-tons (réglée à part)",
        "recalage": "position du projet (corrélation faible)",
        "niveaux_originaux_lufs": {

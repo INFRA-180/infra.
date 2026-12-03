@@ -182,3 +182,14 @@ le MP3 publié (2:45) est identique à **Akira 4 Master** (ressemblance 0,98, m�
 - AKIRA : génération de la synchro (bloquée par ATRIUM) publiée à la main **v508** (`65bc459e`) ; flux vérifié en
   ligne (206, audio/mp4, 6,6 Mo). Format d'une adresse de flux : `https://infra180-api.pages.dev/audio/<src de tracks.json>`.
 - Point 9 (adresses directes des flux pour outils externes) : toujours en attente d'une décision d'INFRA.
+
+## Noms (INFRA, 03/12) : ANEMARE · INFRA. · NAFAS · ANFAS POROS
+
+- INFRA : « ANEMARE — la maison de disques ; INFRA. — l'artiste ; NAFAS — l'esthétique ; ANFAS POROS — la philosophie
+  de transmission » ; « oui vas-y, ANEMARE en label ». (Proposés puis écartés : LVDS — La Vie Devant Soi, titre du
+  roman de Romain Gary, peu trouvable ; INFRAROUGE-360.) Recherche rapide : aucun label ANEMARE trouvé ; pas d'INPI.
+- Signalé à INFRA : ANEMARE contient « le vent », proche d'une réponse de l'énigme (choix laissé à INFRA).
+- **En ligne v510** (`3e6ce4fe`) : pages d'album `publisher` ANEMARE ; fiches et index LLM `label` ; méthode : les quatre noms.
+- Téléchargements : champ iTunes `LABEL` = ANEMARE (FFmpeg ne l'écrit pas → `_private/tools/tag-label.py`, mutagen
+  dans `acoustique/.venv`) ; ℗ gardé tel que validé (« ℗ <année> INFRA. »). Renvoi R2 lancé le 03/12.
+- Proposé, sans réponse : disque 1/1, BPM du projet, ReplayGain, mention « explicite » (liste à donner par INFRA).

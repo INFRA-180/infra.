@@ -6,7 +6,9 @@
  "documentation": "https://infra-180.github.io/infra./llms.txt",
  "schemas": "https://infra-180.github.io/infra./llm/schema.md",
  "methode": "https://infra-180.github.io/infra./llm/methode.md",
+ "label": "ANEMARE",
  "regroupement": "NAFAS",
+ "philosophie": "ANFAS POROS",
  "albums": [
   {
    "slug": "alexandria",

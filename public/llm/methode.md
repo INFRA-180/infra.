@@ -1,6 +1,11 @@
 # Méthode de production — INFRA.
 
-**NAFAS — نَفَس** (le souffle) : nom qu'INFRA donne à son esthétique. Il sert de regroupement dans les fichiers.
+| Nom | Rôle |
+|---|---|
+| **ANEMARE** | la maison de disques (label) |
+| **INFRA.** | l'artiste |
+| **NAFAS — نَفَس** | l'esthétique musicale (le souffle) ; regroupement dans les fichiers |
+| **ANFAS POROS** | la philosophie de transmission : *anfās*, les souffles (pluriel de *nafas*), et *poros*, le passage |
 
 Tout ce qui suit est une **intention artistique déclarée par INFRA**. Ce n'est pas une mesure, et ça ne vaut pas
 automatiquement pour chaque morceau. Les mesures de chaque morceau sont dans sa fiche.
@@ -17,7 +22,7 @@ automatiquement pour chaque morceau. Les mesures de chaque morceau sont dans sa 
 - Des caisses claires et des claps perceptibles, jamais trop dominants.
 - Extraire les voix avec ses propres outils informatiques.
 - Composer simplement, chercher la profondeur du son.
-- Reconnaître les artistes samplés et transmettre la musique.
+- Reconnaître les artistes samplés et transmettre la musique (ANFAS POROS : faire passer les souffles des autres).
 
 ## Méthode déclarée : le sample doublé
 

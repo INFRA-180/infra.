@@ -1262,7 +1262,7 @@
   "use strict";
   if (typeof document === "undefined" || typeof window === "undefined") return;
   if (typeof document.createElement !== "function" || !document.head) return;
-  var VERSION = "bibliotheque-v94-20261203";
+  var VERSION = "bibliotheque-v95-20261203";
   try {
     var script = document.currentScript;
     if (!script || !script.src) return;

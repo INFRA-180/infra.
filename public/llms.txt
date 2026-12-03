@@ -1,7 +1,7 @@
 # INFRA.
 
-> Archive musicale d'INFRA., producteur à Marseille : 33 albums, 303 morceaux de hip-hop construits sur des samples longs, avec crédits des samples et des voix d'origine, état réel des projets Ableton et mesures acoustiques. Musique non commerciale.
-> Music archive of INFRA., a Marseille-based producer: sample-based hip-hop, with original sample and vocal credits, Ableton project facts and acoustic measurements. Non-commercial.
+> Archive musicale d'INFRA., producteur à Marseille, sur son label ANEMARE : 33 albums, 303 morceaux de hip-hop construits sur des samples longs, avec crédits des samples et des voix d'origine, état réel des projets Ableton et mesures acoustiques. Musique non commerciale.
+> Music archive of INFRA., a Marseille-based producer (label: ANEMARE): sample-based hip-hop, with original sample and vocal credits, Ableton project facts and acoustic measurements. Non-commercial.
 
 Pour approfondir un morceau, lire sa fiche JSON (quelques Ko) plutôt que tout le catalogue. Chaque fiche sépare quatre natures de données : **faits** (extraits des projets et des fichiers), **mesures** (calculées sur le master), **estimations** (algorithmes : tempo, tonalité, sections, lecture des comparaisons) et **intentions** (déclarées par l'artiste, dans la méthode).
 
@@ -10,7 +10,7 @@ Pour approfondir un morceau, lire sa fiche JSON (quelques Ko) plutôt que tout l
 - [Index JSON](https://infra-180.github.io/infra./llm/index.json): tous les albums, morceaux, playlists et applications, avec le lien de chaque fiche
 - [Fiche d'un morceau](https://infra-180.github.io/infra./llm/morceaux/black-stallion/01.json): exemple — `llm/morceaux/<album>/<NN>.json`
 - [Schéma des données](https://infra-180.github.io/infra./llm/schema.md): champs, unités, méthodes de calcul, limites
-- [Méthode de production](https://infra-180.github.io/infra./llm/methode.md): l'esthétique d'INFRA (intentions déclarées, pas des mesures)
+- [Méthode de production](https://infra-180.github.io/infra./llm/methode.md): ANEMARE (label), INFRA. (artiste), NAFAS (esthétique), ANFAS POROS (transmission) — intentions déclarées, pas des mesures
 
 ## Albums
 

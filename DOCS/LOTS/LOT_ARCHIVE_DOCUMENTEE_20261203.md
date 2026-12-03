@@ -1,0 +1,55 @@
+---
+date: 2026-12-03
+type: LOT
+état: en_cours — étape 1 (plugins) prototype fait sur 3 morceaux, rien publié
+agent: Claude (session « Archive musicale documentée »)
+---
+
+# Lot Archive musicale documentée (03/12/2026)
+
+Vision : **les deux (Mac et iPhone)** — le site devient une archive où un humain ou un LLM peut creuser
+chaque morceau (crédits vrais, samples, mesures du son), sans alourdir le lecteur ni la PWA.
+INFRA : « go pour les autres étapes, étape par étape » (03/12). Plan d'origine : la demande en 10 points du 03/12.
+
+## Registre (liste entière)
+
+| # | Demande | État |
+|---|---|---|
+| 1 | Audit de l'existant et proposition d'architecture | fait (03/12, lecture seule) |
+| 2 | ΣΦΡΑΓΙΣ : vérifier le déverrouillage | **fait** : en ligne, deux réponses acceptées, une formulation refusée (à décider par INFRA) ; contrôle anti-fuite OK |
+| 3 | Plugins : présent / éteint / piste qui joue / automatisé / réglé autrement que le template / incidence | **prototype fait sur 3 morceaux** (H2o, AKIRA, MARJOLAINE) — attend le regard d'INFRA |
+| 4 | Plugins : comparer aux templates Ableton | fait dans le prototype (template le plus ressemblant parmi 29) |
+| 5 | Plugins : généraliser au catalogue et corriger les crédits du site | attend le oui d'INFRA sur le prototype |
+| 6 | Analyse acoustique locale (niveau, crête, graves 40-70 Hz, stéréo, tempo, tonalité…) | à faire — installer librosa/scipy demande l'accord d'INFRA |
+| 7 | Comparaison sample / production (niveaux d'origine et égalisés) | à faire — s'appuie sur l'alignement déjà dans `samples.json` |
+| 8 | llms.txt + index JSON léger + fiche par morceau | à faire |
+| 9 | Flux audio pour outils externes | **en attente d'une décision** : publier les adresses directes ouvre le téléchargement en masse (quota Cloudflare, limites du Worker) |
+| 10 | Philosophie de production (intention, pas mesure) | à faire, dictée par INFRA |
+| 11 | Mode technique sur la page du morceau | à faire — maquette d'abord |
+
+## Étape 1 — plugins (prototype)
+
+Outil : `_private/tools/credits/plugins-etat.py` (privé, lecture seule des .als et des templates).
+Sortie : `_private/tools/credits/plugins-etat.json` (privée : contient les chemins réels).
+
+Résultats (effets visibles, hors outils Ableton masqués sur le site) :
+
+| Morceau | Le site affiche | Sans effet sur le son (éteint ou piste muette) | Incidence probable |
+|---|---|---|---|
+| H2o | 64 | 38 sur 73 | 1 (projet de 2022, aucun template proche) |
+| AKIRA | 47 | 40 sur 51 | 11 |
+| MARJOLAINE | 78 | 34 sur 88 | 39 |
+
+Exemples affichés aujourd'hui alors qu'ils ne servent jamais dans le morceau : AKIRA — Decapitator, Pro-MB,
+Rev PLATE-140 ; MARJOLAINE — Radiator, Overdrive, Pultec EQP-1A, SSL E Channel Strip.
+
+Méthode : piste qui joue = clip dans l'arrangement et son non coupé (piste et groupe) ; retour = une piste qui
+joue y envoie ; allumé effectif = le plugin et tous ses racks ; automatisé = enveloppe à au moins deux valeurs ;
+réglages comparés par empreinte, sans identifiants ni affichage. Bruit mesuré : 1 écart sur 80 entre deux
+templates presque identiques.
+
+Limites : un plugin allumé mais réglé à plat n'est pas détecté ; « incidence » reste une estimation (rien n'est
+écouté) ; clips de session non comptés ; le template d'origine n'est pas écrit dans le .als.
+
+Suite proposée : le catalogue commun (`CATALOGUE_MUSIQUE`, autre session) devrait porter ces états pour tous les
+projets ; `build-credits.py` n'afficherait alors que les plugins actifs, avec un repli « autres plugins présents ».

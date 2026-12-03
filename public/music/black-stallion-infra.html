@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <script>(function(){var now=Date.now(),key="infra:launch-watchdog:v1",id=now.toString(36)+"-"+Math.random().toString(36).slice(2,10),path=location.pathname,p={head_ms:(window.performance&&typeof performance.now==="function"?performance.now():0),service_worker_activity_count:0,launch_id:id,started_at_epoch_ms:now};p.route_kind=path.indexOf("/music/")>=0?"album":path.indexOf("/playlists/")>=0?"playlist":path.indexOf("/apps/")>=0?"app":"home";try{var previous=JSON.parse(localStorage.getItem(key)||"null"),age=now-Number(previous&&previous.started_at_ms);if(previous&&previous.state==="pending"&&age>=0&&age<=259200000){p.previous_incomplete_launch=true;p.previous_incomplete_launch_age_ms=age;p.previous_launch_build=String(previous.build||"");p.previous_launch_route_kind=String(previous.route_kind||"");}localStorage.setItem(key,JSON.stringify({id:id,state:"pending",started_at_ms:now,build:"audiofix506-20261203",route_kind:p.route_kind}));}catch(_err){}p.complete=function(){try{var current=JSON.parse(localStorage.getItem(key)||"null");if(current&&current.id===id)localStorage.removeItem(key);}catch(_err){}};window.__infraLaunchProbe=p;if(navigator.serviceWorker){navigator.serviceWorker.addEventListener("controllerchange",function(){p.service_worker_activity_count+=1;});}})();</script>
+  <script>(function(){var now=Date.now(),key="infra:launch-watchdog:v1",id=now.toString(36)+"-"+Math.random().toString(36).slice(2,10),path=location.pathname,p={head_ms:(window.performance&&typeof performance.now==="function"?performance.now():0),service_worker_activity_count:0,launch_id:id,started_at_epoch_ms:now};p.route_kind=path.indexOf("/music/")>=0?"album":path.indexOf("/playlists/")>=0?"playlist":path.indexOf("/apps/")>=0?"app":"home";try{var previous=JSON.parse(localStorage.getItem(key)||"null"),age=now-Number(previous&&previous.started_at_ms);if(previous&&previous.state==="pending"&&age>=0&&age<=259200000){p.previous_incomplete_launch=true;p.previous_incomplete_launch_age_ms=age;p.previous_launch_build=String(previous.build||"");p.previous_launch_route_kind=String(previous.route_kind||"");}localStorage.setItem(key,JSON.stringify({id:id,state:"pending",started_at_ms:now,build:"audiofix507-20261203",route_kind:p.route_kind}));}catch(_err){}p.complete=function(){try{var current=JSON.parse(localStorage.getItem(key)||"null");if(current&&current.id===id)localStorage.removeItem(key);}catch(_err){}};window.__infraLaunchProbe=p;if(navigator.serviceWorker){navigator.serviceWorker.addEventListener("controllerchange",function(){p.service_worker_activity_count+=1;});}})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#f6f6f6" />
@@ -39,52 +39,268 @@
       "@type": "MusicRecording",
       "position": 1,
       "name": "LOUISIANA",
-      "duration": "PT2M29S"
+      "duration": "PT2M29S",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "INFRA."
+      },
+      "genre": "Hip-Hop/Rap",
+      "isBasedOn": [
+        {
+          "@type": "MusicRecording",
+          "name": "Ratchet",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Megan Thee Stallion"
+          },
+          "description": "voix (a cappella)"
+        },
+        {
+          "@type": "MusicRecording",
+          "name": "Guys, Guns, Girls & Danger",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "The Reg Guest Syndicate"
+          },
+          "url": "https://www.youtube.com/watch?v=JuRLDPIQODc",
+          "description": "sample"
+        }
+      ]
     },
     {
       "@type": "MusicRecording",
       "position": 2,
       "name": "DOUBLE JEU",
-      "duration": "PT2M45S"
+      "duration": "PT2M45S",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "INFRA."
+      },
+      "genre": "Hip-Hop/Rap",
+      "isBasedOn": [
+        {
+          "@type": "MusicRecording",
+          "name": "Running Up Freestyle",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Megan Thee Stallion"
+          },
+          "description": "voix (a cappella)"
+        },
+        {
+          "@type": "MusicRecording",
+          "name": "Chromatique",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Vangelis"
+          },
+          "url": "https://www.youtube.com/watch?v=jcdLVuPfH4I",
+          "description": "sample"
+        }
+      ]
     },
     {
       "@type": "MusicRecording",
       "position": 3,
       "name": "PREMISSE",
-      "duration": "PT2M58S"
+      "duration": "PT2M58S",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "INFRA."
+      },
+      "genre": "Hip-Hop/Rap",
+      "isBasedOn": [
+        {
+          "@type": "MusicRecording",
+          "name": "Bourbon",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Megan Thee Stallion"
+          },
+          "description": "voix (a cappella)"
+        },
+        {
+          "@type": "MusicRecording",
+          "name": "Dors",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Jacques André"
+          },
+          "url": "https://www.youtube.com/watch?v=ugEJzZsDczc",
+          "description": "sample"
+        }
+      ]
     },
     {
       "@type": "MusicRecording",
       "position": 4,
       "name": "DECOUPE",
-      "duration": "PT2M52S"
+      "duration": "PT2M52S",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "INFRA."
+      },
+      "genre": "Hip-Hop/Rap",
+      "isBasedOn": [
+        {
+          "@type": "MusicRecording",
+          "name": "Right Now",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Megan Thee Stallion"
+          },
+          "description": "voix (a cappella)"
+        },
+        {
+          "@type": "MusicRecording",
+          "name": "Effuse",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Puccio Roelens"
+          },
+          "url": "https://www.youtube.com/watch?v=18amuSS2A6I",
+          "description": "sample"
+        }
+      ]
     },
     {
       "@type": "MusicRecording",
       "position": 5,
       "name": "STAR",
-      "duration": "PT2M34S"
+      "duration": "PT2M34S",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "INFRA."
+      },
+      "genre": "Hip-Hop/Rap",
+      "isBasedOn": [
+        {
+          "@type": "MusicRecording",
+          "name": "Mamushi (Remix) [feat. TWICE]",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Megan Thee Stallion"
+          },
+          "description": "voix (a cappella)"
+        },
+        {
+          "@type": "MusicRecording",
+          "name": "Wheat Mill",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Ohno, Yuji"
+          },
+          "url": "https://www.youtube.com/watch?v=h0ftyvpoeV0",
+          "description": "sample"
+        }
+      ]
     },
     {
       "@type": "MusicRecording",
       "position": 6,
       "name": "INSIDE",
-      "duration": "PT3M8S"
+      "duration": "PT3M8S",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "INFRA."
+      },
+      "genre": "Hip-Hop/Rap",
+      "isBasedOn": [
+        {
+          "@type": "MusicRecording",
+          "name": "Fell In Love",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Megan Thee Stallion"
+          },
+          "description": "voix (a cappella)"
+        },
+        {
+          "@type": "MusicRecording",
+          "name": "Sunset serenade",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "YUJI OHNO & CHU KOSAKA"
+          },
+          "url": "https://www.youtube.com/watch?v=0kgk_us9H3E",
+          "description": "sample"
+        }
+      ]
     },
     {
       "@type": "MusicRecording",
       "position": 7,
       "name": "REUSSI",
-      "duration": "PT2M56S"
+      "duration": "PT2M56S",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "INFRA."
+      },
+      "genre": "Hip-Hop/Rap",
+      "isBasedOn": [
+        {
+          "@type": "MusicRecording",
+          "name": "Her",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Megan Thee Stallion"
+          },
+          "description": "voix (a cappella)"
+        },
+        {
+          "@type": "MusicRecording",
+          "name": "Dirty Bay",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "That Mexican OT"
+          },
+          "description": "voix (a cappella)"
+        },
+        {
+          "@type": "MusicRecording",
+          "name": "Slow Walkin",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Tim Boyles"
+          },
+          "url": "https://www.youtube.com/watch?v=HzZps8kSQaw",
+          "description": "sample"
+        },
+        {
+          "@type": "MusicRecording",
+          "name": "Sunshine Of Your Love (Mono version)",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Cream"
+          },
+          "url": "https://www.youtube.com/watch?v=C9k6aa4QvJ4",
+          "description": "sample"
+        },
+        {
+          "@type": "MusicRecording",
+          "name": "Sunshine Of Your Love",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Cream"
+          },
+          "url": "https://www.youtube.com/watch?v=yymQaMrb2VA",
+          "description": "sample"
+        }
+      ]
     }
-  ]
+  ],
+  "datePublished": "2025-10-23",
+  "copyrightYear": 2025,
+  "genre": "Hip-Hop/Rap",
+  "copyrightNotice": "℗ 2025 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+  "keywords": "NAFAS"
 }</script>
   <link rel="icon" type="image/png" sizes="192x192" href="../assets/pwa/icon-192-logo-white.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/pwa/apple-touch-icon-180-logo-white.png" />
   <link rel="apple-touch-icon-precomposed" sizes="180x180" href="../assets/pwa/apple-touch-icon-180-logo-white.png" />
   <link rel="preload" href="../assets/fonts/antique-olive-nord.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../assets/music/responsive/black-stallion-cover-1200.webp" as="image" type="image/webp" fetchpriority="high" />
-  <link rel="stylesheet" href="../assets/css/styles.css?v=audiofix506-20261203" />
+  <link rel="stylesheet" href="../assets/css/styles.css?v=audiofix507-20261203" />
 </head>
 <body class="album-screen">
   <div id="infraSpaRouteHost" class="spa-route-host">
@@ -112,6 +328,6 @@
   </main>
     </div>
   </div>
-  <script src="../assets/js/app.js?v=audiofix506-20261203" defer></script>
+  <script src="../assets/js/app.js?v=audiofix507-20261203" defer></script>
 </body>
 </html>

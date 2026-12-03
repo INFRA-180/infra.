@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <script>(function(){var now=Date.now(),key="infra:launch-watchdog:v1",id=now.toString(36)+"-"+Math.random().toString(36).slice(2,10),path=location.pathname,p={head_ms:(window.performance&&typeof performance.now==="function"?performance.now():0),service_worker_activity_count:0,launch_id:id,started_at_epoch_ms:now};p.route_kind=path.indexOf("/music/")>=0?"album":path.indexOf("/playlists/")>=0?"playlist":path.indexOf("/apps/")>=0?"app":"home";try{var previous=JSON.parse(localStorage.getItem(key)||"null"),age=now-Number(previous&&previous.started_at_ms);if(previous&&previous.state==="pending"&&age>=0&&age<=259200000){p.previous_incomplete_launch=true;p.previous_incomplete_launch_age_ms=age;p.previous_launch_build=String(previous.build||"");p.previous_launch_route_kind=String(previous.route_kind||"");}localStorage.setItem(key,JSON.stringify({id:id,state:"pending",started_at_ms:now,build:"audiofix506-20261203",route_kind:p.route_kind}));}catch(_err){}p.complete=function(){try{var current=JSON.parse(localStorage.getItem(key)||"null");if(current&&current.id===id)localStorage.removeItem(key);}catch(_err){}};window.__infraLaunchProbe=p;if(navigator.serviceWorker){navigator.serviceWorker.addEventListener("controllerchange",function(){p.service_worker_activity_count+=1;});}})();</script>
+  <script>(function(){var now=Date.now(),key="infra:launch-watchdog:v1",id=now.toString(36)+"-"+Math.random().toString(36).slice(2,10),path=location.pathname,p={head_ms:(window.performance&&typeof performance.now==="function"?performance.now():0),service_worker_activity_count:0,launch_id:id,started_at_epoch_ms:now};p.route_kind=path.indexOf("/music/")>=0?"album":path.indexOf("/playlists/")>=0?"playlist":path.indexOf("/apps/")>=0?"app":"home";try{var previous=JSON.parse(localStorage.getItem(key)||"null"),age=now-Number(previous&&previous.started_at_ms);if(previous&&previous.state==="pending"&&age>=0&&age<=259200000){p.previous_incomplete_launch=true;p.previous_incomplete_launch_age_ms=age;p.previous_launch_build=String(previous.build||"");p.previous_launch_route_kind=String(previous.route_kind||"");}localStorage.setItem(key,JSON.stringify({id:id,state:"pending",started_at_ms:now,build:"audiofix507-20261203",route_kind:p.route_kind}));}catch(_err){}p.complete=function(){try{var current=JSON.parse(localStorage.getItem(key)||"null");if(current&&current.id===id)localStorage.removeItem(key);}catch(_err){}};window.__infraLaunchProbe=p;if(navigator.serviceWorker){navigator.serviceWorker.addEventListener("controllerchange",function(){p.service_worker_activity_count+=1;});}})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#f6f6f6" />
@@ -39,94 +39,384 @@
       "@type": "MusicRecording",
       "position": 1,
       "name": "URANUS",
-      "duration": "PT2M44S"
+      "duration": "PT2M44S",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "INFRA."
+      },
+      "genre": "Hip-Hop/Rap"
     },
     {
       "@type": "MusicRecording",
       "position": 2,
       "name": "CENTAURUS A",
-      "duration": "PT2M16S"
+      "duration": "PT2M16S",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "INFRA."
+      },
+      "genre": "Hip-Hop/Rap"
     },
     {
       "@type": "MusicRecording",
       "position": 3,
       "name": "ALBEDRIO",
-      "duration": "PT1M54S"
+      "duration": "PT1M54S",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "INFRA."
+      },
+      "genre": "Hip-Hop/Rap"
     },
     {
       "@type": "MusicRecording",
       "position": 4,
       "name": "TOKAMAK",
-      "duration": "PT3M53S"
+      "duration": "PT3M53S",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "INFRA."
+      },
+      "genre": "Hip-Hop/Rap"
     },
     {
       "@type": "MusicRecording",
       "position": 5,
       "name": "RHEA",
-      "duration": "PT2M20S"
+      "duration": "PT2M20S",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "INFRA."
+      },
+      "genre": "Hip-Hop/Rap",
+      "isBasedOn": [
+        {
+          "@type": "MusicRecording",
+          "name": "Ndixolele (feat. 031Choppa)",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Dee Koala"
+          },
+          "description": "voix (a cappella)"
+        },
+        {
+          "@type": "MusicRecording",
+          "name": "Scorpio",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "james K & Hoodie"
+          },
+          "url": "https://www.youtube.com/watch?v=bX6QWmGxCiE",
+          "description": "sample"
+        }
+      ]
     },
     {
       "@type": "MusicRecording",
       "position": 6,
       "name": "HYDRA",
-      "duration": "PT2M32S"
+      "duration": "PT2M32S",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "INFRA."
+      },
+      "genre": "Hip-Hop/Rap",
+      "isBasedOn": [
+        {
+          "@type": "MusicRecording",
+          "name": "CRI-CRI",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Zé Pequeña"
+          },
+          "description": "voix (a cappella)"
+        },
+        {
+          "@type": "MusicRecording",
+          "name": "𝒿𝒶𝓂𝑒𝓈 ★ 𝒦",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Ultra Facial!"
+          },
+          "url": "https://www.youtube.com/watch?v=CyttVbKOl7w",
+          "description": "sample"
+        }
+      ]
     },
     {
       "@type": "MusicRecording",
       "position": 7,
       "name": "MORPHEA",
-      "duration": "PT2M13S"
+      "duration": "PT2M13S",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "INFRA."
+      },
+      "genre": "Hip-Hop/Rap",
+      "isBasedOn": [
+        {
+          "@type": "MusicRecording",
+          "name": "Horns",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Dee Koala"
+          },
+          "description": "voix (a cappella)"
+        },
+        {
+          "@type": "MusicRecording",
+          "name": "Lost In The Sky",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Tim Stebbing"
+          },
+          "url": "https://www.youtube.com/watch?v=enHG2yiPNHY",
+          "description": "sample"
+        }
+      ]
     },
     {
       "@type": "MusicRecording",
       "position": 8,
       "name": "ANTARES",
-      "duration": "PT2M51S"
+      "duration": "PT2M51S",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "INFRA."
+      },
+      "genre": "Hip-Hop/Rap",
+      "isBasedOn": [
+        {
+          "@type": "MusicRecording",
+          "name": "Martona",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Zé Pequeña"
+          },
+          "description": "voix (a cappella)"
+        }
+      ]
     },
     {
       "@type": "MusicRecording",
       "position": 9,
       "name": "ERIS",
-      "duration": "PT5M14S"
+      "duration": "PT5M14S",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "INFRA."
+      },
+      "genre": "Hip-Hop/Rap",
+      "isBasedOn": [
+        {
+          "@type": "MusicRecording",
+          "name": "Torch",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Little Simz"
+          },
+          "url": "https://www.youtube.com/watch?v=MUe7PCJ9FE8",
+          "description": "voix (a cappella)"
+        },
+        {
+          "@type": "MusicRecording",
+          "name": "Freestyle les anges (prod. Birdschipinn)",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "32 La Flèche"
+          },
+          "url": "https://www.youtube.com/watch?v=GbeFnTvTOdM",
+          "description": "voix (a cappella)"
+        },
+        {
+          "@type": "MusicRecording",
+          "name": "Bloop",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Artiste inconnu"
+          },
+          "url": "https://www.youtube.com/watch?v=ZAbzCRayymw",
+          "description": "sample"
+        }
+      ]
     },
     {
       "@type": "MusicRecording",
       "position": 10,
       "name": "CERES",
-      "duration": "PT2M45S"
+      "duration": "PT2M45S",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "INFRA."
+      },
+      "genre": "Hip-Hop/Rap",
+      "isBasedOn": [
+        {
+          "@type": "MusicRecording",
+          "name": "Boulot",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "32"
+          },
+          "url": "https://www.youtube.com/watch?v=PgElgbDVxJY",
+          "description": "voix (a cappella)"
+        },
+        {
+          "@type": "MusicRecording",
+          "name": "Room To Breathe",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "trickpony"
+          },
+          "url": "https://www.youtube.com/watch?v=RsW-6d887Ws",
+          "description": "sample"
+        }
+      ]
     },
     {
       "@type": "MusicRecording",
       "position": 11,
       "name": "ARASY",
-      "duration": "PT2M31S"
+      "duration": "PT2M31S",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "INFRA."
+      },
+      "genre": "Hip-Hop/Rap",
+      "isBasedOn": [
+        {
+          "@type": "MusicRecording",
+          "name": "3 Veces",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Zé Pequeña, Jxasito"
+          },
+          "description": "voix (a cappella)"
+        },
+        {
+          "@type": "MusicRecording",
+          "name": "Nocturnal Lullaby",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Sven Libaek"
+          },
+          "url": "https://www.youtube.com/watch?v=lEARXevhZ3U",
+          "description": "sample"
+        }
+      ]
     },
     {
       "@type": "MusicRecording",
       "position": 12,
       "name": "NOMMO",
-      "duration": "PT2M9S"
+      "duration": "PT2M9S",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "INFRA."
+      },
+      "genre": "Hip-Hop/Rap",
+      "isBasedOn": [
+        {
+          "@type": "MusicRecording",
+          "name": "Mama",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Ami Yèrèwolo"
+          },
+          "url": "https://www.youtube.com/watch?v=4Fbr5XywLn0",
+          "description": "voix (a cappella)"
+        },
+        {
+          "@type": "MusicRecording",
+          "name": "River Master Ultimate",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Artiste inconnu"
+          },
+          "url": "https://www.youtube.com/watch?v=IZE8gZQMba0",
+          "description": "sample"
+        }
+      ]
     },
     {
       "@type": "MusicRecording",
       "position": 13,
       "name": "TECHNETIUM",
-      "duration": "PT2M57S"
+      "duration": "PT2M57S",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "INFRA."
+      },
+      "genre": "Hip-Hop/Rap",
+      "isBasedOn": [
+        {
+          "@type": "MusicRecording",
+          "name": "Thula ngane yami",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Awa Khiwe"
+          },
+          "url": "https://www.youtube.com/watch?v=YIA2I9rI66M",
+          "description": "voix (a cappella)"
+        },
+        {
+          "@type": "MusicRecording",
+          "name": "Above The Clouds",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Aeoi"
+          },
+          "url": "https://www.youtube.com/watch?v=M5VT6mxhORE",
+          "description": "sample"
+        }
+      ]
     },
     {
       "@type": "MusicRecording",
       "position": 14,
       "name": "ESENGO",
-      "duration": "PT3M11S"
+      "duration": "PT3M11S",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "INFRA."
+      },
+      "genre": "Hip-Hop/Rap",
+      "isBasedOn": [
+        {
+          "@type": "MusicRecording",
+          "name": "Meki",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Les Mamans du Congo"
+          },
+          "url": "https://www.youtube.com/watch?v=GPfQfKrE2NI",
+          "description": "voix (a cappella)"
+        },
+        {
+          "@type": "MusicRecording",
+          "name": "Fess Up",
+          "byArtist": {
+            "@type": "MusicGroup",
+            "name": "Deer park"
+          },
+          "url": "https://www.youtube.com/watch?v=Sr2NlmhY7bM",
+          "description": "sample"
+        }
+      ]
     }
-  ]
+  ],
+  "datePublished": "2026-03-08",
+  "copyrightYear": 2026,
+  "genre": "Hip-Hop/Rap",
+  "copyrightNotice": "℗ 2026 INFRA. · Non commercial · Samples et voix : © leurs auteurs",
+  "keywords": "NAFAS"
 }</script>
   <link rel="icon" type="image/png" sizes="192x192" href="../assets/pwa/icon-192-logo-white.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/pwa/apple-touch-icon-180-logo-white.png" />
   <link rel="apple-touch-icon-precomposed" sizes="180x180" href="../assets/pwa/apple-touch-icon-180-logo-white.png" />
   <link rel="preload" href="../assets/fonts/antique-olive-nord.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../assets/music/responsive/etoiles-cover-1200.webp" as="image" type="image/webp" fetchpriority="high" />
-  <link rel="stylesheet" href="../assets/css/styles.css?v=audiofix506-20261203" />
+  <link rel="stylesheet" href="../assets/css/styles.css?v=audiofix507-20261203" />
 </head>
 <body class="album-screen">
   <div id="infraSpaRouteHost" class="spa-route-host">
@@ -161,6 +451,6 @@
   </main>
     </div>
   </div>
-  <script src="../assets/js/app.js?v=audiofix506-20261203" defer></script>
+  <script src="../assets/js/app.js?v=audiofix507-20261203" defer></script>
 </body>
 </html>

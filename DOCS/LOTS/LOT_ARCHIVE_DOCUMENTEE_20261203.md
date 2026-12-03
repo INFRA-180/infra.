@@ -141,3 +141,17 @@ Lecture (estimation) d'après les pistes qui jouent, les plugins actifs, et le d
 Sortie privée : `_private/acoustique/comparaisons/<album>/<NN>-<id>.json` (schéma `infra-comparaison/1`). Rien publié.
 Limite : sample transformé par calcul (pas le rendu d'Ableton) ; pistes MIDI sans horaires.
 À voir : AKIRA est un MP3 dans la bibliothèque Music alors que des exports AIFF existent (« Akira 6.aif ») — lequel est le master ?
+
+## Calculs longs : reprise (INFRA, 03/12 : « les calculs en arrière-plan risquent d'être coupés plusieurs fois »)
+
+Tous reprenables : une relance saute ce qui est déjà fait (empreinte du fichier + version de l'outil).
+- Analyse acoustique : `cd _private/tools/acoustique && nice -n 15 .venv/bin/python analyse.py`
+- Comparaison sample / morceau : `cd _private/tools/acoustique && nice -n 15 .venv/bin/python compare.py --tout`
+- Téléchargements enrichis : `node _private/tools/build-downloads.js --upload` (les fichiers déjà envoyés ne sont pas renvoyés ;
+  l'ancienne version d'un album n'est effacée qu'après l'envoi complet de la nouvelle).
+
+## AKIRA : quel master ? (03/12, en attente d'INFRA)
+
+INFRA : « Akira 6 V2, que tu vas remplacer dans Music ». Vérification avant de toucher à la bibliothèque :
+le MP3 publié (2:45) est identique à **Akira 4 Master** (ressemblance 0,98, même durée), pas à Akira 6 V2
+(2:21, ressemblance 0,57 : autre version). Remplacement suspendu jusqu'à confirmation.

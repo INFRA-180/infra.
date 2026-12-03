@@ -14,7 +14,7 @@ Version des schémas : `infra-llm-index/1`, `infra-llm-morceau/1`. Un changement
 ## Fiche d'un morceau — `llm/morceaux/<album>/<NN>.json`
 
 ### `morceau` (faits)
-Artiste, album, numéro, titre, durée, page, `date_de_sortie`, `genre`, `regroupement`, `droits`.
+Artiste, album, numéro, titre, durée, page, `date_de_sortie`, `genre` (NAFAS, genre créé par l'artiste), `genre_proche` (hip-hop), `label`, `regroupement`, `droits`.
 Date de sortie = fin du dernier projet Ableton de l'album (règle validée par l'artiste).
 
 ### `faits` (extraits des projets Ableton, des crédits et des fichiers)

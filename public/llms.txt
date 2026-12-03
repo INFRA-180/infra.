@@ -1,7 +1,7 @@
 # INFRA.
 
-> Archive musicale d'INFRA., producteur à Marseille, sur son label ANEMARE : 33 albums, 303 morceaux de hip-hop construits sur des samples longs, avec crédits des samples et des voix d'origine, état réel des projets Ableton et mesures acoustiques. Musique non commerciale.
-> Music archive of INFRA., a Marseille-based producer (label: ANEMARE): sample-based hip-hop, with original sample and vocal credits, Ableton project facts and acoustic measurements. Non-commercial.
+> Archive musicale d'INFRA., producteur à Marseille, sur son label ANEMARE : 33 albums, 303 morceaux de NAFAS — genre créé par INFRA., proche du hip-hop, construit sur des samples longs — avec crédits des samples et des voix d'origine, état réel des projets Ableton et mesures acoustiques. Musique non commerciale.
+> Music archive of INFRA., a Marseille-based producer (label: ANEMARE): NAFAS, a genre of its own close to sample-based hip-hop, with original sample and vocal credits, Ableton project facts and acoustic measurements. Non-commercial.
 
 Pour approfondir un morceau, lire sa fiche JSON (quelques Ko) plutôt que tout le catalogue. Chaque fiche sépare quatre natures de données : **faits** (extraits des projets et des fichiers), **mesures** (calculées sur le master), **estimations** (algorithmes : tempo, tonalité, sections, lecture des comparaisons) et **intentions** (déclarées par l'artiste, dans la méthode).
 
@@ -10,43 +10,43 @@ Pour approfondir un morceau, lire sa fiche JSON (quelques Ko) plutôt que tout l
 - [Index JSON](https://infra-180.github.io/infra./llm/index.json): tous les albums, morceaux, playlists et applications, avec le lien de chaque fiche
 - [Fiche d'un morceau](https://infra-180.github.io/infra./llm/morceaux/black-stallion/01.json): exemple — `llm/morceaux/<album>/<NN>.json`
 - [Schéma des données](https://infra-180.github.io/infra./llm/schema.md): champs, unités, méthodes de calcul, limites
-- [Méthode de production](https://infra-180.github.io/infra./llm/methode.md): ANEMARE (label), INFRA. (artiste), NAFAS (esthétique), ANFAS POROS (transmission) — intentions déclarées, pas des mesures
+- [Méthode de production](https://infra-180.github.io/infra./llm/methode.md): ANEMARE (label), INFRA. (artiste), NAFAS (genre et esthétique), ANFAS POROS (transmission) — intentions déclarées, pas des mesures
 
 ## Albums
 
-- [ALEXANDRIA](https://infra-180.github.io/infra./music/alexandria-infra.html) — 11 titres, sortie 2025-11-10, Hip-Hop/Rap
-- [D 2.0141](https://infra-180.github.io/infra./music/d-2-0141-infra.html) — 8 titres, sortie 2026-11-12, Hip-Hop/Rap
-- [V-23π56](https://infra-180.github.io/infra./music/v-23pi56-infra.html) — 11 titres, sortie 2026-07-10, Hip-Hop/Rap
-- [He 4.0026](https://infra-180.github.io/infra./music/he-4-0026-infra.html) — 12 titres, sortie 2026-08-06, Hip-Hop/Rap
-- [H 1.008](https://infra-180.github.io/infra./music/h-1-008-infra.html) — 13 titres, sortie 2026-04-25, Hip-Hop/Rap
-- [KALI](https://infra-180.github.io/infra./music/kali-infra.html) — 11 titres, sortie 2026-04-06, Hip-Hop/Rap
-- [ASASE YAA](https://infra-180.github.io/infra./music/asase-yaa-infra.html) — 10 titres, sortie 2026-03-17, Hip-Hop/Rap
-- [𒀭𒉣𒆠](https://infra-180.github.io/infra./music/anunnaki-infra.html) — 7 titres, sortie 2026-03-26, Hip-Hop/Rap
-- [𒁀𒆷𒂵 𒈜](https://infra-180.github.io/infra./music/anunnaki-instru-infra.html) — 7 titres, sortie 2026-03-26, Hip-Hop instrumental
-- [IMPRESSION](https://infra-180.github.io/infra./music/impression-infra.html) — 10 titres, sortie 2026-05-09, Hip-Hop/Rap
-- [نهضة](https://infra-180.github.io/infra./music/nahda-infra.html) — 12 titres, sortie 2026-06-21, Hip-Hop/Rap
-- [ETOILES](https://infra-180.github.io/infra./music/etoiles-infra.html) — 14 titres, sortie 2026-03-08, Hip-Hop/Rap
-- [سَلام](https://infra-180.github.io/infra./music/salam-infra.html) — 5 titres, sortie 2025-12-27, Hip-Hop/Rap
-- [FOND DIFFUS](https://infra-180.github.io/infra./music/fond-diffus-infra.html) — 11 titres, sortie 2025-12-28, Hip-Hop/Rap
-- [BALLADES](https://infra-180.github.io/infra./music/ballades-infra.html) — 12 titres, sortie 2026-02-21, Hip-Hop/Rap
-- [TROU NOIR](https://infra-180.github.io/infra./music/trou-noir-infra.html) — 11 titres, sortie 2025-12-15, Hip-Hop/Rap
-- [VOYAGER](https://infra-180.github.io/infra./music/voyager-infra.html) — 7 titres, sortie 2025-11-16, Hip-Hop/Rap
-- [SANGUIN](https://infra-180.github.io/infra./music/sanguin-infra.html) — 5 titres, sortie 2025-11-02, Hip-Hop/Rap
-- [NAVIGUER](https://infra-180.github.io/infra./music/naviguer-infra.html) — 13 titres, sortie 2025-10-09, Hip-Hop/Rap
-- [PBB](https://infra-180.github.io/infra./music/pbb-infra.html) — 6 titres, sortie 2025-10-09, Hip-Hop/Rap
-- [RUE DE PARIS](https://infra-180.github.io/infra./music/rue-de-paris-infra.html) — 4 titres, sortie 2025-09-23, Hip-Hop/Rap
-- [BLACK STALLION](https://infra-180.github.io/infra./music/black-stallion-infra.html) — 7 titres, sortie 2025-10-23, Hip-Hop/Rap
-- [OSIRIS](https://infra-180.github.io/infra./music/osiris-infra.html) — 10 titres, sortie 2025-09-11, Hip-Hop/Rap
-- [CYBERPUNK](https://infra-180.github.io/infra./music/cyberpunk-infra.html) — 7 titres, sortie 2025-09-22, Hip-Hop/Rap
-- [ASPASIE](https://infra-180.github.io/infra./music/aspasie-infra.html) — 7 titres, sortie 2025-09-06, Hip-Hop/Rap
-- [CERISES](https://infra-180.github.io/infra./music/cerises-infra.html) — 12 titres, sortie 2025-09-10, Hip-Hop/Rap
-- [LDC13](https://infra-180.github.io/infra./music/ldc13-infra.html) — 7 titres, sortie 2025-06-30, Hip-Hop/Rap
-- [MOREMI AJASORO](https://infra-180.github.io/infra./music/moremi-ajasoro-infra.html) — 6 titres, sortie 2025-06-24, Hip-Hop/Rap
-- [GAIA](https://infra-180.github.io/infra./music/gaia-infra.html) — 9 titres, sortie 2025-06-28, Hip-Hop/Rap
-- [MAMI WATA](https://infra-180.github.io/infra./music/mami-wata-infra.html) — 9 titres, sortie 2025-06-13, Hip-Hop/Rap
-- [ADC13](https://infra-180.github.io/infra./music/adc-13-infra.html) — 11 titres, sortie 2025-06-08, Hip-Hop/Rap
-- [ABRICOTS](https://infra-180.github.io/infra./music/abricot-infra.html) — 12 titres, sortie 2025-07-08, Hip-Hop/Rap
-- [PECHES](https://infra-180.github.io/infra./music/peches-infra.html) — 6 titres, sortie 2025-05-25, Hip-Hop/Rap
+- [ALEXANDRIA](https://infra-180.github.io/infra./music/alexandria-infra.html) — 11 titres, sortie 2025-11-10, NAFAS
+- [D 2.0141](https://infra-180.github.io/infra./music/d-2-0141-infra.html) — 8 titres, sortie 2026-11-12, NAFAS
+- [V-23π56](https://infra-180.github.io/infra./music/v-23pi56-infra.html) — 11 titres, sortie 2026-07-10, NAFAS
+- [He 4.0026](https://infra-180.github.io/infra./music/he-4-0026-infra.html) — 12 titres, sortie 2026-08-06, NAFAS
+- [H 1.008](https://infra-180.github.io/infra./music/h-1-008-infra.html) — 13 titres, sortie 2026-04-25, NAFAS
+- [KALI](https://infra-180.github.io/infra./music/kali-infra.html) — 11 titres, sortie 2026-04-06, NAFAS
+- [ASASE YAA](https://infra-180.github.io/infra./music/asase-yaa-infra.html) — 10 titres, sortie 2026-03-17, NAFAS
+- [𒀭𒉣𒆠](https://infra-180.github.io/infra./music/anunnaki-infra.html) — 7 titres, sortie 2026-03-26, NAFAS
+- [𒁀𒆷𒂵 𒈜](https://infra-180.github.io/infra./music/anunnaki-instru-infra.html) — 7 titres, sortie 2026-03-26, NAFAS
+- [IMPRESSION](https://infra-180.github.io/infra./music/impression-infra.html) — 10 titres, sortie 2026-05-09, NAFAS
+- [نهضة](https://infra-180.github.io/infra./music/nahda-infra.html) — 12 titres, sortie 2026-06-21, NAFAS
+- [ETOILES](https://infra-180.github.io/infra./music/etoiles-infra.html) — 14 titres, sortie 2026-03-08, NAFAS
+- [سَلام](https://infra-180.github.io/infra./music/salam-infra.html) — 5 titres, sortie 2025-12-27, NAFAS
+- [FOND DIFFUS](https://infra-180.github.io/infra./music/fond-diffus-infra.html) — 11 titres, sortie 2025-12-28, NAFAS
+- [BALLADES](https://infra-180.github.io/infra./music/ballades-infra.html) — 12 titres, sortie 2026-02-21, NAFAS
+- [TROU NOIR](https://infra-180.github.io/infra./music/trou-noir-infra.html) — 11 titres, sortie 2025-12-15, NAFAS
+- [VOYAGER](https://infra-180.github.io/infra./music/voyager-infra.html) — 7 titres, sortie 2025-11-16, NAFAS
+- [SANGUIN](https://infra-180.github.io/infra./music/sanguin-infra.html) — 5 titres, sortie 2025-11-02, NAFAS
+- [NAVIGUER](https://infra-180.github.io/infra./music/naviguer-infra.html) — 13 titres, sortie 2025-10-09, NAFAS
+- [PBB](https://infra-180.github.io/infra./music/pbb-infra.html) — 6 titres, sortie 2025-10-09, NAFAS
+- [RUE DE PARIS](https://infra-180.github.io/infra./music/rue-de-paris-infra.html) — 4 titres, sortie 2025-09-23, NAFAS
+- [BLACK STALLION](https://infra-180.github.io/infra./music/black-stallion-infra.html) — 7 titres, sortie 2025-10-23, NAFAS
+- [OSIRIS](https://infra-180.github.io/infra./music/osiris-infra.html) — 10 titres, sortie 2025-09-11, NAFAS
+- [CYBERPUNK](https://infra-180.github.io/infra./music/cyberpunk-infra.html) — 7 titres, sortie 2025-09-22, NAFAS
+- [ASPASIE](https://infra-180.github.io/infra./music/aspasie-infra.html) — 7 titres, sortie 2025-09-06, NAFAS
+- [CERISES](https://infra-180.github.io/infra./music/cerises-infra.html) — 12 titres, sortie 2025-09-10, NAFAS
+- [LDC13](https://infra-180.github.io/infra./music/ldc13-infra.html) — 7 titres, sortie 2025-06-30, NAFAS
+- [MOREMI AJASORO](https://infra-180.github.io/infra./music/moremi-ajasoro-infra.html) — 6 titres, sortie 2025-06-24, NAFAS
+- [GAIA](https://infra-180.github.io/infra./music/gaia-infra.html) — 9 titres, sortie 2025-06-28, NAFAS
+- [MAMI WATA](https://infra-180.github.io/infra./music/mami-wata-infra.html) — 9 titres, sortie 2025-06-13, NAFAS
+- [ADC13](https://infra-180.github.io/infra./music/adc-13-infra.html) — 11 titres, sortie 2025-06-08, NAFAS
+- [ABRICOTS](https://infra-180.github.io/infra./music/abricot-infra.html) — 12 titres, sortie 2025-07-08, NAFAS
+- [PECHES](https://infra-180.github.io/infra./music/peches-infra.html) — 6 titres, sortie 2025-05-25, NAFAS
 
 ## Écouter et télécharger
 

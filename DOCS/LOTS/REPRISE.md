@@ -9,7 +9,7 @@ type: REPRISE
 État courant et tâches en attente.
 
 ## 03/12 (Claude, session « Archive musicale documentée ») — registre `LOT_ARCHIVE_DOCUMENTEE_20261203.md`
-- ΣΦΡΑΓΙΣ OK. En ligne : v504 plugins actifs seulement, v505-506 voix retrouvées et corrigées (235 morceaux), v507 pages avec date, genre, droits, samples et voix d'origine. Téléchargements enrichis (NAFAS) : envoi R2 lancé. Analyse acoustique : outils dans `_private/tools/acoustique`, catalogue complet en cours. Suite : comparaison sample/production, llms.txt. Calculs reprenables (commandes dans le registre § Calculs longs). AKIRA : master à confirmer (Akira 4 Master = publié ; Akira 6 V2 = autre version).
+- ΣΦΡΑΓΙΣ OK. En ligne : v504 plugins actifs, v505-506 voix, v507 pages (date, genre, droits, sources), téléchargements NAFAS, v508 AKIRA en master AIFF, v509 llms.txt + 303 fiches. Analyse (302) et comparaison (182 samples) faites, reprenables. Reste : mode technique (maquette d'abord), décision sur les flux directs (point 9).
 
 ## 29/11 (Claude, session « Album en mode sample ») — registre `LOT_SAMPLES_20261119.md` § X
 - Face à face (le sample à gauche, ton morceau à droite, point rouge) **en ligne v502** (`32a29e16`, déploiement vert, relu en ligne) : onglet Samples, page de l'album (bouton Titres | Samples), plein écran. Maquettes : `DOCS/maquettes/album-mode-sample/`. Poussé depuis `.claude/worktrees/album-samples` (branche `album-samples-1129`) : **le `codex/beta-site` local de ce dossier est en retard** → `git pull --ff-only` avant le prochain commit. Reste : essai iPhone par INFRA.

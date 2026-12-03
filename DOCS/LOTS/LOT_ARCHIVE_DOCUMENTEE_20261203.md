@@ -22,7 +22,7 @@ INFRA : « go pour les autres étapes, étape par étape » (03/12). Plan d'orig
 | 5 | Plugins : généraliser au catalogue et corriger les crédits du site | **en ligne v504** (`df972506`) — INFRA : « oui mais enlève ceux qui sont inactifs » : les inactifs ne sont plus affichés du tout |
 | 6 | Analyse acoustique locale (niveau, crête, graves 40-70 Hz, stéréo, tempo, tonalité…) | **prototype fait** sur H2o, AKIRA, MARJOLAINE (INFRA : « go, installe les outils ») — tout le catalogue : à lancer |
 | 7 | Comparaison sample / production (niveaux d'origine et égalisés) | **prototype fait** sur MARJOLAINE, LOUISIANA, H2o (`compare.py`) — généralisation : à décider |
-| 8 | llms.txt + index JSON léger + fiche par morceau | à faire |
+| 8 | llms.txt + index JSON léger + fiche par morceau | **en ligne v509** (`036c5a9a`) |
 | 9 | Flux audio pour outils externes | **en attente d'une décision** : publier les adresses directes ouvre le téléchargement en masse (quota Cloudflare, limites du Worker) |
 | 10 | Philosophie de production (intention, pas mesure) | à faire, dictée par INFRA |
 | 11 | Mode technique sur la page du morceau | à faire — maquette d'abord |
@@ -171,3 +171,14 @@ le MP3 publié (2:45) est identique à **Akira 4 Master** (ressemblance 0,98, m�
 - **Analyse acoustique complète (03/12)** : 302 morceaux sur 303 (manque H 1.008 n° 6, fichier absent de Music).
   Loudness médiane −10 LUFS (−17,4 à −5,2). Au-dessus de 0 dBTP : AKIRA (+2,5, dans le master), TOKAMAK, Pedicure,
   PROMESSE (+0,1). Tempo d'accord avec le projet Ableton : 209 / 266. Part médiane 40–70 Hz : 32 %.
+
+## Étape 5 — llms.txt et fiches (en ligne v509, 03/12)
+
+- Générateur `_private/tools/build-llm.py` (textes dans `_private/tools/llm-textes/`), déterministe (relance sans
+  changement = aucun fichier modifié), refuse toute sortie contenant un chemin privé ou l'énigme.
+- En ligne et relus (200) : `llms.txt` (6 Ko), `llm/index.json` (73 Ko), 303 fiches `llm/morceaux/<album>/<NN>.json`
+  (≈ 12 Ko), `llm/schema.md`, `llm/methode.md` (intentions déclarées, NAFAS, sample doublé).
+- À relancer après une analyse ou une comparaison nouvelle : `python3 _private/tools/build-llm.py` puis version + push.
+- AKIRA : génération de la synchro (bloquée par ATRIUM) publiée à la main **v508** (`65bc459e`) ; flux vérifié en
+  ligne (206, audio/mp4, 6,6 Mo). Format d'une adresse de flux : `https://infra180-api.pages.dev/audio/<src de tracks.json>`.
+- Point 9 (adresses directes des flux pour outils externes) : toujours en attente d'une décision d'INFRA.

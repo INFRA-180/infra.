@@ -101,3 +101,20 @@ Piège : FFmpeg 8 ne sort les mesures par 100 ms qu'avec `-v verbose`.
   Genre : toutes les pistes ont des voix → « Hip-Hop/Rap » partout, « Hip-Hop instrumental » pour 𒁀𒆷𒂵 𒈜 (à confirmer).
 - Idée d'INFRA (IDEES) : NAFAS — نَفَس, nom de son esthétique ; proposé en « regroupement » (champ Grouping) et
   page de philosophie, pas en genre. Recherche rapide : pas d'artiste hip-hop connu de ce nom.
+
+## Étape 3 — suite (03/12) : voix corrigées, métadonnées en ligne
+
+- INFRA : « ok pour NAFAS en regroupement, vas-y pour les métadonnées, et Zé Pequeña par exemple ».
+- Voix corrigées **v506** (`d66fba50`) : `_private/tools/credits/voix-corrections.json` (clé « slug|n|titre » →
+  [titre, artiste] ou null), sources = titre public de la vidéo liée (oEmbed YouTube) ou nom du fichier ;
+  règle Zé Pequeña (son nom dans le titre = inversion) ; doublons retirés. 278 voix sur 235 morceaux.
+- Métadonnées : `_private/tools/metadonnees.py` → `metadonnees.json` (date, genre, droits ; regroupement NAFAS) ;
+  module commun `_private/tools/album-meta.js` branché dans `update-album-seo.js`, la synchro
+  (`sync-itunes-r2-catalog.js`, rendu SEO seulement) et `build-downloads.js`.
+  - Pages **v507** (`37b96c0f`) : schema.org datePublished, genre, copyrightNotice, keywords NAFAS, byArtist par
+    morceau, **isBasedOn** = samples et voix d'origine avec artiste et lien.
+  - Téléchargements : étiquettes date, genre, grouping NAFAS, copyright, commentaire « Voix : … · Sample : … ·
+    Crédits : lien » ; envoi R2 de tous les albums lancé le 03/12 (l'ancienne version est effacée après).
+  - Flux d'écoute : inchangés (choix d'INFRA).
+- À reprendre : `check-audio-catalog.js` signale 40 écarts sur la grille de l'accueil, identiques avant ce lot
+  (contrôle ancien, hors `npm test`).

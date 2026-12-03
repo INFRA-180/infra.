@@ -9,7 +9,7 @@ type: REPRISE
 État courant et tâches en attente.
 
 ## 03/12 (Claude, session « Archive musicale documentée ») — registre `LOT_ARCHIVE_DOCUMENTEE_20261203.md`
-- ΣΦΡΑΓΙΣ vérifié en ligne (fonctionne). Plugins : prototype `_private/tools/credits/plugins-etat.py` sur 3 morceaux (rien publié) — le site affiche des plugins éteints ou sur pistes muettes (AKIRA : 40 sur 51 sans effet). **Généralisé et en ligne v504** (`df972506`) : les crédits n'affichent plus que les plugins actifs. Analyse acoustique : outils installés, prototype sur 3 morceaux (`_private/tools/acoustique/analyse.py`, résultats privés). Suite : tout le catalogue, puis comparaison sample/production. Le `codex/beta-site` local est à jour.
+- ΣΦΡΑΓΙΣ OK. En ligne : v504 plugins actifs seulement, v505-506 voix retrouvées et corrigées (235 morceaux), v507 pages avec date, genre, droits, samples et voix d'origine. Téléchargements enrichis (NAFAS) : envoi R2 lancé. Analyse acoustique : outils dans `_private/tools/acoustique`, catalogue complet en cours. Suite : comparaison sample/production, llms.txt.
 
 ## 29/11 (Claude, session « Album en mode sample ») — registre `LOT_SAMPLES_20261119.md` § X
 - Face à face (le sample à gauche, ton morceau à droite, point rouge) **en ligne v502** (`32a29e16`, déploiement vert, relu en ligne) : onglet Samples, page de l'album (bouton Titres | Samples), plein écran. Maquettes : `DOCS/maquettes/album-mode-sample/`. Poussé depuis `.claude/worktrees/album-samples` (branche `album-samples-1129`) : **le `codex/beta-site` local de ce dossier est en retard** → `git pull --ff-only` avant le prochain commit. Reste : essai iPhone par INFRA.

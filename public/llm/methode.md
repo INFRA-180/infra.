@@ -4,7 +4,7 @@
 |---|---|
 | **ANEMARE** | la maison de disques (label) |
 | **INFRA.** | l'artiste |
-| **NAFAS — نَفَس** | le genre et l'esthétique musicale, créés par INFRA (le souffle) ; genre et regroupement dans les fichiers ; genre proche : hip-hop |
+| **NAFAS — نَفَس** | le genre et l'esthétique musicale, créés par INFRA (le souffle) ; genre et regroupement dans les fichiers |
 | **ANFAS POROS** | la philosophie de transmission : *anfās*, les souffles (pluriel de *nafas*), et *poros*, le passage |
 
 Tout ce qui suit est une **intention artistique déclarée par INFRA**. Ce n'est pas une mesure, et ça ne vaut pas

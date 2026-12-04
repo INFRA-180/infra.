@@ -8,6 +8,9 @@ type: REPRISE
 
 État courant et tâches en attente.
 
+## 04/12 (Claude, session « Mix parfait ») — registre `LOT_SAMPLES_20261119.md` § Y, fiche `DOCS/ENGINE/SAVOIR_MIX_SAMPLES.md`
+- File « À suivre » du Mix, volumes (marge sous les pointes, cible −16), limiteur, fondus croisés, tempo ≤ 3 %, boucle : **codé et testé dans `.claude/worktrees/mix-parfait` (branche `mix-parfait-1204`), pas en ligne — attend le oui d'INFRA**. Touche `samples.js`, `samples-mix-core.js`, `samples-mix.json`, `tools/test-samples*.js` : ne pas modifier ces fichiers ailleurs avant la fusion. Aperçu : serveur `mix-parfait` (port 8093).
+
 ## 03/12 (Claude, session « Archive musicale documentée ») — registre `LOT_ARCHIVE_DOCUMENTEE_20261203.md`
 - ΣΦΡΑΓΙΣ OK. En ligne : v504 plugins actifs, v505-506 voix, v507 pages (date, genre, droits, sources), téléchargements NAFAS, v508 AKIRA en master AIFF, v509 llms.txt + 303 fiches. Analyse (302) et comparaison (182 samples) faites, reprenables. Reste : mode technique (maquette d'abord), décision sur les flux directs (point 9).
 

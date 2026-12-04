@@ -214,3 +214,5 @@ le MP3 publié (2:45) est identique à **Akira 4 Master** (ressemblance 0,98, m�
   (`886da7f7`, déploiement relancé après l'erreur passagère GitHub « No artifacts named github-pages »).
   Renvoi des téléchargements lancé.
   Téléchargements renvoyés (33 albums, aucune erreur) ; zip PECHES vérifié en ligne : genre=NAFAS, LABEL=ANEMARE.
+
+- 04/12 · « garde NAFAS seul, enlève hip-hop » → fait (v513) : genre proche retiré des pages, des fiches LLM et de llms.txt ; vérifié en ligne. Téléchargements inchangés (déjà NAFAS seul).

@@ -330,14 +330,14 @@
       // extraits (M5) : durée et effet du Mix, centrés sur la fin de la partie (plafonnés par les marges)
       var v = eng.cur && eng.cur.item === item && !eng.cur.track ? eng.cur : null,
         plan = planOf("seg", item, item, { dur: SEGXF, k: k, voice: v, cause: "auto" });
-      if (v)
-        plan.when = plan.want = Math.max(eng.ctx.currentTime + 0.02, ctxAt(v, before.s1 - plan.dur / 2));
+      var lead = segLead(before, v, plan.dur);
+      if (v) plan.when = plan.want = Math.max(eng.ctx.currentTime + 0.02, ctxAt(v, before.s1 - lead));
       if (v) holdView(snapView(), plan.when + plan.dur / 2); // F2 : partie affichée quand on l'entend
       duo.k = k;
       duo.end = sg.s1;
       duo.armed = false;
       duo.segAt = Date.now();
-      engStart(item, k, Math.max(sg.x[1], sg.s0 - plan.dur / 2), plan);
+      engStart(item, k, Math.max(sg.x[1], sg.s0 - lead), plan);
       paintNow();
       track("samples_part", { k: k, n: item.segs.length });
       return;
@@ -686,6 +686,7 @@
       ".sx-fs .smp-row img{width:44px;height:44px;border-radius:6px;background:rgba(255,255,255,.08)}",
       ".sx-fs .smp-row small{color:rgba(255,255,255,.5)}",
       ".sx-fs .smp-row.on b{color:#fff;font-weight:800}",
+      ".sx-fs .smp-end{list-style:none;padding:14px 0;font-size:13px;color:rgba(255,255,255,.45)}",
       ".sx-fs .smp-grp{color:rgba(255,255,255,.5)}",
       ".sx-rb{flex:none;min-width:34px;text-align:right;font-family:'Antique Olive','Helvetica Neue',Arial,sans-serif;font-size:15px;color:rgba(255,255,255,.85);font-variant-numeric:tabular-nums}",
       ".sx-fs .smp-row em{font-style:normal;font-size:12px;color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums;flex:none;min-width:30px;text-align:right}",
@@ -1970,7 +1971,18 @@
     if (!view) return false;
     var c = eng.ctx;
     if (!c || c.currentTime >= view.until || !sheet || sheet.hidden || st.list[view.pos] !== view.item) {
+      // l'heure est passée avant la tâche d'horloge : sans ce rendu, l'écran gardait l'ancien son
+      // jusqu'au passage suivant (02/12)
+      var late = c && c.currentTime >= view.until && sheet && !sheet.hidden;
       view = null;
+      clockClear("view");
+      if (late)
+        setTimeout(function () {
+          if (!view && sheet && !sheet.hidden && st.list[st.pos]) {
+            paint(false);
+            msSync(true);
+          }
+        }, 0);
       return false;
     }
     return true;
@@ -2067,7 +2079,12 @@
       html = "",
       group = null,
       grouped = st.scope === "album" && st.sort === "album" && !st.mix;
-    list.forEach(function (i) {
+    // Mix (INFRA, 02/12) : « À suivre » est une vraie file — elle commence au son d'après, jamais aux
+    // premiers de la liste ni aux déjà joués. (Samples simple : la liste entière reste, on y navigue.)
+    var queue = st.mix ? list.slice(list.indexOf(cur) + 1) : list;
+    if (st.mix && !queue.length)
+      html = '<li class="smp-end" aria-hidden="true">Fin de la liste</li>';
+    queue.forEach(function (i) {
       var idx = st.list.indexOf(i);
       if (grouped && i.track !== group) {
         group = i.track;
@@ -2137,11 +2154,16 @@
           .join(",");
     paintNow();
     var scroller = $(".sx-panel", sheet),
-      on = $(".smp-row.on", sheet);
+      on = $(".smp-row.on", sheet),
+      qbox = $(".sx-queue", sheet),
+      moved = paintRaw.last !== cur;
+    paintRaw.last = cur;
     if (top) {
       scroller.scrollTop = 0;
-      var queue = $(".sx-queue", sheet);
-      if (queue) queue.scrollTop = 0;
+      if (qbox) qbox.scrollTop = 0;
+    } else if (st.mix) {
+      // la file repart du haut à chaque nouveau son ; la page, elle, ne bouge pas (le lecteur reste en place)
+      if (moved && qbox) qbox.scrollTop = 0;
     } else if (on && typeof on.scrollIntoView === "function")
       on.scrollIntoView({ block: "nearest" });
   }
@@ -3450,6 +3472,12 @@
   function marginBefore(sg) {
     return sg && sg.x ? Math.max(0, sg.s0 - sg.x[1]) : 60;
   }
+  // Passage entre deux parties : avance (s) du départ du fondu sur la fin de la partie qui sort. Centré
+  // sur la jointure quand l'extrait a de la marge après ; sinon le fondu finit avec l'extrait (avant, 02/12 :
+  // toujours centré, donc coupé à mi-course quand l'extrait s'arrêtait à la jointure).
+  function segLead(sg, v, dur) {
+    return dur - Math.min(dur / 2, marginAfter(sg, v));
+  }
   function marginAfter(sg, v) {
     if (!sg || !sg.x) return 60;
     var m = sg.x[1] + sg.x[2] - sg.s1;
@@ -3831,13 +3859,13 @@
         var hf = v.hp.frequency;
         holdParam(hf, t, hf.value);
         hf.exponentialRampToValueAtTime(260, t + Math.max(S.beat, 0.3)); // il rend ses basses au 1er temps
-        softOut(v, t, S.outDur);
+        softOut(v, oT, S.outDur); // même fenêtre que l'entrée : puissance égale (02/12)
       } else if (fx === "filter") {
         var lf = v.lp.frequency;
         holdParam(lf, oT, lf.value);
         lf.setValueAtTime(20000, oT);
         lf.exponentialRampToValueAtTime(280, oT + S.outDur);
-        softOut(v, oT + 0.35 * S.outDur, 0.65 * S.outDur);
+        softOut(v, oT, S.outDur); // même fenêtre que l'entrée : puissance égale (02/12)
       } else if (fx === "echo") {
         echoOut(v, plan, t);
         fadeOutVoice(v, t, S.outDur); // coupe sur le temps : l'écho continue seul
@@ -4006,18 +4034,30 @@
         [0.125, 0.125],
       ],
       tt = t;
+    // Chaque tour de boucle est une tranche à part, avec 3 ms de fondu à ses deux bords : la boucle du
+    // navigateur recollait la fin sur le début sans fondu, d'où un claquement à chaque tour (02/12).
+    var EDGE = 0.003,
+      stop = Td + 1.3;
     stages.forEach(function (q, i) {
-      var src = c.createBufferSource(),
-        d = len * q[1];
-      src.buffer = buf;
-      src.loop = true;
-      src.loopStart = ls;
-      src.loopEnd = Math.min(buf.duration, ls + beat * q[0]);
-      src.connect(rg);
-      src.start(tt, ls);
-      src.stop(i === stages.length - 1 ? Td + 1.3 : tt + d);
-      nodes.push(src);
-      tt += d;
+      var sl = Math.min(beat * q[0], Math.max(0.02, buf.duration - ls)),
+        until = i === stages.length - 1 ? stop : tt + len * q[1];
+      for (var a = tt; a < until - 1e-4 && nodes.length < 260; a += sl) {
+        var d = Math.min(sl, until - a),
+          e = Math.min(EDGE, d / 3),
+          src = c.createBufferSource(),
+          sg = c.createGain();
+        src.buffer = buf;
+        sg.gain.setValueAtTime(0, a);
+        sg.gain.linearRampToValueAtTime(1, a + e);
+        sg.gain.setValueAtTime(1, a + d - e);
+        sg.gain.linearRampToValueAtTime(0, a + d);
+        src.connect(sg);
+        sg.connect(rg);
+        src.start(a, ls, d + 0.01);
+        src.stop(a + d + 0.01);
+        nodes.push(src, sg);
+      }
+      tt += len * q[1];
     });
     if (!noiseBuf || noiseBuf.sampleRate !== c.sampleRate) {
       var nl = c.sampleRate,
@@ -4046,6 +4086,31 @@
     ns.stop(Td + 0.05);
     nodes.push(ns, bp, ng);
     unplugAt(nodes, Td + 1.3);
+    // gardés pour être coupés d'un coup si on change de son avant la fin (Suivant, glisser, pause)
+    eng.fxLive = (eng.fxLive || []).filter(function (x) {
+      return x.until > c.currentTime;
+    });
+    eng.fxLive.push({ nodes: nodes, gains: [rg, ng], until: Td + 1.4 });
+  }
+  // Coupe les effets à tampon encore en route (boucle qui roule, montée de bruit) : 30 ms de fondu puis
+  // arrêt. Avant (02/12) : après Suivant, un glisser ou une pause, ils continuaient jusqu'à 8 s sur le
+  // nouveau son.
+  function fxKill(when) {
+    var c = eng.ctx,
+      live = eng.fxLive;
+    if (!c || !live || !live.length) return;
+    eng.fxLive = [];
+    var t = Math.max(c.currentTime, when || 0);
+    live.forEach(function (x) {
+      if (x.until <= c.currentTime) return;
+      x.gains.forEach(function (g) {
+        try {
+          holdParam(g.gain, t, g.gain.value);
+          g.gain.linearRampToValueAtTime(0, t + 0.03);
+        } catch (_e) {}
+      });
+      unplugAt(x.nodes, t + 0.05);
+    });
   }
 
   // Toutes les voix entendues sortent, sauf l'entrante et ton morceau préparé (muet) ; l'effet du passage
@@ -4207,9 +4272,18 @@
       l.ratio.value = 20;
       l.attack.value = 0.003;
       l.release.value = 0.1;
+      // Ce nœud ajoute tout seul un gain de rattrapage (norme Web Audio : (1 / gain à pleine échelle)^0,6,
+      // ici +0,57 dB) : il poussait chaque son au-dessus du plafond qu'il devait garder. On le retire
+      // juste après (02/12). Les volumes de samples-mix.json gardent déjà 1 dB sous la pointe de chaque
+      // son : le limiteur ne travaille plus que pendant un croisement.
+      var full = l.threshold.value + (0 - l.threshold.value) / l.ratio.value, // sortie (dB) pour 0 dB
+        trim = c.createGain();
+      trim.gain.value = Math.pow(10, (0.6 * full) / 20);
       b.out.connect(l);
-      l.connect(c.destination);
+      l.connect(trim);
+      trim.connect(c.destination);
       b.lim = l;
+      b.trim = trim;
     } catch (_e) {
       b.out.connect(c.destination);
     }
@@ -4395,6 +4469,7 @@
   }
   // lin : niveau de la voix (volume égal, F1) ; les envois d'effets le suivent (pris après lui).
   // F5 : un passe-bas (20 kHz, transparent) après le passe-haut, pour le balayage de filtre et le freinage.
+  var LP_OPEN = 22050;
   function voiceNodes(c, lin) {
     var lv = c.createGain(),
       hp = c.createBiquadFilter(),
@@ -4405,7 +4480,8 @@
     hp.frequency.value = 10;
     hp.Q.value = 0.7071;
     lp.type = "lowpass";
-    lp.frequency.value = 20000;
+    // au repos : grand ouvert (à 20 kHz il rabotait un peu l'extrême aigu en permanence, 02/12)
+    lp.frequency.value = LP_OPEN;
     lp.Q.value = 0.7071;
     g.gain.value = 0;
     lv.connect(hp);
@@ -5039,6 +5115,7 @@
     eng.loading = false;
     if (!eng.ctx) return;
     var t = Math.max(eng.ctx.currentTime, when || 0);
+    fxKill(t);
     eng.voices.slice().forEach(function (v) {
       fadeOutVoice(v, t, d, true);
     });
@@ -5366,13 +5443,14 @@
     if (eng.armed) return;
     if (!last) {
       var sd = segDur(v);
-      if (sg.s1 - tp < sd / 2 + look()) {
+      if (sg.s1 - tp < sd + look()) {
         eng.armed = true;
         var nk = v.k + 1,
           ns = segsOf(v.item)[nk],
           pl = planOf("seg", v.item, v.item, { dur: SEGXF, k: nk, voice: v, cause: "auto" });
-        pl.when = pl.want = Math.max(eng.ctx.currentTime + 0.02, ctxAt(v, sg.s1 - pl.dur / 2));
-        engStart(v.item, nk, Math.max(ns.x[1], ns.s0 - pl.dur / 2), pl);
+        var ld = segLead(sg, v, pl.dur);
+        pl.when = pl.want = Math.max(eng.ctx.currentTime + 0.02, ctxAt(v, sg.s1 - ld));
+        engStart(v.item, nk, Math.max(ns.x[1], ns.s0 - ld), pl);
         track("samples_part", { k: nk, n: segsOf(v.item).length });
       }
       return;
@@ -6523,6 +6601,7 @@
       placeSched: placeSched,
       transition: transition,
       softOut: softOut,
+      segLead: segLead,
       startVoice: startVoice,
       voiceNodes: voiceNodes,
       ytNow: ytNow,

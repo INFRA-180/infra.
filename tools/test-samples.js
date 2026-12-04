@@ -481,7 +481,9 @@ function fakeAudio(opts) {
   assert(c, "F1 : contexte créé");
   assert.strictEqual(c.init && c.init.latencyHint, "playback", "F1 : latencyHint playback");
   const b = E.t.bus();
-  assert(b.lim && b.out.out.includes(b.lim) && b.lim.out.includes(c.destination), "F1 : bus.out → limiteur → sortie");
+  // 02/12 : le gain de rattrapage que le limiteur ajoute seul (+0,57 dB ici) est retiré juste après
+  assert(b.lim && b.out.out.includes(b.lim) && b.lim.out.includes(b.trim) && b.trim.out.includes(c.destination), "F1 : bus.out → limiteur → rattrapage retiré → sortie");
+  assert(Math.abs(20 * Math.log10(b.trim.gain.value) + 0.57) < 0.01, "le rattrapage du limiteur (+0,57 dB) est compensé");
   assert.strictEqual(b.lim.threshold.value, -1, "F1 : limiteur à −1 dB");
   assert.strictEqual(b.lim.ratio.value, 20, "F1 : ratio 20");
   assert(b.fx.out.includes(b.out), "F1 : retours d'effets → bus.out");
@@ -619,6 +621,19 @@ function fakeAudio(opts) {
   E.t.pref.mixo = { dur: "5", fx: "fade" };
   assert.strictEqual(E.t.getOptions().dur, "2", "M5 : ancien « 5 s » lu comme 2 mesures");
   assert.deepStrictEqual(E.t.getOptions().durations, ["none", "2", "4"]);
+}
+
+{
+  // 02/12/2026 (« Mix parfait ») : volumes avec marge sous les pointes, passages entre parties.
+  const mixLive = JSON.parse(fs.readFileSync(path.join(pub, "data/samples-mix.json"), "utf8"));
+  assert.strictEqual(mixLive.peak_ceiling, -1, "volumes calculés avec 1 dB de marge sous la pointe (volume.py)");
+  assert(mixLive.target_lufs <= -14, "cible de volume");
+  const gs = Object.values(mixLive.items).flatMap((e) => [e.g, e.tg]);
+  assert(gs.every((g) => Number.isFinite(g) && g >= -12 && g <= 6), "volumes bornés [−12, +6]");
+  const E = loadEngine();
+  near(E.t.segLead({ s1: 10, x: ["f", 0, 14] }, null, 1), 0.5, "partie avec marge après : fondu centré sur la jointure");
+  near(E.t.segLead({ s1: 10, x: ["f", 0, 10] }, null, 1), 1, "extrait qui finit à la jointure : le fondu finit avec lui (plus de coupe à mi-course)");
+  near(E.t.segLead({ s1: 10, x: ["f", 0, 10.2] }, null, 1), 0.8, "petite marge : utilisée, pas dépassée");
 }
 
 {

@@ -11,17 +11,18 @@ module.exports = function run(core) {
   const root = path.resolve(__dirname, "..");
   const near = (a, b, eps, msg) => assert(Math.abs(a - b) <= eps, `${msg} : ${a} au lieu de ${b}`);
 
-  // ---------- rapports de tempo (1, 2, ½, 3/2, 2/3 ; ≤ 6 % = mixable) ----------
+  // ---------- rapports de tempo (1, 2, ½, 3/2, 2/3 ; ≤ 3 % = mixable, 02/12/2026 ; avant : 6 %) ----------
   const tm = core.tempoMatch;
   assert.strictEqual(tm(0, 120), null, "tempo inconnu");
   assert.strictEqual(tm(120, 120).ratio, 1);
-  assert(tm(120, 123).ok && !tm(120, 130).ok, "6 % : 123 oui, 130 non");
+  assert(tm(120, 123).ok && !tm(120, 126).ok, "3 % : 123 oui, 126 non (plus de glissement d'un demi-ton)");
   assert.strictEqual(tm(70, 140).ratio, 2, "demi-tempo");
   assert(tm(70, 140).ok && Math.abs(tm(70, 140).rate - 1) < 1e-9);
   assert.strictEqual(tm(140, 72).ratio, 0.5, "double tempo");
   assert.strictEqual(tm(90, 140).ratio, 1.5, "90 → 140 : 3/2 (3,7 %)");
-  assert(tm(90, 140).ok);
-  near(tm(90, 140).rate, 135 / 140, 1e-9, "vitesse donnée au son qui entre");
+  assert(!tm(90, 140).ok, "3,7 % : plus mixable");
+  assert(tm(92, 140).ok, "92 → 140 : 3/2 (1,4 %)");
+  near(tm(92, 140).rate, 138 / 140, 1e-9, "vitesse donnée au son qui entre");
   assert.strictEqual(tm(140, 90).ratio, 2 / 3, "140 → 90 : 2/3");
   assert(!tm(91.34, 99).ok, "HONNETE 91,34 → 99 : 7,7 %, pas mixable");
 
@@ -33,6 +34,7 @@ module.exports = function run(core) {
   assert.strictEqual(ap({ outTempo: 120, inTempo: 122, outConf: 0.35, inConf: 0.95 }).fx, "echo", "grille peu sûre : pas de fondu calé");
   assert.strictEqual(ap({ ...sure, kind: "in", outTempo: 91, inTempo: 99, goBars: 2 }).fx, "roll", "moment fort go → boucle qui roule");
   assert.strictEqual(ap({ ...sure, kind: "in", outTempo: 91, inTempo: 99, goBars: 2, outBuf: false }).fx, "echo", "flux : pas de boucle");
+  assert.notStrictEqual(ap({ kind: "in", outTempo: 91, inTempo: 99, goBars: 2, outConf: 0.3, inConf: 0.95 }).fx, "roll", "tempo du sample peu sûr : pas de boucle (elle tomberait à côté du temps)");
   assert.strictEqual(ap({ ...sure, kind: "in", outTempo: 120, inTempo: 121, goBars: 4 }).fx, "blend", "calé passe avant la boucle");
   assert.strictEqual(ap({ ...sure, outTempo: 91.34, inTempo: 99 }).fx, "echo", "écart moyen → écho");
   assert.strictEqual(ap({ ...sure, outTempo: 91.34, inTempo: 99, last: "echo" }).fx, "wash", "écho déjà joué → nappe");
@@ -49,13 +51,19 @@ module.exports = function run(core) {
   assert(S.R + S.outStart + S.outDur <= 45 + 1e-9, "la sortie tient dans l'extrait");
   near(S.outDur, 8, 1e-9, "bug 1 : 4 mesures vraiment jouées par la voix qui sort (8 s)");
   near(S.inAt, 10.1, 1e-9, "entrée calée sur le 1er temps du son qui entre");
-  near(S.inFrom, S.inAt - 2, 1e-9, "le son qui entre monte une mesure avant (basses retenues)");
+  near(S.inFrom, S.inAt - 4, 1e-9, "croisement centré sur le 1er temps : le son qui entre part 2 mesures avant");
+  assert(S.inStart === S.outStart && S.inDur === S.outDur, "les deux voix se croisent sur la même fenêtre (puissance égale)");
   assert.strictEqual(S.gap, 0);
   // marge avant presque nulle (116 samples sur 254) : la durée n'est plus rabotée
   S = core.schedule({ fx: "fade", bars: 4, outTempo: 92, outEnd: 60, outMax: 64, outMin: 30, inTempo: 92, inAt: 0.3, inMin: 0 });
   assert(S.outDur > 10, `bug 1 : 4 mesures à 92 BPM (${S.outDur.toFixed(1)} s), plus 2 s`);
-  near(S.inFrom, 0, 1e-9, "le son qui entre part de sa vraie marge");
-  assert(S.inDur >= 0.08, "jamais de montée plus courte que 80 ms");
+  near(S.inFrom, 0, 1e-9, "le son qui entre part du début de son extrait");
+  // 02/12 : sans marge, la montée se prend dans l'extrait — plus jamais d'entrée à plein volume en 80 ms
+  assert(S.inDur === S.outDur && S.inStart === S.outStart, "sans marge : même fenêtre pour les deux voix");
+  near(S.inAt, S.outDur / 2, 1e-9, "le rendez-vous avance d'une demi-fenêtre dans l'extrait");
+  S = core.schedule({ fx: "fade", bars: 2, outTempo: 120, outEnd: 60, outMax: 60, outMin: 30, inTempo: 120, inGrid: [120, 0.7, 0.9], inAt: 0, inMin: 0 });
+  near(S.inAt, 2.7, 1e-9, "sans marge, grille sûre : rendez-vous sur le 1er temps suivant");
+  assert(S.inFrom >= 0 && S.R + S.outStart + S.outDur <= 60 + 1e-9, "le croisement tient dans les deux extraits");
   // écho : coupe sur le temps, entrée 4 temps plus tard, en temps du son qui sort
   S = core.schedule({ fx: "echo", bars: 4, outTempo: 100, outGrid: [100, 1, 0.9], outEnd: 50, outMax: 54, outMin: 30, inAt: 20, inMin: 16 });
   near(S.gap, 4 * 0.6, 1e-9, "écho : 4 répétitions d'un temps");
@@ -71,7 +79,7 @@ module.exports = function run(core) {
   S = core.schedule({ fx: "blend", bars: 0, outTempo: 120, outEnd: 50, outMax: 54, inAt: 20, inMin: 16 });
   assert.strictEqual(S.fx, "cut", "Aucune = coupe");
   S = core.schedule({ fx: "blend", bars: 4, outTempo: 120, outEnd: 50, outMax: 54, outMin: 30, inAt: 20, inMin: 16, rate: 1.2 });
-  near(S.rate, 1.06, 1e-9, "vitesse jamais au-delà de 6 %");
+  near(S.rate, 1.03, 1e-9, "vitesse jamais au-delà de 3 %");
 
   // ---------- comparer sample ↔ morceau au même endroit musical ----------
   const sw = { at: 10, s0: 100, tb: 120, bpm: [90, 120] };
@@ -114,7 +122,11 @@ module.exports = function run(core) {
       assert(S.inFrom >= it.tx[1] - 1e-9, `${where} : ton morceau part avant son extrait`);
       assert(S.R <= it.s1 + 1e-9 && S.R >= it.s0 - 1e-9, `${where} : sortie ${S.R} hors du sample`);
       if (S.outStart + S.outDur > 0.2) assert(S.R + S.outStart + S.outDur <= x[1] + x[2] + 1e-6 || S.R <= it.s0 + (it.s1 - it.s0) / 2 + 1e-9, `${where} : la sortie déborde de l'extrait`);
-      assert(Math.abs(S.rate - 1) <= 0.06 + 1e-9, `${where} : vitesse ${S.rate}`);
+      assert(Math.abs(S.rate - 1) <= 0.03 + 1e-9, `${where} : vitesse ${S.rate}`);
+      if (["fade", "reverb", "blend", "filter"].includes(S.fx)) {
+        assert(S.inStart === S.outStart && S.inDur === S.outDur, `${where} : les deux voix ne se croisent pas sur la même fenêtre`);
+        assert(S.inDur >= Math.min(S.bar / 2, bars * S.bar) - 1e-9, `${where} : croisement trop court (${S.inDur})`);
+      }
       assert(S.span > 0 && S.span < 20, `${where} : durée ${S.span}`);
       if (core.gridOk(m.sg) && S.R > it.s0 + (it.s1 - it.s0) / 2 + 1e-6) {
         const k = (S.R - m.sg[1]) / (240 / m.sg[0]);

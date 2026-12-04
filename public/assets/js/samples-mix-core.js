@@ -32,7 +32,10 @@
   var PLAYED = ["blend", "echo", "filter", "wash", "roll", "brake", "fade", "reverb", "cut"];
   var OVERLAP_FX = { fade: 1, reverb: 1, blend: 1, filter: 1 }; // les deux voix s'entendent ensemble
   var RATIOS = [1, 2, 0.5, 1.5, 2 / 3]; // rapports de tempo essayés (3_WEB_DJ § 4)
-  var MATCH_MAX = 0.06; // ≤ 6 % : mixable (vitesse de lecture légère, INFRA Q2 A)
+  // ≤ 3 % : mixable par une vitesse de lecture très légère (au plus un quart de ton, inaudible). Avant
+  // (28/11) : 6 %, soit jusqu'à un demi-ton de glissement, entendu jusque sur les morceaux (INFRA, 02/12 :
+  // « tempo calé plus légèrement »). Entre 3 et 6 % : Auto prend l'écho, la nappe ou le freinage.
+  var MATCH_MAX = 0.03;
   var GRID_MIN = 0.5; // confiance minimale d'une grille pour caler sur le 1er temps
   var MAX_S = 12; // durée maximale d'un passage (extraits de 30 à 45 s)
   var DEFAULTS = Object.freeze({ dur: "4", fx: "auto" });
@@ -191,7 +194,10 @@
       p.rate = m.rate;
       return p;
     }
-    if (c.kind === "in" && num(c.goBars) >= 1 && buf && last !== "roll") return pick(["roll"], "go");
+    // la boucle qui roule découpe le dernier temps du sample : il faut connaître son tempo (grille sûre),
+    // sinon la boucle tombe à côté du temps (02/12)
+    if (c.kind === "in" && num(c.goBars) >= 1 && buf && last !== "roll" && num(c.outConf) >= GRID_MIN)
+      return pick(["roll"], "go");
     if (!m) return pick(["wash", "fade"], "unknown");
     if (m.dev > 0.12) return pick(["brake", "wash", "echo"], "far");
     return pick(["echo", "wash", "brake"], m.ok ? "grid" : "near");
@@ -203,9 +209,9 @@
   // (début de son extrait), rate (vitesse calée, sinon 1) }.
   // Rend R (position du son qui sort à l'instant de référence) et, en secondes depuis cet instant : inStart
   // (départ du son qui entre, à la position inFrom), inDur (sa montée), outStart / outDur (sortie), gap
-  // (instant où le son qui entre domine), lead (avance du premier geste), span (durée totale). Fondus : la
-  // voix qui sort porte la durée choisie (bug 1) ; la voix qui entre monte sur sa vraie marge et atteint inAt
-  // pile à l'instant de référence, sur un 1er temps quand les grilles le permettent.
+  // (instant où le son qui entre domine), lead (avance du premier geste), span (durée totale). Fondus : les
+  // deux voix se croisent sur la même fenêtre (durée choisie) centrée sur l'instant de référence, où le son
+  // qui entre atteint inAt — sur un 1er temps quand les grilles le permettent.
   function schedule(o) {
     o = o || {};
     var bars = num(o.bars) > 0 ? num(o.bars) : 0,
@@ -234,20 +240,28 @@
         return Math.max(outMin, R);
       };
     if (OVERLAP_FX[fx]) {
+      // Vrai fondu croisé (02/12) : les deux voix se croisent sur LA MÊME fenêtre D, centrée sur R, en
+      // courbes à puissance égale (le niveau ne bouge pas). Avant : l'entrée montait sur sa seule marge —
+      // nulle depuis les extraits V3 — donc à plein volume en 0,08 s pendant que l'autre sortait encore.
       S.rate = rate;
       var D = Math.min(bars * bar, MAX_S),
-        preWant = fx === "blend" || fx === "filter" ? Math.min(bar, D / 2) : D / 2,
-        avail = Math.max(0, inAt - inMin),
-        pre = Math.min(preWant, avail / S.rate);
+        pre = D / 2;
+      // pas assez d'extrait avant l'entrée voulue : le croisement se prend dans l'extrait, le point de
+      // rendez-vous avance d'autant (sur un 1er temps de mesure quand la grille est sûre)
+      if (inAt - inMin < pre * S.rate - 1e-6) {
+        inAt = inMin + pre * S.rate;
+        if (gridOk(o.inGrid)) inAt = downbeat(o.inGrid, inAt - 1e-6, 1);
+        S.inAt = inAt;
+      }
       S.inFrom = inAt - pre * S.rate;
       S.inStart = -pre;
-      S.inDur = Math.max(0.08, pre);
-      S.outStart = fx === "fade" || fx === "reverb" ? -pre : 0;
+      S.outStart = -pre;
       S.outDur = D;
       S.R = place(outEnd, outMax - (S.outStart + D));
-      // pas assez d'extrait après R : la sortie se raccourcit (jamais sous une demi-mesure)
+      // pas assez d'extrait après R : le croisement se raccourcit (jamais sous une demi-mesure)
       var room = outMax - S.R - S.outStart;
       if (room < S.outDur) S.outDur = Math.max(Math.min(bar / 2, D), room);
+      S.inDur = S.outDur; // même fenêtre pour les deux voix : puissance égale
       S.gap = 0;
     } else {
       var len = 0,

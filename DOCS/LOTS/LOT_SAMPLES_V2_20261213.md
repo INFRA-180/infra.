@@ -250,3 +250,12 @@ Mots d'INFRA : « une playlist du coup, un mix, tous mes sons, et les sons méla
   - **Codé, v518, pas en ligne** : Titres « Par album | Liste » (pochettes 400 px, 3 colonnes Mac, 1 iPhone), Favoris pleine largeur aligné à gauche (Mac) + phrase d'aide quand c'est vide, carte « Les originaux » dans Playlists (lance les morceaux d'origine en entier).
   - Gardé tel quel : titre « Favoris » sans nombre ni durée (décision antérieure, protégée par `test-favorites-page-ui.js`).
   - **Pas fait : « Tout mélangé »** (tes morceaux + originaux en entier). Le lecteur joue « la minute » de ton morceau : 60 s codées en dur à ~20 endroits du moteur du Mix (fondus, barre, enchaînements). Le passer en morceau entier = un vrai chantier du moteur, à faire à part.
+  - v518 en ligne (déploiement 49145317816, vérifié : version, `year` ×33, code Titres/Playlists).
+
+## 17. Playlists refaites (13/12, à cadrer — rien codé)
+Mots d'INFRA : « samples originaux, faut que tu marques samples originaux. Et plutôt, supprime mes 4 playlists d'origine… 8. 4 que mes musiques libres, genre nuit, lent, rapide, mélange. Ou par album… Et 4 autres mélangés avec les samples. Donc une que les samples, une autre tous les samples que toutes mes musiques. Bien sûr mise à la suite, mais tu pourrais mettre en aléatoire si tu veux. Et 2 autres libres, mais mélangés. »
+- P1 · Renommer « Les originaux » → « Samples originaux ».
+- P2 · Retirer du site les 4 playlists ☾ ☀ ❄ 𓅃 (à confirmer : suppression).
+- P3 · 4 playlists de tes morceaux seuls (nuit, lent, rapide, mélange — ou par album).
+- P4 · 4 playlists mélangées avec les samples : samples seuls ; tous les samples + tous tes morceaux à la suite (aléatoire possible) ; 2 libres mélangées.
+- Constats : tempo connu pour 238 morceaux sur 303 (via samples.json `tb`) ; 65 à mesurer. Les playlists « mélangées en entier » demandent que le lecteur joue tes morceaux en entier (minute codée en dur, § 16).

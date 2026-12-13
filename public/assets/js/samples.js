@@ -896,6 +896,21 @@
       '</ul><div class="sx-sep" aria-hidden="true"><span>Albums</span></div></div>'
     );
   }
+  // Lancer un mix (page Mix, ou carte de l'onglet Playlists : INFRA, 13/12 « dans playlist, rajouter ça »).
+  function startMix(md, top, from) {
+    forceSort = mixSort(md);
+    track("samples_mix5", { mix: md.k, from: from || "samples" });
+    if (md.solo) {
+      // samples seuls : le lecteur des Samples sans « ton morceau suit » (comme avant le 21/11)
+      var sec0 = pref.sec;
+      pref.sec = "solo";
+      forceFull = !!md.full;
+      open(all().filter(keep(false, false)), md.t, "all", null, false, null, top || null);
+      pref.sec = sec0;
+      return;
+    }
+    return open(mixItems(md), md.t, "all", null, null, null, top || null);
+  }
   // Pas de ligne de mix à moitié vide : si les mix débordent d'une ligne, on n'en montre qu'un nombre de lignes
   // pleines (8 sur un écran à 8 colonnes, 6 à 6 colonnes, 6 sur iPhone à 3 colonnes). Recalculé au redimensionnement.
   function fitMixes() {
@@ -6210,18 +6225,7 @@
         top = pile && pile.order[0];
       if (top && top.chain) top = top.chain[0];
       delete mixPiles[md.k]; // prochain retour sur la page : nouvelle pile
-      forceSort = mixSort(md);
-      track("samples_mix5", { mix: md.k });
-      if (md.solo) {
-        // samples seuls : le lecteur des Samples sans « ton morceau suit » (comme avant le 21/11)
-        var sec0 = pref.sec;
-        pref.sec = "solo";
-        forceFull = !!md.full;
-        open(all().filter(keep(false, false)), md.t, "all", null, false, null, top || null);
-        pref.sec = sec0;
-        return;
-      }
-      return open(mixItems(md), md.t, "all", null, null, null, top || null);
+      return startMix(md, top, "samples");
     }
     if (t.closest("[data-smp-all]")) {
       return open(
@@ -6823,6 +6827,26 @@
     },
     openTrack: openTrack,
     openAlbum: openAlbum,
+    // Onglet Playlists (13/12) : pochettes et lancement d'un mix (« orig » = Les originaux, en entier).
+    // Les données doivent être chargées (load()) : le lancement reste dans le geste (iPhone).
+    mixInfo: function (k) {
+      if (!data) return null;
+      var m = mixDef(k),
+        order = mixPileOf(m).order,
+        covers = [];
+      order.forEach(function (c) {
+        var s0 = c.chain ? c.chain[0] : c,
+          u = s0.c ? assetUrl("assets/samples/" + s0.y + ".webp") : "";
+        if (covers.length < 4 && u && covers.indexOf(u) < 0) covers.push(u);
+      });
+      return { t: m.t, n: order.length, covers: covers };
+    },
+    playMix: function (k) {
+      if (!data) return false;
+      ensureCtx(true);
+      startMix(mixDef(k), null, "playlists");
+      return true;
+    },
     // Page de l'album, bouton « Samples » (29/11) : la liste face à face dans host ; false si l'album n'a pas de sample.
     albumPairs: function (albumTitle, host, names) {
       return load().then(function () {

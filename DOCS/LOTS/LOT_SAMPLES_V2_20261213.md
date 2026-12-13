@@ -246,3 +246,7 @@ Mots d'INFRA : « une playlist du coup, un mix, tous mes sons, et les sons méla
   - R4 · « des sauts sur les présentations » : sens à confirmer (la page qui saute ?).
   - Maquette `DOCS/maquettes/titres-favoris/index.html` (Mac, vraies données) : Titres A par album / B pochettes, Favoris pleine largeur, Playlists + « Les originaux » et « Tout mélangé ».
   - **VALIDÉ (13/12) : Titres A, par album** (« Oui, la A »). Favoris, Playlists : montrés, pas encore validés. Questions R4 (sauts), « Tout mélangé », ajout d'un sample à une playlist : restées sans réponse.
+  - Demande (13/12) : « En titre, tu peux rajouter aussi l'année de l'album » → année dans Titres (en-tête de l'album et colonne album de la liste). Source : `metadonnees.json` (album-meta.js), écrite dans `data/tracks.json` (`year`) ; générateur privé corrigé (`albumYear`).
+  - **Codé, v518, pas en ligne** : Titres « Par album | Liste » (pochettes 400 px, 3 colonnes Mac, 1 iPhone), Favoris pleine largeur aligné à gauche (Mac) + phrase d'aide quand c'est vide, carte « Les originaux » dans Playlists (lance les morceaux d'origine en entier).
+  - Gardé tel quel : titre « Favoris » sans nombre ni durée (décision antérieure, protégée par `test-favorites-page-ui.js`).
+  - **Pas fait : « Tout mélangé »** (tes morceaux + originaux en entier). Le lecteur joue « la minute » de ton morceau : 60 s codées en dur à ~20 endroits du moteur du Mix (fondus, barre, enchaînements). Le passer en morceau entier = un vrai chantier du moteur, à faire à part.

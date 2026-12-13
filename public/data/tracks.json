@@ -1,5 +1,5 @@
 {
-  "version": "audiofix517-20261213",
+  "version": "audiofix518-20261213",
   "generatedAt": "2026-12-03",
   "source": "Music macOS masters AAC 320 R2",
   "audioPrefix": "mixed",
@@ -32,6 +32,7 @@
       "title": "ALEXANDRIA",
       "page": "music/alexandria-infra.html",
       "cover": "assets/music/responsive/alexandria-25f43a8a-cover-1200.webp",
+      "year": 2025,
       "tracks": [
         {
           "index": 1,
@@ -117,6 +118,7 @@
       "title": "D 2.0141",
       "page": "music/d-2-0141-infra.html",
       "cover": "assets/music/responsive/d-2-0141-9947b3d6-cover-1200.webp",
+      "year": 2026,
       "tracks": [
         {
           "index": 1,
@@ -181,6 +183,7 @@
       "title": "V-23π56",
       "page": "music/v-23pi56-infra.html",
       "cover": "assets/music/responsive/v-23pi56-cover-1200.webp",
+      "year": 2026,
       "tracks": [
         {
           "index": 1,
@@ -266,6 +269,7 @@
       "title": "He 4.0026",
       "page": "music/he-4-0026-infra.html",
       "cover": "assets/music/responsive/he-4-0026-cover-1200.webp",
+      "year": 2026,
       "tracks": [
         {
           "index": 1,
@@ -358,6 +362,7 @@
       "title": "H 1.008",
       "page": "music/h-1-008-infra.html",
       "cover": "assets/music/responsive/h-1-008-cover-1200.webp",
+      "year": 2026,
       "tracks": [
         {
           "index": 1,
@@ -457,6 +462,7 @@
       "title": "KALI",
       "page": "music/kali-infra.html",
       "cover": "assets/music/responsive/kali-cover-1200.webp",
+      "year": 2026,
       "tracks": [
         {
           "index": 1,
@@ -542,6 +548,7 @@
       "title": "ASASE YAA",
       "page": "music/asase-yaa-infra.html",
       "cover": "assets/music/responsive/asase-yaa-cover-1200.webp",
+      "year": 2026,
       "tracks": [
         {
           "index": 1,
@@ -620,6 +627,7 @@
       "title": "𒀭𒉣𒆠",
       "page": "music/anunnaki-infra.html",
       "cover": "assets/music/responsive/anunnaki-cover-1200.webp",
+      "year": 2026,
       "tracks": [
         {
           "index": 1,
@@ -677,6 +685,7 @@
       "title": "𒁀𒆷𒂵 𒈜",
       "page": "music/anunnaki-instru-infra.html",
       "cover": "assets/music/responsive/anunnaki-instru-6a799ef0-cover-1200.webp",
+      "year": 2026,
       "tracks": [
         {
           "index": 1,
@@ -734,6 +743,7 @@
       "title": "IMPRESSION",
       "page": "music/impression-infra.html",
       "cover": "assets/music/responsive/impression-cover-1200.webp",
+      "year": 2026,
       "tracks": [
         {
           "index": 1,
@@ -812,6 +822,7 @@
       "title": "نهضة",
       "page": "music/nahda-infra.html",
       "cover": "assets/music/responsive/nahda-cover-1200.webp",
+      "year": 2026,
       "tracks": [
         {
           "index": 1,
@@ -904,6 +915,7 @@
       "title": "ETOILES",
       "page": "music/etoiles-infra.html",
       "cover": "assets/music/responsive/etoiles-cover-1200.webp",
+      "year": 2026,
       "tracks": [
         {
           "index": 1,
@@ -1010,6 +1022,7 @@
       "title": "سَلام",
       "page": "music/salam-infra.html",
       "cover": "assets/music/responsive/salam-cover-1200.webp",
+      "year": 2025,
       "tracks": [
         {
           "index": 1,
@@ -1053,6 +1066,7 @@
       "title": "FOND DIFFUS",
       "page": "music/fond-diffus-infra.html",
       "cover": "assets/music/responsive/fond-diffus-e28f5aa2-cover-1200.webp",
+      "year": 2025,
       "tracks": [
         {
           "index": 1,
@@ -1138,6 +1152,7 @@
       "title": "BALLADES",
       "page": "music/ballades-infra.html",
       "cover": "assets/music/responsive/ballades-cover-1200.webp",
+      "year": 2026,
       "tracks": [
         {
           "index": 1,
@@ -1230,6 +1245,7 @@
       "title": "TROU NOIR",
       "page": "music/trou-noir-infra.html",
       "cover": "assets/music/responsive/trou-noir-cover-1200.webp",
+      "year": 2025,
       "tracks": [
         {
           "index": 1,
@@ -1315,6 +1331,7 @@
       "title": "VOYAGER",
       "page": "music/voyager-infra.html",
       "cover": "assets/music/responsive/voyager-cover-1200.webp",
+      "year": 2025,
       "tracks": [
         {
           "index": 1,
@@ -1372,6 +1389,7 @@
       "title": "SANGUIN",
       "page": "music/sanguin-infra.html",
       "cover": "assets/music/responsive/sanguin-cover-1200.webp",
+      "year": 2025,
       "tracks": [
         {
           "index": 1,
@@ -1415,6 +1433,7 @@
       "title": "NAVIGUER",
       "page": "music/naviguer-infra.html",
       "cover": "assets/music/responsive/naviguer-cover-1200.webp",
+      "year": 2025,
       "tracks": [
         {
           "index": 1,
@@ -1514,6 +1533,7 @@
       "title": "PBB",
       "page": "music/pbb-infra.html",
       "cover": "assets/music/responsive/pbb-cover-1200.webp",
+      "year": 2025,
       "tracks": [
         {
           "index": 1,
@@ -1564,6 +1584,7 @@
       "title": "RUE DE PARIS",
       "page": "music/rue-de-paris-infra.html",
       "cover": "assets/music/responsive/rue-de-paris-cover-1200.webp",
+      "year": 2025,
       "tracks": [
         {
           "index": 1,
@@ -1600,6 +1621,7 @@
       "title": "BLACK STALLION",
       "page": "music/black-stallion-infra.html",
       "cover": "assets/music/responsive/black-stallion-cover-1200.webp",
+      "year": 2025,
       "tracks": [
         {
           "index": 1,
@@ -1657,6 +1679,7 @@
       "title": "OSIRIS",
       "page": "music/osiris-infra.html",
       "cover": "assets/music/responsive/osiris-cover-1200.webp",
+      "year": 2025,
       "tracks": [
         {
           "index": 1,
@@ -1735,6 +1758,7 @@
       "title": "CYBERPUNK",
       "page": "music/cyberpunk-infra.html",
       "cover": "assets/music/responsive/cyberpunk-cover-1200.webp",
+      "year": 2025,
       "tracks": [
         {
           "index": 1,
@@ -1792,6 +1816,7 @@
       "title": "ASPASIE",
       "page": "music/aspasie-infra.html",
       "cover": "assets/music/responsive/aspasie-cover-1200.webp",
+      "year": 2025,
       "tracks": [
         {
           "index": 1,
@@ -1849,6 +1874,7 @@
       "title": "CERISES",
       "page": "music/cerises-infra.html",
       "cover": "assets/music/responsive/cerises-cover-1200.webp",
+      "year": 2025,
       "tracks": [
         {
           "index": 1,
@@ -1941,6 +1967,7 @@
       "title": "LDC13",
       "page": "music/ldc13-infra.html",
       "cover": "assets/music/responsive/ldc13-cover-1200.webp",
+      "year": 2025,
       "tracks": [
         {
           "index": 1,
@@ -1998,6 +2025,7 @@
       "title": "MOREMI AJASORO",
       "page": "music/moremi-ajasoro-infra.html",
       "cover": "assets/music/responsive/moremi-ajasoro-cover-1200.webp",
+      "year": 2025,
       "tracks": [
         {
           "index": 1,
@@ -2048,6 +2076,7 @@
       "title": "GAIA",
       "page": "music/gaia-infra.html",
       "cover": "assets/music/responsive/gaia-cover-1200.webp",
+      "year": 2025,
       "tracks": [
         {
           "index": 1,
@@ -2119,6 +2148,7 @@
       "title": "MAMI WATA",
       "page": "music/mami-wata-infra.html",
       "cover": "assets/music/responsive/mami-wata-cover-1200.webp",
+      "year": 2025,
       "tracks": [
         {
           "index": 1,
@@ -2190,6 +2220,7 @@
       "title": "ADC13",
       "page": "music/adc-13-infra.html",
       "cover": "assets/music/responsive/adc-13-6e983f31-cover-1200.webp",
+      "year": 2025,
       "tracks": [
         {
           "index": 1,
@@ -2275,6 +2306,7 @@
       "title": "ABRICOTS",
       "page": "music/abricot-infra.html",
       "cover": "assets/music/responsive/abricot-cover-1200.webp",
+      "year": 2025,
       "tracks": [
         {
           "index": 1,
@@ -2367,6 +2399,7 @@
       "title": "PECHES",
       "page": "music/peches-infra.html",
       "cover": "assets/music/responsive/peches-cover-1200.webp",
+      "year": 2025,
       "tracks": [
         {
           "index": 1,

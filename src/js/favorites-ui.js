@@ -1613,7 +1613,7 @@
           if (content) {
             content.innerHTML = count
               ? `<div class="infra-track-list favorites-track-list" data-favorites-list>${buildFavoritesViewRows(entries)}</div>`
-              : '<p class="favorites-empty">Aucun favori pour l\'instant.</p>';
+              : '<p class="favorites-empty"><b>Aucun favori pour l\'instant.</b> Touche le cœur à côté d\'un titre pour le retrouver ici.</p>';
           }
 
           document.body.classList.add("favorites-view-open");

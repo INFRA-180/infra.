@@ -37,6 +37,8 @@
     view: "accueil",
     albumSort: store.get("albumSort", "site"),
     trackSort: store.get("trackSort", "site"),
+    // Titres (INFRA, 13/12, maquette « titres-favoris » A validée) : « Par album » (vue d'ensemble) ou « Liste »
+    trackView: store.get("trackView", "album"),
     layout: store.get("layout", "grid"),
     sortOpen: false,
     q: "",
@@ -138,6 +140,7 @@
             title: String(a.title || ""),
             page: String(a.page || ""),
             cover: String(a.cover || ""),
+            year: Number(a.year) || 0,
             tracks: tracks,
             secs: secs
           };
@@ -452,12 +455,53 @@
       if (sum) html = headSum(sum.n + " titres · " + fmtLong(sum.secs));
     }
     if (tools.innerHTML !== html) tools.innerHTML = html;
+    samplePlaylists();
     $$(".home-screen .playlist-card-meta").forEach(function (m) {
       var t = String(m.textContent || ""),
         f = t.replace(/(\d+) h (\d+) min/, function (_x, h, mn) {
           return h + " h " + String(mn).padStart(2, "0");
         });
       if (f !== t) m.textContent = f;
+    });
+  }
+  // Playlists venues des Samples (INFRA, 13/12, maquette titres-favoris) : après tes playlists, une carte
+  // « Les originaux » (les morceaux samplés, en entier, à la suite). Elle lance le mix dans le lecteur des Samples.
+  var SMP_PLAYLISTS = ["orig"];
+  function samplePlaylists() {
+    var grid = $(".home-screen .playlists-grid"),
+      api = window.InfraSamples;
+    if (!grid || state.view !== "playlists") return;
+    if (!api) {
+      // samples.js n'est chargé qu'au premier besoin : ici, en ouvrant l'onglet Playlists
+      if (!samplePlaylists.script) {
+        samplePlaylists.script = true;
+        loadSamplesJs().then(samplePlaylists, function () {});
+      }
+      return;
+    }
+    if (typeof api.mixInfo !== "function") return;
+    if (!api.mixInfo(SMP_PLAYLISTS[0])) {
+      if (!samplePlaylists.loading && typeof api.load === "function") {
+        samplePlaylists.loading = true;
+        api.load().then(samplePlaylists, function () {});
+      }
+      return;
+    }
+    SMP_PLAYLISTS.forEach(function (k) {
+      if ($('[data-bib-smpmix="' + k + '"]', grid)) return;
+      var info = api.mixInfo(k);
+      if (!info || !info.n) return;
+      var li = document.createElement("li");
+      li.className = "bib-smp-pl";
+      li.innerHTML =
+        '<a class="media-card album-card playlist-card" href="#" data-bib-smpmix="' + k + '" aria-label="Ouvrir la playlist ' +
+        esc(info.t) + '"><span class="playlist-thumb" aria-hidden="true">' +
+        info.covers.map(function (u) {
+          return '<img class="playlist-cover-tile" src="' + esc(u) + '" alt="" loading="lazy" decoding="async">';
+        }).join("") +
+        '</span><span class="playlist-card-title">' + esc(info.t) + '</span><span class="playlist-card-meta">' +
+        info.n + " morceaux d’origine · en entier</span></a>";
+      grid.appendChild(li);
     });
   }
   // Clips et Applications : repliés par défaut ; toute la ligne du titre déplie / replie.
@@ -752,6 +796,7 @@
       "</span></span>" +
       '<span class="al" aria-hidden="true">' +
       esc(t.album.title) +
+      (t.album.year ? '<span class="y"> · ' + t.album.year + "</span>" : "") +
       "</span>" +
       '<span class="d">' +
       fmt(t.seconds) +
@@ -801,6 +846,50 @@
     });
   }
 
+  // Titres « Par album » : la pochette (lien vers l'album), le titre, « année · N titres · durée », puis les titres
+  // en colonnes. Chaque ligne garde le même bouton que la liste (data-bib-play = rang dans shownTracks), donc
+  // lecture, titre en cours et cœur marchent pareil.
+  // Petite pochette (400 px) prise sur la carte d'album de l'accueil, sinon la grande (1200 px)
+  function albumThumb(a) {
+    var card = $('.home-screen a.album-card[href="' + a.page + '"] img'),
+      set = card ? card.getAttribute("srcset") || card.getAttribute("data-cover-srcset") || "" : "",
+      m = /([^\s,]+)\s+400w/.exec(set);
+    return m ? m[1] : a.cover;
+  }
+  function albumBlocks(now) {
+    var api = libFavApi(),
+      out = "",
+      i = 0;
+    data.albums.forEach(function (a) {
+      var rows = "";
+      a.tracks.forEach(function (tr, j) {
+        var t = shownTracks[i],
+          path = api ? api.pathOf(t.src) : "",
+          isNow = !!(now && path && now.path === path),
+          fav = !!(api && api.has(t.src));
+        rows +=
+          '<li class="bib-li bib-ali' + (isNow ? " now" + (now.playing ? " playing-now" : "") : "") +
+          '" data-bib-path="' + esc(path) + '"><button type="button" class="bib-row" data-bib-play="' + i +
+          '" aria-label="' + esc(t.title + ", " + a.title + ", " + fmt(t.seconds)) + '">' +
+          '<span class="bib-lead" aria-hidden="true"><span class="n">' + (j + 1) + "</span>" + EQ +
+          '<span class="hp hp-play">' + ICON.play + '</span><span class="hp hp-pause">' + PAUSE + "</span></span>" +
+          '<span class="t">' + esc(t.title) + '</span><span class="d">' + fmt(t.seconds) + "</span></button>" +
+          '<button type="button" class="bib-heart bib-trackheart" data-bib-trackheart="' + i + '" aria-pressed="' + fav +
+          '" aria-label="' + (fav ? "Retirer " : "Ajouter ") + esc(t.title) + (fav ? " des favoris" : " aux favoris") +
+          '" title="' + (fav ? "Retirer des favoris" : "Ajouter aux favoris") + '">' + (fav ? HEART : HEART_OUTLINE) +
+          "</button></li>";
+        i++;
+      });
+      out +=
+        '<section class="bib-alb"><a class="bib-alb-cover" href="' + esc(a.page) + '" aria-label="Ouvrir l’album ' +
+        esc(a.title) + '"><img src="' + esc(albumThumb(a)) + '" alt="" loading="lazy" decoding="async"></a>' +
+        '<div class="bib-alb-body"><h3><a href="' + esc(a.page) + '">' + esc(a.title) + "</a></h3>" +
+        '<p class="bib-alb-meta">' + (a.year ? a.year + " · " : "") + a.tracks.length + " titres · " + fmtLong(a.secs) +
+        '</p><ol class="bib-list-rows bib-alb-rows">' + rows + "</ol></div></section>";
+    });
+    return out;
+  }
+
   var shownTracks = [];
   function renderTracksView() {
     var p = panel();
@@ -816,7 +905,7 @@
       var albums = data.albums.filter(function (a) {
         return norm(a.title).indexOf(q) >= 0;
       });
-      var playlists = $$(".home-screen .playlists-grid a.playlist-card").filter(function (a) {
+      var playlists = $$(".home-screen .playlists-grid a.playlist-card:not([data-bib-smpmix])").filter(function (a) {
         return (
           norm(a.getAttribute("aria-label")).indexOf(q) >= 0 || norm(a.getAttribute("href")).indexOf(q) >= 0
         );
@@ -898,6 +987,20 @@
     var total = shownTracks.reduce(function (s, t) {
       return s + t.seconds;
     }, 0);
+    var byAlbum = state.trackView === "album" && state.trackSort === "site";
+    var viewBtns =
+      '<span class="bib-viewsw" role="group" aria-label="Affichage des titres">' +
+      '<button type="button" class="bib-link" data-bib-trackview="album" aria-pressed="' + byAlbum + '">Par album</button>' +
+      '<button type="button" class="bib-link" data-bib-trackview="liste" aria-pressed="' + !byAlbum + '">Liste</button></span>';
+    if (byAlbum) {
+      p.innerHTML =
+        '<div class="module-head bib-panel-head"><h2>' +
+        shownTracks.length + " titres · " + fmtLong(total) +
+        '</h2><span class="bib-sectools">' + viewBtns +
+        '<button type="button" class="bib-link" data-bib-playall>Tout lire</button></span></div>' +
+        '<div class="bib-albs">' + albumBlocks(now) + "</div>";
+      return;
+    }
     var rows = "",
       last = "";
     shownTracks.forEach(function (t, i) {
@@ -915,6 +1018,7 @@
       '<div class="module-head bib-panel-head"><h2>' +
       fmtLong(total) +
       '</h2><span class="bib-sectools">' +
+      viewBtns +
       '<button type="button" class="bib-link" data-bib-playall>Tout lire</button>' +
       sortButton(state.trackSort) +
       "</span></div>" +
@@ -956,7 +1060,7 @@
     var el =
       event.target && event.target.closest
         ? event.target.closest(
-            "[data-bib-tab],[data-bib-goto],[data-bib-sortbtn],[data-bib-sort],[data-bib-layout],[data-bib-play],[data-bib-playall],[data-bib-albumplay],[data-bib-searchbtn],[data-bib-cancel],[data-bib-fold],[data-bib-favplay],[data-bib-favheart],[data-bib-trackheart]"
+            "[data-bib-tab],[data-bib-goto],[data-bib-trackview],[data-bib-smpmix],[data-bib-sortbtn],[data-bib-sort],[data-bib-layout],[data-bib-play],[data-bib-playall],[data-bib-albumplay],[data-bib-searchbtn],[data-bib-cancel],[data-bib-fold],[data-bib-favplay],[data-bib-favheart],[data-bib-trackheart]"
           )
         : null;
     if (!el) return;
@@ -981,6 +1085,24 @@
       selectView(el.getAttribute("data-bib-goto"));
       return;
     }
+    if (el.hasAttribute("data-bib-smpmix")) {
+      event.preventDefault();
+      var sApi = window.InfraSamples;
+      if (sApi && typeof sApi.playMix === "function") sApi.playMix(el.getAttribute("data-bib-smpmix"));
+      return;
+    }
+    if (el.hasAttribute("data-bib-trackview")) {
+      state.trackView = el.getAttribute("data-bib-trackview");
+      store.set("trackView", state.trackView);
+      // « Par album » suit l'ordre du site : on remet le tri sur l'ordre du site
+      if (state.trackView === "album" && state.trackSort !== "site") {
+        state.trackSort = "site";
+        store.set("trackSort", "site");
+      }
+      state.sortOpen = false;
+      render();
+      return;
+    }
     if (el.hasAttribute("data-bib-sortbtn")) {
       state.sortOpen = !state.sortOpen;
       render();
@@ -995,6 +1117,11 @@
       } else {
         state.trackSort = key;
         store.set("trackSort", key);
+        // trier (A → Z, durée) n'a de sens qu'en liste
+        if (key !== "site") {
+          state.trackView = "liste";
+          store.set("trackView", "liste");
+        }
       }
       render();
       return;

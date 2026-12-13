@@ -6344,8 +6344,8 @@ html.smp-open, html.smp-open body { overflow: hidden; }
   .favorites-track-row .favorites-drag-handle, .favorites-track-row .favorites-select-btn { grid-column: 5; grid-row: 1; }
   .favorites-track-row + .favorites-track-row::before { left: 54px; }
 }
-/* Carte « Les originaux » (playlists venues des Samples) : seulement dans l'onglet Playlists, pas sur l'accueil */
-body:not([data-bib-view="playlists"]) .playlists-grid > li.bib-smp-pl { display: none; }
+/* Playlists (13/12) : les 8 nouvelles remplacent tes 4 playlists d avant (toujours dans Musique, plus sur le site) */
+body.bib-pl8 .playlists-grid > li:not(.bib-smp-pl) { display: none; }
 /* Titres sur iPhone : l'en-tête tient sur une ligne (« 303 titres · 15 h 26 », Par album · Liste · Tout lire) */
 .bib-panel-head .bib-link, .bib-panel-head h2 { white-space: nowrap; }
 @media (max-width: 639px) {

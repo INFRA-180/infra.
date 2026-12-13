@@ -313,6 +313,10 @@ export function createAudioElement(R) {
       resumeAlbumCoverWarmupWhenIdle("audio_ended");
       saveResumeState();
       syncMediaSessionMetadata({ forcePosition: true });
+      // Playlists « avec les samples » (13/12/2026) : à la fin de ton morceau, la playlist enchaîne l'original
+      // suivant (bibliotheque.js) au lieu du titre suivant du lecteur.
+      const orchestrator = typeof window !== "undefined" ? window.InfraPlaylistOrchestrator : null;
+      if (orchestrator && typeof orchestrator.onTrackEnded === "function" && orchestrator.onTrackEnded() === true) return;
       playNext({ seamless: true, auto: true });
     });
 

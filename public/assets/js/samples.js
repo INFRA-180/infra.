@@ -899,7 +899,7 @@
   // Lancer un mix (page Mix, ou carte de l'onglet Playlists : INFRA, 13/12 « dans playlist, rajouter ça »).
   function startMix(md, top, from) {
     forceSort = mixSort(md);
-    track("samples_mix5", { mix: md.k, from: from || "samples" });
+    track("samples_mix5", { choice: md.k, surface: from || "samples" }); // champs gardés par le journal
     if (md.solo) {
       // samples seuls : le lecteur des Samples sans « ton morceau suit » (comme avant le 21/11)
       var sec0 = pref.sec;
@@ -910,6 +910,14 @@
       return;
     }
     return open(mixItems(md), md.t, "all", null, null, null, top || null);
+  }
+  // Fin d'un original joué pour une playlist : on ferme le lecteur caché, puis la playlist passe à la suite.
+  function bgEnd(why) {
+    var cb = st.bg && st.bg.onEnd;
+    track("samples_playlist_end", { reason: why });
+    st.bg = null;
+    close();
+    if (cb) setTimeout(function () { cb(why); }, 0);
   }
   // Pas de ligne de mix à moitié vide : si les mix débordent d'une ligne, on n'en montre qu'un nombre de lignes
   // pleines (8 sur un écran à 8 colonnes, 6 à 6 colonnes, 6 sur iPhone à 3 colonnes). Recalculé au redimensionnement.
@@ -1348,6 +1356,9 @@
   }
   // ---------- Lecture sur place (13/12) : le lecteur tourne caché, la ligne montre où on en est ----------
   var inlineNext = false;
+  // Lecture « simple » pour les playlists (INFRA, 13/12 : « en mode playlist, pas d'affichage dédié, lecture
+  // simple ») : l'original entier, son seul, lecteur caché ; bibliotheque.js montre le titre dans le lecteur du site.
+  var bgNext = null;
   function sampleLen(i) {
     return (i.w || i.p || [[i.s0, i.s1]]).reduce(function (a, q) {
       return a + (q[1] > q[0] ? q[1] - q[0] : 0);
@@ -1407,6 +1418,7 @@
     paintInline();
   }
   function paintInline() {
+    if (st.bg) return; // lecture de playlist : rien à peindre, et elle ne s'arrête pas en changeant de page
     var rows = document.querySelectorAll(".sx-pr[data-smp-item]");
     if (!rows.length) {
       if (inlineCur()) close(); // page de l'album quittée : la lecture sur place s'arrête avec elle
@@ -2060,6 +2072,8 @@
     // Lecture sur place (13/12) : le lecteur tourne, caché ; la ligne de la page montre la lecture.
     st.inline = inlineNext;
     inlineNext = false;
+    st.bg = bgNext;
+    bgNext = null;
     sheet.classList.toggle("sx-inline", st.inline);
     if (st.inline) sheet.setAttribute("aria-hidden", "true");
     else {
@@ -3022,10 +3036,11 @@
         prepTrack(now() + (duo.end - XF - tm));
       if (isFinite(tm) && tm >= duo.end - XF) mixIn(now());
       else if (state === 0 || (state === 2 && tm >= duo.end - 0.6)) mixIn(now());
-    } else if (!st.mix && state === 0) step(1);
+    } else if (!st.mix && state === 0) (st.bg ? bgEnd("end") : step(1));
     if (m.event === "onError") {
       track("samples_unavailable", {});
-      if (!inTrack) step(1);
+      if (st.bg) bgEnd("error");
+      else if (!inTrack) step(1);
     }
   });
   function listen() {
@@ -6840,6 +6855,46 @@
         if (covers.length < 4 && u && covers.indexOf(u) < 0) covers.push(u);
       });
       return { t: m.t, n: order.length, covers: covers };
+    },
+    // Playlists (13/12) : les originaux (samples hors voix), avec ce qu'il faut pour les enchaîner à tes morceaux.
+    originals: function () {
+      if (!data) return null;
+      return all().filter(keep(false, false)).map(function (i) {
+        return { y: i.y, t: i.t, a: i.a, an: +i.an || 0, album: i.album, track: i.track, src: i.src, c: i.c,
+          cover: i.c ? assetUrl("assets/samples/" + i.y + ".webp") : "", tb: i.tb };
+      });
+    },
+    // Joue un original en entier, son seul (lecteur caché). onEnd(why) à la fin, ou si la vidéo est indisponible.
+    playOriginal: function (y, onEnd) {
+      if (!data) return false;
+      var it = all().filter(function (i) { return i.y === y; })[0];
+      if (!it) return false;
+      ensureCtx(true);
+      if (sheet && !sheet.hidden) {
+        st.bg = null;
+        close();
+      }
+      var sec0 = pref.sec;
+      pref.sec = "solo";
+      inlineNext = true;
+      forceFull = true;
+      bgNext = { onEnd: onEnd, y: y };
+      open([it], it.t, "all", null, false);
+      pref.sec = sec0;
+      track("samples_playlist_play", { surface: "playlists" });
+      return true;
+    },
+    bgState: function () {
+      var on = !!(sheet && !sheet.hidden && st.bg);
+      return on ? { playing: isPlaying(), time: yt.time || 0, dur: yt.dur || 0 } : null;
+    },
+    bgToggle: function () {
+      if (st.bg) toggle();
+    },
+    bgStop: function () {
+      if (!st.bg) return;
+      st.bg = null;
+      close();
     },
     playMix: function (k) {
       if (!data) return false;

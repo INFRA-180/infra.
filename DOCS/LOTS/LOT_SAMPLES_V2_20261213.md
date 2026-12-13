@@ -235,3 +235,7 @@ Demande d'INFRA : départager mix et albums par une ligne et un mot, sans rien d
 - Trou mesuré : écran 1512 px = 8 colonnes, 6 mix. Ajoutés : **Années 70** (1970-1979, la décennie la plus samplée, 46 sons) et **Groove** (100-119 BPM, entre Nuit et Énergie).
 - Jamais de ligne à moitié vide : si les mix débordent, seules les lignes pleines restent (8 à 1512, 6 à 1280, 6 sur iPhone).
 - **Les originaux** en 2e : vidéo YouTube du morceau d'origine, du début à la fin, puis la suivante (vérifié, son coupé : 3:09 entier).
+
+## 16. Playlists de sons entiers (13/12, demande transmise par Applications, à cadrer)
+
+Mots d'INFRA : « une playlist du coup, un mix, tous mes sons, et les sons mélangés bien entiers. Et du coup, dans le mode playlist, faudrait avoir ces playlists là aussi… si t'as juste envie d'écouter les sons, que de les samples, tu peux les rajouter dans la playlist. Dans l'onglet » (coupé). v517 en ligne (déploiement 49143713642, vérifié). Questions posées, rien codé.

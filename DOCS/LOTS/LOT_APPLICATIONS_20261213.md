@@ -30,7 +30,7 @@ agent: Claude
 
 ## Décisions d'INFRA
 
-- D1 · Pas de compte Apple payant. Signature au nom de **INFRA-360** (13/12, INFRA : « infra-360 », en majuscules) : certificat auto-signé local nommé `INFRA-360`, à part du certificat « INFRA Local » des apps perso. Aucun nom ni adresse dedans. Pour macOS, c'est comme une app non vérifiée. Les gens passent une fois par Réglages → Confidentialité et sécurité → « Ouvrir quand même » : OK pour INFRA.
+- D1 · Pas de compte Apple payant. Signature au nom de **INFRA ●** (13/12, INFRA : « juste INFRA ● ») : certificat auto-signé local nommé `INFRA ●`, à part du certificat « INFRA Local » des apps perso. Aucun nom ni adresse dedans. Pour macOS, c'est comme une app non vérifiée. Les gens passent une fois par Réglages → Confidentialité et sécurité → « Ouvrir quand même » : OK pour INFRA.
 - D2 · Ne **jamais** signer une version publique avec le certificat « Apple Development » du Mac (il contient l'adresse mail d'INFRA).
 - D3 · SEEK et YTB : on les met (« c'est une bibliothèque de secours »). Risque connu et accepté : demande de retrait possible par un ayant droit.
 - D4 · iPhone : SYNC + BALA + PHOTO gardés. L'utilisateur installe Xcode et se connecte avec **son** identifiant Apple gratuit (c'est donc son nom qui signe, jamais celui d'INFRA). La déconnexion Xcode est déjà réglée dans SYNC. Public visé : peu de monde, « c'est pour le faire ».
@@ -151,5 +151,8 @@ Constats communs :
 - **VIZU 0.5.0** (depuis TEST) : `INFRA_VIZU/PUBLIC/VIZU-0.5.0.dmg`, **27 Mo**, rpath projectM retiré, aucune trace, signature vérifiée.
 - **YTB 0.2** (depuis STABLE) : `INFRA_YTB/PUBLIC/YTB-0.2.dmg`, **135 Mo**, aucune trace perso. Restent dans le code (à faire côté YTB) : schéma `infra-ddl` et dossier `INFRA_DDL` partagés avec l'app perso. Les seuls chemins `/Users/` sont ceux des serveurs de build de ffmpeg et deno (pas à INFRA).
 - **SYNC : pas fait.** Sa bibliothèque est un chemin écrit en dur dans l'app (`InfraSyncLibraryPath`) : chez quelqu'un d'autre, SYNC ne saurait pas où ranger. Il faut d'abord l'écran de premier lancement (choix du dossier) côté SYNC. Autres traces : chemins des ressources SwiftPM et de la construction de ffmpeg (DIAPO).
-- Signature : ad hoc pour l'instant ; pas encore de certificat « INFRA-360 » sur le Mac (seul existe « Apple Development », à ne jamais utiliser). A27 · INFRA aimerait « INFRA-360 » suivi d'un point rond (ex. « INFRA-360 ● ») : possible dans le nom du certificat.
+- Signature : **« INFRA ● »** (A27 · INFRA : d'abord « INFRA-360 ● », puis « juste INFRA ● »). Certificat auto-signé créé dans le trousseau de session le 13/12 (empreinte A5DA4EA3…), réservé aux versions publiques ; « INFRA-360 ● » créé puis retiré. Ne retire pas « Ouvrir quand même » : le nom se voit seulement dans la signature. D1 mis à jour.
 - Non vérifié : ouverture des apps publiques (pas lancées, pour ne rien afficher sur l'écran d'INFRA).
+
+- A28 · INFRA : **clic sur le logo → page d'accueil, toujours, depuis n'importe quelle page** (site entier). Maquette V2 : logo et « Accueil » renvoient à l'accueil du site. Sur le vrai site, le logo n'est que sur l'accueil : à faire à l'intégration.
+- A29 · INFRA ne voit pas « Applications » sur le site : normal, rien n'est en ligne (maquette locale seulement).

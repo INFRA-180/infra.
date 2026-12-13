@@ -174,3 +174,7 @@ Constats communs :
 - « Bientôt » : EXTRACT (édition publique prête, 115 Mo, à essayer avec INFRA : téléchargement des modèles), OBD (iPhone prête, Mac à faire), SEMILOG (maquette en attente).
 - **Mettre à jour les applications** : `apps_publiques tout` puis `publier.py <apps Mac> --ios <apps iPhone>`, puis bump, tests, push.
 - Reste : ancienne section repliée « Applications » de l'accueil (VIZU, EXTRACT, Reverb) non touchée ; licence des presets VIZU à vérifier ; YTB sans LICENCES.md propre (liste écrite par le site).
+
+## Nouvel accueil (13/12, maquette demandée)
+- A31 · INFRA : « sur la page d'accueil, faut qu'il y ait les samples, les applications, les clips. D'abord la musique, après les applications… une belle page d'accueil. Fais-moi une maquette. » → maquette `DOCS/maquettes/accueil/MAQUETTE_ACCUEIL_V1_20261213.html`. Rien sur le site avant son oui.
+- Constat (en ligne, v520) : sur l'accueil, les rubriques repliées **Clips** et **Applications** du bas s'affichent vides (titre seul).

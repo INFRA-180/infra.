@@ -8,6 +8,9 @@ type: REPRISE
 
 État courant et tâches en attente.
 
+## 13/12 (Claude, session « Samples V2 ») — registre `LOT_SAMPLES_V2_20261213.md`
+- Maquette validée (`DOCS/maquettes/samples-v2/`, locale). Codé sur la branche `samples-v2-1213` (copie `.claude/worktrees/samples-v2`) : geste Mac, 5 mix, lecture sur place (2 pochettes, barre en deux), qualité (vrai fichier, morceau non baissé), police Bricolage Grotesque, v515. Tests verts. **Pas encore en ligne** : attend le oui d'INFRA ; au push, mettre à jour le générateur privé (préchargement de police, voir registre § 11). Le `codex/beta-site` local a 5 commits de retard.
+
 ## 04/12 (Claude, session « Mix parfait ») — registre `LOT_SAMPLES_20261119.md` § Y, fiche `DOCS/ENGINE/SAVOIR_MIX_SAMPLES.md`
 - File « À suivre » du Mix, volumes (marge sous les pointes, cible −16), limiteur, fondus croisés à niveau constant, tempo ≤ 3 %, boucle : **en ligne v514** (`b4dd882e`, relu en ligne). Poussé depuis `.claude/worktrees/mix-parfait` (branche `mix-parfait-1204`) : **le `codex/beta-site` local de ce dossier est en retard** → `git pull --ff-only` avant le prochain commit. Reste : écoute d'INFRA (Mac, iPhone) ; extraits de tes morceaux depuis les originaux, 131 sources compressées, 51 samples sans tempo sûr.
 - Déploiement qui échoue sur « artifact » : ne pas faire « rerun » (doublon), relancer neuf avec `gh workflow run "Deploy public site" --ref codex/beta-site`.

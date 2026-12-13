@@ -1,7 +1,7 @@
 ---
 date: 2026-12-13
 type: registre + brainstorming
-état: codé sur la branche samples-v2-1213 (3 commits, tests verts), en attente du oui d'INFRA pour la mise en ligne
+état: EN LIGNE v515 (audiofix515-20261213, 5785dd56, déploiement 49120521556 vert, relu en ligne le 13/12)
 agent: Claude
 base: v514 (origin/codex/beta-site 9681faf0) — le codex/beta-site local a 5 commits de retard
 ---
@@ -215,3 +215,12 @@ aligner les mix par rapport aux albums ». Fait :
 - « 4 mesures · Auto » dans la barre du haut, à côté de ✂ et ∞ (Mac) ; au-dessus des mix sur iPhone.
 - Les mix prennent la même grille et la même taille de pile que les albums : alignés colonne par colonne (écart
   mesuré 0 px à 1280 px), automatiquement quelle que soit la largeur.
+
+## 13. En ligne (13/12)
+
+Oui d'INFRA → poussé `5785dd56` sur `codex/beta-site` (avance rapide depuis v514), déploiement vert, relu en ligne :
+version audiofix515, 6 mix, police Bricolage servie (200), page D 2.0141 préchargeant la nouvelle police.
+Générateur privé `_private/tools/sync-itunes-r2-catalog.js` mis à jour (préchargement Bricolage, 2 lignes).
+À faire par INFRA : écouter le Mix (qualité, volume), démarrage de ton morceau sur iPhone, confirmer « Les originaux ».
+Copie principale `SITE/` : 9 commits locaux d'une autre session (lot Applications, non poussés) → pas touchée ; elle est
+en retard de ce lot, à réunir par cette session-là.

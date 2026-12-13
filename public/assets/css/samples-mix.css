@@ -226,6 +226,7 @@
 .sx-mixes { display: block; margin: 0; }
 .sx-mxs { list-style: none; margin: 0; padding: 8px 0 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--sx-pile) + 40px), 1fr)); gap: 40px 16px; }
 .sx-mxs li { display: flex; justify-content: center; }
+.sx-mxs li[hidden] { display: none; }
 .sx-mxs .sx-mx b { white-space: normal; text-align: center; line-height: 1.15; }
 .sx-mxs .sx-mx small { margin-top: -6px; max-width: var(--sx-pile); line-height: 1.3; text-align: center; }
 .sx-opts-in { display: none; }

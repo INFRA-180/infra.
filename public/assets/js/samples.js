@@ -812,12 +812,17 @@
     ENERGY_MIN = 120;
   var MIXES = [
     { k: "all", t: "Tout le Mix" },
+    // 2e (INFRA, 13/12) : les morceaux d'origine EN ENTIER (vidéo YouTube du début à la fin), à la suite,
+    // sans tes morceaux : une playlist des samples entiers
+    { k: "orig", t: "Les originaux", sort: "shuffle", solo: true, full: true },
     { k: "up", t: "Montée", sort: "bpm" },
     { k: "time", t: "Voyage dans le temps", sort: "year", keep: function (i) { return +i.an > 0; } },
     { k: "night", t: "Nuit", sort: "bpmdown", keep: function (i) { var b = bpmOf(i); return b > 0 && b < NIGHT_MAX; } },
     { k: "energy", t: "Énergie", sort: "bpm", keep: function (i) { return bpmOf(i) >= ENERGY_MIN; } },
-    // 6e (INFRA, 13/12 : « un mix aussi des samples ») : les samples d'origine seuls, à la suite, sans tes morceaux
-    { k: "orig", t: "Les originaux", sort: "shuffle", solo: true },
+    // 7e et 8e (INFRA, 13/12 : « deux mix pour remplir le trou ») : la décennie la plus samplée, et le tempo
+    // entre Nuit (< 100) et Énergie (≥ 120), qu'aucun mix ne couvrait.
+    { k: "seventies", t: "Années 70", sort: "bpm", keep: function (i) { var y = +i.an; return y >= 1970 && y < 1980; } },
+    { k: "groove", t: "Groove", sort: "bpm", keep: function (i) { var b = bpmOf(i); return b >= NIGHT_MAX && b < ENERGY_MIN; } },
   ];
   var mixPiles = {};
   function mixDef(k) {
@@ -861,8 +866,8 @@
       lo = function (a) { return Math.min.apply(null, a); },
       hi = function (a) { return Math.max.apply(null, a); },
       sort = mixSort(m);
-    if (m.k === "orig") return "les samples seuls";
-    if (m.k === "time") return ys.length ? lo(ys) + ARROW + hi(ys) : "";
+    if (m.k === "orig") return "les morceaux en entier";
+    if (m.k === "time" || m.k === "seventies") return ys.length ? lo(ys) + ARROW + hi(ys) : "";
     if (m.k !== "all") return bs.length ? lo(bs) + ARROW + hi(bs) + " BPM" : "";
     return sort === "shuffle" ? "au hasard" : sort === "bpm" ? "du plus lent au plus rapide" : sort === "bpmdown" ? "du plus rapide au plus lent" : "dans l’ordre des albums";
   }
@@ -891,6 +896,21 @@
       '</ul><div class="sx-sep" aria-hidden="true"><span>Albums</span></div></div>'
     );
   }
+  // Pas de ligne de mix à moitié vide : si les mix débordent d'une ligne, on n'en montre qu'un nombre de lignes
+  // pleines (8 sur un écran à 8 colonnes, 6 à 6 colonnes, 6 sur iPhone à 3 colonnes). Recalculé au redimensionnement.
+  function fitMixes() {
+    var ul = document.querySelector(".sx-mxs");
+    if (!ul) return;
+    var li = [].slice.call(ul.children),
+      cols = getComputedStyle(ul).gridTemplateColumns.split(" ").filter(Boolean).length || 1,
+      n = li.length > cols ? li.length - (li.length % cols) : li.length;
+    li.forEach(function (x, k) { x.hidden = k >= n; });
+  }
+  var fitT = 0;
+  window.addEventListener("resize", function () {
+    clearTimeout(fitT);
+    fitT = setTimeout(fitMixes, 120);
+  });
   // « 4 mesures · Auto » (INFRA, 13/12) : Mac en haut, à côté de ✂ et ∞ ; iPhone au-dessus des mix.
   function mixOptsBtn(cls) {
     var ui = window.InfraSamplesUI;
@@ -1106,6 +1126,7 @@
       "</div>" +
       (mix ? mixHead() + mixGrid() : wallHtml());
     panel.innerHTML = '<div class="sx-page" data-sx-page>' + html + "</div>";
+    if (mix) fitMixes();
     if (window.InfraSamplesUI && window.InfraSamplesUI.afterRender)
       window.InfraSamplesUI.afterRender(panel);
   }
@@ -1977,6 +1998,7 @@
     } else if (start) p.set("start", String(Math.floor(start)));
     return ORIGIN + "/embed/" + encodeURIComponent(id) + "?" + p.toString();
   }
+  var forceFull = false; // « Les originaux » : morceaux entiers sur YouTube, pas les extraits, le temps d'un lancement
   var forceSort = null; // tri imposé par l'un des 5 mix (Montée, Voyage…), le temps d'un lancement
   function open(list, title, scope, album, voix, cue, start) {
     buildSheet();
@@ -1992,6 +2014,8 @@
     st.voix = voix == null ? secVoix() : voix;
     st.sort = forceSort || sortFor(pref.sec === "mix", scope);
     forceSort = null;
+    st.full = forceFull;
+    forceFull = false;
     // le son demandé (pochette du dessus de la pile, tuile du mur…) passe en tête de l'aléatoire
     reshuffle(
       start
@@ -5019,7 +5043,7 @@
   }
   function useEng(i) {
     // noX : instant jusqu'auquel l'extrait est mis de côté (échec réseau), plus « toute la session »
-    if (!i || (i.noX && Date.now() < i.noX) || !audioCtor()) return false;
+    if (!i || st.full || (i.noX && Date.now() < i.noX) || !audioCtor()) return false;
     var segs = segsOf(i);
     return (
       segs.length > 0 &&
@@ -6192,6 +6216,7 @@
         // samples seuls : le lecteur des Samples sans « ton morceau suit » (comme avant le 21/11)
         var sec0 = pref.sec;
         pref.sec = "solo";
+        forceFull = !!md.full;
         open(all().filter(keep(false, false)), md.t, "all", null, false, null, top || null);
         pref.sec = sec0;
         return;

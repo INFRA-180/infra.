@@ -228,3 +228,10 @@ en retard de ce lot, à réunir par cette session-là.
 ## 14. Ligne « Albums » (13/12, v516)
 
 Demande d'INFRA : départager mix et albums par une ligne et un mot, sans rien déplacer. Ligne fine + « ALBUMS », hors du flux dans l'espace libre ; albums mesurés au même pixel (Mac 1280, iPhone 390). En ligne, vérifié (déploiement 49133413162).
+
+## 15. Deux mix de plus, « Les originaux » en entier (13/12, v517, pas en ligne)
+
+- Demande d'INFRA (transmise par la conversation Applications) : « ajoute deux mix … pour remplir le trou » ; puis « que le mix originaux soit le deuxième et que ce soit les morceaux entiers pour avoir une playlist des samples en entier ».
+- Trou mesuré : écran 1512 px = 8 colonnes, 6 mix. Ajoutés : **Années 70** (1970-1979, la décennie la plus samplée, 46 sons) et **Groove** (100-119 BPM, entre Nuit et Énergie).
+- Jamais de ligne à moitié vide : si les mix débordent, seules les lignes pleines restent (8 à 1512, 6 à 1280, 6 sur iPhone).
+- **Les originaux** en 2e : vidéo YouTube du morceau d'origine, du début à la fin, puis la suivante (vérifié, son coupé : 3:09 entier).

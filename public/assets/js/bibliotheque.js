@@ -1922,6 +1922,7 @@
   (function trackpadGestures() {
     var s = null,
       timer = 0,
+      pre = { x: 0, y: 0, t: 0 }, // geste pas encore décidé (INFRA, 13/12 : la page glissait de côté en descendant)
       quietUntil = 0,
       quietAxis = "",
       lastNpScroll = 0;
@@ -2069,6 +2070,8 @@
         var layer = edgeGesture.layer();
         return e.deltaX < 0 && layer && layer.querySelector(".back") ? sheetSession() : null;
       }
+      // Samples (INFRA, 13/12, choix A) : plus de changement d'onglet au glissement de côté.
+      if (state.view === "samples") return null;
       var bar = $("[data-bib-tabs]");
       if (state.q || (bar && bar.classList.contains("searching"))) return null;
       var target = e.target && e.target.closest ? e.target : null;
@@ -2122,8 +2125,18 @@
           quietUntil = 0;
         }
         if (!s) {
+          // Rien ne bouge tant que le geste n'est pas franchement de côté : au moins 12 px, et deux fois plus
+          // de côté que de vertical (avant : un seul événement à peine penché suffisait, la page tremblait).
+          if (!document.body.classList.contains("now-playing-open")) {
+            if (t - pre.t > 80) pre.x = pre.y = 0;
+            pre.t = t;
+            pre.x += Math.abs(e.deltaX);
+            pre.y += Math.abs(e.deltaY);
+            if (pre.x < 12 || pre.x < pre.y * 2) return;
+          }
           s = start(e);
           if (!s) return;
+          pre.x = pre.y = 0;
           s.d = 0;
           s.dy = 0;
           s.dx = 0;

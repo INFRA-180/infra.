@@ -158,3 +158,4 @@ Constats communs :
 - A29 · INFRA ne voit pas « Applications » sur le site : normal, rien n'est en ligne (maquette locale seulement).
 - 13/12 : écran de premier lancement demandé à la conversation SYNC (go d'INFRA), pour débloquer le .dmg public de SYNC.
 - 13/12 : VIZU a ajouté les thèmes « Noir uni » et « Blanc uni » (commit 2fb9c93, nouvelle TEST). Le .dmg public VIZU 0.5.0 a été fait avant : à refaire depuis la nouvelle TEST avant toute mise en ligne.
+- 13/12 : chantier « édition publique » envoyé (go d'INFRA, SEMILOG « important ») à SEMILOG, SEEK (conversation « SoundSeek et synchronisation Spotify »), OBD (iPhone ; Mac à transmettre à « Câble ultime », introuvable), EXTRACT, PHOTO ; nouvelle conversation BALA ouverte. Chacune livre une .app publique dans INFRA_<APP>/PUBLIC/ ; signature « INFRA ● » et .dmg par la conversation Applications.

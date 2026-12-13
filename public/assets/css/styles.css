@@ -6458,3 +6458,25 @@ body.home-screen[data-bib-view="accueil"] [data-module-id="clips"] .bib-sectools
   .acc-ic { grid-auto-columns: 40%; gap: 14px; }
   .acc-rang, body.home-screen[data-bib-view="accueil"] .albums-grid:not(.playlists-grid):not(.bib-list) { margin-right: -16px; padding-right: 16px; }
 }
+/* Page d'une playlist (INFRA, 13/12 : « tu rentres dedans… tu vois la liste… et après t'appuies sur play ») :
+   les cartes se cachent, la tête (pochettes, titre, Lecture) puis la liste. Pas de cadre. */
+body.home-screen.bib-plopen:not(.bib-searching) .one-page-layout > .module:not(.bib-panel) { display: none !important; }
+body.home-screen.bib-plopen:not(.bib-searching) .bib-panel { display: block !important; }
+.bib-plhead { margin: 4px 0 22px; }
+.bib-plback { font-size: 14px; color: var(--muted, #6b6b6b); background: none; border: 0; padding: 0; cursor: pointer; }
+.bib-plback:hover { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.bib-plhero { display: flex; align-items: flex-end; gap: 18px; margin-top: 14px; }
+.bib-plcover { width: 132px; flex: 0 0 132px; aspect-ratio: 1; display: grid; grid-template-columns: 1fr 1fr; border-radius: 10px; overflow: hidden; background: #111; }
+.bib-plcover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bib-plinfo { min-width: 0; }
+.bib-plinfo h2 { margin: 0 0 4px; font-size: 22px; line-height: 1.1; }
+.bib-plinfo p { margin: 0; font-size: 14px; color: var(--muted, #6b6b6b); }
+.bib-plinfo .bib-plmeta { margin-top: 2px; font-size: 13px; }
+.bib-plplay { margin-top: 12px; display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; font-size: 15px; font-weight: 600; color: inherit; }
+.bib-plplay svg { width: 40px; height: 40px; padding: 11px 10px 11px 12px; box-sizing: border-box; border-radius: 50%; background: #111; color: #fff; }
+.bib-plplay:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.bib-pllist .bib-plsmp .d { font-size: 12px; color: var(--muted, #8a8a8a); }
+@media (min-width: 960px) {
+  .bib-plcover { width: 200px; flex-basis: 200px; }
+  .bib-plinfo h2 { font-size: 34px; }
+}

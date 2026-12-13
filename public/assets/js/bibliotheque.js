@@ -252,6 +252,8 @@
       window.dispatchEvent(new HashChangeEvent("hashchange"));
     }
     if (!options.keepSearch) closeSearch(true);
+    // une playlist ouverte se referme quand on change d'onglet ou qu'on retouche « Playlists »
+    if (!options.keepPlaylist) state.pl = null;
     if (view !== state.view) tabEvent(view, options.trigger || "tap");
     state.view = view;
     state.sortOpen = false;
@@ -281,7 +283,9 @@
     else if (state.view === "samples") renderSamplesView();
     else if (state.view === "credits") renderCreditsView();
     else if (state.view === "applications") renderAppsView();
+    else if (state.view === "playlists" && state.pl) renderPlaylistView();
     else clearPanel();
+    document.body.classList.toggle("bib-plopen", state.view === "playlists" && !!state.pl && !state.q);
     if (state.view === "accueil" && !state.q) renderAccueil();
   }
 
@@ -506,6 +510,7 @@
     energiemix: function (o) { return o.tb >= 120; },
     groovemix: function (o) { return o.tb >= 100 && o.tb < 120; }
   };
+  var PL_SUB = {};
   var SMP_BY_YEAR = { time: 1, y70: 1, y8090: 1, y2000: 1 };
   function shuffled(list) {
     var a = list.slice();
@@ -618,37 +623,124 @@
         : p.k === "time" ? "du plus ancien au plus récent, chacun puis ton morceau"
         : p.k === "duo" ? "les originaux d’un morceau, puis ton morceau, au hasard"
         : "les originaux des années 70, puis tes morceaux");
+      PL_SUB[p.k] = sub;
       grid.appendChild(plCard(p.k, p.t, meta, cv, sub, rank));
     });
   }
   // Lecture d'une playlist : tes morceaux par le lecteur du site ; avec les samples, un enchaîneur passe de
   // l'original (son seul) à ton morceau, et le titre de l'original s'affiche dans le lecteur du site.
   var orch = { steps: [], k: -1, on: false, name: "", expect: "", tick: 0, started: 0, heard: false };
-  function playPlaylist(k) {
-    var lib = window.InfraLibraryPlayback,
-      sons = PL_SONS.filter(function (p) { return p.k === k; })[0];
-    tabEvent("playlist_" + k, "tap");
-    if (sons) {
-      orchStop();
-      if (lib && typeof lib.playPaths === "function")
-        lib.playPaths((sons.inOrder ? data.tracks.filter(sons.keep) : shuffled(data.tracks.filter(sons.keep))).map(function (t) { return t.src; }), 0);
-      return;
-    }
+  // Toucher une playlist l'ouvre (INFRA, 13/12 : « tu rentres dedans… tu vois la liste… et après t'appuies sur
+  // play ») : sa liste dans l'onglet Playlists ; ▶ ou une ligne lance la lecture à partir de là.
+  function plDef(k) {
+    return PL_SONS.filter(function (p) { return p.k === k; })[0] || PL_SMP.filter(function (p) { return p.k === k; })[0] || null;
+  }
+  function openPlaylist(k) {
+    var p = plDef(k);
+    if (!p || !data) return;
     var api = window.InfraSamples,
       origs = api && api.originals ? api.originals() : null;
-    if (!origs) return;
+    var sons = PL_SONS.indexOf(p) >= 0;
+    if (!sons && !origs) return;
+    state.pl = {
+      k: k,
+      p: p,
+      sons: sons,
+      tracks: sons ? (p.inOrder ? data.tracks.filter(p.keep) : shuffled(data.tracks.filter(p.keep))) : null,
+      steps: sons ? null : smpSteps(k, origs)
+    };
+    tabEvent("playlist_" + k, "tap");
+    if (state.view !== "playlists") selectView("playlists", { keepPlaylist: true });
+    else render();
+    window.scrollTo(0, 0);
+  }
+  function closePlaylist() {
+    state.pl = null;
+    render();
+  }
+  function playSteps(steps, from) {
     // ton morceau en cours se met en pause : l'original commence
     if (nowState().playing) {
       var tg = $(".global-transport [data-transport-toggle]");
       if (tg) tg.click();
     }
-    orch.steps = smpSteps(k, origs);
-    orch.k = -1;
+    orch.steps = steps;
+    orch.k = (from || 0) - 1;
     orch.on = true;
-    orch.name = (PL_SMP.filter(function (p) { return p.k === k; })[0] || {}).t || "";
     clearInterval(orch.tick);
     orch.tick = setInterval(orchTick, 500);
     orchNext(1);
+  }
+  var PL_PLAY =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>';
+  function stepRow(s, i, now) {
+    if (s.trk) {
+      var t = data.tracks.filter(function (x) { return x.src === s.trk; })[0];
+      if (!t) return "";
+      var api = libFavApi(),
+        path = api ? api.pathOf(t.src) : "",
+        isNow = !!(now && path && now.path === path);
+      return (
+        '<li class="bib-li bib-plrow' + (isNow ? " now" + (now.playing ? " playing-now" : "") : "") + '" data-bib-path="' + esc(path) +
+        '" data-bib-stepi="' + i + '"><button type="button" class="bib-row" data-bib-plstep="' + i + '" aria-label="' +
+        esc(t.title + ", " + t.album.title + ", " + fmt(t.seconds)) + '"><span class="bib-lead" aria-hidden="true"><span class="n">' + (i + 1) +
+        "</span>" + EQ + '<span class="hp hp-play">' + ICON.play + '</span><span class="hp hp-pause">' + PAUSE + "</span></span>" +
+        '<span class="bib-thumb"><img src="' + esc(albumThumb(t.album)) + '" alt="" loading="lazy" decoding="async">' + EQ + "</span>" +
+        '<span class="tx"><span class="t">' + esc(t.title) + '</span><span class="a">' + esc(t.album.title) + "</span></span>" +
+        '<span class="al" aria-hidden="true">' + esc(t.album.title) + (t.album.year ? '<span class="y"> · ' + t.album.year + "</span>" : "") +
+        '</span><span class="d">' + fmt(t.seconds) + "</span></button><span></span></li>"
+      );
+    }
+    var o = s.smp;
+    return (
+      '<li class="bib-li bib-plrow bib-plsmp" data-bib-stepi="' + i + '"><button type="button" class="bib-row" data-bib-plstep="' + i +
+      '" aria-label="' + esc(o.t + ", " + o.a + ", sample de " + o.track) + '"><span class="bib-lead" aria-hidden="true"><span class="n">' + (i + 1) +
+      "</span>" + EQ + '<span class="hp hp-play">' + ICON.play + '</span><span class="hp hp-pause">' + PAUSE + "</span></span>" +
+      '<span class="bib-thumb">' + (o.cover ? '<img src="' + esc(o.cover) + '" alt="" loading="lazy" decoding="async">' : "") + EQ + "</span>" +
+      '<span class="tx"><span class="t">' + esc(o.t) + '</span><span class="a">' + esc(o.a + (o.an ? " · " + o.an : "")) + "</span></span>" +
+      '<span class="al" aria-hidden="true">' + esc(o.a + (o.an ? " · " + o.an : "")) + '<span class="y"> · sample de ' + esc(o.track) + "</span></span>" +
+      '<span class="d">original</span></button><span></span></li>'
+    );
+  }
+  function renderPlaylistView() {
+    var p = panel(),
+      pl = state.pl;
+    if (!p || !pl) return;
+    var now = nowState(),
+      rows = "",
+      meta = "";
+    if (pl.sons) {
+      shownTracks = pl.tracks;
+      rows = pl.tracks.map(function (t, i) { return trackRow(t, i, now); }).join("");
+      meta = pl.tracks.length + " titres · " + fmtLong(pl.tracks.reduce(function (n, t) { return n + t.seconds; }, 0));
+    } else {
+      rows = pl.steps.map(function (s, i) { return stepRow(s, i, now); }).join("");
+      var nS = pl.steps.filter(function (s) { return s.smp; }).length,
+        nT = pl.steps.length - nS;
+      meta = nS + " originaux en entier" + (nT ? " · " + nT + " de tes morceaux" : "");
+    }
+    var card = $('.playlists-grid [data-bib-smpmix="' + pl.k + '"] .playlist-thumb');
+    p.innerHTML =
+      '<div class="bib-plhead"><button type="button" class="bib-link bib-plback" data-bib-plback>‹ Playlists</button>' +
+      '<div class="bib-plhero"><span class="playlist-thumb bib-plcover" aria-hidden="true">' + (card ? card.innerHTML.replace(/ loading="lazy"/g, "") : "") + "</span>" +
+      '<div class="bib-plinfo"><h2>' + esc(pl.p.t) + "</h2><p>" + esc(pl.p.sub || PL_SUB[pl.k] || "") + '</p><p class="bib-plmeta">' + esc(meta) + "</p>" +
+      '<button type="button" class="bib-plplay" data-bib-plstep="0" aria-label="Lire la playlist ' + esc(pl.p.t) + '">' + PL_PLAY +
+      "<span>Lecture</span></button></div></div></div>" +
+      '<ul class="bib-list-rows bib-pllist">' + rows + "</ul>";
+    syncPlRows();
+  }
+  // Ligne en cours dans une playlist avec les samples : l'original ou ton morceau joué par l'enchaîneur
+  function syncPlRows() {
+    var p = $("[data-bib-panel]"),
+      pl = state.pl;
+    if (!p || !pl || pl.sons) return;
+    var mine = orch.on && orch.steps === pl.steps,
+      b = window.InfraSamples && window.InfraSamples.bgState ? window.InfraSamples.bgState() : null;
+    $$("li.bib-plsmp", p).forEach(function (li) {
+      var on = mine && Number(li.getAttribute("data-bib-stepi")) === orch.k;
+      li.classList.toggle("now", on);
+      li.classList.toggle("playing-now", on && !!(b && b.playing));
+    });
   }
   function orchStop() {
     if (!orch.on) return;
@@ -681,6 +773,7 @@
     orchTick();
   }
   function orchTick() {
+    syncPlRows();
     if (!orch.on) return;
     var s = orch.steps[orch.k],
       api = window.InfraSamples,
@@ -1347,7 +1440,7 @@
     var el =
       event.target && event.target.closest
         ? event.target.closest(
-            "[data-bib-tab],[data-bib-goto],[data-bib-trackview],[data-bib-smpmix],[data-bib-sortbtn],[data-bib-sort],[data-bib-layout],[data-bib-play],[data-bib-playall],[data-bib-albumplay],[data-bib-searchbtn],[data-bib-cancel],[data-bib-fold],[data-bib-favplay],[data-bib-favheart],[data-bib-trackheart]"
+            "[data-bib-tab],[data-bib-goto],[data-bib-trackview],[data-bib-smpmix],[data-bib-plback],[data-bib-plstep],[data-bib-sortbtn],[data-bib-sort],[data-bib-layout],[data-bib-play],[data-bib-playall],[data-bib-albumplay],[data-bib-searchbtn],[data-bib-cancel],[data-bib-fold],[data-bib-favplay],[data-bib-favheart],[data-bib-trackheart]"
           )
         : null;
     if (!el) return;
@@ -1356,6 +1449,12 @@
       var v = el.getAttribute("data-bib-tab");
       // Toucher l'onglet déjà actif : remonte en haut (convention iPhone ; maquette V7, INFRA 11/11/2026)
       var bar = $("[data-bib-tabs]");
+      // playlist ouverte : retoucher « Playlists » ramène aux cartes
+      if (v === "playlists" && state.view === "playlists" && state.pl && !state.q) {
+        closePlaylist();
+        window.scrollTo(0, 0);
+        return;
+      }
       if (
         el.getAttribute("aria-current") === "true" &&
         !state.q &&
@@ -1374,7 +1473,31 @@
     }
     if (el.hasAttribute("data-bib-smpmix")) {
       event.preventDefault();
-      playPlaylist(el.getAttribute("data-bib-smpmix"));
+      openPlaylist(el.getAttribute("data-bib-smpmix"));
+      return;
+    }
+    if (el.hasAttribute("data-bib-plback")) {
+      closePlaylist();
+      return;
+    }
+    if (el.hasAttribute("data-bib-plstep") && state.pl) {
+      var si = Number(el.getAttribute("data-bib-plstep")) || 0,
+        lp = window.InfraLibraryPlayback;
+      if (state.pl.sons) {
+        orchStop();
+        if (lp && typeof lp.playPaths === "function") lp.playPaths(state.pl.tracks.map(function (t) { return t.src; }), si);
+      } else {
+        var rowNow = el.closest("li.now"),
+          sb = window.InfraSamples,
+          mine = orch.on && orch.steps === state.pl.steps;
+        // ligne en cours : pause / reprise (l'original, ou ton morceau dans le lecteur du site)
+        if (rowNow && mine && rowNow.classList.contains("bib-plsmp") && sb && sb.bgToggle) sb.bgToggle();
+        else if (rowNow && mine && !rowNow.classList.contains("bib-plsmp")) {
+          var tgl = $(".global-transport [data-transport-toggle]");
+          if (tgl) tgl.click();
+        } else playSteps(state.pl.steps, si);
+      }
+      setTimeout(syncPlRows, 400);
       return;
     }
     if (el.hasAttribute("data-bib-trackview")) {

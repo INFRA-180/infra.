@@ -57,6 +57,23 @@ agent: Claude
 - H8 · Guide « Ouvrir quand même » en 3 étapes avec capture sur chaque page d'app (macOS 15 : le clic droit → Ouvrir ne suffit plus).
 - H9 · PHOTO Mac = vrai chantier pour sa conversation ; en attendant, page de présentation.
 
+## Mise en place (brainstorming 2, 13/12)
+
+Demandes :
+- A15 · Une conversation dans SITE_INFRA fait tout quand INFRA dit « mets à jour les applications » : elle va chercher la dernière version (STABLE, sinon TEST) de chaque app, enlève ce qui ne doit pas partir, fait le `.dmg`, le met en ligne.
+- A16 · Chez chaque app : peu de place, tout dans un dossier à part du développement, tout bien noté, `.dmg` faciles à récupérer.
+- A17 · D'abord vérifier que c'est possible chez chaque app (question en lecture seule aux conversations), puis seulement lancer.
+
+Idées (à valider) :
+- M1 · **Contrat écrit, pas une conversation** : les conversations se ferment, le contrat reste. Un fichier commun `APP_NETWORK/METHODE/APPS_PUBLIQUES.md` + une page « recette » dans chaque app (`DEV/DOCS/PUBLIC.md` : source, ce qu'on retire, nom public, identifiant d'app). Même idée que le `ready` de SYNC, qui marche déjà entre les apps.
+- M2 · **Un seul outil commun** `appn public <APP>` (dans `APP_NETWORK/bin`), pas 8 copies : version publique → contrôle (nom, adresse, `/Users/`) → signature INFRA-360 → `.dmg` → `INFRA_<APP>/PUBLIC/` (+ `manifest.json` : version, taille, empreinte). Refuse si le contrôle échoue.
+- M3 · Les chemins viennent de la construction (Swift, Python embarqué) : on ne peut pas les effacer après coup. Chaque conversation d'app ajoute **une fois** un réglage de construction « public » (nom, identifiant d'app, sans modèles pour EXTRACT, sans chemin). Ensuite plus rien à faire de son côté.
+- M4 · `INFRA_<APP>/PUBLIC/` à côté de STABLE/TEST, hors Git, une seule version gardée (≈ 1 Go pour toutes). Le code de dev n'est touché que par le réglage M3.
+- M5 · Côté site : un skill « applications publiques » : pour chaque app, `appn public` (ou reprise du `.dmg` déjà prêt s'il est plus récent que STABLE) → R2 `apps/<app>/` → `apps.json` → pages. Tableau d'état app par app dans ce registre.
+- M6 · iPhone : BALA et PHOTO livrent leur version iPhone dans leur `PUBLIC/` ; le `.dmg` de SYNC les embarque.
+- M7 · Conversations ouvertes : SYNC, SEMILOG, OBD, SEEK (?). Aucune pour VIZU, YTB, EXTRACT, PHOTO, BALA (?) → nouvelle conversation dans leur dossier. Celles en plein lot finissent leur lot avant.
+- M8 · Construire prend le Mac : jamais pendant qu'INFRA essaie une app.
+
 ## Prochaine étape (après « go »)
 
 1. Écrire le modèle de « kit public » (H3) et le contrat de dossier (H2).

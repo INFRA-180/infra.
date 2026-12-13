@@ -6480,3 +6480,7 @@ body.home-screen.bib-plopen:not(.bib-searching) .bib-panel { display: block !imp
   .bib-plcover { width: 200px; flex-basis: 200px; }
   .bib-plinfo h2 { font-size: 34px; }
 }
+/* iPhone (INFRA, 13/12 : « la cover, faudrait la remonter ») : pochette alignée en haut du titre, plus de blanc au-dessus */
+@media (max-width: 959px) {
+  .bib-plhero { align-items: flex-start; }
+}

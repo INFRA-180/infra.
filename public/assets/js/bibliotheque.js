@@ -665,10 +665,12 @@
       if (tg) tg.click();
     }
     orch.steps = steps;
+    orch.name = state.pl && state.pl.p ? state.pl.p.t : "";
+    plq.key = "";
     orch.k = (from || 0) - 1;
     orch.on = true;
     clearInterval(orch.tick);
-    orch.tick = setInterval(orchTick, 500);
+    orch.tick = setInterval(orchTick, 250);
     orchNext(1);
   }
   var PL_PLAY =
@@ -750,6 +752,56 @@
     if (api && api.bgStop) api.bgStop();
     var root = $(".global-transport");
     if (root) root.classList.remove("bib-ext");
+    extOverlay(null);
+    plqSync();
+  }
+  // Plein écran du site pendant un original (A39, INFRA : « en mode playlist, c'est comme si tu écoutais mes
+  // musiques : en plein écran la cover, et juste suivant / précédent, pas tout ce qui est lié au sample ») :
+  // le même plein écran que tes morceaux, peint avec la pochette, le titre, l'artiste et le temps de l'original.
+  function fmtTime(sec) {
+    sec = Math.max(0, Math.floor(sec || 0));
+    return Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2);
+  }
+  function extOverlay(o, b) {
+    var ov = $("#infraNowPlayingOverlay");
+    if (!ov) return;
+    // un attribut, pas une classe : le lecteur du site réécrit les classes du plein écran
+    if (!o) {
+      if (ov.hasAttribute("data-bib-ext")) ov.removeAttribute("data-bib-ext");
+      return;
+    }
+    if (!ov.hasAttribute("data-bib-ext")) ov.setAttribute("data-bib-ext", "");
+    var cv = $("[data-now-playing-cover]", ov),
+      tt = $("[data-now-playing-title]", ov),
+      al = $("[data-now-playing-album]", ov),
+      cu = $("[data-now-playing-current]", ov),
+      du = $("[data-now-playing-duration]", ov),
+      fi = $("[data-now-playing-fill]", ov),
+      pa = $("[data-now-playing-panel]", ov),
+      t = b ? b.time : 0,
+      d = b ? b.dur : 0,
+      artist = String(o.a || "").replace(/[\s,]+$/, ""),
+      line = artist + (o.an ? " · " + o.an : "");
+    if (cv && o.cover && cv.getAttribute("src") !== o.cover) {
+      cv.removeAttribute("srcset");
+      cv.setAttribute("src", o.cover);
+      cv.setAttribute("alt", "Pochette " + o.t);
+    }
+    if (tt && tt.textContent !== o.t) tt.textContent = o.t;
+    if (al && al.textContent !== line) {
+      al.textContent = line;
+      al.removeAttribute("href");
+    }
+    if (cu) cu.textContent = fmtTime(t);
+    if (du) du.textContent = "-" + fmtTime(d - t);
+    if (fi) fi.style.width = (d > 0 ? Math.min(100, (t / d) * 100) : 0) + "%";
+    if (pa) pa.classList.toggle("is-playing", !!(b && b.playing));
+    var pp = $("[data-now-playing-toggle]", ov),
+      on = !!(b && b.playing);
+    if (pp && pp.classList.contains("is-on") !== on) {
+      pp.classList.toggle("is-on", on);
+      pp.setAttribute("aria-label", on ? "Pause" : "Lecture");
+    }
   }
   function orchNext(dir) {
     if (!orch.on) return;
@@ -763,6 +815,13 @@
     orch.heard = false;
     if (s.smp) {
       orch.expect = "";
+      // précédent depuis ton morceau : il se met en pause, l'original commence (sinon la playlist s'arrêtait)
+      if (nowState().playing) {
+        var tg0 = $(".global-transport [data-transport-toggle]");
+        orch.own = true;
+        if (tg0) tg0.click();
+        orch.own = false;
+      }
       if (!api || !api.playOriginal(s.smp.y, function () { orchNext(1); })) return orchNext(dir || 1);
     } else {
       if (api && api.bgStop) api.bgStop();
@@ -772,6 +831,105 @@
     }
     orchTick();
   }
+  // « À suivre » de la playlist (A41, INFRA : « fais afficher À suivre, comme si c'était mes musiques ») : le
+  // lecteur du site ne connaît qu'un titre à la fois pendant une playlist ; on montre la suite de la playlist
+  // (originaux et tes morceaux) dans un « À suivre » identique au sien, à la même place. Toucher une ligne y saute.
+  var plq = { open: false, key: "" };
+  function plqRow(st0, i, pos, cur) {
+    var t = st0.trk ? data.tracks.filter(function (x) { return x.src === st0.trk; })[0] : null,
+      o = st0.smp,
+      title = o ? o.t : t ? t.title : "",
+      sub = o ? String(o.a || "").replace(/[\s,]+$/, "") + (o.an ? " · " + o.an : "") : t ? t.album.title : "",
+      img = o ? o.cover : t ? albumThumb(t.album) : "",
+      dur = t ? fmt(t.seconds) : "";
+    if (!title) return "";
+    return (
+      '<button type="button" class="now-playing-up-next-item' + (cur ? " is-current" : "") + '" data-bib-plq="' + i + '" aria-label="' +
+      esc((cur ? "En lecture " : "Lire ") + title) + '"' + (cur ? ' aria-current="true"' : "") + ">" +
+      (cur
+        ? '<span class="now-playing-up-next-number now-playing-up-next-eq-wrap" aria-hidden="true"><span class="now-playing-up-next-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span></span>'
+        : '<span class="now-playing-up-next-number">' + ("0" + pos).slice(-2) + "</span>") +
+      '<span class="now-playing-up-next-thumb-wrap"><img class="now-playing-up-next-thumb" alt="" decoding="async" loading="' + (pos < 6 ? "eager" : "lazy") + '" src="' + esc(img) + '"></span>' +
+      '<span class="now-playing-up-next-meta"><span class="now-playing-up-next-title">' + esc(title) + "</span>" +
+      (sub ? '<span class="now-playing-up-next-album">' + esc(sub) + "</span>" : "") + "</span>" +
+      '<span class="now-playing-up-next-duration">' + esc(dur) + "</span></button>"
+    );
+  }
+  function plqSync() {
+    var ov = $("#infraNowPlayingOverlay");
+    if (!ov) return;
+    if (!orch.on) {
+      if (ov.hasAttribute("data-bib-pl")) ov.removeAttribute("data-bib-pl");
+      plq.open = false;
+      return;
+    }
+    if (!ov.hasAttribute("data-bib-pl")) ov.setAttribute("data-bib-pl", "");
+    var coreSec = $("[data-now-playing-queue]", ov),
+      coreSheet = $("[data-now-playing-queue-sheet]", ov),
+      sec = $(".bib-plq-sec", ov),
+      sheet = $(".bib-plq-sheet", ov);
+    if (!sec && coreSec) {
+      sec = document.createElement("section");
+      sec.className = "now-playing-up-next bib-plq-sec";
+      sec.setAttribute("aria-label", "Titres suivants de la playlist");
+      sec.innerHTML =
+        '<button class="now-playing-up-next-toggle" type="button" data-bib-plq-toggle aria-expanded="false"><span>À suivre</span>' +
+        '<span class="now-playing-up-next-count" data-bib-plq-count></span></button>';
+      coreSec.parentNode.insertBefore(sec, coreSec.nextSibling);
+    }
+    if (!sheet && coreSheet) {
+      sheet = document.createElement("div");
+      sheet.className = "now-playing-queue-sheet bib-plq-sheet";
+      sheet.hidden = true;
+      sheet.innerHTML =
+        '<div class="now-playing-queue-dim" data-bib-plq-close aria-hidden="true"></div>' +
+        '<div class="now-playing-queue-panel" role="dialog" aria-label="À suivre">' +
+        '<button class="now-playing-queue-handle" type="button" data-bib-plq-close aria-label="Fermer À suivre"><span aria-hidden="true"></span></button>' +
+        '<div class="now-playing-queue-header"><div><div class="now-playing-up-next-heading">À suivre</div>' +
+        '<div class="now-playing-queue-subtitle" data-bib-plq-name></div></div>' +
+        '<button class="now-playing-queue-close" type="button" data-bib-plq-close aria-label="Fermer À suivre">Fermer</button></div>' +
+        '<div class="now-playing-up-next-list" data-bib-plq-list></div></div>';
+    }
+    // même place que celui du site : sous le lecteur sur ordinateur, feuille qui monte sur téléphone
+    if (sheet && coreSheet && (sheet.parentNode !== coreSheet.parentNode || sheet.previousSibling !== coreSheet))
+      coreSheet.parentNode.insertBefore(sheet, coreSheet.nextSibling);
+    if (!sec || !sheet) return;
+    var inline = ov.classList.contains("is-queue-inline"),
+      show = inline || (plq.open && document.body.classList.contains("now-playing-open"));
+    if (sheet.hidden === show) {
+      sheet.hidden = !show;
+      sheet.setAttribute("aria-hidden", show ? "false" : "true");
+      if (show) requestAnimationFrame(function () { sheet.classList.add("is-visible"); });
+      else sheet.classList.remove("is-visible");
+    }
+    var tgl = $("[data-bib-plq-toggle]", sec);
+    if (tgl) tgl.setAttribute("aria-expanded", show && !inline ? "true" : "false");
+    var left = Math.max(0, orch.steps.length - orch.k - 1),
+      cnt = $("[data-bib-plq-count]", sec);
+    if (cnt && cnt.textContent !== String(left || "")) {
+      cnt.textContent = left ? String(left) : "";
+      cnt.hidden = !left;
+    }
+    var nm = $("[data-bib-plq-name]", sheet);
+    if (nm && nm.textContent !== (orch.name || "Playlist")) nm.textContent = orch.name || "Playlist";
+    var key = orch.k + "|" + orch.steps.length + "|" + (orch.steps[0] && (orch.steps[0].trk || orch.steps[0].smp.y));
+    if (key === plq.key || !show) return;
+    plq.key = key;
+    var html = "";
+    for (var i = orch.k, pos = 0; i < orch.steps.length && pos <= 48; i++, pos++)
+      html += plqRow(orch.steps[i], i, pos, i === orch.k);
+    var list = $("[data-bib-plq-list]", sheet);
+    if (list) {
+      list.innerHTML = html;
+      list.scrollTop = 0;
+    }
+  }
+  function orchArrows() {
+    $$("[data-transport-next],[data-transport-prev],[data-now-playing-next],[data-now-playing-prev]").forEach(function (b) {
+      if (b.disabled) b.disabled = false;
+      if (b.getAttribute("aria-disabled") === "true") b.removeAttribute("aria-disabled");
+    });
+  }
   function orchTick() {
     syncPlRows();
     if (!orch.on) return;
@@ -780,6 +938,8 @@
       root = $(".global-transport"),
       now = nowState();
     if (!s) return orchStop();
+    orchArrows();
+    plqSync();
     if (s.smp) {
       var b = api && api.bgState ? api.bgState() : null;
       // tu as lancé autre chose dans le site : la playlist s'arrête
@@ -787,6 +947,7 @@
       if (b && b.playing) orch.heard = true;
       // iPhone : la vidéo ne démarre pas sans toucher l'écran ; on passe à ton morceau plutôt que d'attendre
       if (!orch.heard && Date.now() - orch.started > 12000) return orchNext(1);
+      extOverlay(s.smp, b);
       if (root) {
         root.classList.add("bib-ext");
         root.classList.toggle("is-playing", !!(b && b.playing));
@@ -804,11 +965,17 @@
       }
     } else {
       if (root) root.classList.remove("bib-ext");
+      extOverlay(null);
       // un autre titre que celui de la playlist : tu as choisi autre chose, la playlist s'arrête
       if (now.path && orch.expect && now.path !== orch.expect && Date.now() - orch.started > 3000) orchStop();
     }
   }
   window.InfraPlaylistOrchestrator = {
+    // état lisible (tests, diagnostic) : rien de privé
+    state: function () {
+      var st0 = orch.steps[orch.k];
+      return { on: orch.on, k: orch.k, n: orch.steps.length, original: !!(st0 && st0.smp), queueOpen: plq.open };
+    },
     onTrackEnded: function () {
       if (!orch.on || !orch.steps[orch.k] || !orch.steps[orch.k].trk) return false;
       setTimeout(function () { orchNext(1); }, 0);
@@ -819,11 +986,49 @@
   document.addEventListener(
     "click",
     function (e) {
-      if (!orch.on || !e.target || !e.target.closest) return;
+      if (!orch.on || orch.own || !e.target || !e.target.closest) return;
+      var qt = e.target.closest("[data-bib-plq-toggle]"),
+        qc = e.target.closest("[data-bib-plq-close]"),
+        qr = e.target.closest("[data-bib-plq]");
+      if (qt || qc || qr) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        var ovq = $("#infraNowPlayingOverlay"),
+          shq = ovq && $(".bib-plq-sheet", ovq),
+          pnq = ovq && $("[data-now-playing-panel]", ovq);
+        if (qt && ovq && ovq.classList.contains("is-queue-inline") && shq && pnq) {
+          // ordinateur : comme le sien, le bouton descend à « À suivre », un 2e clic remonte
+          var tq = Math.max(0, shq.offsetTop - 66);
+          pnq.scrollTo({ top: pnq.scrollTop >= tq - 4 ? 0 : tq, behavior: reduced() ? "auto" : "smooth" });
+        } else if (qt) plq.open = !plq.open;
+        else if (qc) plq.open = false;
+        else {
+          var to = Number(qr.getAttribute("data-bib-plq"));
+          if (to !== orch.k) {
+            orch.k = to - 1;
+            orchNext(1);
+          }
+        }
+        plqSync();
+        return;
+      }
       var nx = e.target.closest("[data-transport-next],[data-now-playing-next]"),
         pv = e.target.closest("[data-transport-prev],[data-now-playing-prev]"),
         tg = e.target.closest("[data-transport-toggle],[data-now-playing-toggle]"),
         s = orch.steps[orch.k];
+      if (s && s.smp) {
+        // barre touchée : le plein écran s'ouvre (celui du site), on le repeint aussitôt sur l'original
+        if (e.target.closest(".global-transport [data-transport-now]")) {
+          setTimeout(orchTick, 0);
+          setTimeout(orchTick, 120);
+        }
+        // pas d'avance dans l'original ni de favori : ce n'est pas un de tes morceaux
+        if (e.target.closest("[data-now-playing-progress],[data-now-playing-favorite],[data-transport-mini-progress],[data-transport-favorite]")) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          return;
+        }
+      }
       if (!nx && !pv && !(tg && s && s.smp)) return;
       e.preventDefault();
       e.stopImmediatePropagation();

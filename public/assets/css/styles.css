@@ -6484,3 +6484,17 @@ body.home-screen.bib-plopen:not(.bib-searching) .bib-panel { display: block !imp
 @media (max-width: 959px) {
   .bib-plhero { align-items: flex-start; }
 }
+
+/* Original d'une playlist dans le plein écran du site (A39) : pochette, titre, temps, précédent / lecture / suivant.
+   Rien de ce qui ne vaut que pour tes morceaux (favori, aléatoire, radio, À suivre, avance dans le morceau). */
+.now-playing-overlay[data-bib-ext] [data-now-playing-favorite],
+.now-playing-overlay[data-bib-ext] [data-now-playing-shuffle],
+.now-playing-overlay[data-bib-ext] [data-now-playing-radio] { visibility: hidden; }
+.now-playing-overlay[data-bib-ext] [data-now-playing-progress] { cursor: default; }
+.now-playing-overlay[data-bib-ext] [data-now-playing-album] { pointer-events: none; }
+
+/* « À suivre » d'une playlist (A41) : le sien prend la place de celui du site, même aspect */
+.now-playing-overlay[data-bib-pl] [data-now-playing-queue],
+.now-playing-overlay[data-bib-pl] [data-now-playing-queue-sheet],
+.now-playing-overlay:not([data-bib-pl]) .bib-plq-sec,
+.now-playing-overlay:not([data-bib-pl]) .bib-plq-sheet { display: none !important; }

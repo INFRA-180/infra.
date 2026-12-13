@@ -239,3 +239,8 @@ Demande d'INFRA : départager mix et albums par une ligne et un mot, sans rien d
 ## 16. Playlists de sons entiers (13/12, demande transmise par Applications, à cadrer)
 
 Mots d'INFRA : « une playlist du coup, un mix, tous mes sons, et les sons mélangés bien entiers. Et du coup, dans le mode playlist, faudrait avoir ces playlists là aussi… si t'as juste envie d'écouter les sons, que de les samples, tu peux les rajouter dans la playlist. Dans l'onglet » (coupé). v517 en ligne (déploiement 49143713642, vérifié). Questions posées, rien codé.
+- Suite (13/12, Mac) : « On va avoir des sauts sur les présentations aussi… dans le titre, que tu puisses les afficher sous forme… c'est une liste et c'est pas très lisible, peut-être avoir une vue ensemble plus rapide. Favori, il faut que tu refasses aussi la mise en page parce qu'il est trop centré… dans playlist, rajouter ça. »
+  - R1 · Titres : une vue d'ensemble plus rapide que la liste (Mac) — maquette d'abord.
+  - R2 · Favoris : mise en page trop centrée, à refaire (Mac) — maquette d'abord.
+  - R3 · Playlists : y ajouter les playlists de samples (Les originaux, mélange tes morceaux + originaux en entier).
+  - R4 · « des sauts sur les présentations » : sens à confirmer (la page qui saute ?).

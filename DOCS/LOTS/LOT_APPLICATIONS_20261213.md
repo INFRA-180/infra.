@@ -144,3 +144,12 @@ Constats communs :
 3. Maquette de la page d'accueil Applications (A5), montrée à INFRA avant de coder.
 
 - 13/12 : OBD iPhone a ajouté les thèmes « Noir uni » et « Blanc uni » (vus au simulateur, installation iPhone en cours). OBD Mac : à faire par la session « Câble ultime ».
+
+## Premiers .dmg publics (13/12, go d'INFRA : VIZU, YTB, SYNC)
+
+- Outil d'essai : `SITE_INFRA./OUTILS_APPLICATIONS/public_app.sh` (hors Git : il contient les mots à chercher). Copie de l'app → retrait des rpaths perso → retrait de **toutes** les signatures → nom et id publics (`com.infra360.<app>`) → contrôle (refus si chemin perso, nom ou adresse) → signature ad hoc → `.dmg` ULFO → `manifest.json` (version, taille, sha256). Rien ne change dans les apps d'INFRA.
+- **VIZU 0.5.0** (depuis TEST) : `INFRA_VIZU/PUBLIC/VIZU-0.5.0.dmg`, **27 Mo**, rpath projectM retiré, aucune trace, signature vérifiée.
+- **YTB 0.2** (depuis STABLE) : `INFRA_YTB/PUBLIC/YTB-0.2.dmg`, **135 Mo**, aucune trace perso. Restent dans le code (à faire côté YTB) : schéma `infra-ddl` et dossier `INFRA_DDL` partagés avec l'app perso. Les seuls chemins `/Users/` sont ceux des serveurs de build de ffmpeg et deno (pas à INFRA).
+- **SYNC : pas fait.** Sa bibliothèque est un chemin écrit en dur dans l'app (`InfraSyncLibraryPath`) : chez quelqu'un d'autre, SYNC ne saurait pas où ranger. Il faut d'abord l'écran de premier lancement (choix du dossier) côté SYNC. Autres traces : chemins des ressources SwiftPM et de la construction de ffmpeg (DIAPO).
+- Signature : ad hoc pour l'instant ; pas encore de certificat « INFRA-360 » sur le Mac (seul existe « Apple Development », à ne jamais utiliser). A27 · INFRA aimerait « INFRA-360 » suivi d'un point rond (ex. « INFRA-360 ● ») : possible dans le nom du certificat.
+- Non vérifié : ouverture des apps publiques (pas lancées, pour ne rien afficher sur l'écran d'INFRA).

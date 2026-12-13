@@ -74,6 +74,18 @@ Idées (à valider) :
 - M7 · Conversations ouvertes : SYNC, SEMILOG, OBD, SEEK (?). Aucune pour VIZU, YTB, EXTRACT, PHOTO, BALA (?) → nouvelle conversation dans leur dossier. Celles en plein lot finissent leur lot avant.
 - M8 · Construire prend le Mac : jamais pendant qu'INFRA essaie une app.
 
+## Deuxième temps : GitHub (brainstorming, 13/12)
+
+Demande :
+- A18 · Plus tard : un grand dépôt GitHub avec toutes les apps, lien depuis le site, pour que les gens puissent copier le code (fork) ou y coder ; avec des portes d'entrée pour les agents IA (lecture rapide).
+
+Idées (à valider) :
+- G1 · **Dépôt neuf, pas l'historique** : les commits actuels portent le nom et l'adresse d'INFRA, et les `DOCS` (REPRISE, registres) parlent de sa vie. On publie un instantané propre, auteur « INFRA-360 » + adresse anonyme GitHub.
+- G2 · Même tri que les `.dmg` : le code de la version publique (M3), sans modèles, sans données, sans télémétrie privée ; contrôle automatique (nom, adresse, `/Users/`, clés secrètes) avant chaque envoi.
+- G3 · Un dossier par app ; à la racine `README.md`, `AGENTS.md` et `llms.txt` (carte du dépôt pour les IA) ; dans chaque app un `README` court + un `AGENTS.md` (comment construire, où est quoi).
+- G4 · Licence à choisir par INFRA (libre et permissive, ou « regarder mais pas revendre »).
+- G5 · Le même « mets à jour les applications » pourrait plus tard pousser aussi le code. Compte GitHub : celui du site ou un nouveau compte au nom d'INFRA-360 (à décider).
+
 ## Prochaine étape (après « go »)
 
 1. Écrire le modèle de « kit public » (H3) et le contrat de dossier (H2).

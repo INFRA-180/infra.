@@ -134,6 +134,9 @@ Constats communs :
 - Fait dans la maquette V2 : vraies variantes trouvées sur le Mac (planche `DOCS/maquettes/applications/PLANCHE_ICONES_20261213.html`). VIZU graphite/blanc, SEMILOG buste sombre/blanc, OBD sombre-uni/blanc-uni (aiguille rouge), SYNC noir_mac/blanc_mac, PHOTO halo sombre/clair, EXTRACT disque couleur dans la forme Mac, SEEK vague (masque) dans la forme Mac ; YTB et BALA encore passées en noir/blanc par filtre.
 - Demande envoyée le 13/12 : VIZU, SEEK, YTB, OBD, SEMILOG, SYNC, BALA (conversations ouvertes) ; nouvelles conversations ouvertes pour EXTRACT et PHOTO. Réponses attendues par message.
 
+- Livrés le 13/12 (dans `PUBLIC/icones/`) et mis dans la maquette par `DOCS/maquettes/applications/maj_icones.py` : SYNC (thèmes déjà dans l'app), YTB (déjà dans l'app), BALA (Noir déjà, Blanc au registre de BALA), VIZU et SEEK (thèmes au registre de l'app, après « go »). En attente : OBD, SEMILOG, EXTRACT, PHOTO.
+- Idée (VIZU) : la liste des thèmes vient de la bibliothèque commune `UI_LIBRARY/…/themes.json` → y ajouter Noir uni et Blanc uni une fois servirait à toutes les apps (à proposer à la conversation APP_NETWORK, avec le « go » d'INFRA).
+
 ## Prochaine étape (après « go »)
 
 1. Écrire le modèle de « kit public » (H3) et le contrat de dossier (H2).

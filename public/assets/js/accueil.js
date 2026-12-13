@@ -48,16 +48,21 @@
     if (!card || !s) return;
     var href = card.getAttribute("href");
     var key = ctx.pageKey(href);
-    if (s.getAttribute("data-acc-key") === key && (!ctx.data || s.getAttribute("data-acc-meta"))) return;
+    // Playlists du site (INFRA, v522) : les cartes .bib-smp-pl, ajoutées par bibliotheque.js après le premier rendu.
+    var lis = Array.prototype.slice
+      .call(document.querySelectorAll('.home-screen [data-module-id="playlists"] .playlists-grid > li.bib-smp-pl'))
+      .filter(function (li) { return !li.closest(".bib-snap"); })
+      .slice(0, 4);
+    if (!lis.length) attendrePlaylists(ctx);
+    var plKey = lis.map(function (li) { var a = li.querySelector("[data-bib-smpmix]"); return a ? a.getAttribute("data-bib-smpmix") : ""; }).join(",");
+    if (s.getAttribute("data-acc-key") === key && (!ctx.data || s.getAttribute("data-acc-meta")) && s.getAttribute("data-acc-pls") === plKey) return;
     var img = card.querySelector("img");
     var src = img ? img.getAttribute("data-cover-src") || img.getAttribute("src") || "" : "";
     var al = ctx.data && ctx.data.byPage[key];
     var titre = al ? al.title : (card.textContent || "").trim();
     var meta = al ? al.tracks.length + " titres · " + ctx.fmtLong(al.secs) : "";
     var n = ctx.data ? ctx.data.albums.length : document.querySelectorAll('.home-screen [data-module-id="albums"] .albums-grid > li').length;
-    var pls = Array.prototype.slice
-      .call(document.querySelectorAll('.home-screen [data-module-id="playlists"] .playlists-grid > li'), 0, 4)
-      .filter(function (li) { return !li.closest(".bib-snap"); })
+    var pls = lis
       .map(function (li) {
         var c = li.cloneNode(true);
         Array.prototype.forEach.call(c.querySelectorAll("img"), function (im) {
@@ -70,6 +75,7 @@
       })
       .join("");
     s.setAttribute("data-acc-key", key);
+    s.setAttribute("data-acc-pls", plKey);
     if (meta) s.setAttribute("data-acc-meta", "1");
     s.innerHTML =
       '<a class="acc-poch" href="' + esc(href) + '" aria-label="Ouvrir l\'album ' + esc(titre) + '"><img src="' + esc(src) + '" alt="" width="800" height="800" decoding="async" fetchpriority="high"></a>' +
@@ -79,6 +85,20 @@
       '<button type="button" class="acc-lien" data-bib-goto="albums">Tous les albums (' + n + ")</button></div>" +
       (pls ? '<p class="acc-lab">Playlists</p><ul class="acc-pls" aria-label="Playlists">' + pls + "</ul>" : "") +
       "</div>";
+  }
+
+  // Les playlists arrivent après le premier rendu : on refait la tête quand la grille change.
+  var obs = null;
+  function attendrePlaylists(ctx) {
+    var grid = document.querySelector('.home-screen [data-module-id="playlists"] .playlists-grid');
+    if (obs || !grid || typeof MutationObserver !== "function") return;
+    obs = new MutationObserver(function () {
+      if (!grid.querySelector("li.bib-smp-pl")) return;
+      obs.disconnect();
+      obs = null;
+      if (document.body.getAttribute("data-bib-view") === "accueil") une(ctxLast || ctx);
+    });
+    obs.observe(grid, { childList: true });
   }
 
   // 3. Samples : le premier sample de chaque titre des premiers albums, reliés à mon titre.

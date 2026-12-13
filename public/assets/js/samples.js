@@ -887,7 +887,8 @@
           "</small></button></li>"
         );
       }).join("") +
-      "</ul></div>"
+      // ligne de partage mix | albums (INFRA, 13/12) : posée dans l'espace libre, rien ne bouge
+      '</ul><div class="sx-sep" aria-hidden="true"><span>Albums</span></div></div>'
     );
   }
   // « 4 mesures · Auto » (INFRA, 13/12) : Mac en haut, à côté de ✂ et ∞ ; iPhone au-dessus des mix.

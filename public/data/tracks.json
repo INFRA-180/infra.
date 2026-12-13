@@ -125,49 +125,56 @@
           "title": "MARJOLAINE",
           "src": "assets/music/streams/v20260830T182907Z-1daea99a54/d-2-0141/01-marjolaine.m4a",
           "duration": "2:40",
-          "seconds": 160.009
+          "seconds": 160.009,
+          "bpm": 120
         },
         {
           "index": 2,
           "title": "SOLVABLE",
           "src": "assets/music/streams/v20261104T214034Z-5881b0502d/d-2-0141/02-solvable.m4a",
           "duration": "2:36",
-          "seconds": 156.456
+          "seconds": 156.456,
+          "bpm": 68
         },
         {
           "index": 3,
           "title": "78Pt",
           "src": "assets/music/streams/v20261104T222428Z-ce60d2fdb9/d-2-0141/03-78pt.m4a",
           "duration": "3:16",
-          "seconds": 196.209
+          "seconds": 196.209,
+          "bpm": 137
         },
         {
           "index": 4,
           "title": "CANDANA",
           "src": "assets/music/streams/v20261012T202357Z-906cb1f7e8/d-2-0141/04-candana.m4a",
           "duration": "6:16",
-          "seconds": 375.653
+          "seconds": 375.653,
+          "bpm": 92
         },
         {
           "index": 5,
           "title": "SI",
           "src": "assets/music/streams/v20261104T212939Z-4b6984b3c3/d-2-0141/05-si.m4a",
           "duration": "2:28",
-          "seconds": 147.703
+          "seconds": 147.703,
+          "bpm": 91
         },
         {
           "index": 6,
           "title": "SAKURAI",
           "src": "assets/music/streams/v20261104T221522Z-184ea076a0/d-2-0141/06-sakurai.m4a",
           "duration": "3:39",
-          "seconds": 218.547
+          "seconds": 218.547,
+          "bpm": 123
         },
         {
           "index": 7,
           "title": "SHKADOV",
           "src": "assets/music/streams/v20261105T214910Z-32b24f8477/d-2-0141/07-shkadov.m4a",
           "duration": "3:15",
-          "seconds": 195.141
+          "seconds": 195.141,
+          "bpm": 71
         },
         {
           "index": 8,
@@ -190,63 +197,72 @@
           "title": "LAVERNA",
           "src": "assets/music/streams/v20260617-aac320-itunes/v-23pi56/01-laverna.m4a",
           "duration": "4:00",
-          "seconds": 240.002
+          "seconds": 240.002,
+          "bpm": 78
         },
         {
           "index": 2,
           "title": "DURGA",
           "src": "assets/music/streams/v20260617-aac320-itunes/v-23pi56/02-durga.m4a",
           "duration": "3:37",
-          "seconds": 216.782
+          "seconds": 216.782,
+          "bpm": 93
         },
         {
           "index": 3,
           "title": "AIRE",
           "src": "assets/music/streams/v20260617-aac320-itunes/v-23pi56/03-aire.m4a",
           "duration": "4:10",
-          "seconds": 250.265
+          "seconds": 250.265,
+          "bpm": 109
         },
         {
           "index": 4,
           "title": "VENUS",
           "src": "assets/music/streams/v20260617-aac320-itunes/v-23pi56/04-venus.m4a",
           "duration": "2:19",
-          "seconds": 139.483
+          "seconds": 139.483,
+          "bpm": 148
         },
         {
           "index": 5,
           "title": "ETNA",
           "src": "assets/music/streams/v20260621T185645Z-68a2576edc/v-23pi56/05-etna.m4a",
           "duration": "2:20",
-          "seconds": 140.156
+          "seconds": 140.156,
+          "bpm": 137
         },
         {
           "index": 6,
           "title": "LIMONE",
           "src": "assets/music/streams/v20260617-aac320-itunes-v2/v-23pi56/06-limone.m4a",
           "duration": "2:25",
-          "seconds": 144.961
+          "seconds": 144.961,
+          "bpm": 101
         },
         {
           "index": 7,
           "title": "STROMBOLI",
           "src": "assets/music/streams/v20260621T184756Z-c23fa36a5f/v-23pi56/08-stromboli.m4a",
           "duration": "2:58",
-          "seconds": 177.796
+          "seconds": 177.796,
+          "bpm": 68
         },
         {
           "index": 8,
           "title": "PANAREA",
           "src": "assets/music/streams/v20260627T000443Z-4c7beed7fb/v-23pi56/08-panarea.m4a",
           "duration": "3:58",
-          "seconds": 238.33
+          "seconds": 238.33,
+          "bpm": 134
         },
         {
           "index": 9,
           "title": "AMIATA",
           "src": "assets/music/streams/v20260625T123301Z-79a00b2188/v-23pi56/09-amiata.m4a",
           "duration": "4:05",
-          "seconds": 245.296
+          "seconds": 245.296,
+          "bpm": 91
         },
         {
           "index": 10,
@@ -260,7 +276,8 @@
           "title": "MAGGIORE",
           "src": "assets/music/streams/v20260709T225421Z-e03d7535fa/v-23pi56/11-maggiore.m4a",
           "duration": "2:15",
-          "seconds": 134.839
+          "seconds": 134.839,
+          "bpm": 89
         }
       ]
     },
@@ -276,42 +293,48 @@
           "title": "FUJIN",
           "src": "assets/music/streams/v20260617-aac320-itunes/he-4-0026/01-fujin.m4a",
           "duration": "2:41",
-          "seconds": 161.147
+          "seconds": 161.147,
+          "bpm": 140
         },
         {
           "index": 2,
           "title": "NYQUIST",
           "src": "assets/music/streams/v20260617-aac320-itunes/he-4-0026/02-nyquist.m4a",
           "duration": "3:23",
-          "seconds": 202.827
+          "seconds": 202.827,
+          "bpm": 142
         },
         {
           "index": 3,
           "title": "PHARMAKON",
           "src": "assets/music/streams/v20260617-aac320-itunes/he-4-0026/03-pharmakon.m4a",
           "duration": "2:41",
-          "seconds": 160.659
+          "seconds": 160.659,
+          "bpm": 124
         },
         {
           "index": 4,
           "title": "VESTA",
           "src": "assets/music/streams/v20260617-aac320-itunes/he-4-0026/04-vesta.m4a",
           "duration": "6:34",
-          "seconds": 393.602
+          "seconds": 393.602,
+          "bpm": 100
         },
         {
           "index": 5,
           "title": "Co27",
           "src": "assets/music/streams/v20260617-aac320-itunes/he-4-0026/05-co27.m4a",
           "duration": "4:24",
-          "seconds": 264.452
+          "seconds": 264.452,
+          "bpm": 104
         },
         {
           "index": 6,
           "title": "F = mω²r",
           "src": "assets/music/streams/v20260617-aac320-itunes/he-4-0026/06-f-momega2r.m4a",
           "duration": "2:47",
-          "seconds": 166.673
+          "seconds": 166.673,
+          "bpm": 144
         },
         {
           "index": 7,
@@ -325,35 +348,40 @@
           "title": "MARSELHA",
           "src": "assets/music/streams/v20260717T112959Z-30b7200f03/he-4-0026/08-marselha.m4a",
           "duration": "4:44",
-          "seconds": 284.282
+          "seconds": 284.282,
+          "bpm": 103
         },
         {
           "index": 9,
           "title": "PHI",
           "src": "assets/music/streams/v20260617-aac320-itunes/he-4-0026/09-phi.m4a",
           "duration": "1:05",
-          "seconds": 65.156
+          "seconds": 65.156,
+          "bpm": 140
         },
         {
           "index": 10,
           "title": "CDM",
           "src": "assets/music/streams/v20260717T112959Z-30b7200f03/he-4-0026/10-cdm.m4a",
           "duration": "2:37",
-          "seconds": 157.199
+          "seconds": 157.199,
+          "bpm": 71
         },
         {
           "index": 11,
           "title": "H2o",
           "src": "assets/music/streams/v20260801T185702Z-9b0202f2f9/he-4-0026/11-h2o.m4a",
           "duration": "2:57",
-          "seconds": 177.238
+          "seconds": 177.238,
+          "bpm": 130
         },
         {
           "index": 12,
           "title": "LUNE DE SANG",
           "src": "assets/music/streams/v20260802T183541Z-53dd6082c0/he-4-0026/12-lune-de-sang.m4a",
           "duration": "3:00",
-          "seconds": 179.676
+          "seconds": 179.676,
+          "bpm": 90
         }
       ]
     },
@@ -369,91 +397,104 @@
           "title": "YOSHIMITSU",
           "src": "assets/music/streams/v20260617-aac320-itunes/h-1-008/01-yoshimitsu.m4a",
           "duration": "3:17",
-          "seconds": 197.091
+          "seconds": 197.091,
+          "bpm": 76
         },
         {
           "index": 2,
           "title": "KENGAN ASHURA",
           "src": "assets/music/streams/v20260617-aac320-itunes/h-1-008/02-kengan-ashura.m4a",
           "duration": "2:18",
-          "seconds": 137.695
+          "seconds": 137.695,
+          "bpm": 129
         },
         {
           "index": 3,
           "title": "FANKA",
           "src": "assets/music/streams/v20260617-aac320-itunes/h-1-008/03-fanka.m4a",
           "duration": "3:43",
-          "seconds": 222.61
+          "seconds": 222.61,
+          "bpm": 69
         },
         {
           "index": 4,
           "title": "LULO",
           "src": "assets/music/streams/v20260617-aac320-itunes/h-1-008/04-lulo.m4a",
           "duration": "2:59",
-          "seconds": 179.166
+          "seconds": 179.166,
+          "bpm": 71
         },
         {
           "index": 5,
           "title": "H",
           "src": "assets/music/streams/v20260617-aac320-itunes/h-1-008/05-h.m4a",
           "duration": "1:53",
-          "seconds": 112.989
+          "seconds": 112.989,
+          "bpm": 77
         },
         {
           "index": 6,
           "title": "22 A 6",
           "src": "assets/music/streams/v20260617-aac320-itunes/h-1-008/06-22-a-6.m4a",
           "duration": "2:39",
-          "seconds": 158.918
+          "seconds": 158.918,
+          "bpm": 72
         },
         {
           "index": 7,
           "title": "NaOH",
           "src": "assets/music/streams/v20260617-aac320-itunes/h-1-008/07-naoh.m4a",
           "duration": "2:10",
-          "seconds": 129.545
+          "seconds": 129.545,
+          "bpm": 126
         },
         {
           "index": 8,
           "title": "MISTRAL",
           "src": "assets/music/streams/v20260617-aac320-itunes/h-1-008/08-mistral.m4a",
           "duration": "4:46",
-          "seconds": 285.559
+          "seconds": 285.559,
+          "bpm": 95
         },
         {
           "index": 9,
           "title": "BRUCE LEE",
           "src": "assets/music/streams/v20260617-aac320-itunes/h-1-008/09-bruce-lee.m4a",
           "duration": "2:08",
-          "seconds": 127.873
+          "seconds": 127.873,
+          "bpm": 122
         },
         {
           "index": 10,
           "title": "DEIMOS",
           "src": "assets/music/streams/v20260617-aac320-itunes/h-1-008/10-deimos.m4a",
           "duration": "7:31",
-          "seconds": 450.63
+          "seconds": 450.63,
+          "bpm": 98
         },
         {
           "index": 11,
           "title": "IRIS",
           "src": "assets/music/streams/v20260617-aac320-itunes/h-1-008/11-iris.m4a",
           "duration": "5:46",
-          "seconds": 345.606
+          "seconds": 345.606,
+          "bpm": 100
         },
         {
           "index": 12,
           "title": "GABIAN",
           "src": "assets/music/streams/v20260617-aac320-itunes/h-1-008/12-gabian.m4a",
           "duration": "5:33",
-          "seconds": 333.067
+          "seconds": 333.067,
+          "bpm": 98
         },
         {
           "index": 13,
           "title": "FRIOUL",
           "src": "assets/music/streams/v20260617-aac320-itunes/h-1-008/13-frioul.m4a",
           "duration": "3:37",
-          "seconds": 217.432
+          "seconds": 217.432,
+          "bpm": 113
         }
       ]
     },
@@ -469,35 +510,40 @@
           "title": "COCO",
           "src": "assets/music/streams/v20260617-aac320-itunes/kali/01-coco.m4a",
           "duration": "4:02",
-          "seconds": 241.79
+          "seconds": 241.79,
+          "bpm": 135
         },
         {
           "index": 2,
           "title": "OIZYS",
           "src": "assets/music/streams/v20260617-aac320-itunes/kali/02-oizys.m4a",
           "duration": "1:35",
-          "seconds": 95.179
+          "seconds": 95.179,
+          "bpm": 116
         },
         {
           "index": 3,
           "title": "ISFET",
           "src": "assets/music/streams/v20260617-aac320-itunes/kali/03-isfet.m4a",
           "duration": "3:06",
-          "seconds": 186.224
+          "seconds": 186.224,
+          "bpm": 116
         },
         {
           "index": 4,
           "title": "YACATECUHTLI",
           "src": "assets/music/streams/v20260617-aac320-itunes/kali/04-yacatecuhtli.m4a",
           "duration": "2:28",
-          "seconds": 147.703
+          "seconds": 147.703,
+          "bpm": 130
         },
         {
           "index": 5,
           "title": "XOCHIPILLI",
           "src": "assets/music/streams/v20260617-aac320-itunes/kali/05-xochipilli.m4a",
           "duration": "2:51",
-          "seconds": 170.969
+          "seconds": 170.969,
+          "bpm": 146
         },
         {
           "index": 6,
@@ -511,35 +557,40 @@
           "title": "MOKONZI",
           "src": "assets/music/streams/v20260617-aac320-itunes/kali/07-mokonzi.m4a",
           "duration": "2:38",
-          "seconds": 157.989
+          "seconds": 157.989,
+          "bpm": 158
         },
         {
           "index": 8,
           "title": "GALERA",
           "src": "assets/music/streams/v20260617-aac320-itunes/kali/08-galera.m4a",
           "duration": "3:02",
-          "seconds": 181.627
+          "seconds": 181.627,
+          "bpm": 148
         },
         {
           "index": 9,
           "title": "DE BOA",
           "src": "assets/music/streams/v20260617-aac320-itunes/kali/09-de-boa.m4a",
           "duration": "3:08",
-          "seconds": 188.012
+          "seconds": 188.012,
+          "bpm": 120
         },
         {
           "index": 10,
           "title": "SEREIA DO MAR",
           "src": "assets/music/streams/v20260617-aac320-itunes/kali/10-sereia-do-mar.m4a",
           "duration": "2:35",
-          "seconds": 154.506
+          "seconds": 154.506,
+          "bpm": 80
         },
         {
           "index": 11,
           "title": "SAO",
           "src": "assets/music/streams/v20260617-aac320-itunes/kali/11-sao.m4a",
           "duration": "3:45",
-          "seconds": 225.234
+          "seconds": 225.234,
+          "bpm": 130
         }
       ]
     },
@@ -555,70 +606,80 @@
           "title": "LINGUERE",
           "src": "assets/music/streams/v20260617-aac320-itunes/asase-yaa/01-linguere.m4a",
           "duration": "2:55",
-          "seconds": 174.87
+          "seconds": 174.87,
+          "bpm": 140
         },
         {
           "index": 2,
           "title": "OYÁ",
           "src": "assets/music/streams/v20260617-aac320-itunes/asase-yaa/02-oya.m4a",
           "duration": "1:59",
-          "seconds": 119.142
+          "seconds": 119.142,
+          "bpm": 137
         },
         {
           "index": 3,
           "title": "OXALA",
           "src": "assets/music/streams/v20260617-aac320-itunes/asase-yaa/03-oxala.m4a",
           "duration": "2:58",
-          "seconds": 178.074
+          "seconds": 178.074,
+          "bpm": 124
         },
         {
           "index": 4,
           "title": "IKÚ",
           "src": "assets/music/streams/v20260617-aac320-itunes/asase-yaa/04-iku.m4a",
           "duration": "3:12",
-          "seconds": 192.006
+          "seconds": 192.006,
+          "bpm": 140
         },
         {
           "index": 5,
           "title": "MONETA",
           "src": "assets/music/streams/v20260617-aac320-itunes/asase-yaa/05-moneta.m4a",
           "duration": "3:56",
-          "seconds": 236.054
+          "seconds": 236.054,
+          "bpm": 78
         },
         {
           "index": 6,
           "title": "SUIJIN",
           "src": "assets/music/streams/v20260617-aac320-itunes/asase-yaa/06-suijin.m4a",
           "duration": "2:28",
-          "seconds": 147.703
+          "seconds": 147.703,
+          "bpm": 130
         },
         {
           "index": 7,
           "title": "MIZUHANOME",
           "src": "assets/music/streams/v20260617-aac320-itunes/asase-yaa/07-mizuhanome.m4a",
           "duration": "2:39",
-          "seconds": 159.173
+          "seconds": 159.173,
+          "bpm": 140
         },
         {
           "index": 8,
           "title": "MAHSATI GANJAVI",
           "src": "assets/music/streams/v20260617-aac320-itunes/asase-yaa/08-mahsati-ganjavi.m4a",
           "duration": "3:12",
-          "seconds": 192.006
+          "seconds": 192.006,
+          "bpm": 90
         },
         {
           "index": 9,
           "title": "SHAJAR AL-DURR",
           "src": "assets/music/streams/v20260617-aac320-itunes/asase-yaa/09-shajar-al-durr.m4a",
           "duration": "4:00",
-          "seconds": 240.002
+          "seconds": 240.002,
+          "bpm": 106
         },
         {
           "index": 10,
           "title": "TAKEMIKASUCHI",
           "src": "assets/music/streams/v20260617-aac320-itunes/asase-yaa/10-takemikasuchi.m4a",
           "duration": "2:42",
-          "seconds": 162.47
+          "seconds": 162.47,
+          "bpm": 130
         }
       ]
     },
@@ -634,49 +695,56 @@
           "title": "XAMIDIMURA",
           "src": "assets/music/streams/v20260617-aac320-itunes/anunnaki/01-xamidimura.m4a",
           "duration": "2:01",
-          "seconds": 120.512
+          "seconds": 120.512,
+          "bpm": 90
         },
         {
           "index": 2,
           "title": "KITHARA",
           "src": "assets/music/streams/v20260617-aac320-itunes/anunnaki/02-kithara.m4a",
           "duration": "2:11",
-          "seconds": 130.914
+          "seconds": 130.914,
+          "bpm": 132
         },
         {
           "index": 3,
           "title": "NZAMBICI",
           "src": "assets/music/streams/v20260617-aac320-itunes/anunnaki/03-nzambici.m4a",
           "duration": "3:20",
-          "seconds": 200.017
+          "seconds": 200.017,
+          "bpm": 96
         },
         {
           "index": 4,
           "title": "OSUN",
           "src": "assets/music/streams/v20260617-aac320-itunes/anunnaki/04-osun.m4a",
           "duration": "3:31",
-          "seconds": 211.209
+          "seconds": 211.209,
+          "bpm": 100
         },
         {
           "index": 5,
           "title": "IEMANJA",
           "src": "assets/music/streams/v20260617-aac320-itunes/anunnaki/05-iemanja.m4a",
           "duration": "3:06",
-          "seconds": 186.48
+          "seconds": 186.48,
+          "bpm": 139
         },
         {
           "index": 6,
           "title": "MEDEE",
           "src": "assets/music/streams/v20260617-aac320-itunes/anunnaki/06-medee.m4a",
           "duration": "2:59",
-          "seconds": 178.724
+          "seconds": 178.724,
+          "bpm": 94
         },
         {
           "index": 7,
           "title": "ARRIANE",
           "src": "assets/music/streams/v20260617-aac320-itunes/anunnaki/07-arriane.m4a",
           "duration": "2:42",
-          "seconds": 162.47
+          "seconds": 162.47,
+          "bpm": 130
         }
       ]
     },
@@ -692,49 +760,56 @@
           "title": "XAMIDIMURA_INSTRU",
           "src": "assets/music/streams/v20260617-aac320-itunes/anunnaki-instru/01-xamidimura-instru.m4a",
           "duration": "2:05",
-          "seconds": 124.506
+          "seconds": 124.506,
+          "bpm": 90
         },
         {
           "index": 2,
           "title": "KITHARA_INSTRU",
           "src": "assets/music/streams/v20260617-aac320-itunes/anunnaki-instru/02-kithara-instru.m4a",
           "duration": "2:11",
-          "seconds": 130.914
+          "seconds": 130.914,
+          "bpm": 132
         },
         {
           "index": 3,
           "title": "NZAMBICI_INSTRU",
           "src": "assets/music/streams/v20260617-aac320-itunes/anunnaki-instru/03-nzambici-instru.m4a",
           "duration": "3:20",
-          "seconds": 200.017
+          "seconds": 200.017,
+          "bpm": 96
         },
         {
           "index": 4,
           "title": "IEMANJA_INSTRU",
           "src": "assets/music/streams/v20260617-aac320-itunes/anunnaki-instru/04-iemanja-instru.m4a",
           "duration": "3:06",
-          "seconds": 186.48
+          "seconds": 186.48,
+          "bpm": 139
         },
         {
           "index": 5,
           "title": "OSUN_INSTRU",
           "src": "assets/music/streams/v20260617-aac320-itunes/anunnaki-instru/05-osun-instru.m4a",
           "duration": "3:31",
-          "seconds": 211.209
+          "seconds": 211.209,
+          "bpm": 100
         },
         {
           "index": 6,
           "title": "MEDEE INSTRU",
           "src": "assets/music/streams/v20260617-aac320-itunes/anunnaki-instru/06-medee-instru.m4a",
           "duration": "2:56",
-          "seconds": 176.193
+          "seconds": 176.193,
+          "bpm": 94
         },
         {
           "index": 7,
           "title": "ARRIANE_INSTRU",
           "src": "assets/music/streams/v20260617-aac320-itunes/anunnaki-instru/07-arriane-instru.m4a",
           "duration": "2:42",
-          "seconds": 162.47
+          "seconds": 162.47,
+          "bpm": 130
         }
       ]
     },
@@ -750,70 +825,80 @@
           "title": "CONTEMPLATION",
           "src": "assets/music/streams/v20260617-aac320-itunes/impression/01-contemplation.m4a",
           "duration": "2:05",
-          "seconds": 125.226
+          "seconds": 125.226,
+          "bpm": 138
         },
         {
           "index": 2,
           "title": "VAPEUR",
           "src": "assets/music/streams/v20260617-aac320-itunes/impression/02-vapeur.m4a",
           "duration": "2:30",
-          "seconds": 150.001
+          "seconds": 150.001,
+          "bpm": 80
         },
         {
           "index": 3,
           "title": "BONHEUR",
           "src": "assets/music/streams/v20260617-aac320-itunes/impression/03-bonnheure.m4a",
           "duration": "2:58",
-          "seconds": 177.981
+          "seconds": 177.981,
+          "bpm": 89
         },
         {
           "index": 4,
           "title": "HECATE",
           "src": "assets/music/streams/v20260617-aac320-itunes/impression/04-hecate.m4a",
           "duration": "2:19",
-          "seconds": 139.204
+          "seconds": 139.204,
+          "bpm": 100
         },
         {
           "index": 5,
           "title": "ORANGE",
           "src": "assets/music/streams/v20260617-aac320-itunes/impression/05-orange.m4a",
           "duration": "5:03",
-          "seconds": 302.556
+          "seconds": 302.556,
+          "bpm": 77
         },
         {
           "index": 6,
           "title": "WACK",
           "src": "assets/music/streams/v20260617-aac320-itunes/impression/06-wack.m4a",
           "duration": "5:43",
-          "seconds": 342.866
+          "seconds": 342.866,
+          "bpm": 70
         },
         {
           "index": 7,
           "title": "SANTA ANA",
           "src": "assets/music/streams/v20260617-aac320-itunes/impression/07-santa-ana.m4a",
           "duration": "3:16",
-          "seconds": 196.209
+          "seconds": 196.209,
+          "bpm": 137
         },
         {
           "index": 8,
           "title": "H2",
           "src": "assets/music/streams/v20260617-aac320-itunes/impression/08-h2.m4a",
           "duration": "3:25",
-          "seconds": 204.638
+          "seconds": 204.638,
+          "bpm": 95
         },
         {
           "index": 9,
           "title": "HORUS",
           "src": "assets/music/streams/v20260617-aac320-itunes/impression/09-horus.m4a",
           "duration": "4:42",
-          "seconds": 282.354
+          "seconds": 282.354,
+          "bpm": 85
         },
         {
           "index": 10,
           "title": "GALLIUM",
           "src": "assets/music/streams/v20260617-aac320-itunes/impression/10-gallium.m4a",
           "duration": "4:12",
-          "seconds": 251.844
+          "seconds": 251.844,
+          "bpm": 124
         }
       ]
     },
@@ -829,70 +914,80 @@
           "title": "DELOS",
           "src": "assets/music/streams/v20260617-aac320-itunes/nahda/01-delos.m4a",
           "duration": "6:45",
-          "seconds": 405.189
+          "seconds": 405.189,
+          "bpm": 94
         },
         {
           "index": 2,
           "title": "COMETE",
           "src": "assets/music/streams/v20260617-aac320-itunes/nahda/02-comete.m4a",
           "duration": "2:34",
-          "seconds": 154.297
+          "seconds": 154.297,
+          "bpm": 140
         },
         {
           "index": 3,
           "title": "NOUN",
           "src": "assets/music/streams/v20260617-aac320-itunes/nahda/03-noun.m4a",
           "duration": "1:39",
-          "seconds": 98.825
+          "seconds": 98.825,
+          "bpm": 136
         },
         {
           "index": 4,
           "title": "R-PROCESS",
           "src": "assets/music/streams/v20260617-aac320-itunes/nahda/04-r-process.m4a",
           "duration": "1:36",
-          "seconds": 96.015
+          "seconds": 96.015,
+          "bpm": 70
         },
         {
           "index": 5,
           "title": "PELE",
           "src": "assets/music/streams/v20260617-aac320-itunes/nahda/05-pele.m4a",
           "duration": "1:51",
-          "seconds": 111.317
+          "seconds": 111.317,
+          "bpm": 138
         },
         {
           "index": 6,
           "title": "ATHENA",
           "src": "assets/music/streams/v20260617-aac320-itunes/nahda/06-athena.m4a",
           "duration": "5:05",
-          "seconds": 305.459
+          "seconds": 305.459,
+          "bpm": 88
         },
         {
           "index": 7,
           "title": "MICROGRAVITE",
           "src": "assets/music/streams/v20260617-aac320-itunes/nahda/07-microgravite.m4a",
           "duration": "2:08",
-          "seconds": 128.012
+          "seconds": 128.012,
+          "bpm": 90
         },
         {
           "index": 8,
           "title": "PLASMA",
           "src": "assets/music/streams/v20260617-aac320-itunes/nahda/08-plasma.m4a",
           "duration": "2:01",
-          "seconds": 121.325
+          "seconds": 121.325,
+          "bpm": 91
         },
         {
           "index": 9,
           "title": "VOSTOK 1",
           "src": "assets/music/streams/v20260617-aac320-itunes/nahda/09-vostok-1.m4a",
           "duration": "2:48",
-          "seconds": 167.672
+          "seconds": 167.672,
+          "bpm": 146
         },
         {
           "index": 10,
           "title": "TELLER ULAM",
           "src": "assets/music/streams/v20260617-aac320-itunes/nahda/10-teller-ulam.m4a",
           "duration": "3:18",
-          "seconds": 198.113
+          "seconds": 198.113,
+          "bpm": 63
         },
         {
           "index": 11,
@@ -906,7 +1001,8 @@
           "title": "SUPERNOVA",
           "src": "assets/music/streams/v20260617-aac320-itunes/nahda/12-supernova.m4a",
           "duration": "2:20",
-          "seconds": 140.319
+          "seconds": 140.319,
+          "bpm": 130
         }
       ]
     },
@@ -936,84 +1032,96 @@
           "title": "ALBEDRIO",
           "src": "assets/music/streams/v20260617-aac320-itunes/etoiles/03-albedrio.m4a",
           "duration": "1:54",
-          "seconds": 113.616
+          "seconds": 113.616,
+          "bpm": 75
         },
         {
           "index": 4,
           "title": "TOKAMAK",
           "src": "assets/music/streams/v20260617-aac320-itunes/etoiles/04-tokamak.m4a",
           "duration": "3:53",
-          "seconds": 232.734
+          "seconds": 232.734,
+          "bpm": 99
         },
         {
           "index": 5,
           "title": "RHEA",
           "src": "assets/music/streams/v20260617-aac320-itunes/etoiles/05-rhea.m4a",
           "duration": "2:20",
-          "seconds": 140.017
+          "seconds": 140.017,
+          "bpm": 120
         },
         {
           "index": 6,
           "title": "HYDRA",
           "src": "assets/music/streams/v20260617-aac320-itunes/etoiles/06-hydra.m4a",
           "duration": "2:32",
-          "seconds": 151.58
+          "seconds": 151.58,
+          "bpm": 76
         },
         {
           "index": 7,
           "title": "MORPHEA",
           "src": "assets/music/streams/v20260617-aac320-itunes/etoiles/07-morphea.m4a",
           "duration": "2:13",
-          "seconds": 133.12
+          "seconds": 133.12,
+          "bpm": 119
         },
         {
           "index": 8,
           "title": "ANTARES",
           "src": "assets/music/streams/v20260617-aac320-itunes/etoiles/08-antares.m4a",
           "duration": "2:51",
-          "seconds": 170.783
+          "seconds": 170.783,
+          "bpm": 104
         },
         {
           "index": 9,
           "title": "ERIS",
           "src": "assets/music/streams/v20260617-aac320-itunes/etoiles/09-eris.m4a",
           "duration": "5:14",
-          "seconds": 313.865
+          "seconds": 313.865,
+          "bpm": 130
         },
         {
           "index": 10,
           "title": "CERES",
           "src": "assets/music/streams/v20260617-aac320-itunes/etoiles/10-ceres.m4a",
           "duration": "2:45",
-          "seconds": 164.792
+          "seconds": 164.792,
+          "bpm": 134
         },
         {
           "index": 11,
           "title": "ARASY",
           "src": "assets/music/streams/v20260617-aac320-itunes/etoiles/11-arasy.m4a",
           "duration": "2:31",
-          "seconds": 150.977
+          "seconds": 150.977,
+          "bpm": 124
         },
         {
           "index": 12,
           "title": "NOMMO",
           "src": "assets/music/streams/v20260617-aac320-itunes/etoiles/12-nommo.m4a",
           "duration": "2:09",
-          "seconds": 129.034
+          "seconds": 129.034,
+          "bpm": 129
         },
         {
           "index": 13,
           "title": "TECHNETIUM",
           "src": "assets/music/streams/v20260617-aac320-itunes/etoiles/13-technetium.m4a",
           "duration": "2:57",
-          "seconds": 176.751
+          "seconds": 176.751,
+          "bpm": 110
         },
         {
           "index": 14,
           "title": "ESENGO",
           "src": "assets/music/streams/v20260617-aac320-itunes/etoiles/14-esengo.m4a",
           "duration": "3:11",
-          "seconds": 190.543
+          "seconds": 190.543,
+          "bpm": 131
         }
       ]
     },
@@ -1073,77 +1181,88 @@
           "title": "AMORE",
           "src": "assets/music/streams/v20260617-aac320-itunes/fond-diffus/01-amore.m4a",
           "duration": "3:08",
-          "seconds": 187.711
+          "seconds": 187.711,
+          "bpm": 78
         },
         {
           "index": 2,
           "title": "REVEILLE TOI",
           "src": "assets/music/streams/v20260617-aac320-itunes/fond-diffus/02-reveille-toi.m4a",
           "duration": "2:15",
-          "seconds": 134.746
+          "seconds": 134.746,
+          "bpm": 94
         },
         {
           "index": 3,
           "title": "JOLIE",
           "src": "assets/music/streams/v20260617-aac320-itunes/fond-diffus/03-jolie.m4a",
           "duration": "3:52",
-          "seconds": 232.107
+          "seconds": 232.107,
+          "bpm": 91
         },
         {
           "index": 4,
           "title": "MIEL",
           "src": "assets/music/streams/v20260617-aac320-itunes/fond-diffus/04-miel.m4a",
           "duration": "1:11",
-          "seconds": 71.309
+          "seconds": 71.309,
+          "bpm": 101
         },
         {
           "index": 5,
           "title": "CHIAPAS",
           "src": "assets/music/streams/v20260617-aac320-itunes/fond-diffus/05-chiapas.m4a",
           "duration": "3:06",
-          "seconds": 186.41
+          "seconds": 186.41,
+          "bpm": 103
         },
         {
           "index": 6,
           "title": "CONNECTE",
           "src": "assets/music/streams/v20260617-aac320-itunes/fond-diffus/06-connecte.m4a",
           "duration": "3:55",
-          "seconds": 234.917
+          "seconds": 234.917,
+          "bpm": 94
         },
         {
           "index": 7,
           "title": "VISION",
           "src": "assets/music/streams/v20260617-aac320-itunes/fond-diffus/07-vision.m4a",
           "duration": "2:34",
-          "seconds": 154.297
+          "seconds": 154.297,
+          "bpm": 112
         },
         {
           "index": 8,
           "title": "PIXEL",
           "src": "assets/music/streams/v20260617-aac320-itunes/fond-diffus/08-pixel.m4a",
           "duration": "2:57",
-          "seconds": 177.238
+          "seconds": 177.238,
+          "bpm": 65
         },
         {
           "index": 9,
           "title": "DIAMANT",
           "src": "assets/music/streams/v20260617-aac320-itunes/fond-diffus/09-diamant.m4a",
           "duration": "2:21",
-          "seconds": 141.41
+          "seconds": 141.41,
+          "bpm": 129
         },
         {
           "index": 10,
           "title": "DESIR",
           "src": "assets/music/streams/v20260617-aac320-itunes/fond-diffus/10-desir.m4a",
           "duration": "4:06",
-          "seconds": 246.155
+          "seconds": 246.155,
+          "bpm": 78
         },
         {
           "index": 11,
           "title": "CONCENTRE",
           "src": "assets/music/streams/v20260617-aac320-itunes/fond-diffus/11-concentre.m4a",
           "duration": "2:38",
-          "seconds": 157.501
+          "seconds": 157.501,
+          "bpm": 128
         }
       ]
     },
@@ -1159,7 +1278,8 @@
           "title": "LIBERTA",
           "src": "assets/music/streams/v20260617-aac320-itunes/ballades/01-liberta.m4a",
           "duration": "4:37",
-          "seconds": 277.34
+          "seconds": 277.34,
+          "bpm": 90
         },
         {
           "index": 2,
@@ -1173,7 +1293,8 @@
           "title": "GOBELET EN PLASTIQUE",
           "src": "assets/music/streams/v20260617-aac320-itunes/ballades/03-gobelet-en-plastique.m4a",
           "duration": "3:54",
-          "seconds": 234.383
+          "seconds": 234.383,
+          "bpm": 128
         },
         {
           "index": 4,
@@ -1187,56 +1308,64 @@
           "title": "CRISTAL",
           "src": "assets/music/streams/v20260617-aac320-itunes/ballades/05-cristal.m4a",
           "duration": "3:53",
-          "seconds": 233.407
+          "seconds": 233.407,
+          "bpm": 109
         },
         {
           "index": 6,
           "title": "PLACE",
           "src": "assets/music/streams/v20260617-aac320-itunes/ballades/06-place.m4a",
           "duration": "2:48",
-          "seconds": 168.02
+          "seconds": 168.02,
+          "bpm": 140
         },
         {
           "index": 7,
           "title": "UFO",
           "src": "assets/music/streams/v20260617-aac320-itunes/ballades/07-ufo.m4a",
           "duration": "3:11",
-          "seconds": 191.402
+          "seconds": 191.402,
+          "bpm": 79
         },
         {
           "index": 8,
           "title": "MONOCYCLE",
           "src": "assets/music/streams/v20260617-aac320-itunes/ballades/08-monocycle.m4a",
           "duration": "4:32",
-          "seconds": 271.581
+          "seconds": 271.581,
+          "bpm": 76
         },
         {
           "index": 9,
           "title": "FRAZIER",
           "src": "assets/music/streams/v20260617-aac320-itunes/ballades/09-frazier.m4a",
           "duration": "4:20",
-          "seconds": 259.785
+          "seconds": 259.785,
+          "bpm": 85
         },
         {
           "index": 10,
           "title": "INVESTISSEMENT",
           "src": "assets/music/streams/v20260617-aac320-itunes/ballades/10-investissement.m4a",
           "duration": "3:47",
-          "seconds": 226.743
+          "seconds": 226.743,
+          "bpm": 87
         },
         {
           "index": 11,
           "title": "NEIGE",
           "src": "assets/music/streams/v20260617-aac320-itunes/ballades/11-neige.m4a",
           "duration": "2:12",
-          "seconds": 132.006
+          "seconds": 132.006,
+          "bpm": 120
         },
         {
           "index": 12,
           "title": "FLEXIBLE",
           "src": "assets/music/streams/v20260617-aac320-itunes/ballades/12-flexible.m4a",
           "duration": "2:48",
-          "seconds": 168.02
+          "seconds": 168.02,
+          "bpm": 70
         }
       ]
     },
@@ -1252,77 +1381,88 @@
           "title": "SENTIR",
           "src": "assets/music/streams/v20260617-aac320-itunes/trou-noir/01-sentir.m4a",
           "duration": "3:11",
-          "seconds": 191.126
+          "seconds": 191.126,
+          "bpm": 145
         },
         {
           "index": 2,
           "title": "BLEU",
           "src": "assets/music/streams/v20260617-aac320-itunes/trou-noir/02-bleu.m4a",
           "duration": "3:08",
-          "seconds": 188.011
+          "seconds": 188.011,
+          "bpm": 120
         },
         {
           "index": 3,
           "title": "SUKI SUKI",
           "src": "assets/music/streams/v20260617-aac320-itunes/trou-noir/03-suki-suki.m4a",
           "duration": "3:29",
-          "seconds": 208.957
+          "seconds": 208.957,
+          "bpm": 85
         },
         {
           "index": 4,
           "title": "PREGUNTAS",
           "src": "assets/music/streams/v20260617-aac320-itunes/trou-noir/04-preguntas.m4a",
           "duration": "2:50",
-          "seconds": 169.579
+          "seconds": 169.579,
+          "bpm": 92
         },
         {
           "index": 5,
           "title": "CHEQUE",
           "src": "assets/music/streams/v20260617-aac320-itunes/trou-noir/05-cheque.m4a",
           "duration": "2:57",
-          "seconds": 177.238
+          "seconds": 177.238,
+          "bpm": 130
         },
         {
           "index": 6,
           "title": "GIGGS",
           "src": "assets/music/streams/v20260617-aac320-itunes/trou-noir/06-giggs.m4a",
           "duration": "3:35",
-          "seconds": 215.342
+          "seconds": 215.342,
+          "bpm": 107
         },
         {
           "index": 7,
           "title": "ECRAN TITRE",
           "src": "assets/music/streams/v20260617-aac320-itunes/trou-noir/07-ecran-titre.m4a",
           "duration": "4:55",
-          "seconds": 294.806
+          "seconds": 294.806,
+          "bpm": 127
         },
         {
           "index": 8,
           "title": "POURPRE",
           "src": "assets/music/streams/v20260617-aac320-itunes/trou-noir/08-pourpre.m4a",
           "duration": "2:59",
-          "seconds": 178.957
+          "seconds": 178.957,
+          "bpm": 114
         },
         {
           "index": 9,
           "title": "LIT",
           "src": "assets/music/streams/v20260617-aac320-itunes/trou-noir/09-lit.m4a",
           "duration": "3:23",
-          "seconds": 202.827
+          "seconds": 202.827,
+          "bpm": 106
         },
         {
           "index": 10,
           "title": "H-He",
           "src": "assets/music/streams/v20260617-aac320-itunes/trou-noir/10-h-he.m4a",
           "duration": "2:25",
-          "seconds": 145.473
+          "seconds": 145.473,
+          "bpm": 96
         },
         {
           "index": 11,
           "title": "VERDA",
           "src": "assets/music/streams/v20260617-aac320-itunes/trou-noir/11-verda.m4a",
           "duration": "3:03",
-          "seconds": 182.858
+          "seconds": 182.858,
+          "bpm": 105
         }
       ]
     },
@@ -1345,42 +1485,48 @@
           "title": "FRISSON",
           "src": "assets/music/streams/v20260617-aac320-itunes/voyager/02-frisson.m4a",
           "duration": "2:08",
-          "seconds": 127.979
+          "seconds": 127.979,
+          "bpm": 98
         },
         {
           "index": 3,
           "title": "JULABES",
           "src": "assets/music/streams/v20260617-aac320-itunes/voyager/03-julabes.m4a",
           "duration": "1:44",
-          "seconds": 104.363
+          "seconds": 104.363,
+          "bpm": 99
         },
         {
           "index": 4,
           "title": "MINTCH",
           "src": "assets/music/streams/v20260617-aac320-itunes/voyager/04-mintch.m4a",
           "duration": "1:54",
-          "seconds": 113.792
+          "seconds": 113.792,
+          "bpm": 135
         },
         {
           "index": 5,
           "title": "CLIO",
           "src": "assets/music/streams/v20260617-aac320-itunes/voyager/05-clio.m4a",
           "duration": "2:48",
-          "seconds": 168.427
+          "seconds": 168.427,
+          "bpm": 114
         },
         {
           "index": 6,
           "title": "TWINGO",
           "src": "assets/music/streams/v20260617-aac320-itunes/voyager/06-twingo.m4a",
           "duration": "2:06",
-          "seconds": 125.91
+          "seconds": 125.91,
+          "bpm": 122
         },
         {
           "index": 7,
           "title": "OU JE VEUX",
           "src": "assets/music/streams/v20260617-aac320-itunes/voyager/07-ou-je-veux.m4a",
           "duration": "6:05",
-          "seconds": 365.014
+          "seconds": 365.014,
+          "bpm": 96
         }
       ]
     },
@@ -1396,7 +1542,8 @@
           "title": "BLOCK",
           "src": "assets/music/streams/v20260617-aac320-itunes/sanguin/01-block.m4a",
           "duration": "1:48",
-          "seconds": 108.011
+          "seconds": 108.011,
+          "bpm": 120
         },
         {
           "index": 2,
@@ -1410,7 +1557,8 @@
           "title": "IRRESPECT",
           "src": "assets/music/streams/v20260617-aac320-itunes/sanguin/03-irrespect.m4a",
           "duration": "2:34",
-          "seconds": 153.6
+          "seconds": 153.6,
+          "bpm": 150
         },
         {
           "index": 4,
@@ -1424,7 +1572,8 @@
           "title": "RECONTRE",
           "src": "assets/music/streams/v20260617-aac320-itunes/sanguin/05-recontre.m4a",
           "duration": "2:44",
-          "seconds": 164.224
+          "seconds": 164.224,
+          "bpm": 76
         }
       ]
     },
@@ -1440,91 +1589,104 @@
           "title": "TOUS LES JOURS",
           "src": "assets/music/streams/v20260617-aac320-itunes/naviguer/01-tous-les-jours.m4a",
           "duration": "3:10",
-          "seconds": 190.443
+          "seconds": 190.443,
+          "bpm": 92
         },
         {
           "index": 2,
           "title": "SANTORO",
           "src": "assets/music/streams/v20260617-aac320-itunes/naviguer/02-santoro.m4a",
           "duration": "2:38",
-          "seconds": 158.187
+          "seconds": 158.187,
+          "bpm": 132
         },
         {
           "index": 3,
           "title": "PROMESSE",
           "src": "assets/music/streams/v20260617-aac320-itunes/naviguer/03-promesse.m4a",
           "duration": "3:31",
-          "seconds": 211.008
+          "seconds": 211.008,
+          "bpm": 91
         },
         {
           "index": 4,
           "title": "DEUX ROUES",
           "src": "assets/music/streams/v20260617-aac320-itunes/naviguer/04-deux-roues.m4a",
           "duration": "3:01",
-          "seconds": 181.142
+          "seconds": 181.142,
+          "bpm": 106
         },
         {
           "index": 5,
           "title": "CATALAN",
           "src": "assets/music/streams/v20260617-aac320-itunes/naviguer/05-catalan.m4a",
           "duration": "1:58",
-          "seconds": 118.166
+          "seconds": 118.166,
+          "bpm": 65
         },
         {
           "index": 6,
           "title": "RM",
           "src": "assets/music/streams/v20260617-aac320-itunes/naviguer/06-rm.m4a",
           "duration": "4:15",
-          "seconds": 254.614
+          "seconds": 254.614,
+          "bpm": 115
         },
         {
           "index": 7,
           "title": "CA IRA",
           "src": "assets/music/streams/v20260617-aac320-itunes/naviguer/07-ca-ira.m4a",
           "duration": "4:05",
-          "seconds": 245.056
+          "seconds": 245.056,
+          "bpm": 95
         },
         {
           "index": 8,
           "title": "SALASTRE",
           "src": "assets/music/streams/v20260617-aac320-itunes/naviguer/08-salastre.m4a",
           "duration": "5:17",
-          "seconds": 316.907
+          "seconds": 316.907,
+          "bpm": 103
         },
         {
           "index": 9,
           "title": "ARROSE",
           "src": "assets/music/streams/v20260617-aac320-itunes/naviguer/09-arrose.m4a",
           "duration": "4:17",
-          "seconds": 257.323
+          "seconds": 257.323,
+          "bpm": 97
         },
         {
           "index": 10,
           "title": "A JEUN",
           "src": "assets/music/streams/v20260617-aac320-itunes/naviguer/10-a-jeun.m4a",
           "duration": "2:40",
-          "seconds": 160
+          "seconds": 160,
+          "bpm": 96
         },
         {
           "index": 11,
           "title": "COMMENT ON FAIT _",
           "src": "assets/music/streams/v20260617-aac320-itunes/naviguer/11-comment-on-fait.m4a",
           "duration": "2:08",
-          "seconds": 128
+          "seconds": 128,
+          "bpm": 82
         },
         {
           "index": 12,
           "title": "PAS BANDIT",
           "src": "assets/music/streams/v20260617-aac320-itunes/naviguer/12-pas-bandit.m4a",
           "duration": "2:56",
-          "seconds": 176
+          "seconds": 176,
+          "bpm": 120
         },
         {
           "index": 13,
           "title": "SENTIMENTS",
           "src": "assets/music/streams/v20260617-aac320-itunes/naviguer/13-sentiments.m4a",
           "duration": "3:03",
-          "seconds": 183.446
+          "seconds": 183.446,
+          "bpm": 140
         }
       ]
     },
@@ -1540,42 +1702,48 @@
           "title": "VOISIN",
           "src": "assets/music/streams/v20260617-aac320-itunes/pbb/01-voisin.m4a",
           "duration": "3:24",
-          "seconds": 204.182
+          "seconds": 204.182,
+          "bpm": 134
         },
         {
           "index": 2,
           "title": "500",
           "src": "assets/music/streams/v20260617-aac320-itunes/pbb/02-500.m4a",
           "duration": "2:47",
-          "seconds": 167.446
+          "seconds": 167.446,
+          "bpm": 64
         },
         {
           "index": 3,
           "title": "TANGER",
           "src": "assets/music/streams/v20260617-aac320-itunes/pbb/03-tanger.m4a",
           "duration": "3:12",
-          "seconds": 192
+          "seconds": 192,
+          "bpm": 125
         },
         {
           "index": 4,
           "title": "FLACON ROUGE",
           "src": "assets/music/streams/v20260617-aac320-itunes/pbb/04-flacon-rouge.m4a",
           "duration": "3:19",
-          "seconds": 199.126
+          "seconds": 199.126,
+          "bpm": 135
         },
         {
           "index": 5,
           "title": "MONSTER",
           "src": "assets/music/streams/v20260617-aac320-itunes/pbb/05-monster.m4a",
           "duration": "3:52",
-          "seconds": 231.958
+          "seconds": 231.958,
+          "bpm": 74
         },
         {
           "index": 6,
           "title": "NASCAR",
           "src": "assets/music/streams/v20260617-aac320-itunes/pbb/06-nascar.m4a",
           "duration": "1:41",
-          "seconds": 100.886
+          "seconds": 100.886,
+          "bpm": 69
         }
       ]
     },
@@ -1591,28 +1759,32 @@
           "title": "L'AMOUR EST MORT",
           "src": "assets/music/streams/v20260617-aac320-itunes/rue-de-paris/01-lamour-est-mort.m4a",
           "duration": "1:56",
-          "seconds": 116.054
+          "seconds": 116.054,
+          "bpm": 91
         },
         {
           "index": 2,
           "title": "FILM",
           "src": "assets/music/streams/v20260617-aac320-itunes/rue-de-paris/02-film.m4a",
           "duration": "2:35",
-          "seconds": 154.646
+          "seconds": 154.646,
+          "bpm": 74
         },
         {
           "index": 3,
           "title": "CROCO",
           "src": "assets/music/streams/v20260617-aac320-itunes/rue-de-paris/03-croco.m4a",
           "duration": "2:47",
-          "seconds": 166.976
+          "seconds": 166.976,
+          "bpm": 69
         },
         {
           "index": 4,
           "title": "X30",
           "src": "assets/music/streams/v20260617-aac320-itunes/rue-de-paris/04-x30.m4a",
           "duration": "3:43",
-          "seconds": 222.87
+          "seconds": 222.87,
+          "bpm": 112
         }
       ]
     },
@@ -1628,49 +1800,56 @@
           "title": "LOUISIANA",
           "src": "assets/music/streams/v20260617-aac320-itunes/black-stallion/01-lousiana.m4a",
           "duration": "2:29",
-          "seconds": 149.334
+          "seconds": 149.334,
+          "bpm": 90
         },
         {
           "index": 2,
           "title": "DOUBLE JEU",
           "src": "assets/music/streams/v20260617-aac320-itunes/black-stallion/02-double-jeu.m4a",
           "duration": "2:45",
-          "seconds": 165.163
+          "seconds": 165.163,
+          "bpm": 93
         },
         {
           "index": 3,
           "title": "PREMISSE",
           "src": "assets/music/streams/v20260617-aac320-itunes/black-stallion/03-premisse.m4a",
           "duration": "2:58",
-          "seconds": 178.432
+          "seconds": 178.432,
+          "bpm": 76
         },
         {
           "index": 4,
           "title": "DECOUPE",
           "src": "assets/music/streams/v20260617-aac320-itunes/black-stallion/04-decoupe.m4a",
           "duration": "2:52",
-          "seconds": 172.459
+          "seconds": 172.459,
+          "bpm": 135
         },
         {
           "index": 5,
           "title": "STAR",
           "src": "assets/music/streams/v20260617-aac320-itunes/black-stallion/05-star.m4a",
           "duration": "2:34",
-          "seconds": 154.091
+          "seconds": 154.091,
+          "bpm": 81
         },
         {
           "index": 6,
           "title": "INSIDE",
           "src": "assets/music/streams/v20260617-aac320-itunes/black-stallion/06-inside.m4a",
           "duration": "3:08",
-          "seconds": 187.84
+          "seconds": 187.84,
+          "bpm": 92
         },
         {
           "index": 7,
           "title": "REUSSI",
           "src": "assets/music/streams/v20260617-aac320-itunes/black-stallion/07-reussi.m4a",
           "duration": "2:56",
-          "seconds": 176
+          "seconds": 176,
+          "bpm": 120
         }
       ]
     },
@@ -1686,70 +1865,80 @@
           "title": "IMHOTEP",
           "src": "assets/music/streams/v20260617-aac320-itunes/osiris/01-imothepe.m4a",
           "duration": "2:27",
-          "seconds": 146.838
+          "seconds": 146.838,
+          "bpm": 85
         },
         {
           "index": 2,
           "title": "JACK",
           "src": "assets/music/streams/v20260617-aac320-itunes/osiris/02-jack.m4a",
           "duration": "3:00",
-          "seconds": 180.011
+          "seconds": 180.011,
+          "bpm": 60
         },
         {
           "index": 3,
           "title": "OMS",
           "src": "assets/music/streams/v20260617-aac320-itunes/osiris/03-oms.m4a",
           "duration": "3:03",
-          "seconds": 183.104
+          "seconds": 183.104,
+          "bpm": 97
         },
         {
           "index": 4,
           "title": "KILLU",
           "src": "assets/music/streams/v20260617-aac320-itunes/osiris/04-killu.m4a",
           "duration": "2:15",
-          "seconds": 135.019
+          "seconds": 135.019,
+          "bpm": 64
         },
         {
           "index": 5,
           "title": "120u",
           "src": "assets/music/streams/v20260617-aac320-itunes/osiris/05-120u.m4a",
           "duration": "2:20",
-          "seconds": 140.011
+          "seconds": 140.011,
+          "bpm": 84
         },
         {
           "index": 6,
           "title": "SALAIRE D'UN SUISSE",
           "src": "assets/music/streams/v20260617-aac320-itunes/osiris/06-salaire-dun-suisse.m4a",
           "duration": "3:17",
-          "seconds": 196.779
+          "seconds": 196.779,
+          "bpm": 68
         },
         {
           "index": 7,
           "title": "QUETES",
           "src": "assets/music/streams/v20260617-aac320-itunes/osiris/07-quetes.m4a",
           "duration": "3:10",
-          "seconds": 190.443
+          "seconds": 190.443,
+          "bpm": 92
         },
         {
           "index": 8,
           "title": "BATEAU",
           "src": "assets/music/streams/v20260617-aac320-itunes/osiris/08-bateau.m4a",
           "duration": "3:11",
-          "seconds": 190.848
+          "seconds": 190.848,
+          "bpm": 83
         },
         {
           "index": 9,
           "title": "SAOTOME",
           "src": "assets/music/streams/v20260617-aac320-itunes/osiris/09-saotome.m4a",
           "duration": "2:27",
-          "seconds": 146.838
+          "seconds": 146.838,
+          "bpm": 85
         },
         {
           "index": 10,
           "title": "EMIRATS",
           "src": "assets/music/streams/v20260617-aac320-itunes/osiris/10-emirats.m4a",
           "duration": "2:47",
-          "seconds": 167.254
+          "seconds": 167.254,
+          "bpm": 97
         }
       ]
     },
@@ -1779,35 +1968,40 @@
           "title": "LIN",
           "src": "assets/music/streams/v20260617-aac320-itunes/cyberpunk/03-lin.m4a",
           "duration": "3:19",
-          "seconds": 198.879
+          "seconds": 198.879,
+          "bpm": 135
         },
         {
           "index": 4,
           "title": "MUSIQUE MEURTRE",
           "src": "assets/music/streams/v20260617-aac320-itunes/cyberpunk/04-musique-meurtre.m4a",
           "duration": "1:52",
-          "seconds": 112
+          "seconds": 112,
+          "bpm": 120
         },
         {
           "index": 5,
           "title": "X30",
           "src": "assets/music/streams/v20260617-aac320-itunes/cyberpunk/05-x30.m4a",
           "duration": "3:43",
-          "seconds": 222.87
+          "seconds": 222.87,
+          "bpm": 112
         },
         {
           "index": 6,
           "title": "PATISSERIE",
           "src": "assets/music/streams/v20260617-aac320-itunes/cyberpunk/06-patisserie.m4a",
           "duration": "3:07",
-          "seconds": 187.072
+          "seconds": 187.072,
+          "bpm": 68
         },
         {
           "index": 7,
           "title": "SAOTOME",
           "src": "assets/music/streams/v20260617-aac320-itunes/cyberpunk/07-saotome.m4a",
           "duration": "2:27",
-          "seconds": 146.838
+          "seconds": 146.838,
+          "bpm": 85
         }
       ]
     },
@@ -1823,49 +2017,56 @@
           "title": "Ange de la Mort",
           "src": "assets/music/streams/v20260617-aac320-itunes/aspasie/01-ange-de-la-mort.m4a",
           "duration": "3:06",
-          "seconds": 186.006
+          "seconds": 186.006,
+          "bpm": 60
         },
         {
           "index": 2,
           "title": "LOLITA",
           "src": "assets/music/streams/v20260617-aac320-itunes/aspasie/02-lolita.m4a",
           "duration": "2:09",
-          "seconds": 128.704
+          "seconds": 128.704,
+          "bpm": 69
         },
         {
           "index": 3,
           "title": "Mañana",
           "src": "assets/music/streams/v20260617-aac320-itunes/aspasie/03-manana.m4a",
           "duration": "2:11",
-          "seconds": 130.923
+          "seconds": 130.923,
+          "bpm": 66
         },
         {
           "index": 4,
           "title": "Peinture",
           "src": "assets/music/streams/v20260617-aac320-itunes/aspasie/04-peinture.m4a",
           "duration": "3:10",
-          "seconds": 189.824
+          "seconds": 189.824,
+          "bpm": 110
         },
         {
           "index": 5,
           "title": "Puedo",
           "src": "assets/music/streams/v20260617-aac320-itunes/aspasie/05-puedo.m4a",
           "duration": "2:17",
-          "seconds": 136.619
+          "seconds": 136.619,
+          "bpm": 65
         },
         {
           "index": 6,
           "title": "Seul a la mort",
           "src": "assets/music/streams/v20260617-aac320-itunes/aspasie/06-seul-a-la-mort.m4a",
           "duration": "2:22",
-          "seconds": 142.422
+          "seconds": 142.422,
+          "bpm": 91
         },
         {
           "index": 7,
           "title": "AQUI",
           "src": "assets/music/streams/v20260617-aac320-itunes/aspasie/07-aqui.m4a",
           "duration": "2:00",
-          "seconds": 120
+          "seconds": 120,
+          "bpm": 72
         }
       ]
     },
@@ -1881,84 +2082,96 @@
           "title": "Seul",
           "src": "assets/music/streams/v20260617-aac320-itunes/cerises/01-seul.m4a",
           "duration": "2:47",
-          "seconds": 166.848
+          "seconds": 166.848,
+          "bpm": 82
         },
         {
           "index": 2,
           "title": "baklava",
           "src": "assets/music/streams/v20260617-aac320-itunes/cerises/02-baklava.m4a",
           "duration": "3:05",
-          "seconds": 185.302
+          "seconds": 185.302,
+          "bpm": 68
         },
         {
           "index": 3,
           "title": "Circonstance",
           "src": "assets/music/streams/v20260617-aac320-itunes/cerises/03-circonstance.m4a",
           "duration": "2:21",
-          "seconds": 140.502
+          "seconds": 140.502,
+          "bpm": 82
         },
         {
           "index": 4,
           "title": "Dans la nuit",
           "src": "assets/music/streams/v20260617-aac320-itunes/cerises/04-dans-la-nuit.m4a",
           "duration": "2:57",
-          "seconds": 177.238
+          "seconds": 177.238,
+          "bpm": 130
         },
         {
           "index": 5,
           "title": "Derrière toi",
           "src": "assets/music/streams/v20260617-aac320-itunes/cerises/05-derriere-toi.m4a",
           "duration": "3:44",
-          "seconds": 224
+          "seconds": 224,
+          "bpm": 90
         },
         {
           "index": 6,
           "title": "OKOCHA",
           "src": "assets/music/streams/v20260617-aac320-itunes/cerises/06-okocha.m4a",
           "duration": "3:07",
-          "seconds": 186.667
+          "seconds": 186.667,
+          "bpm": 63
         },
         {
           "index": 7,
           "title": "Question avec réponse le zin",
           "src": "assets/music/streams/v20260617-aac320-itunes/cerises/07-question-avec-reponse-le-zin.m4a",
           "duration": "3:08",
-          "seconds": 188.374
+          "seconds": 188.374,
+          "bpm": 79
         },
         {
           "index": 8,
           "title": "Tune",
           "src": "assets/music/streams/v20260617-aac320-itunes/cerises/08-tune.m4a",
           "duration": "2:54",
-          "seconds": 174.016
+          "seconds": 174.016,
+          "bpm": 80
         },
         {
           "index": 9,
           "title": "VENT",
           "src": "assets/music/streams/v20260617-aac320-itunes/cerises/09-vent.m4a",
           "duration": "3:11",
-          "seconds": 190.976
+          "seconds": 190.976,
+          "bpm": 93
         },
         {
           "index": 10,
           "title": "Wave",
           "src": "assets/music/streams/v20260617-aac320-itunes/cerises/10-wave.m4a",
           "duration": "4:09",
-          "seconds": 248.683
+          "seconds": 248.683,
+          "bpm": 83
         },
         {
           "index": 11,
           "title": "Yeux Orangea mos",
           "src": "assets/music/streams/v20260617-aac320-itunes/cerises/11-yeux-orangea-mos.m4a",
           "duration": "2:43",
-          "seconds": 162.667
+          "seconds": 162.667,
+          "bpm": 90
         },
         {
           "index": 12,
           "title": "14",
           "src": "assets/music/streams/v20260617-aac320-itunes/cerises/12-14.m4a",
           "duration": "3:18",
-          "seconds": 198.464
+          "seconds": 198.464,
+          "bpm": 104
         }
       ]
     },
@@ -1974,49 +2187,56 @@
           "title": "Pedicure",
           "src": "assets/music/streams/v20260617-aac320-itunes/ldc13/01-pedicure.m4a",
           "duration": "2:08",
-          "seconds": 127.894
+          "seconds": 127.894,
+          "bpm": 137
         },
         {
           "index": 2,
           "title": "Connecté",
           "src": "assets/music/streams/v20260617-aac320-itunes/ldc13/02-connecte.m4a",
           "duration": "4:17",
-          "seconds": 257.408
+          "seconds": 257.408,
+          "bpm": 94
         },
         {
           "index": 3,
           "title": "Andreï Markov",
           "src": "assets/music/streams/v20260617-aac320-itunes/ldc13/03-andrei-markov.m4a",
           "duration": "3:47",
-          "seconds": 226.774
+          "seconds": 226.774,
+          "bpm": 127
         },
         {
           "index": 4,
           "title": "Obscur",
           "src": "assets/music/streams/v20260617-aac320-itunes/ldc13/04-obscur.m4a",
           "duration": "2:26",
-          "seconds": 145.963
+          "seconds": 145.963,
+          "bpm": 74
         },
         {
           "index": 5,
           "title": "Miniature",
           "src": "assets/music/streams/v20260617-aac320-itunes/ldc13/05-miniature.m4a",
           "duration": "3:00",
-          "seconds": 180.459
+          "seconds": 180.459,
+          "bpm": 133
         },
         {
           "index": 6,
           "title": "SSX",
           "src": "assets/music/streams/v20260617-aac320-itunes/ldc13/06-ssx.m4a",
           "duration": "2:39",
-          "seconds": 158.806
+          "seconds": 158.806,
+          "bpm": 66
         },
         {
           "index": 7,
           "title": "Deux Tours",
           "src": "assets/music/streams/v20260617-aac320-itunes/ldc13/07-deux-tours.m4a",
           "duration": "3:09",
-          "seconds": 189.206
+          "seconds": 189.206,
+          "bpm": 137
         }
       ]
     },
@@ -2032,42 +2252,48 @@
           "title": "HONNETE",
           "src": "assets/music/streams/v20260617-aac320-itunes/moremi-ajasoro/01-honnete.m4a",
           "duration": "1:30",
-          "seconds": 89.707
+          "seconds": 89.707,
+          "bpm": 99
         },
         {
           "index": 2,
           "title": "MOOD",
           "src": "assets/music/streams/v20260617-aac320-itunes/moremi-ajasoro/02-mood.m4a",
           "duration": "2:31",
-          "seconds": 151.403
+          "seconds": 151.403,
+          "bpm": 130
         },
         {
           "index": 3,
           "title": "SENTIR",
           "src": "assets/music/streams/v20260617-aac320-itunes/moremi-ajasoro/03-sentir.m4a",
           "duration": "2:06",
-          "seconds": 125.803
+          "seconds": 125.803,
+          "bpm": 145
         },
         {
           "index": 4,
           "title": "FAVORA",
           "src": "assets/music/streams/v20260617-aac320-itunes/moremi-ajasoro/04-favora.m4a",
           "duration": "3:45",
-          "seconds": 225.238
+          "seconds": 225.238,
+          "bpm": 130
         },
         {
           "index": 5,
           "title": "VOIR",
           "src": "assets/music/streams/v20260617-aac320-itunes/moremi-ajasoro/05-voir.m4a",
           "duration": "2:02",
-          "seconds": 121.856
+          "seconds": 121.856,
+          "bpm": 130
         },
         {
           "index": 6,
           "title": "REVE",
           "src": "assets/music/streams/v20260617-aac320-itunes/moremi-ajasoro/06-reve.m4a",
           "duration": "4:49",
-          "seconds": 289.323
+          "seconds": 289.323,
+          "bpm": 73
         }
       ]
     },
@@ -2083,7 +2309,8 @@
           "title": "Aie aie aie",
           "src": "assets/music/streams/v20260617-aac320-itunes/gaia/01-aie-aie-aie.m4a",
           "duration": "3:42",
-          "seconds": 221.952
+          "seconds": 221.952,
+          "bpm": 93
         },
         {
           "index": 2,
@@ -2097,49 +2324,56 @@
           "title": "Flex",
           "src": "assets/music/streams/v20260617-aac320-itunes/gaia/03-flex.m4a",
           "duration": "2:21",
-          "seconds": 141.184
+          "seconds": 141.184,
+          "bpm": 85
         },
         {
           "index": 4,
           "title": "Houston",
           "src": "assets/music/streams/v20260617-aac320-itunes/gaia/04-houston.m4a",
           "duration": "2:38",
-          "seconds": 157.91
+          "seconds": 157.91,
+          "bpm": 76
         },
         {
           "index": 5,
           "title": "Hum",
           "src": "assets/music/streams/v20260617-aac320-itunes/gaia/05-hum.m4a",
           "duration": "3:48",
-          "seconds": 228.011
+          "seconds": 228.011,
+          "bpm": 80
         },
         {
           "index": 6,
           "title": "NATA",
           "src": "assets/music/streams/v20260617-aac320-itunes/gaia/06-nata.m4a",
           "duration": "2:06",
-          "seconds": 125.888
+          "seconds": 125.888,
+          "bpm": 118
         },
         {
           "index": 7,
           "title": "Ninitoutou",
           "src": "assets/music/streams/v20260617-aac320-itunes/gaia/07-ninitoutou.m4a",
           "duration": "3:04",
-          "seconds": 184.128
+          "seconds": 184.128,
+          "bpm": 146
         },
         {
           "index": 8,
           "title": "Posé",
           "src": "assets/music/streams/v20260617-aac320-itunes/gaia/08-pose.m4a",
           "duration": "4:02",
-          "seconds": 242.411
+          "seconds": 242.411,
+          "bpm": 100
         },
         {
           "index": 9,
           "title": "Donner",
           "src": "assets/music/streams/v20260617-aac320-itunes/gaia/09-donner.m4a",
           "duration": "3:19",
-          "seconds": 198.87
+          "seconds": 198.87,
+          "bpm": 140
         }
       ]
     },
@@ -2155,63 +2389,72 @@
           "title": "Bolide",
           "src": "assets/music/streams/v20260617-aac320-itunes/mami-wata/01-bolide.m4a",
           "duration": "2:38",
-          "seconds": 157.718
+          "seconds": 157.718,
+          "bpm": 140
         },
         {
           "index": 2,
           "title": "Domicile",
           "src": "assets/music/streams/v20260617-aac320-itunes/mami-wata/02-domicile.m4a",
           "duration": "2:44",
-          "seconds": 164.118
+          "seconds": 164.118,
+          "bpm": 117
         },
         {
           "index": 3,
           "title": "Lèvre",
           "src": "assets/music/streams/v20260617-aac320-itunes/mami-wata/03-levre.m4a",
           "duration": "3:38",
-          "seconds": 217.792
+          "seconds": 217.792,
+          "bpm": 108
         },
         {
           "index": 4,
           "title": "Mapessa",
           "src": "assets/music/streams/v20260617-aac320-itunes/mami-wata/04-mapessa.m4a",
           "duration": "2:41",
-          "seconds": 161.323
+          "seconds": 161.323,
+          "bpm": 122
         },
         {
           "index": 5,
           "title": "Pellicule",
           "src": "assets/music/streams/v20260617-aac320-itunes/mami-wata/05-pellicule.m4a",
           "duration": "2:05",
-          "seconds": 124.523
+          "seconds": 124.523,
+          "bpm": 133
         },
         {
           "index": 6,
           "title": "Pom pom",
           "src": "assets/music/streams/v20260617-aac320-itunes/mami-wata/06-pom-pom.m4a",
           "duration": "3:12",
-          "seconds": 192
+          "seconds": 192,
+          "bpm": 100
         },
         {
           "index": 7,
           "title": "Reflexion",
           "src": "assets/music/streams/v20260617-aac320-itunes/mami-wata/07-reflexion.m4a",
           "duration": "3:02",
-          "seconds": 182.08
+          "seconds": 182.08,
+          "bpm": 145
         },
         {
           "index": 8,
           "title": "Trap Mama",
           "src": "assets/music/streams/v20260617-aac320-itunes/mami-wata/08-trap-mama.m4a",
           "duration": "2:58",
-          "seconds": 177.792
+          "seconds": 177.792,
+          "bpm": 81
         },
         {
           "index": 9,
           "title": "YAYA",
           "src": "assets/music/streams/v20260617-aac320-itunes/mami-wata/09-yaya.m4a",
           "duration": "2:38",
-          "seconds": 157.718
+          "seconds": 157.718,
+          "bpm": 140
         }
       ]
     },
@@ -2227,77 +2470,88 @@
           "title": "Moteur",
           "src": "assets/music/streams/v20260617-aac320-itunes/adc-13/01-moteur.m4a",
           "duration": "4:29",
-          "seconds": 269.27
+          "seconds": 269.27,
+          "bpm": 123
         },
         {
           "index": 2,
           "title": "Machinal",
           "src": "assets/music/streams/v20260617-aac320-itunes/adc-13/02-machinal.m4a",
           "duration": "3:33",
-          "seconds": 212.672
+          "seconds": 212.672,
+          "bpm": 79
         },
         {
           "index": 3,
           "title": "Effort",
           "src": "assets/music/streams/v20260617-aac320-itunes/adc-13/03-effort.m4a",
           "duration": "3:46",
-          "seconds": 225.515
+          "seconds": 225.515,
+          "bpm": 149
         },
         {
           "index": 4,
           "title": "ARMANI",
           "src": "assets/music/streams/v20260617-aac320-itunes/adc-13/04-armani.m4a",
           "duration": "2:40",
-          "seconds": 160
+          "seconds": 160,
+          "bpm": 144
         },
         {
           "index": 5,
           "title": "Choqué",
           "src": "assets/music/streams/v20260617-aac320-itunes/adc-13/05-choque.m4a",
           "duration": "3:17",
-          "seconds": 196.843
+          "seconds": 196.843,
+          "bpm": 139
         },
         {
           "index": 6,
           "title": "Pilote",
           "src": "assets/music/streams/v20260617-aac320-itunes/adc-13/06-pilote.m4a",
           "duration": "2:24",
-          "seconds": 144
+          "seconds": 144,
+          "bpm": 95
         },
         {
           "index": 7,
           "title": "Indica",
           "src": "assets/music/streams/v20260617-aac320-itunes/adc-13/07-indica.m4a",
           "duration": "2:42",
-          "seconds": 162.176
+          "seconds": 162.176,
+          "bpm": 74
         },
         {
           "index": 8,
           "title": "PASQUA",
           "src": "assets/music/streams/v20260617-aac320-itunes/adc-13/08-pasqua.m4a",
           "duration": "3:38",
-          "seconds": 217.856
+          "seconds": 217.856,
+          "bpm": 130
         },
         {
           "index": 9,
           "title": "Ndrangheta",
           "src": "assets/music/streams/v20260617-aac320-itunes/adc-13/09-ndrangheta.m4a",
           "duration": "2:53",
-          "seconds": 173.334
+          "seconds": 173.334,
+          "bpm": 72
         },
         {
           "index": 10,
           "title": "Chaque jour de plus",
           "src": "assets/music/streams/v20260617-aac320-itunes/adc-13/10-chaque-jour-de-plus.m4a",
           "duration": "3:07",
-          "seconds": 186.667
+          "seconds": 186.667,
+          "bpm": 72
         },
         {
           "index": 11,
           "title": "Guernesey",
           "src": "assets/music/streams/v20260617-aac320-itunes/adc-13/11-guernesey.m4a",
           "duration": "3:15",
-          "seconds": 194.902
+          "seconds": 194.902,
+          "bpm": 133
         }
       ]
     },
@@ -2313,84 +2567,96 @@
           "title": "Haut",
           "src": "assets/music/streams/v20260617-aac320-itunes/abricot/01-haut.m4a",
           "duration": "3:00",
-          "seconds": 179.755
+          "seconds": 179.755,
+          "bpm": 121
         },
         {
           "index": 2,
           "title": "OUI",
           "src": "assets/music/streams/v20260617-aac320-itunes/abricot/02-oui.m4a",
           "duration": "3:08",
-          "seconds": 188.31
+          "seconds": 188.31,
+          "bpm": 130
         },
         {
           "index": 3,
           "title": "Eau Claire",
           "src": "assets/music/streams/v20260617-aac320-itunes/abricot/03-eau-claire.m4a",
           "duration": "2:48",
-          "seconds": 168
+          "seconds": 168,
+          "bpm": 130
         },
         {
           "index": 4,
           "title": "Limpide",
           "src": "assets/music/streams/v20260617-aac320-itunes/abricot/04-limpide.m4a",
           "duration": "2:56",
-          "seconds": 176
+          "seconds": 176,
+          "bpm": 120
         },
         {
           "index": 5,
           "title": "Camelia",
           "src": "assets/music/streams/v20260617-aac320-itunes/abricot/05-camelia.m4a",
           "duration": "3:39",
-          "seconds": 218.88
+          "seconds": 218.88,
+          "bpm": 125
         },
         {
           "index": 6,
           "title": "Chaire de poule V1",
           "src": "assets/music/streams/v20260617-aac320-itunes/abricot/06-chaire-de-poule-v1.m4a",
           "duration": "3:21",
-          "seconds": 201.238
+          "seconds": 201.238,
+          "bpm": 130
         },
         {
           "index": 7,
           "title": "Chaire de poule V2",
           "src": "assets/music/streams/v20260617-aac320-itunes/abricot/07-chaire-de-poule-v2.m4a",
           "duration": "3:21",
-          "seconds": 201.238
+          "seconds": 201.238,
+          "bpm": 130
         },
         {
           "index": 8,
           "title": "Ancien Jean Rocky",
           "src": "assets/music/streams/v20260617-aac320-itunes/abricot/08-ancien-jean-rocky.m4a",
           "duration": "3:37",
-          "seconds": 216.683
+          "seconds": 216.683,
+          "bpm": 72
         },
         {
           "index": 9,
           "title": "Mot Doux",
           "src": "assets/music/streams/v20260617-aac320-itunes/abricot/09-mot-doux.m4a",
           "duration": "2:22",
-          "seconds": 141.504
+          "seconds": 141.504,
+          "bpm": 134
         },
         {
           "index": 10,
           "title": "Atlanta",
           "src": "assets/music/streams/v20260617-aac320-itunes/abricot/10-atlanta.m4a",
           "duration": "2:09",
-          "seconds": 129.238
+          "seconds": 129.238,
+          "bpm": 104
         },
         {
           "index": 11,
           "title": "Atlanta INSTRU",
           "src": "assets/music/streams/v20260617-aac320-itunes/abricot/11-atlanta-instru.m4a",
           "duration": "2:09",
-          "seconds": 129.238
+          "seconds": 129.238,
+          "bpm": 104
         },
         {
           "index": 12,
           "title": "RAF",
           "src": "assets/music/streams/v20260617-aac320-itunes/abricot/12-raf.m4a",
           "duration": "3:49",
-          "seconds": 229.27
+          "seconds": 229.27,
+          "bpm": 134
         }
       ]
     },
@@ -2406,14 +2672,16 @@
           "title": "Soleil qui se leve",
           "src": "assets/music/streams/v20260617-aac320-itunes/peches/01-soleil-qui-se-leve.m4a",
           "duration": "3:12",
-          "seconds": 192
+          "seconds": 192,
+          "bpm": 65
         },
         {
           "index": 2,
           "title": "Silence",
           "src": "assets/music/streams/v20260617-aac320-itunes/peches/02-silence.m4a",
           "duration": "4:16",
-          "seconds": 256
+          "seconds": 256,
+          "bpm": 120
         },
         {
           "index": 3,
@@ -2427,21 +2695,24 @@
           "title": "Favora",
           "src": "assets/music/streams/v20260617-aac320-itunes/peches/04-favora.m4a",
           "duration": "3:45",
-          "seconds": 225.238
+          "seconds": 225.238,
+          "bpm": 130
         },
         {
           "index": 5,
           "title": "Soleil qui se couche",
           "src": "assets/music/streams/v20260617-aac320-itunes/peches/05-soleil-qui-se-couche.m4a",
           "duration": "3:38",
-          "seconds": 218.198
+          "seconds": 218.198,
+          "bpm": 66
         },
         {
           "index": 6,
           "title": "Pas Bandit",
           "src": "assets/music/streams/v20260617-aac320-itunes/peches/06-pas-bandit.m4a",
           "duration": "2:56",
-          "seconds": 176
+          "seconds": 176,
+          "bpm": 120
         }
       ]
     }

@@ -1252,7 +1252,14 @@
     if (!p.querySelector(".icr-page")) p.innerHTML = '<p class="bib-empty">Chargement…</p>';
     loadCreditsJs()
       .then(function (api) {
-        if (state.view === "credits" && !state.q) return api.renderPage(panel());
+        if (state.view === "credits" && !state.q)
+          return api.renderPage(panel()).then(function (ok) {
+            // Crédits des applications sous ceux des albums (INFRA, 13/12/2026 : « Oui, ajoute »).
+            if (ok && state.view === "credits" && !state.q)
+              return loadAppsJs().then(function (apps) {
+                if (apps.credits) return apps.credits(panel());
+              });
+          });
       })
       .catch(function () {
         var q = panel();

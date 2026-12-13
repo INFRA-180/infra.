@@ -56,3 +56,47 @@
   .iap-galerie img { height: 420px; border-radius: 36px; }
 }
 @media (prefers-reduced-motion: reduce) { .iap-fiche { animation: none; } .iap-ic { transition: none; } }
+
+/* Crédits des applications (onglet Crédits, sous les albums ; maquette V1 du 13/12/2026). Sans cadre ni carte. */
+.iap-cr { margin-top: 8px; min-width: 0; max-width: 100%; overflow-x: clip; contain: inline-size; }
+.iap-cr-rang { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 18px; max-width: 1100px; }
+.iap-cr-rang button { display: block; width: 100%; border: 0; background: none; padding: 0; font: inherit; color: var(--ink); cursor: pointer; text-align: left; }
+.iap-cr-rang .iap-img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+.iap-cr-rang .iap-img.iap-ios { width: 80%; margin: 10%; border-radius: 22.5%; }
+.iap-cr-rang b { display: block; margin-top: 8px; font-size: 13px; letter-spacing: 0.05em; }
+.iap-cr-rang button[aria-pressed="true"] b { text-decoration: underline; text-decoration-color: #e0353b; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.iap-cr-rang em { display: block; margin-top: 5px; font-style: normal; font-size: 11px; color: #e0353b; letter-spacing: 0.05em; text-transform: uppercase; }
+.iap-cr-fiche { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line, rgba(17, 17, 17, 0.12)); display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 34px; max-width: 1100px; }
+.iap-cr-ic .iap-img { display: block; width: 120px; height: 120px; }
+.iap-cr-ic .iap-img.iap-ios { width: 96px; height: 96px; margin: 12px; border-radius: 22.5%; }
+.iap-cr-nom { margin: 0; font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: 0; text-transform: none; }
+.iap-cr-ver { margin: 6px 0 0; font-size: 14px; color: rgba(17, 17, 17, 0.56); }
+.iap-cr-moi { margin: 22px 0 0; }
+.iap-cr-moi b { display: block; font-size: 20px; font-weight: 800; letter-spacing: 0.02em; }
+.iap-cr-moi b i { display: inline-block; width: 0.62em; height: 0.62em; border-radius: 50%; background: #e0353b; margin-left: 0.18em; }
+.iap-cr-moi span { display: block; margin-top: 3px; font-size: 14px; color: rgba(17, 17, 17, 0.56); }
+.iap-cr-lab { margin: 34px 0 14px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(17, 17, 17, 0.56); font-weight: 600; }
+.iap-cr-kv { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 6px 20px; margin: 0; font-size: 14px; }
+.iap-cr-kv dt { color: rgba(17, 17, 17, 0.56); }
+.iap-cr-kv dd { margin: 0; }
+.iap-cr-t { width: 100%; border-collapse: collapse; font-size: 14px; }
+.iap-cr-t th { text-align: left; font-weight: 600; color: rgba(17, 17, 17, 0.56); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding: 0 16px 8px 0; }
+.iap-cr-t td { padding: 9px 16px 9px 0; border-top: 1px solid var(--line, rgba(17, 17, 17, 0.12)); vertical-align: top; }
+.iap-cr-t td:first-child { font-weight: 600; }
+.iap-cr-lic { white-space: nowrap; }
+.iap-cr-nc { color: #e0353b; white-space: normal; }
+.iap-cr-t a { color: rgba(17, 17, 17, 0.56); text-decoration: none; border-bottom: 1px solid var(--line, rgba(17, 17, 17, 0.12)); overflow-wrap: anywhere; }
+.iap-cr-note { margin: 14px 0 0; max-width: 760px; font-size: 13.5px; line-height: 1.5; color: rgba(17, 17, 17, 0.56); }
+@media (max-width: 760px) {
+  .iap-cr-rang { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 22%; overflow-x: auto; scrollbar-width: none; }
+  .iap-cr-rang::-webkit-scrollbar { display: none; }
+  .iap-cr-fiche { grid-template-columns: 1fr; gap: 16px; }
+  .iap-cr-ic .iap-img { width: 84px; height: 84px; }
+  .iap-cr-ic .iap-img.iap-ios { width: 68px; height: 68px; margin: 8px; }
+  .iap-cr-kv { grid-template-columns: 110px minmax(0, 1fr); }
+  .iap-cr-t, .iap-cr-t tbody, .iap-cr-t tr, .iap-cr-t td { display: block; }
+  .iap-cr-t thead { display: none; }
+  .iap-cr-t tr { border-top: 1px solid var(--line, rgba(17, 17, 17, 0.12)); padding: 9px 0; }
+  .iap-cr-t td { border: 0; padding: 1px 0; }
+  .iap-cr-lic { white-space: normal; }
+}

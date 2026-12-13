@@ -46,6 +46,53 @@
     ["PHOTO", "Polices D-DIN Condensed (© 2017 Datto Inc.) et Martian Mono (© 2021 The Martian Mono Project Authors), SIL Open Font License 1.1."]
   ];
 
+  // Crédits des applications (maquette V1 du 13/12/2026 ; INFRA : rôles « Garde ceux-là », puis « Oui, ajoute »).
+  // Dans l'onglet Crédits, sous les crédits des albums. Sources : les LICENCES.md des apps (éditions publiques).
+  var ROLES = "Idée · Design · Icône · Code · Tests";
+  var CREDITS = {
+    vizu: { plateforme: "Mac", kv: [["Signature", "INFRA ● (certificat à moi, sans compte Apple payant)"], ["Réseau", "aucun : tout tourne sur le Mac"]],
+      outils: [["projectM", "moteur des visuels", "LGPL 2.1", "https://github.com/projectM-visualizer/projectm"]],
+      note: "Les préréglages visuels livrés avec l'app viennent de la communauté projectM." },
+    seek: { plateforme: "Mac", kv: [["Signature", "INFRA ●"], ["Réseau", "Soulseek, avec ton propre compte"]],
+      outils: [["slskd 0.26.2", "client du réseau Soulseek", "AGPL-3.0", "https://github.com/slskd/slskd"],
+        ["FFmpeg · FFprobe 8.0.1", "lecture et conversion du son", "GPL", "https://ffmpeg.org"],
+        ["yt-dlp", "écoute d'un extrait avant téléchargement", "Unlicense", "https://github.com/yt-dlp/yt-dlp"],
+        ["Deno", "moteur utilisé par yt-dlp", "MIT", "https://github.com/denoland/deno"]],
+      note: "Les textes complets des licences sont aussi dans l'app : Réglages › Licences." },
+    ytb: { plateforme: "Mac", kv: [["Signature", "INFRA ●"], ["Réseau", "seulement le lien que tu colles"]],
+      outils: [["yt-dlp", "récupère la vidéo ou le son", "Unlicense", "https://github.com/yt-dlp/yt-dlp"],
+        ["FFmpeg · FFprobe", "assemble et convertit", "GPL", "https://ffmpeg.org"],
+        ["aria2", "téléchargement en plusieurs morceaux", "GPL-2.0", "https://github.com/aria2/aria2"],
+        ["Deno", "moteur utilisé par yt-dlp", "MIT", "https://github.com/denoland/deno"]] },
+    sync: { plateforme: "Mac et iPhone", kv: [["Signature", "INFRA ●"], ["Réseau", "câble ou Wi-Fi de la maison, sans nuage"], ["Outils Apple", "Xcode et devicectl, gratuits, sur ton Mac (non fournis)"]],
+      outils: [["FFmpeg 9.0.2", "lecture des vidéos du diaporama", "LGPL 2.1", "https://ffmpeg.org"],
+        ["dav1d", "décodage AV1", "BSD 2 clauses", "https://code.videolan.org/videolan/dav1d"]],
+      note: "SYNC installe BALA et PHOTO sur ton iPhone avec ton compte Apple gratuit." },
+    bala: { plateforme: "iPhone, par SYNC", kv: [["Réseau", "aucun"]],
+      outils: [["Silhouettes « Yoga »", "Claire Jones, The Noun Project — recadrées et recolorées", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0/"]],
+      note: "Pas un avis médical." },
+    photo: { plateforme: "iPhone, par SYNC", kv: [["Réseau", "aucun : les photos restent dans l'app"]],
+      outils: [["D-DIN Condensed", "police · © 2017 Datto Inc.", "SIL OFL 1.1", "https://github.com/datto/DDIN"],
+        ["Martian Mono", "police · © 2021 The Martian Mono Project Authors", "SIL OFL 1.1", "https://github.com/evilmartians/mono"]] },
+    extract: { ver: "2.6.5", plateforme: "Mac · bientôt", kv: [["Signature", "INFRA ●"], ["Réseau", "une seule fois, pour télécharger les modèles depuis leur source"]],
+      modeles: [["Demucs (htdemucs_ft, htdemucs)", "Meta — Alexandre Défossez", "MIT", "https://github.com/facebookresearch/demucs"],
+        ["Kim Vocal 2 (Mel-Band RoFormer)", "KimberleyJSN", "MIT", "https://huggingface.co/KimberleyJSN/melbandroformer"],
+        ["Deux (Mel-Band RoFormer)", "becruily", "CC BY-NC 4.0 · pas d'usage commercial", "https://huggingface.co/becruily/mel-band-roformer-deux", 1]],
+      outils: [["FFmpeg 8.0.1 (audio seul)", "lecture et export", "LGPL 2.1", "https://ffmpeg.org"],
+        ["LAME 3.100", "export MP3", "LGPL 2", "https://lame.sourceforge.io"],
+        ["Python 3.11", "moteur des modèles", "PSF", "https://www.python.org"],
+        ["PyTorch 2.12 · torchaudio 2.11", "calcul des modèles", "BSD", "https://pytorch.org"],
+        ["MSST · BS-RoFormer", "séparation des pistes", "MIT", "https://github.com/ZFTurbo/Music-Source-Separation-Training"],
+        ["NumPy · soundfile · lameenc et d'autres", "outils de calcul et de fichiers", "BSD · LGPL · MIT", ""]],
+      note: "Aucun modèle n'est dans l'app : chaque fichier est vérifié à l'arrivée. Les pistes faites avec « Deux » ne doivent pas être vendues. Liste complète dans l'app." },
+    obd: { ver: "1.2.0", plateforme: "iPhone · bientôt", kv: [["Réseau", "aucun : boîtier Bluetooth ELM327 seulement"]],
+      outils: [["GRDB.swift 7.10.0", "base de données locale", "MIT", "https://github.com/groue/GRDB.swift"],
+        ["SAEJ1979 (OBDb)", "définitions des mesures OBD-II", "CC BY-SA 4.0", "https://github.com/OBDb/SAEJ1979"]] },
+    semilog: { plateforme: "Mac · bientôt", kv: [["Réseau", "aucun : l'IA tourne sur le Mac"]], outils: [],
+      note: "Crédits du modèle et des outils à l'arrivée de l'app." }
+  };
+  var ORDRE_CR = ["vizu", "seek", "ytb", "sync", "bala", "photo", "extract", "obd", "semilog"];
+
   var dl = null; // data/apps.json
   var root = null;
   var filtre = "Toutes";
@@ -164,6 +211,59 @@
       LICENCES.map(function (l) { return "<dt>" + esc(l[0]) + "</dt><dd>" + esc(l[1]) + "</dd>"; }).join("") + "</dl></div>";
   }
 
+  function lien(u) {
+    if (!u) return "";
+    return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) + "</a>";
+  }
+  function tableCr(titre, rows, col2) {
+    if (!rows || !rows.length) return "";
+    return '<h3 class="iap-cr-lab">' + esc(titre) + '</h3><table class="iap-cr-t"><thead><tr><th>Nom</th><th>' + esc(col2) + "</th><th>Licence</th><th>Source</th></tr></thead><tbody>" +
+      rows.map(function (r) {
+        return "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + '</td><td class="iap-cr-lic' + (r[4] ? " iap-cr-nc" : "") + '">' + esc(r[2]) + "</td><td>" + lien(r[3]) + "</td></tr>";
+      }).join("") + "</tbody></table>";
+  }
+  var crId = "seek";
+  function creditsHtml() {
+    var a = APPS.filter(function (x) { return x.id === crId; })[0];
+    var c = CREDITS[crId];
+    var d = dl && dl[crId];
+    var ver = (d && d.version) || c.ver || "";
+    var rang = ORDRE_CR.map(function (id) {
+      var x = APPS.filter(function (y) { return y.id === id; })[0];
+      return '<li><button type="button" data-iap-cr="' + id + '" aria-pressed="' + (id === crId) + '">' + icone(x) + "<b>" + esc(x.nom) + "</b>" + (x.bientot ? "<em>bientôt</em>" : "") + "</button></li>";
+    }).join("");
+    return '<h2 class="sec">Crédits des applications</h2><ul class="iap-cr-rang">' + rang + "</ul>" +
+      '<div class="iap-cr-fiche"><div class="iap-cr-ic">' + icone(a) + "</div><div>" +
+      '<h3 class="iap-cr-nom">' + esc(a.nom) + '</h3><p class="iap-cr-ver">' + esc((ver ? ver + " · " : "") + c.plateforme) + "</p>" +
+      '<p class="iap-cr-moi"><b>INFRA<i></i></b><span>' + esc(ROLES) + "</span></p>" +
+      '<h3 class="iap-cr-lab">L\'app</h3><dl class="iap-cr-kv">' + c.kv.map(function (k) { return "<dt>" + esc(k[0]) + "</dt><dd>" + esc(k[1]) + "</dd>"; }).join("") + "</dl>" +
+      tableCr("Modèles d'IA", c.modeles, "Auteur") + tableCr("Outils libres embarqués", c.outils, "Rôle") +
+      (c.note ? '<p class="iap-cr-note">' + esc(c.note) + "</p>" : "") + "</div></div>";
+  }
+  function credits(el) {
+    if (!el) return Promise.resolve(false);
+    ensureCss();
+    return load().then(function () {
+      var page = el.querySelector(".icr-page");
+      if (!page) return false;
+      var box = page.querySelector(".iap-cr");
+      if (!box) {
+        box = document.createElement("section");
+        box.className = "iap-cr";
+        page.appendChild(box);
+        box.addEventListener("click", function (e) {
+          var b = e.target.closest("[data-iap-cr]");
+          if (!b) return;
+          crId = b.getAttribute("data-iap-cr");
+          box.innerHTML = creditsHtml();
+          track("app_credits", { app: crId });
+        });
+      }
+      box.innerHTML = creditsHtml();
+      return true;
+    });
+  }
+
   var vue = { nom: "grille" };
   function afficher(p) {
     if (!root) return;
@@ -208,6 +308,7 @@
         return { id: a.id, nom: a.nom, ligne: a.ligne, bientot: !!a.bientot, ios: !!a.ios };
       });
     },
+    credits: credits,
     ouvrir: function (id) {
       vue = { nom: "fiche", id: id };
       track("app_open", { app: id, depuis: "accueil" });

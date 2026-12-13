@@ -133,17 +133,25 @@ body[data-theme="jaune-fluo"] {
   --pill-ink: #ffffff;
 }
 
+/* Police unique du site (INFRA, 13/12/2026) : Bricolage Grotesque, libre (SIL OFL 1.1, voir
+   fonts/bricolage-grotesque-OFL.txt), hébergée ici ; variable 200-800 (gras si besoin). Remplace Antique Olive
+   (licence de bureau seulement), Antique Olive Nord, Avenir et Georgia. Les lettres absentes (japonais, grec,
+   cunéiforme…) sont prises une à une dans la police du système. */
 @font-face {
-  font-family: "Antique Olive Nord Bold";
-  src:
-    url("../fonts/antique-olive-nord.woff2") format("woff2"),
-    url("../fonts/antique-olive-nord.ttf") format("truetype"),
-    local("Antique Olive Nord Bold"),
-    local("Antique-Olive-Std-Nord"),
-    local("Antique Olive Std Nord");
-  font-weight: 700;
+  font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  src: url("../fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  font-weight: 200 800;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  src: url("../fonts/bricolage-grotesque-latin-ext.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 * {
@@ -244,7 +252,7 @@ body {
   overflow: hidden;
   touch-action: manipulation;
   color: var(--ink);
-  font-family: "Avenir Next", "Avenir", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   transition: color 140ms ease-out;
   background: var(--pwa-status-bg);
 }
@@ -3566,7 +3574,7 @@ body.now-playing-open {
   line-height: 1.04;
   letter-spacing: 0;
   overflow-wrap: anywhere;
-  font-family: "Antique Olive", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   font-weight: 400;
 }
 
@@ -3753,7 +3761,7 @@ body.now-playing-open {
   background: transparent;
   color: rgba(255, 255, 255, 0.76);
   font: inherit;
-  font-family: "Antique Olive", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   font-size: 0.98rem;
   font-weight: 400;
   letter-spacing: 0.01em;
@@ -3900,7 +3908,7 @@ body.now-playing-open {
 .now-playing-queue-subtitle {
   margin-top: 5px;
   color: rgba(255, 255, 255, 0.72);
-  font-family: "Antique Olive", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   font-size: 1.25rem;
   line-height: 1.02;
   font-weight: 400;
@@ -4171,7 +4179,7 @@ body.now-playing-open {
 }
 
 .now-playing-up-next-title {
-  font-family: "Antique Olive", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   font-size: 0.92rem;
   line-height: 1.08;
   font-weight: 400;
@@ -4198,7 +4206,7 @@ body.now-playing-open {
   position: relative;
   padding: 10px;
   font: inherit;
-  font-family: "Antique Olive Nord Bold", "Avenir Next", "Helvetica Neue", sans-serif;
+  font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   font-size: 0.96rem;
   letter-spacing: 0.08em;
   cursor: pointer;
@@ -4753,7 +4761,7 @@ body.now-playing-open {
     height: auto;
     background: transparent;
     border-radius: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
     font-size: 34px;
     font-weight: 400;
     line-height: 44px;
@@ -4838,7 +4846,7 @@ body.now-playing-open {
   }
 
   .now-playing-title {
-    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
     font-size: clamp(2.7rem, 3.8vw, 4.15rem);
     line-height: 0.96;
     letter-spacing: -0.04em;
@@ -5604,7 +5612,7 @@ body.album-screen .page > .back[data-bib-back] {
 
 /* Fiche : titre */
 .album-screen .page .bib-collection-info h1 {
-  font-family: "Antique Olive Nord Bold", var(--font-display, inherit);
+  font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   font-size: 30px; font-weight: 800; line-height: 1.05; letter-spacing: 0.01em; text-wrap: balance;
 }
 

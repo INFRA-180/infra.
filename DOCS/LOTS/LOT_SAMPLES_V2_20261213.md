@@ -259,3 +259,4 @@ Mots d'INFRA : « samples originaux, faut que tu marques samples originaux. Et p
 - P3 · 4 playlists de tes morceaux seuls (nuit, lent, rapide, mélange — ou par album).
 - P4 · 4 playlists mélangées avec les samples : samples seuls ; tous les samples + tous tes morceaux à la suite (aléatoire possible) ; 2 libres mélangées.
 - Constats : tempo connu pour 238 morceaux sur 303 (via samples.json `tb`) ; 65 à mesurer. Les playlists « mélangées en entier » demandent que le lecteur joue tes morceaux en entier (minute codée en dur, § 16).
+- **Décisions d'INFRA (13/12, QCM)** : retirer ☾ ☀ ❄ 𓅃 du site (ils restent dans Musique) ; tes sons **par tempo** (Nuit, Groove, Énergie, Mélange ; 65 tempos à mesurer) ; « à la suite » = **sample puis ton morceau**, paires au hasard ; 2 libres mélangées = **Voyage dans le temps + Années 70**.

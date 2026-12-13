@@ -224,3 +224,7 @@ Générateur privé `_private/tools/sync-itunes-r2-catalog.js` mis à jour (pré
 À faire par INFRA : écouter le Mix (qualité, volume), démarrage de ton morceau sur iPhone, confirmer « Les originaux ».
 Copie principale `SITE/` : 9 commits locaux d'une autre session (lot Applications, non poussés) → pas touchée ; elle est
 en retard de ce lot, à réunir par cette session-là.
+
+## 14. Ligne « Albums » (13/12, v516)
+
+Demande d'INFRA : départager mix et albums par une ligne et un mot, sans rien déplacer. Ligne fine + « ALBUMS », hors du flux dans l'espace libre ; albums mesurés au même pixel (Mac 1280, iPhone 390). En ligne, vérifié (déploiement 49133413162).

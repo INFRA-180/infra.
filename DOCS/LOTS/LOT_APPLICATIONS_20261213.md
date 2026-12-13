@@ -118,6 +118,15 @@ Constats communs :
 
 `DOCS/maquettes/applications/MAQUETTE_APPLICATIONS_V1_20261213.html` : onglet Applications, grille de 9 cartes (icônes en trait, noires sur blanc / blanches sur noir), filtres Mac / iPhone, pastille « avec SYNC », fiche par app (bouton, poids, captures, étapes, « Ouvrir quand même »), BALA/PHOTO → « À utiliser avec SYNC ». Icônes provisoires. En attente de l'avis d'INFRA.
 
+## Maquette V2 (13/12) — retours d'INFRA
+
+- A21 · Vraies icônes des apps, **en noir sur fond blanc, en blanc sur fond noir** (pas bleues), à la forme Mac / iPhone (arrondies), « un truc de pro ».
+- A22 · **Jamais de cadre ni de carte** : souligner si besoin. (À retenir pour tout le site.)
+- A23 · Clic sur une app → ses captures. Captures réelles faites au moins pour une app.
+- A24 · Pas de titre « Applications » dans la section (on y est déjà) ; **toutes les apps visibles d'un coup, sans défiler**.
+- V2 : `DOCS/maquettes/applications/MAQUETTE_APPLICATIONS_V2_20261213.html` (autonome, images intégrées). 9 vraies icônes passées en noir/blanc par filtre, 5 par ligne sur ordinateur, sans cadre ; fiche BALA avec 4 vraies captures (version vierge 1.0.20, simulateur à part « SITE_CAPTURES », données neutres). INFRA : « c'est parfait » sur l'étape précédente.
+- Limites : le filtre noir/blanc rend PHOTO flou (halo) et EXTRACT en disque ; pour la vraie version, chaque app fournira son icône **une couleur** (noir et blanc) propre. Les silhouettes yoga visibles sur les captures ont une licence à prouver (voir BALA).
+
 ## Prochaine étape (après « go »)
 
 1. Écrire le modèle de « kit public » (H3) et le contrat de dossier (H2).

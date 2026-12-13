@@ -554,13 +554,16 @@ function fakeAudio(opts) {
   // M3 : ton morceau dans le moteur. Partie « morceau » : extrait préparé (tx) sinon flux du fichier R2.
   const E = loadEngine();
   const item = { src: "assets/music/streams/v1/album/01-titre é.m4a", at: 70, go: NaN, tb: 120, tx: ["album_01-titre_700", 66, 68] };
+  // 13/12 (qualité) : par défaut, le vrai fichier du morceau (flux), plus la minute recompressée
+  assert.strictEqual(E.t.trackSeg(item).stream, true, "13/12 : vrai fichier du morceau par défaut");
+  item.txUntil = Date.now() + 60000; // secours : le flux a échoué
+  item._ts = null;
   const ts = E.t.trackSeg(item);
   assert.strictEqual(ts.track, true);
-  assert.strictEqual(ts.stream, undefined, "M3 : extrait préparé → tampon décodé");
+  assert.strictEqual(ts.stream, undefined, "M3 : secours → extrait préparé, tampon décodé");
   assert.strictEqual(ts.s0, 70, "M3 : entrée = at");
   assert.strictEqual(ts.s1, 130, "M3 : une minute");
   assert(/\/streams\/samples\/t\/album_01-titre_700\.m4a$/.test(ts.url), "M3 : extrait sous streams/samples/t/");
-  item.noTx = Date.now() + 60000;
   item.tx = ["album_01-titre_700", 66, 68];
   const ts2 = E.t.trackSeg({ src: item.src, at: 70, go: 72, tx: null });
   assert.strictEqual(ts2.stream, true, "M3 : sans extrait → flux");
@@ -644,13 +647,17 @@ function fakeAudio(opts) {
   const mixEx = JSON.parse(fs.readFileSync(path.join(root, "tools/fixtures/samples-mix.example.json"), "utf8"));
   E.t.setMixData(mixEx);
   near(E.t.levelOf(smp, { ci: 0 }), Math.pow(10, 4.5 / 20), "F1 : g appliqué à la voix du sample");
-  near(E.t.levelOf(smp, { track: true }), Math.pow(10, -2 / 20), "F1 : tg appliqué à la minute de ton morceau");
+  assert.strictEqual(E.t.levelOf(smp, { track: true }), 1, "13/12 : ton morceau à son vrai niveau (tg n'est plus appliqué)");
   const chain = Object.assign({}, smp, { chain: [{ album: "ALBUM", track: "TITRE", y: "zzzzzzzzzzz" }, smp] });
   near(E.t.levelOf(chain, { ci: 1 }), Math.pow(10, 4.5 / 20), "F1 : enchaînement → niveau du sample entendu");
   assert.strictEqual(E.t.levelOf(chain, { ci: 0 }), 1, "F1 : sample inconnu → niveau inchangé");
   const hot = { album: "ALBUM", track: "TITRE", y: "aaaaaaaaaaa" };
   near(E.t.levelOf(hot, { ci: 0 }), Math.pow(10, 6 / 20), "F1 : gain borné à +6 dB");
-  near(E.t.levelOf(hot, { track: true }), Math.pow(10, -12 / 20), "F1 : gain borné à −12 dB");
+  assert.strictEqual(E.t.levelOf(hot, { track: true }), 1, "13/12 : ton morceau jamais baissé");
+  // 13/12 : ton morceau plus bas que la cible (tg > 0) : le sample descend d'autant
+  E.t.setMixData({ version: 1, items: { "A|T|ccccccccccc": { g: 2, tg: 1.5 } } });
+  near(E.t.levelOf({ album: "A", track: "T", y: "ccccccccccc" }, { ci: 0 }), Math.pow(10, 0.5 / 20), "13/12 : sample baissé, pas ton morceau");
+  E.t.setMixData(mixEx);
   assert.strictEqual(E.t.levelOf({ album: "ALBUM", track: "TITRE", y: "bbbbbbbbbbb" }, { ci: 0 }), 1, "F1 : valeur fausse ignorée");
   assert.deepStrictEqual(E.t.mixInfo(smp).sg, [92, 1.25, 0.8], "F1 : grilles gardées pour les transitions");
   E.t.setMixData({ version: 2, items: mixEx.items });

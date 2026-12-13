@@ -87,7 +87,7 @@
   function sortFor(mix, scope) {
     var v = pref.sort[sortKey(mix) + scope];
     if (SORTS.indexOf(v) >= 0) return v;
-    return scope === "all" ? (mix ? "bpm" : "shuffle") : "album";
+    return scope === "all" ? "shuffle" : "album"; // Tout le Mix : au hasard par défaut (13/12)
   }
   function setSort(mix, scope, v) {
     pref.sort[sortKey(mix) + scope] = v;
@@ -462,7 +462,7 @@
     var slow = b[1] < b[0];
     return {
       short: slow ? "ralenti" : "accéléré",
-      long: (slow ? "Ralenti" : "Accéléré") + ' : <b class="sx-num">' + b[0] + " → " + b[1] + " BPM</b>",
+      long: (slow ? "Ralenti" : "Accéléré") + ' : <b class="sx-num">' + b[0] + ARROW + b[1] + " BPM</b>",
     };
   }
   function howShort(i) {
@@ -534,6 +534,9 @@
   var LINE =
     ' fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"';
   var PLAY = svg('<path d="M8 5v14l11-7z" fill="currentColor"/>');
+  // Flèche dessinée (13/12) : la police du site n'a pas « → » ; même trait partout, lue « à » par VoiceOver.
+  var ARROW =
+    '<svg class="sx-arr" viewBox="0 0 16 10" aria-hidden="true"><path d="M1 5h13M10 1.5 13.5 5 10 8.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sx-sr"> à </span>';
   var PAUSE = svg(
     '<path fill="currentColor" d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/>',
   );
@@ -643,11 +646,11 @@
       ".sx-cov.on{opacity:1;pointer-events:auto}",
       ".sx-meta{display:flex;align-items:flex-end;gap:16px;margin-top:20px}",
       ".sx-mt{flex:1;min-width:0}",
-      ".sx-title{display:block;font-family:'Antique Olive','Helvetica Neue',Arial,sans-serif;font-weight:400;font-size:clamp(1.7rem,6.2vw,2.35rem);line-height:1.04;overflow-wrap:anywhere;color:#fff}",
+      ".sx-title{display:block;font-family:inherit;font-weight:400;font-size:clamp(1.7rem,6.2vw,2.35rem);line-height:1.04;overflow-wrap:anywhere;color:#fff}",
       ".sx-mt small{display:block;margin-top:8px;color:rgba(255,255,255,.55);font-size:clamp(.95rem,3.4vw,1.1rem);line-height:1.15;letter-spacing:.02em}",
       ".sx-bpm{flex:none;text-align:right;line-height:1}",
       ".sx-bpm[hidden]{display:none}",
-      ".sx-bpm b{display:block;font-family:'Antique Olive','Helvetica Neue',Arial,sans-serif;font-weight:400;font-size:clamp(2.2rem,9vw,3.1rem);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#fff}",
+      ".sx-bpm b{display:block;font-family:inherit;font-weight:400;font-size:clamp(2.2rem,9vw,3.1rem);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#fff}",
       ".sx-bpm small{display:block;margin-top:5px;font-size:11px;font-weight:700;letter-spacing:.2em;color:rgba(255,255,255,.55)}",
       ".sx-bar{position:relative;height:28px;margin-top:18px;cursor:pointer;touch-action:none}",
       ".sx-trk{position:absolute;left:0;right:0;top:12px;height:4px;display:flex;gap:3px}",
@@ -688,7 +691,7 @@
       ".sx-fs .smp-row.on b{color:#fff;font-weight:800}",
       ".sx-fs .smp-end{list-style:none;padding:14px 0;font-size:13px;color:rgba(255,255,255,.45)}",
       ".sx-fs .smp-grp{color:rgba(255,255,255,.5)}",
-      ".sx-rb{flex:none;min-width:34px;text-align:right;font-family:'Antique Olive','Helvetica Neue',Arial,sans-serif;font-size:15px;color:rgba(255,255,255,.85);font-variant-numeric:tabular-nums}",
+      ".sx-rb{flex:none;min-width:34px;text-align:right;font-family:inherit;font-size:15px;color:rgba(255,255,255,.85);font-variant-numeric:tabular-nums}",
       ".sx-fs .smp-row em{font-style:normal;font-size:12px;color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums;flex:none;min-width:30px;text-align:right}",
       // Ordinateur : image et commandes au centre, « À suivre » à droite (comme la file du grand lecteur).
       "@media (min-width:980px){.sx-fs{--w:min(440px,54vh,calc(50vw - 120px))}.sx-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);grid-template-rows:auto minmax(0,1fr);column-gap:clamp(32px,5vw,80px);overflow:hidden;padding:20px clamp(28px,4vw,72px) 24px}.sx-top{grid-column:1/-1;max-width:none;margin:0}.sx-main{align-self:center;justify-self:center;width:var(--w)}.sx-queue{max-width:none;margin:0;overflow:auto;overscroll-behavior:contain;min-height:0;align-self:stretch;padding-right:4px}.sx-title{font-size:clamp(1.4rem,1.2vw + .8rem,2rem)}}",
@@ -799,47 +802,90 @@
   // d'enchaînements et l'écart de tempo, BPM / aléatoire (V1), ligne des réglages « ≈ Auto · Fondu › ».
   // Pile du Mix (INFRA, 28/11) : l'ordre tiré au hasard est gardé jusqu'au lancement (plus de pochettes qui
   // changent à chaque affichage), et la pochette du dessus est le premier son joué.
-  var mixPile = null;
-  function mixHead(pool) {
-    var sort = sortFor(true, "all"),
-      key = sort + "|" + pool.length;
-    if (!mixPile || mixPile.key !== key)
-      mixPile = {
-        key: key,
-        order:
-          sort === "bpm" || sort === "bpmdown"
-            ? byTempo(pool, sort === "bpmdown")
-            : sort === "shuffle"
-              ? shuffle(pool)
-              : pool,
-      };
-    var order = mixPile.order,
-      covers = [],
-      bpms = pool.map(bpmOf).filter(Boolean);
-    // pile = les pochettes des samples (maquette V2, 4_INTERFACE D6), plus celles des albums ; la 1re
-    // devant, les 6 suivantes en rosace au survol (INFRA, 29/11)
-    order.forEach(function (c) {
-      var s0 = c.chain ? c.chain[0] : c,
-        u = s0.c ? "assets/samples/" + s0.y + ".webp" : c.cover;
-      if (covers.length < 7 && u && covers.indexOf(u) < 0) covers.push(u);
-    });
+  // Les 5 mix préparés (INFRA, 13/12/2026, maquette DOCS/maquettes/samples-v2 validée) : une pile chacun, sur
+  // une ligne ; « 4 mesures · Auto » reste à droite. Tout calculé ici depuis samples.json (tempo tb, année an).
+  //   Tout le Mix : l'ordre des boutons BPM / aléatoire (comme avant) · Montée : du plus lent au plus rapide ·
+  //   Voyage dans le temps : du plus ancien au plus récent · Nuit : tempos < 100, du plus rapide au plus lent
+  //   (on s'enfonce dans la nuit) · Énergie : tempos ≥ 120, du plus lent au plus rapide.
+  // Chaque pile garde son ordre jusqu'au lancement, et sa pochette du dessus est le premier son joué.
+  var NIGHT_MAX = 100,
+    ENERGY_MIN = 120;
+  var MIXES = [
+    { k: "all", t: "Tout le Mix" },
+    { k: "up", t: "Montée", sort: "bpm" },
+    { k: "time", t: "Voyage dans le temps", sort: "year", keep: function (i) { return +i.an > 0; } },
+    { k: "night", t: "Nuit", sort: "bpmdown", keep: function (i) { var b = bpmOf(i); return b > 0 && b < NIGHT_MAX; } },
+    { k: "energy", t: "Énergie", sort: "bpm", keep: function (i) { return bpmOf(i) >= ENERGY_MIN; } },
+  ];
+  var mixPiles = {};
+  function mixDef(k) {
+    return MIXES.filter(function (m) { return m.k === k; })[0] || MIXES[0];
+  }
+  function mixItems(m) {
+    return m.keep ? all().filter(m.keep) : all();
+  }
+  // Tout le Mix : au hasard par défaut (maquette) ; les boutons BPM / aléatoire du haut le changent.
+  function mixSort(m) {
+    return m.sort || sortFor(true, "all");
+  }
+  function byYear(list) {
+    return list
+      .map(function (i, k) { return { i: i, k: k, y: +((i.chain ? i.chain[0] : i).an) || 9999 }; })
+      .sort(function (a, b) { return a.y - b.y || a.k - b.k; })
+      .map(function (x) { return x.i; });
+  }
+  function orderFor(pool, sort) {
+    return sort === "bpm" || sort === "bpmdown"
+      ? byTempo(pool, sort === "bpmdown")
+      : sort === "year"
+        ? byYear(pool)
+        : sort === "shuffle"
+          ? shuffle(pool)
+          : pool;
+  }
+  function mixPileOf(m) {
+    var pool = chainOf(mixItems(m)),
+      sort = mixSort(m),
+      key = sort + "|" + pool.length,
+      p = mixPiles[m.k];
+    if (!p || p.key !== key) p = mixPiles[m.k] = { key: key, order: orderFor(pool, sort) };
+    return p;
+  }
+  function mixSub(m, order) {
+    var bs = order.map(bpmOf).filter(Boolean),
+      ys = order
+        .map(function (c) { return +((c.chain ? c.chain[0] : c).an) || 0; })
+        .filter(Boolean),
+      lo = function (a) { return Math.min.apply(null, a); },
+      hi = function (a) { return Math.max.apply(null, a); },
+      sort = mixSort(m);
+    if (m.k === "time") return ys.length ? lo(ys) + ARROW + hi(ys) : "";
+    if (m.k !== "all") return bs.length ? lo(bs) + ARROW + hi(bs) + " BPM" : "";
+    return sort === "shuffle" ? "au hasard" : sort === "bpm" ? "du plus lent au plus rapide" : sort === "bpmdown" ? "du plus rapide au plus lent" : "dans l’ordre des albums";
+  }
+  function mixHead() {
     var ui = window.InfraSamplesUI;
     return (
-      '<div class="sx-mixhead"><button type="button" class="sx-stack" data-smp-all aria-label="Lancer tout le Mix" title="Lancer tout le Mix">' +
-      '<span class="sx-pile">' +
-      rosace(covers.slice(1)) +
-      (covers[0]
-        ? '<img class="sx-pet-f" src="' + esc(assetUrl(covers[0])) + '" alt="" decoding="async">'
-        : "") +
-      '<span class="sx-stack-play">' +
-      PLAY +
-      '</span></span></button><button type="button" class="sx-opts" data-sx-mixopts aria-haspopup="menu" aria-label="Options du Mix" title="Options du Mix · ' +
-      order.length +
-      " enchaînements" +
-      (bpms.length
-        ? " · " + Math.min.apply(null, bpms) + " → " + Math.max.apply(null, bpms) + " BPM"
-        : "") +
-      '">' +
+      '<div class="sx-mixhead sx-mixes"><ul class="sx-mxs">' +
+      MIXES.map(function (m) {
+        var order = mixPileOf(m).order,
+          covers = [];
+        order.forEach(function (c) {
+          var s0 = c.chain ? c.chain[0] : c,
+            u = s0.c ? "assets/samples/" + s0.y + ".webp" : c.cover;
+          if (covers.length < 7 && u && covers.indexOf(u) < 0) covers.push(u);
+        });
+        if (!order.length) return "";
+        return (
+          '<li><button type="button" class="sx-pl sx-mx" data-smp-mix="' + m.k + '" aria-label="Lancer le mix ' + esc(m.t) +
+          '" title="' + esc(m.t) + " · " + order.length + (order.length > 1 ? " enchaînements" : " enchaînement") + '">' +
+          '<span class="sx-pile">' + rosace(covers.slice(1)) +
+          (covers[0] ? '<img class="sx-pet-f" src="' + esc(assetUrl(covers[0])) + '" alt="" decoding="async">' : "") +
+          '<span class="sx-stack-play">' + PLAY + "</span></span><b>" + esc(m.t) + "</b><small>" + mixSub(m, order) +
+          "</small></button></li>"
+        );
+      }).join("") +
+      '</ul><button type="button" class="sx-opts" data-sx-mixopts aria-haspopup="menu" aria-label="Options du Mix" title="Options du Mix">' +
       (ui && ui.optsLine ? ui.optsLine() : "") +
       "</button></div>"
     );
@@ -1047,7 +1093,7 @@
       "</div>" +
       tabsHtml(pref.sec) +
       "</div>" +
-      (mix ? mixHead(pool) + mixGrid() : wallHtml());
+      (mix ? mixHead() + mixGrid() : wallHtml());
     panel.innerHTML = '<div class="sx-page" data-sx-page>' + html + "</div>";
     if (window.InfraSamplesUI && window.InfraSamplesUI.afterRender)
       window.InfraSamplesUI.afterRender(panel);
@@ -1120,7 +1166,7 @@
         ? ' · <span class="sx-yr" role="button" tabindex="0" data-smp-year="' +
           y0 +
           '" title="Les années des samples">' +
-          (y0 === y1 ? y0 : y0 + " → " + y1) +
+          (y0 === y1 ? y0 : y0 + ARROW + y1) +
           "</span>"
         : "") +
       '</p></div><div class="sx-aacts">' +
@@ -1170,43 +1216,35 @@
         "</span>"
       );
     }
+    // Lecture sur place (INFRA, 13/12/2026, maquette samples-v2 § 2 et § 4 validée) : chaque pochette est un
+    // bouton (le sample au passage pris ; ton morceau là où le sample entre), l'autre bascule ; ▶ durée = le
+    // sample puis ton morceau ; le texte ouvre le plein écran ; sous la ligne, une barre en deux (le sample |
+    // ton morceau) qu'on touche ou glisse pour avancer, reculer. iPhone : les deux pochettes se chevauchent.
     items.forEach(function (i) {
+      var k = a.items.indexOf(i),
+        sd = Math.max(1, sampleLen(i)),
+        at = mmss(isFinite(i.at) ? Math.max(0, i.at) : 0);
       rows.push({
         n: i.n,
         html:
-          '<div class="sx-pair" data-smp-item="' +
-          a.items.indexOf(i) +
-          '"><button type="button" class="sx-pside sx-psmp" data-smp-pside="s" aria-label="' +
-          esc("Écouter " + i.t + ", puis " + i.track) +
-          '"><span class="sx-pa"><img src="' +
-          itemCover(i) +
-          '" alt="" loading="lazy" decoding="async"><i class="sx-pplay" aria-hidden="true">' +
-          PLAY +
-          '</i></span><span class="sx-ptx"><b class="sx-pst" dir="auto">' +
-          esc(i.t) +
-          '</b><small dir="auto">' +
-          esc(i.a || "Artiste à compléter") +
-          "</small>" +
-          (i.an ? "<small>" + esc(i.an) + "</small>" : "") +
-          (isFinite(i.s0)
-            ? '<span class="sx-pchip" data-smp-pside="s">pris à <b>' + mmss(i.s0) + "</b></span>"
-            : "") +
-          '</span></button><button type="button" class="sx-pmid" data-smp-pside="d" aria-label="' +
-          esc("Le sample, puis " + i.track) +
-          '"><i class="sx-pdot" aria-hidden="true"></i><small>' +
-          esc(howShort(i)).replace(/ · /g, "<br>") +
-          '</small></button><button type="button" class="sx-pside sx-ptrk" data-smp-pside="t" aria-label="' +
-          esc("Écouter " + i.track + (isFinite(i.at) && i.at >= 0.5 ? " à " + mmss(i.at) : "")) +
-          '">' +
-          trackSide(
-            i.n,
-            i.track,
-            i.tb,
-            '<span class="sx-pchip" data-smp-pside="t">apparaît à <b>' +
-              mmss(isFinite(i.at) ? Math.max(0, i.at) : 0) +
-              "</b></span>",
-          ) +
-          "</button></div>",
+          '<div class="sx-pair sx-pr" data-smp-item="' + k + '">' +
+          '<button type="button" class="sx-pa sx-pcs" data-smp-pv="s" aria-label="' + esc("Écouter le sample " + i.t) + '"><img src="' +
+          itemCover(i) + '" alt="" loading="lazy" decoding="async"><i class="sx-pplay" aria-hidden="true">' + PLAY + "</i></button>" +
+          '<button type="button" class="sx-ptx sx-pstx" data-smp-fs="s" aria-label="' + esc("Plein écran : " + i.t + ", puis " + i.track) + '">' +
+          '<b class="sx-pst" dir="auto">' + esc(i.t) + '</b><small dir="auto">' + esc(i.a || "Artiste à compléter") + (i.an ? " · " + esc(i.an) : "") + "</small>" +
+          '<small class="sx-pto">' + ARROW + '<b dir="auto">' + esc(i.track) + "</b> à " + at + "</small>" +
+          (isFinite(i.s0) ? '<small class="sx-pmeta">pris à <em>' + mmss(i.s0) + "</em></small>" : "") + "</button>" +
+          '<button type="button" class="sx-pgo" data-smp-pgo aria-label="' + esc("Écouter " + i.t + ", puis " + i.track) + '"><span class="sx-pgi">' + PLAY + '</span><span class="sx-pgt">' + mmss(sd) + "</span></button>" +
+          '<span class="sx-pmid" aria-hidden="true"><i class="sx-pdot"></i><small>' + esc(howShort(i)).replace(/ · /g, "<br>") + "</small></span>" +
+          '<button type="button" class="sx-pa sx-pct" data-smp-pv="t" aria-label="' + esc("Écouter " + i.track + " à " + at) + '"><img src="' + cov +
+          '" alt="" loading="lazy" decoding="async"><i class="sx-pplay" aria-hidden="true">' + PLAY + "</i></button>" +
+          '<button type="button" class="sx-ptx sx-pttx" data-smp-fs="t" aria-label="' + esc("Plein écran : " + i.track) + '"><small class="sx-pn">' +
+          (i.n ? String(i.n).padStart(2, "0") : "") + (i.tb ? " · " + Math.round(i.tb) + " BPM" : "") + '</small><b class="sx-ptt" dir="auto">' + esc(i.track) +
+          '</b><small>INFRA.</small><small class="sx-pmeta">apparaît à <em>' + at + "</em></small></button>" +
+          '<div class="sx-psbar" data-smp-pbar role="slider" tabindex="-1" aria-label="' + esc("Avancer ou reculer : " + i.t + ", puis " + i.track) + '">' +
+          '<span class="sx-psg" data-seg="s" style="flex:' + sd.toFixed(1) + ' 1 0"><i></i></span><b class="sx-psdot"></b>' +
+          '<span class="sx-psg" data-seg="t" style="flex:' + TRACK + ' 1 0"><i></i></span><em class="sx-pstm"></em></div>' +
+          "</div>",
       });
     });
     (names || []).forEach(function (nm, k) {
@@ -1224,7 +1262,7 @@
       return x.n - y.n;
     });
     return (
-      '<div class="sx-pairs"><div class="sx-phead" aria-hidden="true"><span>Le sample</span><span></span><span>Ton morceau</span></div>' +
+      '<div class="sx-pairs" data-sx-alb="' + data.albums.indexOf(a) + '"><div class="sx-phead" aria-hidden="true"><span>Le sample</span><span></span><span>Ton morceau</span></div>' +
       rows
         .map(function (r) {
           return r.html;
@@ -1233,18 +1271,221 @@
       "</div>"
     );
   }
-  // Toucher une ligne face à face : true si le geste est pris.
+  // Toucher une ligne face à face : true si le geste est pris (pochette = jouer sur place, ▶ = sample puis
+  // ton morceau, texte = plein écran ; le point du milieu = le sample, comme avant).
   function pairClick(t, a) {
     var row = t.closest(".sx-pair[data-smp-item]");
     if (!row) return false;
-    var i = a.items[+row.getAttribute("data-smp-item")],
-      sd = t.closest("[data-smp-pside]");
+    var i = a.items[+row.getAttribute("data-smp-item")];
     if (!i) return false;
-    var side = sd ? sd.getAttribute("data-smp-pside") : "s";
-    track("samples_pair", { to: side === "t" ? "track" : side === "d" ? "dot" : "sample" });
-    openPair(a, i, side === "t");
+    if (t.closest("[data-smp-pbar]")) return true; // la barre a son propre geste
+    var pv = t.closest("[data-smp-pv]"),
+      fs = t.closest("[data-smp-fs]");
+    if (fs) {
+      track("samples_pair", { to: "full" });
+      if (inlineHas(i)) return promote(), true;
+      openPair(a, i, fs.getAttribute("data-smp-fs") === "t");
+      return true;
+    }
+    if (t.closest("[data-smp-pgo]")) {
+      track("samples_pair", { to: "go" });
+      if (inlineHas(i)) toggle();
+      else inlinePlay(a, i, "s", 0);
+      return true;
+    }
+    var side = pv ? pv.getAttribute("data-smp-pv") : "s";
+    track("samples_pair", { to: side === "t" ? "track" : "sample" });
+    if (inlineHas(i) && isPlaying() && (trackPhase() ? "t" : "s") === side) toggle();
+    else inlinePlay(a, i, side, 0);
     return true;
   }
+  // ---------- Lecture sur place (13/12) : le lecteur tourne caché, la ligne montre où on en est ----------
+  var inlineNext = false;
+  function sampleLen(i) {
+    return (i.w || i.p || [[i.s0, i.s1]]).reduce(function (a, q) {
+      return a + (q[1] > q[0] ? q[1] - q[0] : 0);
+    }, 0);
+  }
+  function inlineCur() {
+    if (!sheet || sheet.hidden || !st.inline) return null;
+    return st.list[st.pos] || null;
+  }
+  function inlineHas(i) {
+    var c = inlineCur();
+    return !!(c && (c === i || (c.chain && c.chain.indexOf(i) >= 0)));
+  }
+  // side : "s" ou "t" ; f : 0-1 dans cette moitié de la barre
+  function inlinePlay(a, i, side, f) {
+    if (inlineHas(i)) return inlineSeek(side, f);
+    if (sheet && !sheet.hidden && !st.inline) close();
+    inlineNext = true;
+    openPair(a, i, side === "t" && !f);
+    if (!f) return;
+    var tries = 0;
+    (function go() {
+      if (!inlineHas(i)) {
+        if (++tries < 40) setTimeout(go, 100);
+        return;
+      }
+      inlineSeek(side, f);
+    })();
+  }
+  function inlineSeek(side, f) {
+    var c = inlineCur();
+    if (!c) return;
+    var S = c.S || Math.max(1, c.s1 - c.s0);
+    setCause("seek");
+    if (side === "t" && !f) {
+      var mt = musicalTrackPos(c);
+      if (mt != null) {
+        dropNext();
+        jumpToTrack(c, mt);
+        return paintInline();
+      }
+    }
+    seekTo(side === "t" ? S + f * (TRACK - 1) : f * S);
+    if (!isPlaying()) toggle();
+    paintInline();
+  }
+  // Le texte touché pendant la lecture sur place : le lecteur caché passe en plein écran, sans couper le son.
+  function promote() {
+    if (!sheet || !st.inline) return;
+    st.inline = false;
+    sheet.classList.remove("sx-inline");
+    sheet.removeAttribute("aria-hidden");
+    document.documentElement.classList.add("smp-open");
+    var panel = $(".sx-panel", sheet);
+    if (panel) panel.focus({ preventScroll: true });
+    paintBar();
+    paintInline();
+  }
+  function paintInline() {
+    var rows = document.querySelectorAll(".sx-pr[data-smp-item]");
+    if (!rows.length) {
+      if (inlineCur()) close(); // page de l'album quittée : la lecture sur place s'arrête avec elle
+      return;
+    }
+    var c = inlineCur(),
+      b = c ? barState() : null,
+      on = !!c && isPlaying(),
+      S = c ? c.S || Math.max(1, c.s1 - c.s0) : 1,
+      t = b ? (st.drag != null ? st.drag : b.t) : 0,
+      inTrack = t >= S;
+    rows.forEach(function (r) {
+      var it = r._item || (r._item = itemOfRow(r));
+      var mine = !!c && !!it && (c === it || (c.chain && c.chain.indexOf(it) >= 0));
+      r.classList.toggle("sx-on", mine);
+      r.classList.toggle("sx-play", mine && on);
+      r.classList.toggle("sx-ont", mine && inTrack);
+      var gi = r.querySelector(".sx-pgi"),
+        gt = r.querySelector(".sx-pgt"),
+        fs = r.querySelector('[data-seg="s"] i'),
+        ft = r.querySelector('[data-seg="t"] i'),
+        tm = r.querySelector(".sx-pstm");
+      if (!mine) {
+        if (r._was) {
+          r._was = false;
+          gi.innerHTML = PLAY;
+          gi.removeAttribute("data-k");
+          gt.textContent = mmss(Math.max(1, sampleLen(it)));
+          fs.style.width = ft.style.width = "0";
+          tm.textContent = "";
+        }
+        return;
+      }
+      r._was = true;
+      var want = on ? "p" : "l";
+      if (gi.getAttribute("data-k") !== want) {
+        gi.setAttribute("data-k", want);
+        gi.innerHTML = on ? PAUSE : PLAY;
+      }
+      gt.textContent = inTrack ? mmss(t - S) : mmss(t);
+      fs.style.width = (clamp(t / S, 0, 1) * 100).toFixed(2) + "%";
+      ft.style.width = (clamp((t - S) / TRACK, 0, 1) * 100).toFixed(2) + "%";
+      tm.textContent = inTrack ? "ton morceau " + mmss(t - S) : "sample " + mmss(t);
+    });
+  }
+  function itemOfRow(r) {
+    var k = +r.getAttribute("data-smp-item"),
+      pg = r.closest("[data-sx-alb]");
+    var a = data && pg ? data.albums[+pg.getAttribute("data-sx-alb")] : null;
+    return a ? a.items[k] : null;
+  }
+  // Barre en deux : toucher ou glisser (Mac et iPhone). Un seul écouteur pour toutes les pages.
+  (function bindPairBars() {
+    var drag = null;
+    function at(bar, e) {
+      var segs = bar.querySelectorAll(".sx-psg"),
+        x = e.clientX;
+      for (var k = 0; k < segs.length; k++) {
+        var rc = segs[k].getBoundingClientRect(),
+          last = k === segs.length - 1;
+        if (x <= rc.right + 6 || last)
+          return { side: segs[k].getAttribute("data-seg"), f: clamp((x - rc.left) / Math.max(1, rc.width), 0, 1) };
+      }
+      return null;
+    }
+    function rowAlbum(row) {
+      var it = itemOfRow(row);
+      if (!it) return null;
+      return data.albums.filter(function (x) {
+        return x.items.indexOf(it) >= 0;
+      })[0];
+    }
+    document.addEventListener("pointerdown", function (e) {
+      var bar = e.target && e.target.closest ? e.target.closest("[data-smp-pbar]") : null;
+      if (!bar || !data) return;
+      var row = bar.closest(".sx-pr"),
+        a = row && rowAlbum(row),
+        i = a && a.items[+row.getAttribute("data-smp-item")];
+      if (!i) return;
+      e.preventDefault();
+      ensureCtx(true); // dans le geste : indispensable sur iPhone
+      drag = { bar: bar, a: a, i: i, p: at(bar, e) };
+      bar.classList.add("sx-drag");
+      try {
+        bar.setPointerCapture(e.pointerId);
+      } catch (_e) {}
+      if (!inlineHas(i)) {
+        drag.started = true;
+        inlinePlay(a, i, drag.p.side, drag.p.f);
+      } else if (drag.p) {
+        var c = inlineCur(),
+          S = c.S || Math.max(1, c.s1 - c.s0);
+        st.drag = drag.p.side === "t" ? S + drag.p.f * (TRACK - 1) : drag.p.f * S;
+        paintInline();
+      }
+    });
+    document.addEventListener("pointermove", function (e) {
+      if (!drag || drag.started || !inlineHas(drag.i)) return;
+      var p = at(drag.bar, e);
+      if (!p) return;
+      drag.p = p;
+      var c = inlineCur(),
+        S = c.S || Math.max(1, c.s1 - c.s0);
+      st.drag = p.side === "t" ? S + p.f * (TRACK - 1) : p.f * S;
+      paintInline();
+    });
+    function end() {
+      if (!drag) return;
+      var d = drag;
+      drag = null;
+      d.bar.classList.remove("sx-drag");
+      if (d.started || !inlineHas(d.i) || !d.p) return;
+      st.drag = null;
+      inlineSeek(d.p.side, d.p.f);
+      if (Date.now() - (st.seekLogAt || 0) > 2000) {
+        st.seekLogAt = Date.now();
+        track("samples_seek", { mode: "inline" });
+      }
+    }
+    document.addEventListener("pointerup", end);
+    document.addEventListener("pointercancel", function () {
+      if (drag) drag.bar.classList.remove("sx-drag");
+      drag = null;
+      st.drag = null;
+    });
+  })();
   // Le sample, puis ton morceau (mode Samples, quel que soit l'onglet ouvert avant) ; toTrack : on part
   // directement de ton morceau, là où le sample entre.
   function openPair(a, i, toTrack) {
@@ -1514,6 +1755,7 @@
   }
   function shownList() {
     var l = shown();
+    if (st.sort === "year") return byYear(l);
     if (st.sort === "bpm" || st.sort === "bpmdown")
       return byTempo(l, st.sort === "bpmdown");
     if (st.sort === "shuffle")
@@ -1724,6 +1966,7 @@
     } else if (start) p.set("start", String(Math.floor(start)));
     return ORIGIN + "/embed/" + encodeURIComponent(id) + "?" + p.toString();
   }
+  var forceSort = null; // tri imposé par l'un des 5 mix (Montée, Voyage…), le temps d'un lancement
   function open(list, title, scope, album, voix, cue, start) {
     buildSheet();
     st.list = list;
@@ -1736,7 +1979,8 @@
     st.mix = pref.sec === "mix" || pref.sec === "samples";
     if (st.mix) st.list = list = chainOf(list, pref.sec === "samples");
     st.voix = voix == null ? secVoix() : voix;
-    st.sort = sortFor(pref.sec === "mix", scope);
+    st.sort = forceSort || sortFor(pref.sec === "mix", scope);
+    forceSort = null;
     // le son demandé (pochette du dessus de la pile, tuile du mur…) passe en tête de l'aléatoire
     reshuffle(
       start
@@ -1763,7 +2007,15 @@
     // M3 : ton morceau passe par le moteur (lecteur du lot) ; le lecteur du site n'est plus débloqué ni
     // joué pendant le Mix (B7 disparaît avec lui).
     sheet.hidden = false;
-    document.documentElement.classList.add("smp-open");
+    // Lecture sur place (13/12) : le lecteur tourne, caché ; la ligne de la page montre la lecture.
+    st.inline = inlineNext;
+    inlineNext = false;
+    sheet.classList.toggle("sx-inline", st.inline);
+    if (st.inline) sheet.setAttribute("aria-hidden", "true");
+    else {
+      sheet.removeAttribute("aria-hidden");
+      document.documentElement.classList.add("smp-open");
+    }
     requestAnimationFrame(function () {
       sheet.classList.add("on");
     });
@@ -1778,7 +2030,10 @@
       play(first, true);
     }
     clearInterval(ticker);
-    ticker = setInterval(paintBar, 250);
+    ticker = setInterval(function () {
+      paintBar();
+      paintInline();
+    }, 250);
     clearInterval(eng.tick);
     eng.tick = setInterval(engTick, 100);
     track("samples_open", {
@@ -1788,7 +2043,7 @@
       n: shown().length,
     });
     var panel = $(".sx-panel", sheet);
-    if (panel) panel.focus({ preventScroll: true });
+    if (panel && !st.inline) panel.focus({ preventScroll: true });
   }
   function close() {
     if (!sheet || sheet.hidden) return;
@@ -1821,6 +2076,8 @@
       if (!closing.classList.contains("on")) closing.hidden = true;
     }, 260);
     document.documentElement.classList.remove("smp-open");
+    st.inline = false;
+    setTimeout(paintInline, 0);
   }
   function trackPhase() {
     return st.mix && duo.phase === "track";
@@ -2120,7 +2377,7 @@
             : "https://i.ytimg.com/vi/" + esc(i.y) + "/mqdefault.jpg") +
         '" alt="" loading="lazy" decoding="async"><span><b dir="auto">' +
         esc(i.t) +
-        (st.mix && !rq ? " → " + esc(i.track) : "") +
+        (st.mix && !rq ? ARROW + esc(i.track) : "") +
         // A6 (audit 27/11) : chaque morceau de texte isolé, un album arabe n'inverse plus la ligne
         "</b><small>" +
         sub
@@ -2831,8 +3088,11 @@
     }
     return e;
   }
+  // Qualité (INFRA, 13/12/2026, choix A) : ton morceau est lu dans son vrai fichier publié (AAC 320, lu par
+  // morceaux à partir de l'entrée du sample), plus dans la minute recopiée et recompressée en AAC 256 (tx).
+  // La minute tx ne sert plus que de secours, 2 minutes, si le flux du morceau échoue.
   function useTx(i) {
-    return !!(i && i.tx && !(i.noTx && Date.now() < i.noTx));
+    return !!(i && i.tx && i.txUntil && Date.now() < i.txUntil);
   }
   function trackUrl(src) {
     return TBASE + String(src).split("/").map(encodeURIComponent).join("/");
@@ -3223,13 +3483,21 @@
   }
   // Ton morceau ne joue pas (extrait et flux en échec, réseau coupé) : on passe au son suivant.
   function txFailed(i) {
-    i.noTx = Date.now() + 120000; // 2 minutes : le flux du morceau prend le relais
+    i.txUntil = 0; // la minute de secours a échoué aussi : retour au flux du morceau
     i._ts = null;
   }
   function trackFailed(i, v) {
     if (duo.item !== i || !sheet || sheet.hidden) return;
     track("samples_audio_fail", { mode: "mix" });
-    if (v && v.sg && v.sg.tx && !v.sg.stream && trackSeg(i).tx) {
+    if (v && v.sg && v.sg.stream && i.tx && !useTx(i)) {
+      // le flux du morceau a échoué : la minute de secours (tx) prend le relais 2 minutes
+      i.txUntil = Date.now() + 120000;
+      i._ts = null;
+      if (duo.phase === "sample" && duo.inWait) {
+        duo.prepped = false;
+        return;
+      }
+    } else if (v && v.sg && v.sg.tx && !v.sg.stream && trackSeg(i).tx) {
       // l'extrait a échoué : le flux du morceau (même minute) prend le relais
       txFailed(i);
       if (duo.phase === "sample" && duo.inWait) {
@@ -4525,15 +4793,19 @@
   }
   // Niveau d'une voix : partie de sample (g du sample entendu) ou minute de ton morceau (tg du premier
   // sample de l'enchaînement, celui dont l'extrait tx est joué).
+  // Volume (INFRA, 13/12/2026, choix A) : on baisse les samples plutôt que tes morceaux. Ton morceau joue à
+  // son vrai niveau (avant : tg le baissait d'environ 5 dB, il paraissait terne). Un sample garde son niveau g
+  // (déjà 1 dB sous sa pointe, jamais plus fort) ; si ton morceau est plus bas que la cible (tg > 0), le
+  // sample descend d'autant, pour ne pas le couvrir.
   function levelOf(item, sg) {
     if (!item || !mixData.items) return 1;
-    if (sg && sg.track) {
-      var it = mixInfo(item);
-      return it ? dbGain(it.tg) : 1;
-    }
+    if (sg && sg.track) return 1;
     var s = item.chain && sg ? item.chain[sg.ci || 0] || item : item,
-      e = mixInfo(s);
-    return e ? dbGain(e.g) : 1;
+      e = mixInfo(s),
+      t = mixInfo(item.chain ? item.chain[0] : item);
+    if (!e) return 1;
+    var lift = t && Number(t.tg) > 0 ? Number(t.tg) : 0;
+    return dbGain(Number(e.g) - lift);
   }
 
   // ---------- Extraits audio (Cloudflare R2) : moteur Web Audio ----------
@@ -5896,23 +6168,22 @@
       track("samples_sort", { sort: v, scope: "all", mode: pref.sec });
       return rerender();
     }
-    if (t.closest("[data-smp-all]")) {
-      var mix = pref.sec === "mix",
-        top = mix && mixPile && mixPile.order[0];
+    var mxb = t.closest("[data-smp-mix]");
+    if (mxb || (t.closest("[data-smp-all]") && pref.sec === "mix")) {
+      var md = mixDef(mxb ? mxb.getAttribute("data-smp-mix") : "all"),
+        pile = mixPiles[md.k],
+        top = pile && pile.order[0];
       if (top && top.chain) top = top.chain[0];
-      mixPile = null; // prochain retour sur la page : nouvelle pile
+      delete mixPiles[md.k]; // prochain retour sur la page : nouvelle pile
+      forceSort = mixSort(md);
+      track("samples_mix5", { mix: md.k });
+      return open(mixItems(md), md.t, "all", null, null, null, top || null);
+    }
+    if (t.closest("[data-smp-all]")) {
       return open(
-        mix ? all() : all().filter(keep(mix, secVoix())),
-        mix
-          ? "Tout le Mix"
-          : pref.sec === "voix"
-            ? "Les chansons d’origine"
-            : "Tous les samples",
+        all().filter(keep(false, secVoix())),
+        pref.sec === "voix" ? "Les chansons d’origine" : "Tous les samples",
         "all",
-        null,
-        null,
-        null,
-        top || null,
       );
     }
     var cur =

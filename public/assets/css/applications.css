@@ -1,0 +1,58 @@
+/* Onglet Applications (maquette V2 du 13/12/2026). Jamais de cadre ni de carte : on souligne. */
+.iap-page { padding: 6px 0 40px; color: var(--ink); min-width: 0; max-width: 100%; overflow-x: clip; }
+.bib-panel:has(.iap-page) { min-width: 0; max-width: 100%; }
+.iap-page button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.iap-filtres { display: flex; gap: 22px; justify-content: center; margin: 4px 0 30px; font-size: 14px; }
+.iap-filtres button { color: var(--ink-soft); padding-bottom: 4px; border-bottom: 2px solid transparent; }
+.iap-filtres button.on { color: var(--ink); border-bottom-color: var(--ink); }
+.iap-grille { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px 16px; }
+.iap-app { display: flex; flex-direction: column; align-items: center; width: 100%; text-align: center; }
+.iap-ic { width: 108px; height: 108px; display: flex; align-items: center; justify-content: center; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.iap-app:hover .iap-ic, .iap-app:focus-visible .iap-ic { transform: translateY(-4px) scale(1.04); }
+.iap-img { width: 100%; height: 100%; object-fit: contain; }
+.iap-img.iap-ios { width: 80%; height: 80%; border-radius: 22.5%; }
+.iap-app strong { font-size: 16px; margin: 8px 0 3px; letter-spacing: 0.3px; }
+.iap-ligne { color: var(--ink-soft); font-size: 13px; line-height: 1.35; max-width: 180px; }
+.iap-pl { margin-top: 6px; font-size: 11.5px; color: var(--ink-soft); letter-spacing: 0.4px; text-transform: uppercase; }
+.iap-pl em, .iap-bientot { font-style: normal; color: #e52c31; }
+.iap-trois { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--line); }
+.iap-trois strong { display: block; margin-bottom: 6px; font-size: 15px; }
+.iap-trois span { color: var(--ink-soft); font-size: 14px; line-height: 1.5; }
+.iap-bas { margin: 34px 0 0; text-align: center; }
+.iap-lien { font-size: 14px; color: var(--ink-soft) !important; border-bottom: 1px solid currentColor !important; }
+.iap-fiche { animation: iap-in 0.35s ease; }
+@keyframes iap-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.iap-retour { color: var(--ink-soft) !important; font-size: 14px; margin-bottom: 24px; display: inline-block; }
+.iap-tete { display: flex; gap: 28px; align-items: center; }
+.iap-ic.iap-grand { width: 150px; height: 150px; flex: none; }
+.iap-tete h2, .iap-titre { font-size: 54px; line-height: 1; margin: 0; letter-spacing: 0.5px; }
+.iap-titre { font-size: 40px; margin-bottom: 8px; }
+.iap-sous { color: var(--ink-soft); margin-top: 8px; font-size: 14px; }
+.iap-desc { font-size: 18px; line-height: 1.55; max-width: 720px; margin: 26px 0 0; }
+.iap-actions { margin: 26px 0 0; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+.iap-btn { display: inline-flex; align-items: baseline; gap: 10px; color: var(--ink) !important; text-decoration: none; border-bottom: 2px solid var(--ink) !important; padding: 0 0 4px !important; font-size: 19px; font-weight: 700; }
+.iap-btn:hover { border-bottom-color: #e52c31 !important; }
+.iap-btn small { font-weight: 400; opacity: 0.6; font-size: 0.85em; }
+.iap-sync { margin: 26px 0 0; font-size: 15px; line-height: 1.55; max-width: 720px; }
+.iap-sync b { border-bottom: 2px solid #e52c31; }
+.iap-galerie { max-width: 100%; display: flex; gap: 26px; overflow-x: auto; margin: 46px 0 0; padding: 10px 0 26px; scroll-snap-type: x mandatory; }
+.iap-galerie figure { margin: 0; flex: none; scroll-snap-align: start; text-align: center; }
+.iap-galerie img { display: block; height: 560px; width: auto; border-radius: 46px; }
+.iap-galerie figcaption { color: var(--ink-soft); font-size: 13px; margin-top: 14px; }
+.iap-colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px; padding-top: 26px; border-top: 1px solid var(--line); }
+.iap-colonnes h3 { font-size: 15px; margin: 0 0 12px; }
+.iap-colonnes ol { margin: 0; padding-left: 18px; color: var(--ink-soft); font-size: 14.5px; line-height: 1.7; }
+.iap-lic { margin: 28px 0 0; max-width: 760px; }
+.iap-lic dt { font-weight: 700; margin-top: 18px; }
+.iap-lic dd { margin: 4px 0 0; color: var(--ink-soft); font-size: 14.5px; line-height: 1.6; }
+@media (max-width: 900px) { .iap-grille { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 700px) {
+  .iap-grille { grid-template-columns: repeat(2, 1fr); gap: 28px 12px; }
+  .iap-ic { width: 92px; height: 92px; }
+  .iap-trois, .iap-colonnes { grid-template-columns: 1fr; }
+  .iap-tete { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .iap-ic.iap-grand { width: 112px; height: 112px; }
+  .iap-tete h2 { font-size: 42px; }
+  .iap-galerie img { height: 420px; border-radius: 36px; }
+}
+@media (prefers-reduced-motion: reduce) { .iap-fiche { animation: none; } .iap-ic { transition: none; } }

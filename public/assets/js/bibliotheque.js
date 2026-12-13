@@ -15,7 +15,7 @@
   window.__infraBibliotheque = true;
   var scriptUrl = document.currentScript && document.currentScript.src;
 
-  var VIEWS = ["accueil", "albums", "playlists", "samples", "titres", "favoris", "credits"];
+  var VIEWS = ["accueil", "albums", "playlists", "samples", "titres", "favoris", "credits", "applications"];
   var SORTS = { site: "Ordre du site", az: "A → Z", duree: "Durée", titres: "Nombre de titres" };
   var HOME_ALBUMS = 12; // 12 sur un écran très large (6 par rangée) ; 10 ailleurs (CSS, maquette V19)
   var store = {
@@ -214,6 +214,7 @@
     var h = String(window.location.hash || "");
     if (h === "#favoris") return { view: "favoris", trigger: "link" };
     if (/^#samples(\/|$)/.test(h) && !isReload()) return { view: "samples", trigger: "link" };
+    if (/^#applications(\/|$)/.test(h)) return { view: "applications", trigger: "link" };
     try {
       var live = JSON.parse(localStorage.getItem(LIVE_KEY) || "null");
       if (live && VIEWS.indexOf(live.view) >= 0 && live.view !== "favoris" && (isReload() || Date.now() - live.at < LIVE_MS))
@@ -278,6 +279,7 @@
     else if (state.view === "titres") renderTracksView();
     else if (state.view === "samples") renderSamplesView();
     else if (state.view === "credits") renderCreditsView();
+    else if (state.view === "applications") renderAppsView();
     else clearPanel();
   }
 
@@ -723,6 +725,43 @@
       });
   }
 
+  // Onglet Applications (maquette V2 du 13/12/2026, INFRA : « Les 6 apps prêtes ») : applications.js, chargé au premier besoin.
+  var appsJs = null;
+  function loadAppsJs() {
+    if (window.InfraApps) return Promise.resolve(window.InfraApps);
+    if (appsJs) return appsJs;
+    appsJs = new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = scriptUrl
+        ? new URL("applications.js?v=" + (window.INFRA_BUILD_TAG || ""), scriptUrl).href
+        : "assets/js/applications.js";
+      s.async = true;
+      s.onload = function () {
+        if (window.InfraApps) resolve(window.InfraApps);
+        else reject(new Error("apps"));
+      };
+      s.onerror = function () {
+        appsJs = null;
+        reject(new Error("apps"));
+      };
+      document.head.appendChild(s);
+    });
+    return appsJs;
+  }
+  function renderAppsView() {
+    var p = panel();
+    if (!p) return;
+    if (!p.querySelector(".iap-page")) p.innerHTML = '<p class="bib-empty">Chargement…</p>';
+    loadAppsJs()
+      .then(function (api) {
+        if (state.view === "applications" && !state.q) return api.render(panel());
+      })
+      .catch(function () {
+        var q = panel();
+        if (q) q.innerHTML = '<p class="bib-empty">Les applications n\'ont pas pu être chargées.</p>';
+      });
+  }
+
   // Panneau des titres (onglet Titres et résultats de recherche)
   function panel() {
     var p = $("[data-bib-panel]");
@@ -1055,6 +1094,17 @@
   }
 
   // ---------- Événements ----------
+  // Logo INFRA : toujours vers l'accueil, depuis n'importe quel onglet (INFRA, 13/12/2026).
+  document.addEventListener("click", function (event) {
+    if (!isHome() || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    var logo = event.target && event.target.closest ? event.target.closest(".hero-title-link") : null;
+    if (!logo) return;
+    event.preventDefault();
+    if (window.InfraApps) window.InfraApps.accueil();
+    if (state.view !== "accueil" || state.q) selectView("accueil", { trigger: "logo", noScroll: true });
+    window.scrollTo({ top: 0, behavior: reduced() ? "auto" : "smooth" });
+  }, true);
+
   document.addEventListener("click", function (event) {
     if (!isHome()) return;
     var el =

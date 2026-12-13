@@ -1,0 +1,47 @@
+{
+ "maj": "2026-12-13",
+ "apps": {
+  "vizu": {
+   "version": "0.5.0",
+   "taille": 26794372,
+   "sha256": "a5624c658ad51389bb35df20170b62a69f8c603b9afabf235dd546133dab5d82",
+   "macos": "13",
+   "url": "https://infra180-api.pages.dev/apps/vizu/VIZU-0.5.0.dmg",
+   "fichier": "VIZU-0.5.0.dmg"
+  },
+  "ytb": {
+   "version": "0.2",
+   "taille": 141990854,
+   "sha256": "ddada5cb557d0fa2a029cb07fe2ced4fcee5fd6677af0e47900ebc25c2ca068b",
+   "macos": "13",
+   "url": "https://infra180-api.pages.dev/apps/ytb/YTB-0.2.dmg",
+   "fichier": "YTB-0.2.dmg"
+  },
+  "seek": {
+   "version": "0.9.39",
+   "taille": 207081836,
+   "sha256": "2b44a50ab2477dc42cac340f553648c36e233a6c1482b4feed9f848db86fe582",
+   "macos": "14",
+   "url": "https://infra180-api.pages.dev/apps/seek/SEEK-0.9.39.dmg",
+   "fichier": "SEEK-0.9.39.dmg"
+  },
+  "sync": {
+   "version": "1.78",
+   "taille": 41454393,
+   "sha256": "5f604660bf76a004c413986d329625b98ffbeb44d09eb965a132ca1d9cb42db7",
+   "macos": "15",
+   "url": "https://infra180-api.pages.dev/apps/sync/SYNC-1.78.dmg",
+   "fichier": "SYNC-1.78.dmg"
+  },
+  "bala": {
+   "version": "1.0.20",
+   "ios": "17",
+   "dans": "sync"
+  },
+  "photo": {
+   "version": "0.1",
+   "ios": "18",
+   "dans": "sync"
+  }
+ }
+}

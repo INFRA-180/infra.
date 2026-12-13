@@ -802,7 +802,7 @@
   // d'enchaînements et l'écart de tempo, BPM / aléatoire (V1), ligne des réglages « ≈ Auto · Fondu › ».
   // Pile du Mix (INFRA, 28/11) : l'ordre tiré au hasard est gardé jusqu'au lancement (plus de pochettes qui
   // changent à chaque affichage), et la pochette du dessus est le premier son joué.
-  // Les 5 mix préparés (INFRA, 13/12/2026, maquette DOCS/maquettes/samples-v2 validée) : une pile chacun, sur
+  // Les 6 mix préparés (INFRA, 13/12/2026, maquette DOCS/maquettes/samples-v2 validée) : une pile chacun, sur
   // une ligne ; « 4 mesures · Auto » reste à droite. Tout calculé ici depuis samples.json (tempo tb, année an).
   //   Tout le Mix : l'ordre des boutons BPM / aléatoire (comme avant) · Montée : du plus lent au plus rapide ·
   //   Voyage dans le temps : du plus ancien au plus récent · Nuit : tempos < 100, du plus rapide au plus lent
@@ -816,6 +816,8 @@
     { k: "time", t: "Voyage dans le temps", sort: "year", keep: function (i) { return +i.an > 0; } },
     { k: "night", t: "Nuit", sort: "bpmdown", keep: function (i) { var b = bpmOf(i); return b > 0 && b < NIGHT_MAX; } },
     { k: "energy", t: "Énergie", sort: "bpm", keep: function (i) { return bpmOf(i) >= ENERGY_MIN; } },
+    // 6e (INFRA, 13/12 : « un mix aussi des samples ») : les samples d'origine seuls, à la suite, sans tes morceaux
+    { k: "orig", t: "Les originaux", sort: "shuffle", solo: true },
   ];
   var mixPiles = {};
   function mixDef(k) {
@@ -844,7 +846,7 @@
           : pool;
   }
   function mixPileOf(m) {
-    var pool = chainOf(mixItems(m)),
+    var pool = m.solo ? all().filter(keep(false, false)) : chainOf(mixItems(m)),
       sort = mixSort(m),
       key = sort + "|" + pool.length,
       p = mixPiles[m.k];
@@ -859,14 +861,14 @@
       lo = function (a) { return Math.min.apply(null, a); },
       hi = function (a) { return Math.max.apply(null, a); },
       sort = mixSort(m);
+    if (m.k === "orig") return "les samples seuls";
     if (m.k === "time") return ys.length ? lo(ys) + ARROW + hi(ys) : "";
     if (m.k !== "all") return bs.length ? lo(bs) + ARROW + hi(bs) + " BPM" : "";
     return sort === "shuffle" ? "au hasard" : sort === "bpm" ? "du plus lent au plus rapide" : sort === "bpmdown" ? "du plus rapide au plus lent" : "dans l’ordre des albums";
   }
   function mixHead() {
-    var ui = window.InfraSamplesUI;
     return (
-      '<div class="sx-mixhead sx-mixes"><ul class="sx-mxs">' +
+      '<div class="sx-mixhead sx-mixes">' + mixOptsBtn("sx-opts-in") + '<ul class="sx-mxs">' +
       MIXES.map(function (m) {
         var order = mixPileOf(m).order,
           covers = [];
@@ -885,9 +887,16 @@
           "</small></button></li>"
         );
       }).join("") +
-      '</ul><button type="button" class="sx-opts" data-sx-mixopts aria-haspopup="menu" aria-label="Options du Mix" title="Options du Mix">' +
+      "</ul></div>"
+    );
+  }
+  // « 4 mesures · Auto » (INFRA, 13/12) : Mac en haut, à côté de ✂ et ∞ ; iPhone au-dessus des mix.
+  function mixOptsBtn(cls) {
+    var ui = window.InfraSamplesUI;
+    return (
+      '<button type="button" class="sx-opts ' + cls + '" data-sx-mixopts aria-haspopup="menu" aria-label="Options du Mix" title="Options du Mix">' +
       (ui && ui.optsLine ? ui.optsLine() : "") +
-      "</button></div>"
+      "</button>"
     );
   }
   // Mix : une pile par album (INFRA, 29/11 : « plus de playlists en mode album empilé, au survol les
@@ -1091,6 +1100,7 @@
       "</span></button>" +
       sortBtns(sortFor(mix, "all"), "all") +
       "</div>" +
+      (mix ? mixOptsBtn("sx-opts-top") : "") +
       tabsHtml(pref.sec) +
       "</div>" +
       (mix ? mixHead() + mixGrid() : wallHtml());
@@ -6177,6 +6187,14 @@
       delete mixPiles[md.k]; // prochain retour sur la page : nouvelle pile
       forceSort = mixSort(md);
       track("samples_mix5", { mix: md.k });
+      if (md.solo) {
+        // samples seuls : le lecteur des Samples sans « ton morceau suit » (comme avant le 21/11)
+        var sec0 = pref.sec;
+        pref.sec = "solo";
+        open(all().filter(keep(false, false)), md.t, "all", null, false, null, top || null);
+        pref.sec = sec0;
+        return;
+      }
       return open(mixItems(md), md.t, "all", null, null, null, top || null);
     }
     if (t.closest("[data-smp-all]")) {

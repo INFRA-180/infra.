@@ -205,3 +205,13 @@ bascule pochette, barre en deux (toucher, glisser), plein écran par le texte, e
 (`_private/tools/sync-itunes-r2-catalog.js`, lignes ~1974 et ~2090) précharge encore `antique-olive-nord.woff2` :
 remplacer par `bricolage-grotesque-latin.woff2`, sinon les prochaines pages d'album le redemandent (404 sans gravité).
 À écouter par INFRA : qualité et volume du Mix (vrai fichier, morceau non baissé) ; démarrage de ton morceau sur iPhone.
+
+## 12. Ajout du 13/12 (en cours de code) : 6 mix, réglage en haut, alignement
+
+INFRA : « sur Mac, rajoute un mix aussi des samples, t'en mets 6 ; 4 mesures Auto à côté de couper et mix en haut ;
+aligner les mix par rapport aux albums ». Fait :
+- 6e mix « Les originaux » : les samples d'origine seuls, au hasard, sans tes morceaux (lecteur des Samples, `solo`).
+  **Interprétation à confirmer par INFRA.**
+- « 4 mesures · Auto » dans la barre du haut, à côté de ✂ et ∞ (Mac) ; au-dessus des mix sur iPhone.
+- Les mix prennent la même grille et la même taille de pile que les albums : alignés colonne par colonne (écart
+  mesuré 0 px à 1280 px), automatiquement quelle que soit la largeur.

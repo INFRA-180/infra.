@@ -127,6 +127,13 @@ Constats communs :
 - V2 : `DOCS/maquettes/applications/MAQUETTE_APPLICATIONS_V2_20261213.html` (autonome, images intégrées). 9 vraies icônes passées en noir/blanc par filtre, 5 par ligne sur ordinateur, sans cadre ; fiche BALA avec 4 vraies captures (version vierge 1.0.20, simulateur à part « SITE_CAPTURES », données neutres). INFRA : « c'est parfait » sur l'étape précédente.
 - Limites : le filtre noir/blanc rend PHOTO flou (halo) et EXTRACT en disque ; pour la vraie version, chaque app fournira son icône **une couleur** (noir et blanc) propre. Les silhouettes yoga visibles sur les captures ont une licence à prouver (voir BALA).
 
+## Icônes (13/12, suite)
+
+- A25 · VIZU : vrai fond noir (pas gris). PHOTO : la version blanche à l'intérieur rouge. EXTRACT : le disque **en couleur**, entouré de la forme Mac. Garder les accents de couleur (ex. aiguille rouge d'OBD).
+- A26 · Chaque app fournit une icône **Noir uni** (#000) et **Blanc uni** (#FFF), et les ajoute à ses thèmes (dans l'app). Dépôt : `INFRA_<APP>/PUBLIC/icones/noir_uni.png` et `blanc_uni.png`.
+- Fait dans la maquette V2 : vraies variantes trouvées sur le Mac (planche `DOCS/maquettes/applications/PLANCHE_ICONES_20261213.html`). VIZU graphite/blanc, SEMILOG buste sombre/blanc, OBD sombre-uni/blanc-uni (aiguille rouge), SYNC noir_mac/blanc_mac, PHOTO halo sombre/clair, EXTRACT disque couleur dans la forme Mac, SEEK vague (masque) dans la forme Mac ; YTB et BALA encore passées en noir/blanc par filtre.
+- Demande envoyée le 13/12 : VIZU, SEEK, YTB, OBD, SEMILOG, SYNC, BALA (conversations ouvertes) ; nouvelles conversations ouvertes pour EXTRACT et PHOTO. Réponses attendues par message.
+
 ## Prochaine étape (après « go »)
 
 1. Écrire le modèle de « kit public » (H3) et le contrat de dossier (H2).

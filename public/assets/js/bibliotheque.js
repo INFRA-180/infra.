@@ -738,10 +738,17 @@
     if (!p || !pl || pl.sons) return;
     var mine = orch.on && orch.steps === pl.steps,
       b = window.InfraSamples && window.InfraSamples.bgState ? window.InfraSamples.bgState() : null;
-    $$("li.bib-plsmp", p).forEach(function (li) {
-      var on = mine && Number(li.getAttribute("data-bib-stepi")) === orch.k;
+    if (!mine) {
+      $$("li.bib-plsmp", p).forEach(function (li) { li.classList.remove("now", "playing-now"); });
+      return;
+    }
+    // une seule ligne allumée : l'étape en cours (l'original, ou ton morceau)
+    var playingTrack = nowState().playing;
+    $$("li[data-bib-stepi]", p).forEach(function (li) {
+      var on = Number(li.getAttribute("data-bib-stepi")) === orch.k,
+        smp = li.classList.contains("bib-plsmp");
       li.classList.toggle("now", on);
-      li.classList.toggle("playing-now", on && !!(b && b.playing));
+      li.classList.toggle("playing-now", on && (smp ? !!(b && b.playing) : playingTrack));
     });
   }
   function orchStop() {
@@ -956,6 +963,15 @@
           al = $("[data-transport-now-album]", root);
         if (wrap) wrap.hidden = false;
         if (tt && tt.textContent !== s.smp.t) tt.textContent = s.smp.t;
+        // temps et barre d'avancée de l'original (avant : ceux de ton morceau précédent restaient affichés)
+        var mc = $("[data-transport-mini-current]", root),
+          md = $("[data-transport-mini-duration]", root),
+          mf = $("[data-transport-mini-fill]", root),
+          bt = b ? b.time || 0 : 0,
+          bd = b ? b.dur || 0 : 0;
+        if (mc) mc.textContent = fmtTime(bt);
+        if (md) md.textContent = fmtTime(bd);
+        if (mf) mf.style.width = (bd > 0 ? Math.min(100, (bt / bd) * 100) : 0) + "%";
         var line = s.smp.a + (s.smp.an ? " · " + s.smp.an : "") + " · sample de " + s.smp.track;
         if (al && al.textContent !== line) {
           al.textContent = line;

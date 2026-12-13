@@ -6498,3 +6498,5 @@ body.home-screen.bib-plopen:not(.bib-searching) .bib-panel { display: block !imp
 .now-playing-overlay[data-bib-pl] [data-now-playing-queue-sheet],
 .now-playing-overlay:not([data-bib-pl]) .bib-plq-sec,
 .now-playing-overlay:not([data-bib-pl]) .bib-plq-sheet { display: none !important; }
+/* Pendant un original d'une playlist : le cœur de la barre visait ton morceau précédent, on le cache */
+.global-transport.bib-ext [data-transport-favorite] { visibility: hidden; }

@@ -86,6 +86,38 @@ Idées (à valider) :
 - G4 · Licence à choisir par INFRA (libre et permissive, ou « regarder mais pas revendre »).
 - G5 · Le même « mets à jour les applications » pourrait plus tard pousser aussi le code. Compte GitHub : celui du site ou un nouveau compte au nom d'INFRA-360 (à décider).
 
+## Recherche (13/12, lecture seule) — réponses des conversations
+
+- A19 · INFRA : OBD a une app Mac **et** iPhone → on la met (Mac en .dmg, iPhone avec SYNC). A20 · INFRA : avancer par étapes, recherche d'abord, maquette avant toute intégration.
+
+| App | Faisable ? | Version à publier | Poids .dmg (estimé) | À faire une fois dans DEV | Bloquants |
+|---|---|---|---|---|---|
+| VIZU | oui | DEV récent (STABLE = 0.4 de février, ancienne) | 35-45 Mo, 10-15 Mo allégé | option PUBLIC : id, nom, rpath propre, journal hors du dossier de l'app | licence LGPL du fork projectM (sources à fournir), presets sans licence claire |
+| SEEK | oui, pas en l'état | future STABLE (TEST 0.9.38) | ~200 Mo, ~110 sans YouTube | `SEEK_EDITION=public` (~5 endroits) | écran du compte Soulseek à créer ; Spotify à retirer ; licences AGPL/GPL ; INFRA essaie la TEST (pas de build) |
+| YTB | oui | STABLE 0.2 | ~100 Mo, ~60 sans deno | variante publique de `build-test-app.sh` | licences GPL (ffmpeg, aria2) à joindre ; lien `infra-ddl` et dossier `INFRA_DDL` partagés avec l'app perso |
+| SYNC | oui | TEST 1.76 (`PUBLIC=1` dans `package_mac.sh`) | 30-35 Mo avec BALA + PHOTO | parties perso en `#if !PUBLIC` | **premier lancement à créer** (dossier, Xcode, identifiant Apple) ; re-signature déjà codée (Renewal.swift) ; friction Xcode + mode développeur |
+| BALA | iPhone oui, **Mac n'existe pas** | TEST 1.0.20 (pas validée) | 8-10 Mo dans SYNC | configuration « Public » dans `project.yml`, .app non signé | **silhouettes yoga/sport à licence non prouvée** ; mention « pas un avis médical » |
+| OBD | Mac + iPhone (A19) ; conversation OBD : « pas en l'état » | TEST Mac 0.1 ; iPhone 1.2.0 | 6-8 Mo | id public, retrait du repli `#filePath` | **données de la voiture d'INFRA dans le code** ; kit Spotify (iPhone) à retirer ; dossier `mac/` à une autre session |
+| SEMILOG | plus tard | TEST build 23 | 15-20 Mo | vrai lot (réglage moteur) | **aucun moteur embarqué** (Goose + modèle 21 Go) → « bientôt » proposé |
+| EXTRACT | oui, gros chantier | STABLE 2.6.4 | ~0,75 Go sans modèles, ~0,5 Go allégé (librosa retiré), modèles 1,8 Go téléchargés à part | coque vide : racine des modèles dans Application Support + écran de téléchargement (sha256 déjà dans les manifestes) | 500 `.pyc` avec chemins perso (nettoyage pas appelé à la construction) ; modèle Deux en CC-BY-NC (gratuit OK, attribution) ; ffmpeg avec x264/x265 (GPL) → ffmpeg audio seul ; télémétrie garde le chemin des morceaux |
+| PHOTO | iPhone oui (re-signée par SYNC) ; pas de Mac prévu | 0.1 build 9-10 | ~3 Mo dans SYNC | id public, équipe retirée, .app non signé | **noms de marques dans les profils (Leica, Kodak, Fujifilm, CineStill…) à renommer** ; « INFRA Photo » codé en dur ; iOS 18 ; ne jamais livrer le .app construit (profil avec UDID des appareils d'INFRA) |
+
+Constats communs :
+- Les chemins viennent surtout des ressources SwiftPM (`Bundle.module` → `UILibrary_InfraThemeKit.bundle`) : même correction dans SEMILOG, OBD, SEEK, SYNC (la conversation APP_NETWORK / UI_LIBRARY pourrait la faire une fois pour toutes).
+- Licences à afficher : une page « Licences et sources » sur le site (GPL/AGPL/LGPL).
+- Puce Apple seulement pour toutes les apps Mac.
+
+## Essai .dmg (13/12, copie dans le scratchpad, rien touché chez les apps)
+
+- SEMILOG (TEST) et VIZU (STABLE) copiés, re-signés sans nom, mis en .dmg : **ça marche** (.dmg vérifié).
+- Poids : SEMILOG 30 Mo, VIZU 74 Mo (complet, sans allègement) ; la compression la plus forte ne gagne presque rien.
+- **Piège trouvé** : re-signer par-dessus la signature « Apple Development » **laisse l'adresse mail d'INFRA dans le binaire** (SEMILOG). Il faut d'abord retirer l'ancienne signature (`codesign --remove-signature`), puis signer : l'adresse disparaît (vérifié). → règle de l'outil commun + contrôle obligatoire.
+- Chemins `/Users/…` restés : SEMILOG (bundle SwiftPM), VIZU (rpath projectM) → à corriger à la construction, comme prévu (M3).
+
+## Maquette V1 (13/12)
+
+`DOCS/maquettes/applications/MAQUETTE_APPLICATIONS_V1_20261213.html` : onglet Applications, grille de 9 cartes (icônes en trait, noires sur blanc / blanches sur noir), filtres Mac / iPhone, pastille « avec SYNC », fiche par app (bouton, poids, captures, étapes, « Ouvrir quand même »), BALA/PHOTO → « À utiliser avec SYNC ». Icônes provisoires. En attente de l'avis d'INFRA.
+
 ## Prochaine étape (après « go »)
 
 1. Écrire le modèle de « kit public » (H3) et le contrat de dossier (H2).

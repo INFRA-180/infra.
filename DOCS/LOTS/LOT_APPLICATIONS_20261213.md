@@ -156,3 +156,4 @@ Constats communs :
 
 - A28 · INFRA : **clic sur le logo → page d'accueil, toujours, depuis n'importe quelle page** (site entier). Maquette V2 : logo et « Accueil » renvoient à l'accueil du site. Sur le vrai site, le logo n'est que sur l'accueil : à faire à l'intégration.
 - A29 · INFRA ne voit pas « Applications » sur le site : normal, rien n'est en ligne (maquette locale seulement).
+- 13/12 : écran de premier lancement demandé à la conversation SYNC (go d'INFRA), pour débloquer le .dmg public de SYNC.

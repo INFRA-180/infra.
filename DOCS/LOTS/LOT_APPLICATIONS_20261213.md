@@ -142,3 +142,5 @@ Constats communs :
 1. Écrire le modèle de « kit public » (H3) et le contrat de dossier (H2).
 2. Message à chaque conversation d'app (A14).
 3. Maquette de la page d'accueil Applications (A5), montrée à INFRA avant de coder.
+
+- 13/12 : OBD iPhone a ajouté les thèmes « Noir uni » et « Blanc uni » (vus au simulateur, installation iPhone en cours). OBD Mac : à faire par la session « Câble ultime ».

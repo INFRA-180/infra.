@@ -556,8 +556,12 @@
       }
       const transport = audioState.transport;
       if (!transport || !transport.overlay) return;
+      // A41 (13/12/2026) : un original d'une playlist (bibliotheque.js, data-bib-ext) s'ouvre aussi en plein
+      // écran quand aucun de tes morceaux n'a encore été chargé dans la visite.
       const canOpen = Boolean(
-        getCurrentPlayableAudioSrc(audioState.audio) || (audioState.playlist && audioState.playlist.length)
+        getCurrentPlayableAudioSrc(audioState.audio) ||
+          (audioState.playlist && audioState.playlist.length) ||
+          transport.overlay.hasAttribute("data-bib-ext")
       );
       if (!canOpen) return;
       audioState.nowPlayingMiniRect = getNowPlayingMiniRect();

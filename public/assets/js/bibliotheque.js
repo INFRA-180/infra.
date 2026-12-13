@@ -444,7 +444,9 @@
     { k: "y2025", t: "2025", sub: "les albums sortis en 2025", keep: function (t) { return t.album.year === 2025; } },
     { k: "y2026", t: "2026", sub: "les albums sortis en 2026", keep: function (t) { return t.album.year === 2026; } },
     { k: "courts", t: "Courts", sub: "moins de 2 min 30", keep: function (t) { return t.seconds > 0 && t.seconds < 150; } },
-    { k: "longs", t: "Longs", sub: "4 min et plus", keep: function (t) { return t.seconds >= 240; } }
+    { k: "longs", t: "Longs", sub: "4 min et plus", keep: function (t) { return t.seconds >= 240; } },
+    // 17 (INFRA, 13/12 : « 6 par ligne, 18 playlists ») : tous tes morceaux, dans l'ordre des albums
+    { k: "disco", t: "Discographie", sub: "tous tes morceaux, dans l’ordre des albums", keep: function () { return true; }, inOrder: true }
   ];
   var PL_SMP = [
     { k: "orig", t: "Samples originaux" },
@@ -455,17 +457,20 @@
     { k: "nuitmix", t: "Nuit mélangée", sub: "tes morceaux lents et leurs originaux" },
     { k: "energiemix", t: "Énergie mélangée", sub: "tes morceaux rapides et leurs originaux" },
     { k: "y8090", t: "Années 80-90", sub: "les originaux de 1980 à 1999, puis tes morceaux" },
-    { k: "y2000", t: "Depuis 2000", sub: "les originaux depuis 2000, puis tes morceaux" }
+    { k: "y2000", t: "Depuis 2000", sub: "les originaux depuis 2000, puis tes morceaux" },
+    // 18
+    { k: "groovemix", t: "Groove mélangée", sub: "tes morceaux de 100 à 119 BPM et leurs originaux" }
   ];
   // Ordre d'affichage : les 8 premières comme validées, puis les 8 nouvelles
   var PL_ORDER = ["nuit", "groove", "energie", "melange", "orig", "duo", "time", "y70",
-    "y2025", "y2026", "courts", "longs", "nuitmix", "energiemix", "y8090", "y2000"];
+    "y2025", "y2026", "courts", "longs", "nuitmix", "energiemix", "y8090", "y2000", "disco", "groovemix"];
   var SMP_FILTER = {
     y70: function (o) { return o.an >= 1970 && o.an < 1980; },
     y8090: function (o) { return o.an >= 1980 && o.an < 2000; },
     y2000: function (o) { return o.an >= 2000; },
     nuitmix: function (o) { return o.tb > 0 && o.tb < 100; },
-    energiemix: function (o) { return o.tb >= 120; }
+    energiemix: function (o) { return o.tb >= 120; },
+    groovemix: function (o) { return o.tb >= 100 && o.tb < 120; }
   };
   var SMP_BY_YEAR = { time: 1, y70: 1, y8090: 1, y2000: 1 };
   function shuffled(list) {
@@ -510,7 +515,7 @@
   }
   function plCard(k, title, meta, covers, sub, rank) {
     var li = document.createElement("li");
-    li.className = "bib-smp-pl" + (rank >= 8 ? " bib-pl-more" : "");
+    li.className = "bib-smp-pl" + (rank >= 6 ? " bib-pl-more" : "");
     li.innerHTML =
       '<a class="media-card album-card playlist-card" href="#" data-bib-smpmix="' + k + '" aria-label="Ouvrir la playlist ' +
       esc(title) + '" title="' + esc(title + (sub ? " · " + sub : "")) + '"><span class="playlist-thumb" aria-hidden="true">' +
@@ -592,7 +597,7 @@
     if (sons) {
       orchStop();
       if (lib && typeof lib.playPaths === "function")
-        lib.playPaths(shuffled(data.tracks.filter(sons.keep)).map(function (t) { return t.src; }), 0);
+        lib.playPaths((sons.inOrder ? data.tracks.filter(sons.keep) : shuffled(data.tracks.filter(sons.keep))).map(function (t) { return t.src; }), 0);
       return;
     }
     var api = window.InfraSamples,

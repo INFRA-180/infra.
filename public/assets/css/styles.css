@@ -6353,14 +6353,13 @@ body.bib-pl8 .playlists-grid > li:not(.bib-smp-pl) { display: none; }
   .bib-viewsw { margin-right: 0; }
   .bib-panel-head h2 { font-size: 11px; letter-spacing: 0.06em; }
 }
-/* Playlists, 16 cartes (INFRA, 13/12 : « on les voit en entier… elles sont trop grosses ») : plus petites pour que
-   chaque ligne se voie d'un coup — 8 par ligne sur ordinateur, 4 sur tablette, 2 sur iPhone. L'accueil montre
-   les 8 premières. */
+/* Playlists, 18 cartes (INFRA, 13/12 : « on les voit en entier », puis « un peu plus grosses, pas de blanc ») :
+   lignes toujours pleines — 6 par ligne sur ordinateur, 3 sur tablette, 2 sur iPhone. L'accueil montre les 6 premières. */
 @media (min-width: 640px) {
-  html body.home-screen.bib-pl8 .playlists-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; grid-auto-flow: row; overflow: visible; gap: 22px 14px; }
+  html body.home-screen.bib-pl8 .playlists-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; grid-auto-flow: row; overflow: visible; gap: 22px 14px; }
 }
 @media (min-width: 1100px) {
-  html body.home-screen.bib-pl8 .playlists-grid { grid-template-columns: repeat(8, minmax(0, 1fr)) !important; gap: 24px 16px; }
+  html body.home-screen.bib-pl8 .playlists-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 26px 18px; }
 }
 body.bib-pl8:not([data-bib-view="playlists"]) .playlists-grid > li.bib-pl-more { display: none; }
 body.bib-pl8 .playlists-grid .playlist-card-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

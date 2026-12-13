@@ -178,3 +178,4 @@ Constats communs :
 ## Nouvel accueil (13/12, maquette demandée)
 - A31 · INFRA : « sur la page d'accueil, faut qu'il y ait les samples, les applications, les clips. D'abord la musique, après les applications… une belle page d'accueil. Fais-moi une maquette. » → maquette `DOCS/maquettes/accueil/MAQUETTE_ACCUEIL_V1_20261213.html`. Rien sur le site avant son oui.
 - Constat (en ligne, v520) : sur l'accueil, les rubriques repliées **Clips** et **Applications** du bas s'affichent vides (titre seul).
+- A32 · INFRA (V1 vue) : « c'est bien », mais **Samples et Clips remontent** (c'est de la musique), **Applications en bas** ; **icônes des apps plus grosses**, presque la taille d'une pochette d'album, un peu plus petites. → maquette V2 (`MAQUETTE_ACCUEIL_V2_20261213.html`) : Musique, Albums, Samples, Clips, Applications ; icônes ≈ 150 px sur ordinateur (pochette ≈ 200), 7 visibles, la ligne glisse pour les 2 dernières.

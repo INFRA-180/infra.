@@ -419,7 +419,7 @@
     var html = "";
     if (state.view === "accueil") html = headButton('data-bib-goto="playlists"', "Toutes les playlists");
     else if (state.view === "playlists") {
-      html = headSum("8 playlists");
+      html = headSum(PL_ORDER.length + " playlists");
     }
     if (tools.innerHTML !== html) tools.innerHTML = html;
     samplePlaylists();
@@ -439,14 +439,35 @@
     { k: "nuit", t: "Nuit", sub: "lents, moins de 100 BPM", keep: function (t) { return t.bpm > 0 && t.bpm < 100; } },
     { k: "groove", t: "Groove", sub: "100 à 119 BPM", keep: function (t) { return t.bpm >= 100 && t.bpm < 120; } },
     { k: "energie", t: "Énergie", sub: "120 BPM et plus", keep: function (t) { return t.bpm >= 120; } },
-    { k: "melange", t: "Mélange", sub: "au hasard", keep: function () { return true; } }
+    { k: "melange", t: "Mélange", sub: "au hasard", keep: function () { return true; } },
+    // 9 à 12 (INFRA, 13/12 : « tu mets 16 playlists… en gardant l'ordre, les premières comme t'as mis »)
+    { k: "y2025", t: "2025", sub: "les albums sortis en 2025", keep: function (t) { return t.album.year === 2025; } },
+    { k: "y2026", t: "2026", sub: "les albums sortis en 2026", keep: function (t) { return t.album.year === 2026; } },
+    { k: "courts", t: "Courts", sub: "moins de 2 min 30", keep: function (t) { return t.seconds > 0 && t.seconds < 150; } },
+    { k: "longs", t: "Longs", sub: "4 min et plus", keep: function (t) { return t.seconds >= 240; } }
   ];
   var PL_SMP = [
     { k: "orig", t: "Samples originaux" },
     { k: "duo", t: "Samples + INFRA" },
     { k: "time", t: "Voyage dans le temps" },
-    { k: "y70", t: "Années 70" }
+    { k: "y70", t: "Années 70" },
+    // 13 à 16
+    { k: "nuitmix", t: "Nuit mélangée", sub: "tes morceaux lents et leurs originaux" },
+    { k: "energiemix", t: "Énergie mélangée", sub: "tes morceaux rapides et leurs originaux" },
+    { k: "y8090", t: "Années 80-90", sub: "les originaux de 1980 à 1999, puis tes morceaux" },
+    { k: "y2000", t: "Depuis 2000", sub: "les originaux depuis 2000, puis tes morceaux" }
   ];
+  // Ordre d'affichage : les 8 premières comme validées, puis les 8 nouvelles
+  var PL_ORDER = ["nuit", "groove", "energie", "melange", "orig", "duo", "time", "y70",
+    "y2025", "y2026", "courts", "longs", "nuitmix", "energiemix", "y8090", "y2000"];
+  var SMP_FILTER = {
+    y70: function (o) { return o.an >= 1970 && o.an < 1980; },
+    y8090: function (o) { return o.an >= 1980 && o.an < 2000; },
+    y2000: function (o) { return o.an >= 2000; },
+    nuitmix: function (o) { return o.tb > 0 && o.tb < 100; },
+    energiemix: function (o) { return o.tb >= 120; }
+  };
+  var SMP_BY_YEAR = { time: 1, y70: 1, y8090: 1, y2000: 1 };
   function shuffled(list) {
     var a = list.slice();
     for (var i = a.length - 1; i > 0; i--) {
@@ -461,7 +482,7 @@
   // samples : ses originaux à la suite, puis ton morceau (une seule fois).
   function smpSteps(k, origs) {
     if (k === "orig") return shuffled(origs).map(function (o) { return { smp: o }; });
-    var list = k === "y70" ? origs.filter(function (o) { return o.an >= 1970 && o.an < 1980; }) : origs;
+    var list = SMP_FILTER[k] ? origs.filter(SMP_FILTER[k]) : origs;
     var groups = {},
       order = [];
     list.forEach(function (o) {
@@ -474,7 +495,7 @@
       if (o.an && o.an < groups[key].year) groups[key].year = o.an;
     });
     var gs = order.map(function (key) { return groups[key]; });
-    if (k === "time" || k === "y70")
+    if (SMP_BY_YEAR[k])
       gs.sort(function (a, b) { return a.year - b.year; });
     else gs = shuffled(gs);
     var steps = [];
@@ -487,12 +508,12 @@
     });
     return steps;
   }
-  function plCard(k, title, meta, covers) {
+  function plCard(k, title, meta, covers, sub, rank) {
     var li = document.createElement("li");
-    li.className = "bib-smp-pl";
+    li.className = "bib-smp-pl" + (rank >= 8 ? " bib-pl-more" : "");
     li.innerHTML =
       '<a class="media-card album-card playlist-card" href="#" data-bib-smpmix="' + k + '" aria-label="Ouvrir la playlist ' +
-      esc(title) + '"><span class="playlist-thumb" aria-hidden="true">' +
+      esc(title) + '" title="' + esc(title + (sub ? " · " + sub : "")) + '"><span class="playlist-thumb" aria-hidden="true">' +
       covers.slice(0, 4).map(function (u) {
         return '<img class="playlist-cover-tile" src="' + esc(u) + '" alt="" loading="lazy" decoding="async">';
       }).join("") +
@@ -526,32 +547,39 @@
     }
     if ($("[data-bib-smpmix]", grid)) return;
     document.body.classList.add("bib-pl8");
-    PL_SONS.forEach(function (p) {
-      var list = data.tracks.filter(p.keep),
-        secs = list.reduce(function (n, t) { return n + t.seconds; }, 0),
-        covers = [];
-      shuffled(list).forEach(function (t) {
-        var u = albumThumb(t.album);
-        if (covers.indexOf(u) < 0) covers.push(u);
-      });
-      grid.appendChild(plCard(p.k, p.t, list.length + " titres · " + p.sub + " · " + fmtLong(secs), covers));
-    });
-    PL_SMP.forEach(function (p) {
+    PL_ORDER.forEach(function (k, rank) {
+      var p = PL_SONS.filter(function (x) { return x.k === k; })[0];
+      if (p) {
+        var list = data.tracks.filter(p.keep),
+          secs = list.reduce(function (n, t) { return n + t.seconds; }, 0),
+          covers = [];
+        shuffled(list).forEach(function (t) {
+          var u = albumThumb(t.album);
+          if (covers.indexOf(u) < 0) covers.push(u);
+        });
+        grid.appendChild(plCard(p.k, p.t, list.length + " titres · " + fmtLong(secs), covers, p.sub, rank));
+        return;
+      }
+      p = PL_SMP.filter(function (x) { return x.k === k; })[0];
+      if (!p) return;
       var steps = smpSteps(p.k, origs),
         nS = steps.filter(function (s) { return s.smp; }).length,
         nT = steps.filter(function (s) { return s.trk; }).length,
-        covers = [];
+        cv = [];
       steps.some(function (s) {
         var tr = s.smp ? null : data.tracks.filter(function (t) { return t.src === s.trk; })[0],
           u = s.smp ? s.smp.cover : tr ? albumThumb(tr.album) : "";
-        if (u && covers.indexOf(u) < 0) covers.push(u);
-        return covers.length >= 4;
+        if (u && cv.indexOf(u) < 0) cv.push(u);
+        return cv.length >= 4;
       });
-      var meta =
-        p.k === "orig" ? nS + " morceaux d’origine · en entier"
-        : p.k === "time" ? nS + " originaux, du plus ancien au plus récent, chacun puis ton morceau"
-        : nS + " originaux · " + nT + " de tes morceaux · en entier";
-      grid.appendChild(plCard(p.k, p.t, meta, covers));
+      var meta = p.k === "orig" ? nS + " originaux · en entier" : nS + " + " + nT + " morceaux";
+      var sub =
+        p.sub ||
+        (p.k === "orig" ? "les morceaux d’origine, en entier"
+        : p.k === "time" ? "du plus ancien au plus récent, chacun puis ton morceau"
+        : p.k === "duo" ? "les originaux d’un morceau, puis ton morceau, au hasard"
+        : "les originaux des années 70, puis tes morceaux");
+      grid.appendChild(plCard(p.k, p.t, meta, cv, sub, rank));
     });
   }
   // Lecture d'une playlist : tes morceaux par le lecteur du site ; avec les samples, un enchaîneur passe de

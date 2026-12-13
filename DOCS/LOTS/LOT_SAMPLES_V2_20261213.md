@@ -244,3 +244,5 @@ Mots d'INFRA : « une playlist du coup, un mix, tous mes sons, et les sons méla
   - R2 · Favoris : mise en page trop centrée, à refaire (Mac) — maquette d'abord.
   - R3 · Playlists : y ajouter les playlists de samples (Les originaux, mélange tes morceaux + originaux en entier).
   - R4 · « des sauts sur les présentations » : sens à confirmer (la page qui saute ?).
+  - Maquette `DOCS/maquettes/titres-favoris/index.html` (Mac, vraies données) : Titres A par album / B pochettes, Favoris pleine largeur, Playlists + « Les originaux » et « Tout mélangé ».
+  - **VALIDÉ (13/12) : Titres A, par album** (« Oui, la A »). Favoris, Playlists : montrés, pas encore validés. Questions R4 (sauts), « Tout mélangé », ajout d'un sample à une playlist : restées sans réponse.

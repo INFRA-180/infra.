@@ -6363,3 +6363,98 @@ body.bib-pl8 .playlists-grid > li:not(.bib-smp-pl) { display: none; }
 }
 body.bib-pl8:not([data-bib-view="playlists"]) .playlists-grid > li.bib-pl-more { display: none; }
 body.bib-pl8 .playlists-grid .playlist-card-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Nouvel accueil (maquette V2 du 13/12/2026, INFRA : « Oui, installe ») : le dernier album en grand avec
+   les playlists à côté, puis Albums, Samples, Clips, Applications. Une ligne par section, qui glisse sur
+   le côté ; sans cadre ni carte. accueil.js ajoute la tête, les samples et les applications (.acc). */
+body.home-screen:not([data-bib-view="accueil"]) .one-page-layout > .acc,
+body.home-screen.bib-searching .one-page-layout > .acc { display: none; }
+body.home-screen[data-bib-view="accueil"]:not(.bib-searching) .one-page-layout > [data-module-id="playlists"],
+body.home-screen[data-bib-view="accueil"]:not(.bib-searching) .one-page-layout > [data-module-id="apps"] { display: none; }
+body.home-screen[data-bib-view="accueil"] .one-page-layout > [data-module-id="une"] { order: 0; }
+body.home-screen[data-bib-view="accueil"] .one-page-layout > [data-module-id="albums"] { order: 2; }
+body.home-screen[data-bib-view="accueil"] .one-page-layout > [data-module-id="favoris"] { order: 3; }
+body.home-screen[data-bib-view="accueil"] .one-page-layout > [data-module-id="samplesrow"] { order: 4; }
+body.home-screen[data-bib-view="accueil"] .one-page-layout > [data-module-id="clips"] { order: 5; }
+body.home-screen[data-bib-view="accueil"] .one-page-layout > [data-module-id="appsrow"] { order: 6; }
+body.home-screen[data-bib-view="accueil"] .one-page-layout > .seo-direct-links { order: 7; }
+
+/* « Tout voir › » au bout des titres de section qui ouvrent un onglet */
+body.home-screen[data-bib-view="accueil"] .module-head:has(.bib-headbtn[data-bib-goto]) { position: relative; }
+body.home-screen[data-bib-view="accueil"] .module-head:has(.bib-headbtn[data-bib-goto])::after {
+  content: "Tout voir ›"; display: block; margin-left: auto; font-size: 14px; color: rgba(17, 17, 17, 0.5); letter-spacing: 0; text-transform: none; font-weight: 400; pointer-events: none;
+}
+
+/* 1. Tête */
+body.home-screen .one-page-layout > .acc-une { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 48px; align-items: center; margin-top: 8px; }
+.acc-poch { display: block; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: #111; }
+.acc-poch img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.acc-lab { margin: 0; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(17, 17, 17, 0.56); font-weight: 600; }
+.acc-titre { margin: 10px 0; font-size: clamp(44px, 5.4vw, 76px); line-height: 0.95; font-weight: 800; letter-spacing: -0.01em; text-transform: none; overflow-wrap: anywhere; }
+.acc-meta { margin: 0; font-size: 15px; color: rgba(17, 17, 17, 0.56); font-variant-numeric: tabular-nums; }
+.acc-actions { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; margin: 26px 0 34px; }
+.acc-jouer { display: inline-flex; align-items: center; gap: 12px; border: 0; background: none; padding: 0; font: inherit; font-size: 17px; font-weight: 700; color: var(--ink); cursor: pointer; }
+.acc-jouer i { width: 46px; height: 46px; border-radius: 50%; background: #e0353b; display: grid; place-items: center; transition: transform .2s ease; }
+.acc-jouer i::before { content: ""; border-left: 13px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent; margin-left: 4px; }
+.acc-jouer:hover i { transform: scale(1.06); }
+.acc-lien { border: 0; background: none; padding: 0 0 2px; font: inherit; font-size: 15px; color: rgba(17, 17, 17, 0.56); border-bottom: 1px solid rgba(17, 17, 17, 0.16); cursor: pointer; }
+.acc-pls { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.acc-pls > li { min-width: 0; }
+.acc-pls .playlist-card { display: flex; flex-direction: column; gap: 6px; }
+.acc-pls .playlist-thumb { border-radius: 4px; }
+.acc-pls .playlist-card-title { font-size: 14px; }
+.acc-pls .playlist-card-meta { font-size: 13px; color: rgba(17, 17, 17, 0.56); }
+
+/* Lignes qui glissent */
+.acc-sous { margin: -10px 0 16px; font-size: 14px; color: rgba(17, 17, 17, 0.56); }
+.acc-rang { list-style: none; margin: 0; padding: 0 0 4px; display: grid; grid-auto-flow: column; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.acc-rang::-webkit-scrollbar { display: none; }
+.acc-rang > li { min-width: 0; scroll-snap-align: start; }
+.acc-rang button { display: block; width: 100%; border: 0; background: none; padding: 0; font: inherit; color: var(--ink); text-align: inherit; cursor: pointer; }
+body.home-screen[data-bib-view="accueil"] .albums-grid:not(.playlists-grid):not(.bib-list) {
+  grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 5 * 18px) / 6); gap: 18px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+body.home-screen[data-bib-view="accueil"] .albums-grid:not(.playlists-grid)::-webkit-scrollbar { display: none; }
+body.home-screen[data-bib-view="accueil"] .albums-grid:not(.playlists-grid) > li { scroll-snap-align: start; }
+body.home-screen[data-bib-view="accueil"] .albums-grid:not(.playlists-grid) > li:first-child { display: none; }
+body.home-screen[data-bib-view="accueil"] .albums-grid:not(.playlists-grid) > li:nth-child(n + 2):not(.bib-hide-home) { display: block; }
+
+/* 3. Samples */
+.acc-smp { grid-auto-columns: calc((100% - 7 * 18px) / 8); }
+.acc-smp img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 3px; background: #eee; }
+.acc-smp b { display: block; margin-top: 8px; font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.acc-smp span { display: block; font-size: 12.5px; color: rgba(17, 17, 17, 0.56); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.acc-smp u { display: block; margin-top: 7px; padding-top: 6px; border-top: 1px solid var(--ink); text-decoration: none; font-size: 11.5px; letter-spacing: 0.08em; font-weight: 700; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.acc-smp u::before { content: "↳ "; color: #e0353b; }
+
+/* 4. Clips : toujours ouverts sur l'accueil, trois par ligne */
+body.home-screen[data-bib-view="accueil"] [data-module-id="clips"] .bib-clips { display: block; }
+body.home-screen[data-bib-view="accueil"] [data-module-id="clips"].is-playing .bib-clips { display: grid; }
+body.home-screen[data-bib-view="accueil"] [data-module-id="clips"] .bib-sectools { display: none; }
+@media (min-width: 761px) {
+  body.home-screen[data-bib-view="accueil"] [data-module-id="clips"]:not(.is-playing) .bib-cliprow { grid-auto-columns: calc((100% - 2 * 18px) / 3); gap: 18px; }
+}
+
+/* 5. Applications : icônes un peu plus petites qu'une pochette */
+.acc-ic { grid-auto-columns: calc((100% - 6 * 18px) / 7); text-align: center; }
+.acc-ic button { text-align: center; }
+.acc-ic img { display: block; width: 88%; height: auto; aspect-ratio: 1; margin: 0 auto; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+.acc-ic img.ios { width: 72%; margin: 8% auto calc(8% + 12px); border-radius: 22.5%; }
+.acc-ic button:hover img { transform: translateY(-4px); }
+.acc-ic b { display: block; margin-top: 12px; font-size: 16px; letter-spacing: 0.05em; font-weight: 700; }
+.acc-ic span { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.3; color: rgba(17, 17, 17, 0.56); }
+.acc-ic em { font-style: normal; color: #e0353b; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; }
+.acc-promesse { margin: 18px 0 0; font-size: 14px; color: rgba(17, 17, 17, 0.56); }
+.acc-promesse u { color: var(--ink); text-decoration-color: #e0353b; text-underline-offset: 4px; }
+
+/* Téléphone */
+@media (max-width: 760px) {
+  body.home-screen .one-page-layout > .acc-une { grid-template-columns: 1fr; gap: 20px; }
+  .acc-actions { margin: 18px 0 26px; }
+  .acc-pls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  body.home-screen[data-bib-view="accueil"] .albums-grid:not(.playlists-grid):not(.bib-list) { grid-auto-columns: 42%; gap: 14px; }
+  .acc-smp { grid-auto-columns: 38%; gap: 14px; }
+  .acc-ic { grid-auto-columns: 40%; gap: 14px; }
+  .acc-rang, body.home-screen[data-bib-view="accueil"] .albums-grid:not(.playlists-grid):not(.bib-list) { margin-right: -16px; padding-right: 16px; }
+}

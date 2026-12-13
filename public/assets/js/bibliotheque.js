@@ -282,6 +282,40 @@
     else if (state.view === "credits") renderCreditsView();
     else if (state.view === "applications") renderAppsView();
     else clearPanel();
+    if (state.view === "accueil" && !state.q) renderAccueil();
+  }
+
+  // Nouvel accueil (maquette V2 du 13/12/2026, INFRA : « Oui, installe ») : accueil.js, chargé au premier rendu.
+  var accueilJs = null;
+  function loadAccueilJs() {
+    if (window.InfraAccueil) return Promise.resolve(window.InfraAccueil);
+    if (accueilJs) return accueilJs;
+    accueilJs = new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = scriptUrl
+        ? new URL("accueil.js?v=" + (window.INFRA_BUILD_TAG || ""), scriptUrl).href
+        : "assets/js/accueil.js";
+      s.async = true;
+      s.onload = function () {
+        if (window.InfraAccueil) resolve(window.InfraAccueil);
+        else reject(new Error("accueil"));
+      };
+      s.onerror = function () {
+        accueilJs = null;
+        reject(new Error("accueil"));
+      };
+      document.head.appendChild(s);
+    });
+    return accueilJs;
+  }
+  function renderAccueil() {
+    loadAccueilJs().then(
+      function (api) {
+        if (!isHome() || state.view !== "accueil" || state.q) return;
+        api.render({ data: data, fmtLong: fmtLong, pageKey: pageKey, loadApps: loadAppsJs });
+      },
+      function () {}
+    );
   }
 
   function renderCounts() {

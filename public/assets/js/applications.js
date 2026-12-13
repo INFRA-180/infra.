@@ -201,6 +201,16 @@
     },
     accueil: function () {
       vue = { nom: "grille" };
+    },
+    // Ligne des applications de l'accueil (accueil.js) : mêmes apps, mêmes phrases.
+    liste: function () {
+      return APPS.map(function (a) {
+        return { id: a.id, nom: a.nom, ligne: a.ligne, bientot: !!a.bientot, ios: !!a.ios };
+      });
+    },
+    ouvrir: function (id) {
+      vue = { nom: "fiche", id: id };
+      track("app_open", { app: id, depuis: "accueil" });
     }
   };
 })();

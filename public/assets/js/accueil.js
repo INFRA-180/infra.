@@ -1,0 +1,174 @@
+// Nouvel accueil (maquette V2 du 13/12/2026, INFRA : « Oui, installe »). Ordre : le dernier album en grand avec
+// les playlists à côté, les albums sur une ligne, les samples, les clips, les applications en bas.
+// Sans cadre ni carte. Les albums, les playlists et les clips restent ceux du site (mêmes liens, même lecture) :
+// ce fichier ajoute seulement la tête de page, la ligne des samples et la ligne des applications.
+// Chargé par bibliotheque.js, qui l'appelle à chaque rendu de l'accueil.
+(function () {
+  "use strict";
+  if (window.InfraAccueil) return;
+
+  var BUILD = window.INFRA_BUILD_TAG || "";
+  var scriptUrl = document.currentScript && document.currentScript.src;
+  function url(rel) {
+    var u = scriptUrl ? new URL("../../" + rel, scriptUrl) : new URL(rel, document.baseURI);
+    return u.href;
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function layout() {
+    return document.querySelector(".home-screen .one-page-layout");
+  }
+  function section(id, cls) {
+    var lay = layout();
+    if (!lay) return null;
+    var s = lay.querySelector(':scope > [data-module-id="' + id + '"]');
+    if (!s) {
+      s = document.createElement("section");
+      s.className = "module one-col acc " + cls;
+      s.setAttribute("data-module-id", id);
+      lay.appendChild(s);
+    }
+    return s;
+  }
+  function head(titre, attr, label) {
+    return (
+      '<div class="module-head bib-head acc-head"><h2>' + esc(titre) + "</h2>" +
+      (attr ? '<span class="bib-sectools"><button type="button" class="bib-headbtn" ' + attr + ' aria-label="' + esc(label) + '"></button></span>' : "") +
+      "</div>"
+    );
+  }
+
+  // 1. Tête : le dernier album (le premier de la grille du site) en grand, les 4 playlists à côté.
+  function une(ctx) {
+    var card = document.querySelector('.home-screen [data-module-id="albums"] .albums-grid > li a.album-card');
+    var s = section("une", "acc-une");
+    if (!card || !s) return;
+    var href = card.getAttribute("href");
+    var key = ctx.pageKey(href);
+    if (s.getAttribute("data-acc-key") === key && (!ctx.data || s.getAttribute("data-acc-meta"))) return;
+    var img = card.querySelector("img");
+    var src = img ? img.getAttribute("data-cover-src") || img.getAttribute("src") || "" : "";
+    var al = ctx.data && ctx.data.byPage[key];
+    var titre = al ? al.title : (card.textContent || "").trim();
+    var meta = al ? al.tracks.length + " titres · " + ctx.fmtLong(al.secs) : "";
+    var n = ctx.data ? ctx.data.albums.length : document.querySelectorAll('.home-screen [data-module-id="albums"] .albums-grid > li').length;
+    var pls = Array.prototype.slice
+      .call(document.querySelectorAll('.home-screen [data-module-id="playlists"] .playlists-grid > li'), 0, 4)
+      .filter(function (li) { return !li.closest(".bib-snap"); })
+      .map(function (li) {
+        var c = li.cloneNode(true);
+        Array.prototype.forEach.call(c.querySelectorAll("img"), function (im) {
+          if (!im.getAttribute("src") && im.getAttribute("data-cover-src")) im.setAttribute("src", im.getAttribute("data-cover-src"));
+          if (!im.getAttribute("srcset") && im.getAttribute("data-cover-srcset")) im.setAttribute("srcset", im.getAttribute("data-cover-srcset"));
+          im.setAttribute("sizes", "(max-width: 760px) 45vw, 200px");
+          im.removeAttribute("loading");
+        });
+        return c.outerHTML;
+      })
+      .join("");
+    s.setAttribute("data-acc-key", key);
+    if (meta) s.setAttribute("data-acc-meta", "1");
+    s.innerHTML =
+      '<a class="acc-poch" href="' + esc(href) + '" aria-label="Ouvrir l\'album ' + esc(titre) + '"><img src="' + esc(src) + '" alt="" width="800" height="800" decoding="async" fetchpriority="high"></a>' +
+      '<div class="acc-txt"><p class="acc-lab">Dernier album</p><h2 class="acc-titre">' + esc(titre) + "</h2>" +
+      (meta ? '<p class="acc-meta">' + esc(meta) + "</p>" : "") +
+      '<div class="acc-actions"><button type="button" class="acc-jouer" data-bib-albumplay="' + esc(key) + '"><i aria-hidden="true"></i>Écouter</button>' +
+      '<button type="button" class="acc-lien" data-bib-goto="albums">Tous les albums (' + n + ")</button></div>" +
+      (pls ? '<p class="acc-lab">Playlists</p><ul class="acc-pls" aria-label="Playlists">' + pls + "</ul>" : "") +
+      "</div>";
+  }
+
+  // 3. Samples : le premier sample de chaque titre des premiers albums, reliés à mon titre.
+  var samples = null, samplesLoading = false;
+  function chargerSamples(again) {
+    if (samples || samplesLoading) return;
+    samplesLoading = true;
+    var u = new URL(url("data/samples.json"));
+    if (BUILD) u.searchParams.set("v", BUILD);
+    fetch(u, { credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var out = [];
+        ((j && j.albums) || []).some(function (al) {
+          (al.tracks || []).some(function (tr) {
+            var it = tr.items && tr.items[0];
+            if (it && it.y) out.push({ t: it.t, a: it.a, an: it.an, y: it.y, titre: tr.title });
+            return out.length >= 16;
+          });
+          return out.length >= 16;
+        });
+        samples = out;
+        samplesLoading = false;
+        again();
+      })
+      .catch(function () { samplesLoading = false; });
+  }
+  function rangSamples() {
+    var s = section("samplesrow", "acc-samples");
+    if (!s || s.getAttribute("data-acc-ok")) return;
+    if (!samples) {
+      chargerSamples(rangSamples);
+      return;
+    }
+    if (!samples.length) return;
+    s.setAttribute("data-acc-ok", "1");
+    s.innerHTML =
+      head("Samples", 'data-bib-goto="samples"', "Tous les samples") +
+      '<p class="acc-sous">Les morceaux d\'origine, cachés dans mes sons.</p><ul class="acc-rang acc-smp" aria-label="Samples">' +
+      samples.map(function (x) {
+        return '<li><button type="button" data-bib-goto="samples" aria-label="' + esc(x.t + " — " + x.a + ", samplé dans " + x.titre) + '">' +
+          '<img src="' + esc(url("assets/samples/" + x.y + ".webp")) + '" alt="" loading="lazy" decoding="async" width="300" height="300">' +
+          "<b>" + esc(x.t) + "</b><span>" + esc(x.a + (x.an ? " · " + x.an : "")) + "</span><u>" + esc(x.titre) + "</u></button></li>";
+      }).join("") + "</ul>";
+  }
+
+  // 5. Applications : une ligne d'icônes, plus petites qu'une pochette ; un clic ouvre la fiche de l'app.
+  function rangApps(ctx) {
+    var s = section("appsrow", "acc-apps");
+    if (!s) return;
+    var ton = sombre() ? "blanc" : "noir";
+    if (s.getAttribute("data-acc-ok") === ton) return;
+    ctx.loadApps().then(function (api) {
+      if (!api.liste || s.getAttribute("data-acc-ok") === ton) return;
+      s.setAttribute("data-acc-ok", ton);
+      s.innerHTML =
+        head("Applications", 'data-bib-goto="applications"', "Toutes les applications") +
+        '<p class="acc-sous">Gratuites, sur ton Mac et ton iPhone.</p><ul class="acc-rang acc-ic" aria-label="Applications">' +
+        api.liste().filter(function (a) { return !a.bientot; }).concat(api.liste().filter(function (a) { return a.bientot; })).map(function (a) {
+          return '<li><button type="button" data-acc-app="' + esc(a.id) + '" aria-label="' + esc(a.nom) + '">' +
+            '<img class="' + (a.ios ? "ios" : "") + '" src="' + esc(url("assets/apps/unis/" + a.id + "-" + ton + ".png" + (BUILD ? "?v=" + BUILD : ""))) + '" alt="" loading="lazy" width="256" height="256">' +
+            "<b>" + esc(a.nom) + "</b><span>" + (a.bientot ? "<em>bientôt</em>" : esc(a.ligne)) + "</span></button></li>";
+        }).join("") +
+        '</ul><p class="acc-promesse"><u>100 % local</u> · sans compte · rien ne part sur Internet</p>';
+    }, function () {});
+  }
+  function sombre() {
+    var c = getComputedStyle(document.body).color.match(/\d+/g);
+    if (!c) return false;
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] > 140;
+  }
+
+  var ctxLast = null;
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest("[data-acc-app]") : null;
+    if (!b || !ctxLast) return;
+    var id = b.getAttribute("data-acc-app");
+    ctxLast.loadApps().then(function (api) {
+      if (api.ouvrir) api.ouvrir(id);
+      var tab = document.querySelector('[data-bib-tab="applications"]');
+      if (tab) tab.click();
+    }, function () {});
+  });
+
+  window.InfraAccueil = {
+    render: function (ctx) {
+      ctxLast = ctx;
+      une(ctx);
+      rangSamples();
+      rangApps(ctx);
+    }
+  };
+})();

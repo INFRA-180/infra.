@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-13",
+ "maj": "2026-12-14",
  "apps": {
   "vizu": {
    "version": "0.5.0",
@@ -32,6 +32,14 @@
    "macos": "15",
    "url": "https://infra180-api.pages.dev/apps/sync/SYNC-1.78.dmg",
    "fichier": "SYNC-1.78.dmg"
+  },
+  "extract": {
+   "version": "2.6.5",
+   "taille": 120999695,
+   "sha256": "608f08582b44e78635fe993aa899c421173ac8c2d06540d5d940ad3786fab738",
+   "macos": "13",
+   "url": "https://infra180-api.pages.dev/apps/extract/EXTRACT-2.6.5.dmg",
+   "fichier": "EXTRACT-2.6.5.dmg"
   },
   "bala": {
    "version": "1.0.20",

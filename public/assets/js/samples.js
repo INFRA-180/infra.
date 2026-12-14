@@ -3002,10 +3002,21 @@
     if (m.event === "onReady" || m.event === "initialDelivery") st.ready = true;
     var state;
     if (m.info && typeof m.info === "object") {
+      // YouTube n'envoie pas toujours « en lecture » (vu en ligne le 14/12 : seulement le temps qui avance) ;
+      // un temps qui avance alors qu'on ne l'a ni mis en pause ni vu finir = en lecture
+      if (
+        isFinite(m.info.currentTime) &&
+        m.info.playerState == null &&
+        Number(m.info.currentTime) > (yt.time || 0) + 0.05 &&
+        yt.state !== 0 &&
+        yt.state !== 2 &&
+        yt.state !== 1
+      )
+        state = 1;
       if (isFinite(m.info.currentTime)) yt.time = Number(m.info.currentTime);
       if (isFinite(m.info.duration) && m.info.duration > 0)
         yt.dur = Number(m.info.duration);
-      state = m.info.playerState;
+      if (m.info.playerState != null) state = m.info.playerState;
     } else if (m.event === "onStateChange") state = m.info;
     if (state != null && isFinite(state)) yt.state = Number(state);
     var inTrack = trackPhase();

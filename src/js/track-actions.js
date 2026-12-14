@@ -930,10 +930,12 @@
     const heart = overlay && overlay.querySelector("[data-now-playing-favorite]");
     const more = overlay && overlay.querySelector("[data-np-more]");
     const toggle = overlay && overlay.querySelector("[data-now-playing-queue-toggle]");
+    const mode = overlay && overlay.querySelector("[data-now-playing-mode]");
     if (!heart) return;
     if (window.innerWidth < 981 || !toggle || !heart.offsetParent) {
       heart.style.removeProperty("right");
       if (more) more.style.removeProperty("right");
+      if (mode) mode.style.removeProperty("right");
       return;
     }
     const host = heart.offsetParent.getBoundingClientRect();
@@ -941,6 +943,8 @@
     if (right < 0 || right > host.width) return;
     heart.style.right = right + "px";
     if (more) more.style.right = right + 44 + "px";
+    // le mode en un mot (pochette en grand, 14/12) se range juste avant « ⋯ »
+    if (mode) mode.style.right = right + (more ? 88 : 44) + 16 + "px";
   }
   window.addEventListener("resize", function () { window.requestAnimationFrame(placeTopIcons); });
   // Le grand lecteur est construit puis ouvert à la demande : on pose « ⋯ » à chaque ouverture.
@@ -949,6 +953,7 @@
     ensureNowPlayingMore();
     placeTopIcons();
     window.setTimeout(placeTopIcons, 400);
+    window.setTimeout(placeTopIcons, 1100); // après l'ouverture animée (mesure faussée pendant le mouvement)
   }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   ensureNowPlayingMore();
   // Lien partagé d'un morceau (…-infra.html#titre-N, finition 19/11) : la page de l'album s'ouvre sur ce

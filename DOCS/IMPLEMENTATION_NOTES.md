@@ -1,5 +1,17 @@
 # Implementation Notes
 
+## 2026-12-14 — grand lecteur « pochette en grand » (Claude, validé par INFRA)
+
+- Maquette `DOCS/maquettes/MAQUETTE_POCHETTE_EN_GRAND_20261214.html`, validée sur le site local par INFRA.
+- Ordinateur : pochette sur toute la hauteur à gauche (dessinée par `.now-playing-backdrop`, hors du panneau qui
+  défile), fondu vers le noir ; titre, barre, commandes à droite, centrés ; s'atténue quand on descend à la file.
+- Téléphone : pochette bord à bord dès le haut, fondue dans le fond flou ; même hauteur occupée qu'avant (le titre
+  ne bouge pas), aucune hauteur ni ancrage du plein écran iOS changé.
+- Mode en un mot (« Dans l'ordre ⌄ » / « Aléatoire » / « Radio ») : `setupModeWord` (transport-builder.js), qui
+  passe par les boutons aléatoire et radio existants, cachés. Entre 641 et 980 px : inchangé.
+- Cœur et « ⋯ » replacés aussi après l'ouverture animée (mesure faussée pendant le mouvement).
+- Retour arrière : tag local `sauvegarde-avant-pochette-en-grand-20261214`. Lecteur Samples : maquette seulement.
+
 ## 2026-12-14 — animations propres (Claude)
 
 - Logo INFRA : au clic, le point rouge bat (membrane de haut-parleur) et lâche une onde ; les lettres

@@ -6495,3 +6495,106 @@ body.home-screen.bib-plopen:not(.bib-searching) .bib-panel { display: block !imp
     animation: none;
   }
 }
+
+/* 14/12/2026 (maquette « pochette en grand », MAQUETTE_POCHETTE_EN_GRAND_20261214) : ordinateur — la pochette
+   occupe toute la hauteur à gauche et se fond dans le noir ; titre, barre et commandes à droite, centrés à l'écran.
+   La pochette est dessinée par le fond du lecteur (hors du panneau qui défile) ; l'image du panneau garde sa place. */
+@media (min-width: 981px) {
+  .now-playing-overlay { --np-big: min(100vh, 64vw); --np-big: min(100dvh, 64vw); background: #000; }
+  .now-playing-open .now-playing-overlay::before { background: none; }
+  .now-playing-overlay .now-playing-backdrop {
+    inset: 0 auto 0 0; width: var(--np-big); height: 100%;
+    background-size: cover; background-position: center;
+    transform: none; filter: none; opacity: 1;
+    -webkit-mask-image: linear-gradient(to right, #000 58%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 58%, transparent 100%);
+    transition: opacity 0.3s ease;
+  }
+  .now-playing-overlay.is-queue-inline.is-scrolled .now-playing-backdrop { opacity: 0.16; }
+  .now-playing-panel {
+    grid-template-columns: calc(var(--np-big) - 48px) minmax(0, 1fr);
+    column-gap: 48px;
+    padding-left: 48px; padding-right: 64px;
+  }
+  .now-playing-cover-wrap {
+    visibility: hidden; width: 100%; max-width: none;
+    height: calc(100vh - 198px); height: calc(100dvh - 198px); max-height: none; margin-top: 0;
+  }
+  .now-playing-side { margin-top: 0; max-width: 560px; }
+  .now-playing-close { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55); }
+  /* la marge de droite passe de 101 à 64 (le cœur et « ··· » se calent seuls avant « À suivre ») */
+  .now-playing-overlay.is-queue-inline .now-playing-up-next::before { right: -64px; }
+  /* le mode remplace les boutons aléatoire et radio (gardés cachés : ils portent la logique) */
+  .now-playing-side .now-playing-main-controls [data-now-playing-shuffle],
+  .now-playing-side .now-playing-main-controls [data-now-playing-radio] { display: none; }
+  .now-playing-side .now-playing-main-controls { width: 100%; margin: 0; padding: 0 12%; }
+  .now-playing-mode { top: 50px; right: 300px; }
+  .now-playing-overlay.is-queue-inline .now-playing-mode { top: calc(50px + var(--np-scroll, 0px) - var(--np-bar-shift, 0px)); }
+}
+
+/* Le mode en un mot : « Dans l'ordre ⌄ » souligné de rouge ; ouvert, les trois mots s'alignent à sa gauche. */
+.now-playing-mode { display: none; }
+@media (min-width: 981px) {
+  .now-playing-mode {
+    position: absolute; z-index: 5; display: flex; align-items: center; gap: 22px; height: 44px;
+  }
+  .now-playing-mode-current,
+  .now-playing-mode-option {
+    padding: 4px 0; border: 0; background: none; color: #fff; font: inherit; font-size: 14px;
+    letter-spacing: 0.04em; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .now-playing-mode-current { display: inline-flex; align-items: baseline; gap: 6px; box-shadow: inset 0 -2px 0 rgb(229, 44, 49); }
+  .now-playing-mode-caret { font-size: 12px; opacity: 0.7; transition: transform 0.2s ease; }
+  .now-playing-mode.is-open .now-playing-mode-caret { transform: rotate(180deg); }
+  .now-playing-mode-list { display: flex; gap: 18px; opacity: 0; visibility: hidden; transform: translateX(8px);
+    transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.22s; }
+  .now-playing-mode.is-open .now-playing-mode-list { opacity: 1; visibility: visible; transform: none;
+    transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s; }
+  .now-playing-mode-option { color: rgba(255, 255, 255, 0.62); }
+  .now-playing-mode-option.is-on { display: none; }
+  .now-playing-mode-option:disabled { opacity: 0.35; cursor: default; }
+  @media (hover: hover) and (pointer: fine) { .now-playing-mode-option:hover { color: #fff; } }
+  .now-playing-mode-current:focus-visible,
+  .now-playing-mode-option:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.6); outline-offset: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .now-playing-mode-list, .now-playing-mode-caret { transition: none !important; transform: none !important; }
+}
+
+/* 14/12/2026 (maquette « pochette en grand ») : téléphone — la pochette prend toute la largeur dès le haut de
+   l'écran et se fond dans le fond flou de sa propre couleur. Même hauteur occupée qu'avant (le titre ne bouge pas) :
+   aucune hauteur ni ancrage du lecteur ne change (plein écran iOS validé). */
+@media (max-width: 640px) {
+  .now-playing-swipe-zone { position: relative; z-index: 2; }
+  .now-playing-cover-wrap {
+    width: 100vw; max-width: none; justify-self: start;
+    margin: calc(-60px - env(safe-area-inset-top)) -18px 0; /* 18 = marge du panneau ; la colonne ne s'élargit pas */
+    border-radius: 0;
+    -webkit-mask-image: linear-gradient(#000 0, #000 60%, transparent 100%);
+    mask-image: linear-gradient(#000 0, #000 60%, transparent 100%);
+  }
+  .now-playing-cover { border-radius: 0; }
+  .now-playing-main-controls [data-now-playing-shuffle],
+  .now-playing-main-controls [data-now-playing-radio] { display: none; }
+  .now-playing-main-controls { grid-template-columns: auto auto auto; justify-content: center; column-gap: 44px; }
+  .now-playing-mode {
+    position: absolute; z-index: 5; top: calc(12px + env(safe-area-inset-top)); right: 18px;
+    display: flex; align-items: center; gap: 18px; height: 36px;
+  }
+  .now-playing-mode-current,
+  .now-playing-mode-option {
+    padding: 4px 0; border: 0; background: none; color: #fff; font: inherit; font-size: 14px;
+    letter-spacing: 0.04em; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65); -webkit-tap-highlight-color: transparent;
+  }
+  .now-playing-mode-current { display: inline-flex; align-items: baseline; gap: 6px; box-shadow: inset 0 -2px 0 rgb(229, 44, 49); }
+  .now-playing-mode-caret { font-size: 12px; opacity: 0.75; transition: transform 0.2s ease; }
+  .now-playing-mode.is-open .now-playing-mode-caret { transform: rotate(180deg); }
+  .now-playing-mode-list { position: absolute; top: 100%; right: 0; display: flex; flex-direction: column; align-items: flex-end;
+    gap: 4px; opacity: 0; visibility: hidden; transform: translateY(-6px);
+    transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.22s; }
+  .now-playing-mode.is-open .now-playing-mode-list { opacity: 1; visibility: visible; transform: none;
+    transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s; }
+  .now-playing-mode-option { min-height: 40px; color: rgba(255, 255, 255, 0.82); font-size: 15px; }
+  .now-playing-mode-option.is-on { display: none; }
+  .now-playing-mode-option:disabled { opacity: 0.35; }
+}

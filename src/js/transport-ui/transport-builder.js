@@ -639,6 +639,7 @@ export function createTransportBuilder(R) {
       }
       if (overlayToggle) overlayToggle.addEventListener("click", togglePlayPause);
       if (overlayRadio) overlayRadio.addEventListener("click", toggleRadioModeFromTransport);
+      if (overlayPanel && overlayShuffle && overlayRadio) setupModeWord(overlayPanel, overlayShuffle, overlayRadio);
       if (overlayQueueToggle) {
         overlayQueueToggle.addEventListener("click", function (event) {
           event.preventDefault();
@@ -1983,4 +1984,93 @@ export function createTransportBuilder(R) {
     },
     fns: { ensureGlobalTransportUi }
   };
+}
+
+// 14/12/2026 (maquette « pochette en grand ») : le mode de lecture en un mot (« Dans l'ordre ⌄ »). Un clic déplie
+// les trois mots sur place, sans cadre ; le choix passe par les boutons aléatoire et radio existants (même logique).
+const MODE_WORDS = [
+  ["order", "Dans l'ordre"],
+  ["shuffle", "Aléatoire"],
+  ["radio", "Radio"],
+];
+
+function setupModeWord(panel, shuffleBtn, radioBtn) {
+  if (panel.querySelector("[data-now-playing-mode]")) return;
+  const wrap = document.createElement("div");
+  wrap.className = "now-playing-mode";
+  wrap.setAttribute("data-now-playing-mode", "");
+  const current = document.createElement("button");
+  current.type = "button";
+  current.className = "now-playing-mode-current";
+  current.setAttribute("aria-haspopup", "true");
+  current.setAttribute("aria-expanded", "false");
+  const list = document.createElement("div");
+  list.className = "now-playing-mode-list";
+  list.setAttribute("role", "group");
+  list.setAttribute("aria-label", "Mode de lecture");
+  const options = MODE_WORDS.map(function (pair) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "now-playing-mode-option";
+    b.dataset.mode = pair[0];
+    b.textContent = pair[1];
+    list.appendChild(b);
+    return b;
+  });
+  wrap.append(list, current);
+  panel.appendChild(wrap);
+
+  function mode() {
+    if (radioBtn.classList.contains("is-on")) return "radio";
+    if (shuffleBtn.classList.contains("is-on")) return "shuffle";
+    return "order";
+  }
+  function paint() {
+    const m = mode();
+    const label = MODE_WORDS.find(function (p) {
+      return p[0] === m;
+    })[1];
+    current.innerHTML = "";
+    current.append(label, Object.assign(document.createElement("span"), { className: "now-playing-mode-caret", textContent: "⌄" }));
+    current.setAttribute("aria-label", "Mode de lecture : " + label);
+    options.forEach(function (b) {
+      const on = b.dataset.mode === m;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.disabled = b.dataset.mode === "shuffle" && shuffleBtn.disabled && !on;
+    });
+  }
+  function setOpen(open) {
+    wrap.classList.toggle("is-open", open);
+    current.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  current.addEventListener("click", function (event) {
+    event.stopPropagation();
+    setOpen(!wrap.classList.contains("is-open"));
+  });
+  list.addEventListener("click", function (event) {
+    const b = event.target.closest(".now-playing-mode-option");
+    if (!b || b.disabled) return;
+    event.stopPropagation();
+    const want = b.dataset.mode;
+    if (want === "radio") {
+      if (mode() !== "radio") radioBtn.click();
+    } else {
+      if (mode() === "radio") radioBtn.click();
+      const shuffleOn = shuffleBtn.classList.contains("is-on");
+      if ((want === "shuffle") !== shuffleOn && !shuffleBtn.disabled) shuffleBtn.click();
+    }
+    setOpen(false);
+    paint();
+  });
+  document.addEventListener("click", function (event) {
+    if (wrap.classList.contains("is-open") && !wrap.contains(event.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && wrap.classList.contains("is-open")) setOpen(false);
+  });
+  const watch = new MutationObserver(paint);
+  watch.observe(shuffleBtn, { attributes: true, attributeFilter: ["class", "disabled"] });
+  watch.observe(radioBtn, { attributes: true, attributeFilter: ["class"] });
+  paint();
 }

@@ -23,8 +23,9 @@
     { id: "obd", nom: "OBD", ligne: "Lis ta voiture, classe les réparations.", p: ["iPhone"], ios: true, dans: "sync", icMac: true, // icône déjà détourée (forme arrondie dans l'image)
       desc: "Avec un boîtier Bluetooth ELM327, OBD lit le calculateur moteur en lecture seule, classe les réparations par priorité avec preuves, et note tes trajets. Les cadrans s'adaptent à ta voiture : thermique, hybride ou électrique. Tout reste sur l'iPhone.",
       et: ["Télécharge SYNC sur ton Mac.", "Dans SYNC, coche OBD.", "Branche le boîtier ELM327 sur la prise OBD et ouvre OBD sur ton iPhone."] },
-    { id: "semilog", nom: "SEMILOG", ligne: "Un assistant IA qui tourne sur ton Mac.", p: ["Mac"], bientot: true,
-      desc: "Un agent 100 % local : il explique son raisonnement en phrases claires et vérifie lui-même chaque source citée." },
+    { id: "semilog", nom: "SEMILOG", ligne: "Un assistant IA qui tourne sur ton Mac.", p: ["Mac"],
+      desc: "Un agent 100 % local : il explique son raisonnement en phrases claires et vérifie lui-même chaque source citée. Au premier lancement, il télécharge un modèle adapté à la mémoire de ton Mac (de 5 à 21 Go), une seule fois.",
+      et: ["Au premier lancement, choisis le modèle et laisse-le se télécharger.", "Pose ta question.", "Lis la réponse et ses sources vérifiées."] },
     { id: "sync", nom: "SYNC", ligne: "Ton Mac et ton iPhone, sans nuage.", p: ["Mac", "iPhone"],
       desc: "Glisse un fichier, il arrive sur l'iPhone, par câble ou Wi-Fi. SYNC installe aussi BALA, PHOTO et OBD sur ton iPhone avec ton propre compte Apple gratuit, et les renouvelle.",
       et: ["Installe Xcode (gratuit) et ajoute ton identifiant Apple.", "Ouvre SYNC et choisis ton dossier.", "Branche l'iPhone, coche les apps."],
@@ -46,6 +47,7 @@
     ["SYNC", "FFmpeg 9.0.2 (bibliothèques partagées, non modifiées), LGPL 2.1 — ffmpeg.org · dav1d, BSD 2 clauses — code.videolan.org/videolan/dav1d. Textes dans l'app."],
     ["BALA", "Silhouettes « yoga » par Claire Jones, collection « Yoga », The Noun Project — CC BY 3.0 (creativecommons.org/licenses/by/3.0), recadrées et recolorées."],
     ["PHOTO", "Polices D-DIN Condensed (© 2017 Datto Inc.) et Martian Mono (© 2021 The Martian Mono Project Authors), SIL Open Font License 1.1."],
+    ["SEMILOG", "Goose 1.63.0, Apache 2.0 — github.com/aaif-goose/goose · llama.cpp, MIT — github.com/ggml-org/llama.cpp · WhisperKit, MIT · Swift Argument Parser, Apache 2.0. Modèles Gemma 4 et Qwen3.6 (Apache 2.0), téléchargés au premier lancement depuis Hugging Face."],
     ["OBD", "GRDB.swift 7.10.0, MIT — github.com/groue/GRDB.swift · SAEJ1979 (OBDb), définitions OBD-II, CC BY-SA 4.0 — github.com/OBDb/SAEJ1979."]
   ];
 
@@ -91,8 +93,16 @@
     obd: { plateforme: "iPhone, par SYNC", kv: [["Réseau", "aucun : boîtier Bluetooth ELM327 seulement"]],
       outils: [["GRDB.swift 7.10.0", "base de données locale", "MIT", "https://github.com/groue/GRDB.swift"],
         ["SAEJ1979 (OBDb)", "définitions des mesures OBD-II", "CC BY-SA 4.0", "https://github.com/OBDb/SAEJ1979"]] },
-    semilog: { plateforme: "Mac · bientôt", kv: [["Réseau", "aucun : l'IA tourne sur le Mac"]], outils: [],
-      note: "Crédits du modèle et des outils à l'arrivée de l'app." }
+    semilog: { plateforme: "Mac", kv: [["Signature", "INFRA ●"], ["Réseau", "une seule fois, pour télécharger le modèle depuis sa source ; ensuite l'IA tourne sur le Mac"]],
+      modeles: [["Gemma 4 E4B (8 Go de mémoire)", "Google · fichier ggml-org, 5,2 Go", "Apache 2.0", "https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF"],
+        ["Gemma 4 12B (16 Go)", "Google · fichier ggml-org, 7,4 Go", "Apache 2.0", "https://huggingface.co/ggml-org/gemma-4-12B-it-GGUF"],
+        ["Gemma 4 26B-A4B (24 Go)", "Google · fichier ggml-org, 15,4 Go", "Apache 2.0", "https://huggingface.co/ggml-org/gemma-4-26B-A4B-it-GGUF"],
+        ["Qwen3.6 35B-A3B (48 Go)", "Qwen · fichier ggml-org, 21,2 Go", "Apache 2.0", "https://huggingface.co/ggml-org/Qwen3.6-35B-A3B-GGUF"]],
+      outils: [["Goose 1.63.0", "moteur d'agent", "Apache 2.0", "https://github.com/aaif-goose/goose"],
+        ["llama.cpp", "fait tourner le modèle (Metal)", "MIT", "https://github.com/ggml-org/llama.cpp"],
+        ["WhisperKit 1.1.1", "dictée (coupée dans cette édition)", "MIT", "https://github.com/argmaxinc/argmax-oss-swift"],
+        ["Swift Argument Parser 1.8.2", "dépendance de WhisperKit", "Apache 2.0", "https://github.com/apple/swift-argument-parser"]],
+      note: "Aucun modèle n'est dans l'app : il arrive au premier lancement et son empreinte est vérifiée. Tout est rangé dans ~/Library/Application Support/SEMILOG ; supprimer l'app et ce dossier efface tout." }
   };
   var ORDRE_CR = ["vizu", "seek", "ytb", "sync", "bala", "photo", "extract", "obd", "semilog"];
 

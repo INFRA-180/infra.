@@ -41,6 +41,14 @@
    "url": "https://infra180-api.pages.dev/apps/extract/EXTRACT-2.6.5.dmg",
    "fichier": "EXTRACT-2.6.5.dmg"
   },
+  "semilog": {
+   "version": "0.1.35",
+   "taille": 59567914,
+   "sha256": "346ab8e56349a0db6aa8c1a8e7c56a0bf813b784ad50929844a08a457c71a955",
+   "macos": "15",
+   "url": "https://infra180-api.pages.dev/apps/semilog/SEMILOG-0.1.35.dmg",
+   "fichier": "SEMILOG-0.1.35.dmg"
+  },
   "bala": {
    "version": "1.0.20",
    "ios": "17",

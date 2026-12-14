@@ -3135,7 +3135,7 @@ function testPersistentAlbumAndFullscreenContracts() {
   await testPrefetchNPlusOneRetriesAfterTwoTransientFailures();
   testNoGlobalPrefetchClear();
   testPersistentAlbumAndFullscreenContracts();
-  console.log("audiofix402 runtime checks passed.");
+  console.log("Audio runtime checks passed.");
 })().catch(function (error) {
   console.error(error);
   process.exitCode = 1;

@@ -234,7 +234,7 @@
     }
 
     function hydrateTrackDurations(_tracks) {
-      // audiofix117: durations come only from cached data; no hidden audio probes before a real click/tap.
+      // Durations come only from cached data; no hidden audio probes before a real click/tap.
       return;
     }
 

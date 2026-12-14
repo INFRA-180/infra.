@@ -42,7 +42,7 @@ import {
   reportLaunchSummary
 } from "./runtime/page-init.js";
 
-window.INFRA_BUILD_TAG = "audiofix537-20261214";
+window.INFRA_BUILD_TAG = "audiofix538-20261214";
 
 installScriptErrorReporting(trackAudioRuntimeEvent);
 // Section Samples (18/11/2026) : gestes notés dans la même télémétrie, sans contenu privé.
@@ -520,7 +520,7 @@ const COVER_SESSION_PREPARE_ENABLED = Object.prototype.hasOwnProperty.call(
   ? Boolean(coverConstants.SESSION_PREPARE_ENABLED)
   : true;
 
-// ROLLBACK: passer a false pour revenir au warmup cache-only audiofix200.
+// ROLLBACK: passer a false pour revenir à l'ancien warmup cache-only.
 const CONFIGURED_COVER_SESSION_PREPARE_CONCURRENCY = Number.isFinite(
   Number(coverConstants.SESSION_PREPARE_CONCURRENCY)
 )
@@ -577,7 +577,7 @@ const PREFETCH_MAX_ATTEMPTS = 2;
 
 const WORKER_URL = "https://infra180-api.pages.dev";
 
-const SPA_SHELL_VERSION = "infra-shell-20261214-audio537";
+const SPA_SHELL_VERSION = "infra-shell-20261214-audio538";
 
 const SPA_SHELL_CACHE_NAME = `${SPA_SHELL_VERSION}-shell`;
 
@@ -594,7 +594,7 @@ const LIVE_CATALOG_CACHE_NAME = `${SPA_SHELL_VERSION}-catalog`;
 
 const LIVE_CATALOG_TIMEOUT_MS = 3500;
 
-const LOCAL_CATALOG_VERSION = "audiofix537-20261214";
+const LOCAL_CATALOG_VERSION = "audiofix538-20261214";
 
 const audioTelemetryModule = window.InfraAudioTelemetry || null;
 
@@ -622,7 +622,7 @@ const DESKTOP_TRANSPORT_COVER_MIN_WIDTH = 380;
 
 const DESKTOP_TRANSPORT_COVER_MIN_HEIGHT = 150;
 
-const runtimeVersion = "audiofix537-20261214";
+const runtimeVersion = "audiofix538-20261214";
 
 const runtime = (function () {
   const scriptEl =

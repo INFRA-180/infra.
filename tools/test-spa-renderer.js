@@ -268,7 +268,7 @@ async function main() {
   testVisibilityTelemetryIsTransitionOnly();
   testWebKitHistoryQuotaGuard();
   testStandaloneScrollbarPolicy();
-  console.log("audiofix402 SPA/transport tests: ok");
+  console.log("SPA/transport tests: ok");
 }
 
 main().catch(function (error) {

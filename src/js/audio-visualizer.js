@@ -56,7 +56,11 @@
     return !query || query.matches;
   }
 
+  // 14/12/2026 : valeur gardée en mémoire, tenue à jour par l'écoute « change » ; avant, matchMedia
+  // était rappelé à chaque image. Sans écoute possible, on relit comme avant.
+  let cachedReducedMotion = null;
   function prefersReducedMotion() {
+    if (cachedReducedMotion !== null) return cachedReducedMotion;
     const query = getMediaQuery(REDUCED_MOTION_QUERY);
     return Boolean(query && query.matches);
   }
@@ -408,6 +412,7 @@
     let powderSurfaceWidth = 0;
     let powderSurfaceHeight = 0;
     let resizeObserver = null;
+    let canvasBounds = null; // taille du canvas, relue seulement quand ResizeObserver la signale
     let healthProbeTimer = 0;
     let openCount = 0;
     let activationCount = 0;
@@ -427,7 +432,9 @@
     let previousAudioTime = null;
 
     function resizeCanvas() {
-      const bounds = canvas.getBoundingClientRect();
+      // 14/12/2026 : plus de mesure de mise en page à chaque image quand ResizeObserver existe.
+      if (!resizeObserver || !canvasBounds) canvasBounds = canvas.getBoundingClientRect();
+      const bounds = canvasBounds;
       const ratio = Math.max(1, Math.min(MAX_DEVICE_PIXEL_RATIO, window.devicePixelRatio || 1));
       const width = Math.max(1, Math.round(bounds.width * ratio));
       const height = Math.max(1, Math.round(bounds.height * ratio));
@@ -1079,8 +1086,11 @@
         draw(timestamp);
         return;
       }
-      if (!lastFrameAt || timestamp - lastFrameAt >= FRAME_INTERVAL_MS) {
-        lastFrameAt = timestamp;
+      // 14/12/2026 : à 60 Hz, l'image arrive à 33,2 ou 33,4 ms ; « >= 33,33 » et « = timestamp » sautaient
+      // des images au hasard. Marge de 4 ms et pas fixe ; recalé si on a pris plus d'une image de retard.
+      if (!lastFrameAt || timestamp - lastFrameAt >= FRAME_INTERVAL_MS - 4) {
+        lastFrameAt = lastFrameAt ? lastFrameAt + FRAME_INTERVAL_MS : timestamp;
+        if (timestamp - lastFrameAt > FRAME_INTERVAL_MS) lastFrameAt = timestamp;
         draw(timestamp);
       }
       animationFrame = requestAnimationFrame(frame);
@@ -1166,13 +1176,19 @@
       desktopQuery.addEventListener("change", refresh);
     }
     if (motionQuery && typeof motionQuery.addEventListener === "function") {
-      motionQuery.addEventListener("change", refresh);
+      cachedReducedMotion = motionQuery.matches;
+      motionQuery.addEventListener("change", function (event) {
+        cachedReducedMotion = event.matches;
+        refresh();
+      });
     }
     if (typeof ResizeObserver === "function") {
       resizeObserver = new ResizeObserver(function () {
+        canvasBounds = null; // remesuré une fois au prochain dessin
         if (active) draw(performance.now());
       });
       resizeObserver.observe(root);
+      if (canvas && canvas !== root) resizeObserver.observe(canvas);
     } else {
       window.addEventListener("resize", refresh, { passive: true });
     }

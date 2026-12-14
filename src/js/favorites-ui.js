@@ -538,8 +538,13 @@
       syncFavoriteButtons();
     }
 
+    // 14/12/2026 : mouvement réduit demandé par le système → pas de pulsation ni de glissement animé.
+    function prefersReducedMotion() {
+      return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    }
+
     function pulseFavoriteButton(button) {
-      if (!button) return;
+      if (!button || prefersReducedMotion()) return;
       button.classList.remove("is-pulsing");
       void button.offsetWidth;
       button.classList.add("is-pulsing");
@@ -1722,30 +1727,49 @@
           if (!state || state.pointerId !== event.pointerId || !state.row) return;
           const list = view.querySelector("[data-favorites-list]");
           if (!list) return;
+          // 14/12/2026 : on ne touche au DOM que si la place visée change ; avant, chaque mouvement du doigt
+          // relisait et réinsérait toutes les lignes (mise en page forcée ligne par ligne).
+          const rows = Array.from(list.querySelectorAll(".favorites-track-row:not(.is-dragging)"));
           const beforeRects = new Map();
-          list.querySelectorAll(".favorites-track-row").forEach(function (row) {
+          rows.forEach(function (row) {
             beforeRects.set(row, row.getBoundingClientRect());
           });
-          const rows = Array.from(list.querySelectorAll(".favorites-track-row:not(.is-dragging)"));
           const beforeRow = rows.find(function (candidate) {
-            const rect = candidate.getBoundingClientRect();
+            const rect = beforeRects.get(candidate);
             return event.clientY < rect.top + rect.height / 2;
           });
+          const unchanged = beforeRow
+            ? state.row.nextElementSibling === beforeRow
+            : list.lastElementChild === state.row;
+          if (unchanged) {
+            event.preventDefault();
+            return;
+          }
+          // Les glissements en cours sont annulés avant de mesurer l'arrivée (sinon leur décalage fausse tout).
+          if (!state.flips) state.flips = new Map();
+          state.flips.forEach(function (animation) {
+            animation.cancel();
+          });
+          state.flips.clear();
           if (beforeRow) list.insertBefore(state.row, beforeRow);
           else list.appendChild(state.row);
-          list.querySelectorAll(".favorites-track-row:not(.is-dragging)").forEach(function (row) {
-            const before = beforeRects.get(row);
-            if (!before) return;
-            const after = row.getBoundingClientRect();
-            const delta = before.top - after.top;
-            if (!delta) return;
-            row.style.transform = `translateY(${delta}px)`;
-            row.style.transition = "transform 0s";
-            requestAnimationFrame(function () {
-              row.style.transition = "";
-              row.style.transform = "";
+          if (!prefersReducedMotion()) {
+            // Toutes les lectures d'abord, toutes les écritures ensuite : une seule mise en page.
+            const deltas = rows.map(function (row) {
+              return beforeRects.get(row).top - row.getBoundingClientRect().top;
             });
-          });
+            rows.forEach(function (row, index) {
+              const delta = deltas[index];
+              if (!delta || typeof row.animate !== "function") return;
+              state.flips.set(
+                row,
+                row.animate([{ transform: `translateY(${delta}px)` }, { transform: "none" }], {
+                  duration: 150,
+                  easing: "ease"
+                })
+              );
+            });
+          }
           event.preventDefault();
         });
         handle.addEventListener("pointerup", function (_event) {

@@ -841,7 +841,7 @@
   // « À suivre » de la playlist (A41, INFRA : « fais afficher À suivre, comme si c'était mes musiques ») : le
   // lecteur du site ne connaît qu'un titre à la fois pendant une playlist ; on montre la suite de la playlist
   // (originaux et tes morceaux) dans un « À suivre » identique au sien, à la même place. Toucher une ligne y saute.
-  var plq = { open: false, key: "" };
+  var plq = { open: false, key: "", gen: 0 };
   function plqRow(st0, i, pos, cur) {
     var t = st0.trk ? data.tracks.filter(function (x) { return x.src === st0.trk; })[0] : null,
       o = st0.smp,
@@ -903,11 +903,14 @@
     if (!sec || !sheet) return;
     var inline = ov.classList.contains("is-queue-inline"),
       show = inline || (plq.open && document.body.classList.contains("now-playing-open"));
-    if (sheet.hidden === show) {
-      sheet.hidden = !show;
+    // Entrée et sortie jouées en entier (14/12/2026) : reflow forcé avant is-visible (un seul rAF pouvait sauter la
+    // transition) ; à la fermeture, caché seulement à la fin de la transition du panneau (jeton : réouverture).
+    if (!sheet.hidden && sheet.classList.contains("is-visible") !== show) {
       sheet.setAttribute("aria-hidden", show ? "false" : "true");
-      if (show) requestAnimationFrame(function () { sheet.classList.add("is-visible"); });
-      else sheet.classList.remove("is-visible");
+      plqSheetShow(sheet, show, inline);
+    } else if (sheet.hidden && show) {
+      sheet.setAttribute("aria-hidden", "false");
+      plqSheetShow(sheet, true, inline);
     }
     var tgl = $("[data-bib-plq-toggle]", sec);
     if (tgl) tgl.setAttribute("aria-expanded", show && !inline ? "true" : "false");
@@ -930,6 +933,30 @@
       list.innerHTML = html;
       list.scrollTop = 0;
     }
+  }
+  function plqSheetShow(sheet, show, inline) {
+    var gen = ++plq.gen;
+    if (show) {
+      sheet.hidden = false;
+      void sheet.offsetWidth;
+      sheet.classList.add("is-visible");
+      return;
+    }
+    sheet.classList.remove("is-visible");
+    var panel = $(".now-playing-queue-panel", sheet);
+    if (!panel || inline || reduced()) {
+      sheet.hidden = true;
+      return;
+    }
+    var t = 0;
+    function finish(e) {
+      if (e && (e.target !== panel || e.propertyName !== "transform")) return;
+      panel.removeEventListener("transitionend", finish);
+      clearTimeout(t);
+      if (gen === plq.gen) sheet.hidden = true;
+    }
+    panel.addEventListener("transitionend", finish);
+    t = setTimeout(finish, 320);
   }
   function orchArrows() {
     // lecture / pause compris : lors d'une première visite, le site les grisait (aucun de tes morceaux chargé)
@@ -1655,12 +1682,31 @@
   }
 
   // ---------- Événements ----------
+  // Battement du logo (styles.css, « Clic sur le logo INFRA ») : un nouveau clic relance
+  // l'animation depuis le début au lieu de l'empiler ; la classe tombe après l'onde.
+  function beatLogo(logo) {
+    if (reduced()) return;
+    // En haut de page, l'onde passe devant la barre d'onglets collante (sinon elle est coupée net) ;
+    // plus bas, l'en-tête ne doit jamais recouvrir la barre pendant la remontée.
+    var hero = logo.closest(".hero");
+    logo.classList.remove("is-logo-beat");
+    void logo.offsetWidth;
+    logo.classList.add("is-logo-beat");
+    if (hero && window.scrollY < 4) hero.classList.add("is-logo-beat-top");
+    clearTimeout(logo.__infraBeat);
+    logo.__infraBeat = setTimeout(function () {
+      logo.classList.remove("is-logo-beat");
+      if (hero) hero.classList.remove("is-logo-beat-top");
+    }, 950);
+  }
+
   // Logo INFRA : toujours vers l'accueil, depuis n'importe quel onglet (INFRA, 13/12/2026).
   document.addEventListener("click", function (event) {
     if (!isHome() || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
     var logo = event.target && event.target.closest ? event.target.closest(".hero-title-link") : null;
     if (!logo) return;
     event.preventDefault();
+    beatLogo(logo);
     if (window.InfraApps) window.InfraApps.accueil();
     if (state.view !== "accueil" || state.q) selectView("accueil", { trigger: "logo", noScroll: true });
     window.scrollTo({ top: 0, behavior: reduced() ? "auto" : "smooth" });
@@ -2559,7 +2605,21 @@
   // bord gauche), pas depuis une rangée qui défile de côté, ni avec la recherche ou le grand lecteur ouverts.
   (function tabSwipe() {
     var g = null,
-      swallowUntil = 0;
+      swallowUntil = 0,
+      raf = 0;
+    // Une écriture par image (14/12/2026) : écrire transform puis relire 4 rectangles (tabDotPos) à chaque
+    // touchmove forçait une mise en page par mouvement. Positions du point lues une fois, au début du geste.
+    function paintSwipe() {
+      raf = 0;
+      if (!g || !g.horiz) return;
+      g.main.style.transform = "translate3d(" + g.dx + "px, 0, 0)";
+      var a = g.pos[g.i],
+        z = g.to == null ? null : g.pos[g.to];
+      if (!g.dot || !a || !z) return;
+      g.dot.style.transition = "none";
+      g.dot.style.transform =
+        "translate(" + (a.x + (z.x - a.x) * Math.max(0, Math.min(1, g.ratio))) + "px, " + a.y + "px)";
+    }
     function canStart(e, main) {
       if (!isHome() || !main || !e.touches || e.touches.length !== 1) return false;
       var bar = $("[data-bib-tabs]");
@@ -2625,6 +2685,9 @@
           }
           g.x = cx; // le geste part d'ici (pas de saut de la zone morte)
           mx = 0;
+          g.dot = $(".bib-tabdot");
+          g.pos = {};
+          for (var k = g.i - 1; k <= g.i + 1; k++) if (k >= 0 && k < g.order.length) g.pos[k] = tabDotPos(g.order[k]);
           g.main.style.transition = "none";
           g.main.style.willChange = "transform";
         }
@@ -2633,12 +2696,18 @@
         var next = g.i + (mx < 0 ? 1 : -1),
           atEdge = next < 0 || next >= g.order.length;
         g.dx = atEdge ? mx / 3 : mx; // élastique au premier et au dernier onglet
-        g.main.style.transform = "translate3d(" + g.dx + "px, 0, 0)";
-        if (!atEdge) dotBetween(g.order[g.i], g.order[next], Math.abs(mx) / (window.innerWidth * SWIPE.half));
+        g.to = atEdge ? null : next; // au bord, le point ne bouge pas
+        g.ratio = Math.abs(mx) / (window.innerWidth * SWIPE.half);
+        if (!raf) raf = requestAnimationFrame(paintSwipe);
       },
       { passive: false, capture: true }
     );
     function end() {
+      // Dernière image en attente appliquée tout de suite : la suite part de là où est le doigt.
+      if (raf) {
+        cancelAnimationFrame(raf);
+        paintSwipe();
+      }
       if (!g || !g.horiz) {
         g = null;
         return;
@@ -2736,21 +2805,30 @@
           panel.style.transform =
             axis === "y" ? "translate3d(0, " + d + "px, 0)" : "translate3d(" + d + "px, 0, 0)";
         },
+        // Fermeture (14/12/2026) : la position laissée n'est plus remise au centre avant le clic, la fermeture
+        // du lecteur (now-playing.js) part de panel.style.transform ; remise au centre, elle sautait.
         commit: function () {
           var close = $("[data-now-playing-close]");
+          function closeFromHere() {
+            panel.style.transition = "";
+            if (close) close.click();
+            // Pas de fermeture lancée (aucune animation) : le lecteur revient en place, visible.
+            if (!close || (typeof panel.getAnimations === "function" && !panel.getAnimations().length)) {
+              panel.style.transform = "";
+              panel.style.opacity = "";
+            }
+          }
           if (axis === "x" && !reduced()) {
             panel.style.transition = "transform 260ms " + EASE;
             panel.style.transform = "translate3d(100vw, 0, 0)";
             window.setTimeout(function () {
-              panel.style.transition = "";
-              panel.style.transform = "";
-              if (close) close.click();
+              // Déjà hors de l'écran : la fermeture n'est plus qu'un fondu du voile.
+              panel.style.opacity = "0";
+              closeFromHere();
             }, 260);
             return;
           }
-          panel.style.transition = "";
-          panel.style.transform = "";
-          if (close) close.click();
+          closeFromHere();
         },
         cancel: function () {
           panel.style.transition = reduced() ? "none" : "transform 260ms " + EASE;

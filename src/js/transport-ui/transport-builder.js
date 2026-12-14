@@ -372,6 +372,14 @@ export function createTransportBuilder(R) {
         });
       }
 
+      // « Réduire les animations » lu au moment du geste (14/12/2026) : retours en place sans transition.
+      function prefersReducedMotionNow() {
+        return (
+          typeof window.matchMedia === "function" &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        );
+      }
+
       if (overlay && overlayPanel) {
         let swipeActive = false;
         let swipePointerId = null;
@@ -383,6 +391,10 @@ export function createTransportBuilder(R) {
         let swipeAxis = "";
         let swipeStartTs = 0;
         let swipeInput = "";
+        // Hauteur du panneau lue une fois au début du geste (14/12/2026) : la relire à chaque mouvement,
+        // juste après avoir écrit transform, forçait un calcul de mise en page (et comptait l'échelle).
+        let swipePanelHeight = 1;
+        let swipeSnapTimer = 0;
         const SWIPE_CLOSE_RATIO = 0.14;
         const SWIPE_CLOSE_MIN_DELTA = 42;
         const SWIPE_CLOSE_VELOCITY = 0.28;
@@ -441,6 +453,12 @@ export function createTransportBuilder(R) {
           swipeAxis = "";
           swipeStartTs = swipeLastTs;
           swipeActive = true;
+          // Un retour en place encore en cours ne doit pas effacer les styles du nouveau geste.
+          if (swipeSnapTimer) {
+            clearTimeout(swipeSnapTimer);
+            swipeSnapTimer = 0;
+          }
+          swipePanelHeight = Math.max(1, overlayPanel.offsetHeight);
           overlayPanel.style.transition = "none";
           overlayPanel.style.willChange = "transform, opacity";
           return true;
@@ -469,7 +487,7 @@ export function createTransportBuilder(R) {
             resetSwipeVisual();
             return false;
           }
-          const panelHeight = Math.max(1, overlayPanel.getBoundingClientRect().height);
+          const panelHeight = swipePanelHeight;
           const clamped = Math.min(delta, panelHeight * 0.72);
           const progress = Math.max(0, Math.min(1, clamped / panelHeight));
           const scale = 1 - progress * 0.035;
@@ -511,7 +529,7 @@ export function createTransportBuilder(R) {
           const elapsed = Math.max(1, Date.now() - swipeStartTs);
           const delta = swipeLastY - swipeStartY;
           const averageVelocity = delta / elapsed;
-          const panelHeight = Math.max(1, overlayPanel.getBoundingClientRect().height);
+          const panelHeight = swipePanelHeight;
           const shouldClose =
             delta > panelHeight * SWIPE_CLOSE_RATIO ||
             (delta > SWIPE_CLOSE_MIN_DELTA &&
@@ -538,11 +556,17 @@ export function createTransportBuilder(R) {
             return;
           }
 
+          // « Réduire les animations » : retour en place sans transition (14/12/2026).
+          if (prefersReducedMotionNow()) {
+            resetSwipeVisual();
+            return;
+          }
           overlayPanel.style.transition =
             "transform 260ms cubic-bezier(0.2, 0.85, 0.18, 1), opacity 220ms ease-out";
           overlayPanel.style.transform = "translateY(0)";
           overlayPanel.style.opacity = "1";
-          setTimeout(function () {
+          swipeSnapTimer = setTimeout(function () {
+            swipeSnapTimer = 0;
             resetSwipeVisual();
           }, 270);
         }
@@ -662,6 +686,9 @@ export function createTransportBuilder(R) {
         let queueSwipeStartX = 0;
         let queueSwipeLastY = 0;
         let queueSwipeAxis = "";
+        // Hauteur lue au début du geste et minuterie du retour en place (mêmes raisons que le grand lecteur, 14/12/2026).
+        let queueSwipePanelHeight = 1;
+        let queueSwipeTimer = 0;
 
         function resetQueueSwipeVisual() {
           overlayQueuePanel.style.transform = "";
@@ -683,6 +710,11 @@ export function createTransportBuilder(R) {
           queueSwipeStartY = event.clientY;
           queueSwipeLastY = event.clientY;
           queueSwipeAxis = "";
+          if (queueSwipeTimer) {
+            clearTimeout(queueSwipeTimer);
+            queueSwipeTimer = 0;
+          }
+          queueSwipePanelHeight = Math.max(1, overlayQueuePanel.offsetHeight);
           overlayQueuePanel.style.transition = "none";
           overlayQueuePanel.style.willChange = "transform, opacity";
           if (typeof overlayQueuePanel.setPointerCapture === "function") {
@@ -711,11 +743,8 @@ export function createTransportBuilder(R) {
             resetQueueSwipeVisual();
             return;
           }
-          const clamped = Math.min(deltaY, overlayQueuePanel.getBoundingClientRect().height * 0.72);
-          const progress = Math.max(
-            0,
-            Math.min(1, clamped / Math.max(1, overlayQueuePanel.getBoundingClientRect().height))
-          );
+          const clamped = Math.min(deltaY, queueSwipePanelHeight * 0.72);
+          const progress = Math.max(0, Math.min(1, clamped / queueSwipePanelHeight));
           overlayQueuePanel.style.transform = `translateY(${clamped}px)`;
           overlayQueuePanel.style.opacity = String(Math.max(0.45, 1 - progress));
           event.preventDefault();
@@ -723,7 +752,7 @@ export function createTransportBuilder(R) {
         function endQueueSwipe(event) {
           if (!queueSwipeActive || (event && event.pointerId !== queueSwipePointerId)) return;
           const deltaY = queueSwipeLastY - queueSwipeStartY;
-          const shouldClose = deltaY > Math.max(64, overlayQueuePanel.getBoundingClientRect().height * 0.18);
+          const shouldClose = deltaY > Math.max(64, queueSwipePanelHeight * 0.18);
           queueSwipeActive = false;
           queueSwipePointerId = null;
           queueSwipeAxis = "";
@@ -739,17 +768,26 @@ export function createTransportBuilder(R) {
               "transform 220ms cubic-bezier(0.32, 0.72, 0, 1), opacity 180ms ease-out";
             overlayQueuePanel.style.transform = "translateY(110%)";
             overlayQueuePanel.style.opacity = "0";
+            // 240 ms (14/12/2026) : la transition dure 220 ms, 210 coupait sa fin.
+            // Pas dans queueSwipeTimer : un nouveau geste ne doit pas annuler cette fermeture.
             setTimeout(function () {
               resetQueueSwipeVisual();
               setNowPlayingQueueOpen(false);
-            }, 210);
+            }, 240);
+            return;
+          }
+          if (prefersReducedMotionNow()) {
+            resetQueueSwipeVisual();
             return;
           }
           overlayQueuePanel.style.transition =
             "transform 240ms cubic-bezier(0.2, 0.85, 0.18, 1), opacity 180ms ease-out";
           overlayQueuePanel.style.transform = "translateY(0)";
           overlayQueuePanel.style.opacity = "1";
-          setTimeout(resetQueueSwipeVisual, 250);
+          queueSwipeTimer = setTimeout(function () {
+            queueSwipeTimer = 0;
+            resetQueueSwipeVisual();
+          }, 250);
         }
         overlayQueuePanel.addEventListener("pointerup", endQueueSwipe);
         overlayQueuePanel.addEventListener("pointercancel", function (event) {

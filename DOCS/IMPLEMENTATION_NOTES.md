@@ -1,5 +1,24 @@
 # Implementation Notes
 
+## 2026-12-14 — animations propres (Claude)
+
+- Logo INFRA : au clic, le point rouge bat (membrane de haut-parleur) et lâche une onde ; les lettres
+  s'enfoncent à peine. Point isolé par `.hero-title-link::before` (même PNG découpé), onde par `::after`,
+  relance propre (`beatLogo`, bibliotheque.js). En haut de page l'en-tête passe au-dessus de la barre
+  d'onglets le temps de l'onde. Rien sous « Réduire les animations ».
+- CSS : keyframes `favorite-pulse` manquantes (le cœur des listes ne battait pas ; animé par `scale`) ;
+  survols collants au doigt mis sous `(hover: hover)` ; égaliseur de la Bibliothèque en `scaleY` au lieu de
+  `height` ; `background-image` retiré d'une transition ; bloc `.sphragis` mort retiré de styles.css (la page
+  Sphragis ne charge que sphragis.css) ; « Réduire les animations » complété.
+- JS : grand lecteur rouvert pendant sa fermeture qui se refermait (jeton `npAnimGen`) ; voile en fondu à
+  l'ouverture ; feuilles « À suivre » (lecteur et playlist) avec sortie animée ; menus contextuels avec
+  sortie ; glissés sans mesure forcée à chaque mouvement ; minuteries alignées sur leurs transitions ;
+  réordonnancement des favoris en une lecture puis une écriture ; visualiseur à cadence régulière.
+- Non fait, à décider par INFRA (changerait un ressenti validé) : remplacer `filter: brightness()` de l'écran
+  qui recule par un voile en opacité (probable cause de saccade iPhone, non prouvée) ; ouverture du grand
+  lecteur sans écrasement (échelle uniforme) ; barres de progression en `scaleX` (toucherait l'audio) ;
+  fichiers Samples (autres sessions en cours) ; variables de mouvement communes.
+
 ## 2026-11-19 — téléchargements Cloudflare (lot 2, Claude)
 
 - Boutons « Télécharger l'album » : `https://infra180-api.pages.dev/download/<slug>` sur les 33 albums (catalogue,

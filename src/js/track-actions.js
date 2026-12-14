@@ -207,8 +207,17 @@
       @keyframes ta-fade { from { opacity: 0; } to { opacity: 1; } }
       .ta-menu.is-sheet { animation: ta-rise .28s cubic-bezier(.2,.8,.2,1) both; }
       @keyframes ta-rise { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+      /* 14/12/2026 : sortie = l'entrée à l'envers (fond qui s'éteint, feuille qui redescend, menu qui s'efface) ;
+         l'élément qui se ferme ne capte plus rien, pour ne pas voler le clic suivant. */
+      .ta-scrim.is-closing, .ta-menu.is-closing { pointer-events: none; }
+      .ta-scrim.is-sheet.is-closing { animation: ta-fade-out .18s ease both; }
+      .ta-menu.is-closing { animation: ta-fade-out .15s ease both; }
+      .ta-menu.is-sheet.is-closing { animation: ta-sink .2s cubic-bezier(.4,0,1,1) both; }
+      @keyframes ta-fade-out { from { opacity: 1; } to { opacity: 0; } }
+      @keyframes ta-sink { from { transform: none; opacity: 1; } to { transform: translateY(24px); opacity: 0; } }
       @media (prefers-reduced-motion: reduce) {
         .ta-pressing { transform: none; } .ta-lift { transition: opacity .15s; } .ta-scrim.is-sheet, .ta-menu.is-sheet { animation: none; }
+        .ta-scrim.is-closing, .ta-menu.is-closing { animation: none; }
       }
       .ta-menu .ta-credit { padding: 8px 8px 10px; font-size: 13px; line-height: 1.35; }
       .ta-menu.is-sheet .ta-credit { padding: 8px 0 10px; font-size: 15px; }
@@ -283,6 +292,9 @@
     clone.style.transformOrigin = "50% 0";
     clone.style.transform = "scale(.975)";
     document.body.appendChild(clone);
+    // 14/12/2026 : fixe l'état de départ (scale .975) avant la cible posée au rAF, sinon l'ordinateur
+    // peut sauter la transition et la ligne apparaît d'un coup.
+    void clone.offsetWidth;
     el.classList.remove("ta-pressing");
     el.classList.add("ta-lift-hidden");
     lift = { el, clone, top: t ? r.top - (h - r.height) / 2 : r.top, height: h };
@@ -329,21 +341,62 @@
     if (now) { l.clone.remove(); l.el.classList.remove("ta-lift-hidden"); return; }
     l.clone.classList.remove("is-up");
     l.clone.style.transform = "none";
-    window.setTimeout(function () {
+    // 14/12/2026 : on attend la fin réelle du retour (.32 s, avec léger dépassement) ; à 260 ms la copie
+    // disparaissait avant d'être recollée (saut visible). Filet à 400 ms si transitionend ne vient pas.
+    let done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      l.clone.removeEventListener("transitionend", onEnd);
       l.el.classList.remove("ta-lift-hidden");
       l.clone.remove();
-    }, 260);
+    }
+    function onEnd(e) { if (e.target === l.clone && e.propertyName === "transform") finish(); }
+    l.clone.addEventListener("transitionend", onEnd);
+    window.setTimeout(finish, 400);
+  }
+
+  // 14/12/2026 : menus en train de se fermer (animation de sortie), retirés d'un coup si un autre s'ouvre.
+  let closing = [];
+  function reducedMotion() {
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+  function flushClosing() {
+    closing.forEach(function (n) { n.remove(); });
+    closing = [];
+  }
+  function animateOut(node) {
+    node.classList.add("is-closing");
+    node.setAttribute("aria-hidden", "true");
+    if (getComputedStyle(node).animationName === "none") { node.remove(); return; } // fond transparent (ordinateur)
+    closing.push(node);
+    let done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      node.removeEventListener("animationend", onEnd);
+      node.remove();
+      closing = closing.filter(function (n) { return n !== node; });
+    }
+    function onEnd(e) { if (e.target === node) finish(); }
+    node.addEventListener("animationend", onEnd);
+    window.setTimeout(finish, 320);
   }
 
   function closeMenu(rebuilding) {
     if (!rebuilding) dropLift(false);
+    // Un nouveau menu remplace l'ancien : jamais deux menus à l'écran.
+    if (rebuilding) flushClosing();
     if (!menu) return;
     document.removeEventListener("touchmove", blockScrollBehindMenu, { capture: true });
-    menu.scrim.remove();
-    menu.box.remove();
-    if (menu.row) menu.row.classList.remove("ta-held");
-    const back = menu.invoker;
+    const m = menu;
     menu = null;
+    // Le focus ne doit pas rester dans un menu qui s'efface.
+    if (m.box.contains(document.activeElement)) document.activeElement.blur();
+    if (rebuilding || reducedMotion()) { m.scrim.remove(); m.box.remove(); }
+    else { animateOut(m.scrim); animateOut(m.box); }
+    if (m.row) m.row.classList.remove("ta-held");
+    const back = m.invoker;
     if (back && typeof back.focus === "function" && document.activeElement === document.body) back.focus({ preventScroll: true });
   }
 

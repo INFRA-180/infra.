@@ -310,15 +310,18 @@
   function show(view) {
     build();
     colors();
-    if (root.hidden) {
-      lastFocus = document.activeElement;
+    // 14/12/2026 : rouvert pendant sa fermeture (280 ms), le panneau restait caché ; on le relance aussi.
+    if (root.hidden || !root.classList.contains("on")) {
+      if (root.hidden) lastFocus = document.activeElement;
       root.hidden = false;
       root.scrim.hidden = false;
       document.documentElement.classList.add("icr-open");
-      requestAnimationFrame(function () {
-        root.classList.add("on");
-        root.scrim.classList.add("on");
-      });
+      // Reflow explicite : l'état de départ (hors écran) est pris en compte avant « on », la glissade
+      // ne dépend plus d'une mesure faite plus loin par hasard.
+      void root.offsetWidth;
+      void root.scrim.offsetWidth;
+      root.classList.add("on");
+      root.scrim.classList.add("on");
     }
     stack.push(view);
     paint();

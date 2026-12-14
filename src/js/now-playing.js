@@ -89,6 +89,8 @@
     const trackAudioRuntimeEvent = method(ctx, "trackAudioRuntimeEvent");
     let nowPlayingQueueRenderKey = "";
     let fullscreenViewportProbeSent = false;
+    // Jeton de la feuille « À suivre » (14/12/2026) : voir setNowPlayingQueueOpen.
+    let nowPlayingQueueSheetGen = 0;
 
     function roundedViewportMetric(value) {
       const number = Number(value);
@@ -369,6 +371,8 @@
         return;
       }
 
+      // Jeton (14/12/2026) : une fin d'animation périmée (annulée par une autre) ne touche plus au panneau.
+      const gen = (audioState.npAnimGen = (audioState.npAnimGen || 0) + 1);
       cancelNowPlayingPanelAnimations(panel);
       const panelRect = panel.getBoundingClientRect();
       const miniRect = getNowPlayingMiniRect() || audioState.nowPlayingMiniRect;
@@ -404,9 +408,11 @@
         if (finalized) return;
         finalized = true;
         if (fallbackTimer) window.clearTimeout(fallbackTimer);
-        panel.style.transform = "";
-        panel.style.opacity = "";
-        panel.style.transformOrigin = "";
+        if (audioState.npAnimGen === gen) {
+          panel.style.transform = "";
+          panel.style.opacity = "";
+          panel.style.transformOrigin = "";
+        }
         if (typeof done === "function") done();
       };
       fallbackTimer = window.setTimeout(finalize, duration + 80);
@@ -437,6 +443,14 @@
 
       const startTransform = panel.style.transform || "translate3d(0, 0, 0) scale(1)";
       const startOpacity = panel.style.opacity || "1";
+      // Le voile repart de là où son fondu d'ouverture en était (fermeture pendant l'ouverture, 14/12/2026).
+      const overlayStartOpacity =
+        overlay && typeof window.getComputedStyle === "function"
+          ? window.getComputedStyle(overlay).opacity || "1"
+          : "1";
+      // Jeton (14/12/2026) : rouvrir pendant ces 340 ms incrémente le jeton ; la fin de cette
+      // fermeture (annulation asynchrone ou filet de sécurité) ne doit plus refermer le lecteur.
+      const gen = (audioState.npAnimGen = (audioState.npAnimGen || 0) + 1);
       cancelNowPlayingPanelAnimations(panel);
       cancelNowPlayingPanelAnimations(overlay);
       panel.style.transition = "";
@@ -459,7 +473,14 @@
       // Mouvement et fondu séparés : le lecteur reste visible pendant qu'il se réduit et ne
       // s'efface qu'en arrivant sur la barre.
       const animation = reduce
-        ? panel.animate([{ opacity: startOpacity }, { opacity: 0 }], { duration, easing, fill: "both" })
+        ? // Le panneau reste où le geste l'a laissé (14/12/2026) : sans ça, il sautait au centre avant le fondu.
+          panel.animate(
+            [
+              { opacity: startOpacity, transform: startTransform },
+              { opacity: 0, transform: startTransform }
+            ],
+            { duration, easing, fill: "both" }
+          )
         : panel.animate([{ transform: startTransform }, { transform: endTransform }], {
             duration,
             easing,
@@ -473,7 +494,11 @@
         });
       }
       if (overlay && typeof overlay.animate === "function") {
-        overlay.animate([{ opacity: 1 }, { opacity: 0 }], { duration, easing: "ease-out", fill: "both" });
+        overlay.animate([{ opacity: overlayStartOpacity }, { opacity: 0 }], {
+          duration,
+          easing: "ease-out",
+          fill: "both"
+        });
       }
 
       let finalized = false;
@@ -482,6 +507,7 @@
         if (finalized) return;
         finalized = true;
         if (fallbackTimer) window.clearTimeout(fallbackTimer);
+        if (audioState.npAnimGen !== gen) return;
         if (typeof done === "function") done();
         panel.style.transform = "";
         panel.style.opacity = "";
@@ -511,6 +537,9 @@
           transport.overlayPanel.style.transformOrigin = "";
         }
         if (transport.overlayQueueSheet) {
+          // Cachée d'un coup avec le lecteur : sans is-visible, la prochaine ouverture rejoue son entrée.
+          nowPlayingQueueSheetGen += 1;
+          transport.overlayQueueSheet.classList.remove("is-visible");
           transport.overlayQueueSheet.hidden = true;
           transport.overlayQueueSheet.setAttribute("aria-hidden", "true");
         }
@@ -572,6 +601,8 @@
       transport.overlay.removeAttribute("aria-hidden");
       transport.overlay.style.removeProperty("display");
       transport.overlay.style.removeProperty("pointer-events");
+      // Jeton incrémenté AVANT l'annulation : la fermeture en cours (oncancel asynchrone) voit qu'elle est périmée.
+      const gen = (audioState.npAnimGen = (audioState.npAnimGen || 0) + 1);
       cancelNowPlayingPanelAnimations(transport.overlay);
       if (transport.overlayPanel) {
         cancelNowPlayingPanelAnimations(transport.overlayPanel);
@@ -595,7 +626,17 @@
       // for a later audio/UI event leaves the analyser ready but its canvas at
       // opacity 0 for the whole first fullscreen visit.
       syncTransportUi();
+      // Le voile (flou) apparaît en fondu, comme il s'efface à la fermeture (14/12/2026). Lancé tout de
+      // suite et non au rAF : sinon une image pouvait montrer le voile plein avant le fondu.
+      if (typeof transport.overlay.animate === "function") {
+        transport.overlay.animate([{ opacity: 0 }, { opacity: 1 }], {
+          duration: prefersReducedMotion() ? 120 : 240,
+          easing: "ease-out"
+        });
+      }
       requestAnimationFrame(function () {
+        // Fermé entre-temps : ne pas relancer l'ouverture par-dessus la fermeture.
+        if (audioState.npAnimGen !== gen) return;
         animateNowPlayingPanel("open");
       });
       scheduleFullscreenViewportProbe();
@@ -638,20 +679,40 @@
         transport.overlay.classList.toggle("is-queue-open", shouldOpen);
       }
       transport.overlayQueue.classList.toggle("is-open", shouldOpen);
-      transport.overlayQueueSheet.hidden = !shouldOpen;
-      transport.overlayQueueSheet.setAttribute("aria-hidden", shouldOpen ? "false" : "true");
+      const sheet = transport.overlayQueueSheet;
+      // Jeton (14/12/2026) : une réouverture pendant la sortie annule le « hidden » en attente.
+      const gen = ++nowPlayingQueueSheetGen;
+      sheet.setAttribute("aria-hidden", shouldOpen ? "false" : "true");
       if (transport.overlayQueueToggle) {
         transport.overlayQueueToggle.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
       }
       if (shouldOpen) {
+        sheet.hidden = false;
         syncNowPlayingQueue({ force: true });
-        requestAnimationFrame(function () {
-          transport.overlayQueueSheet.classList.add("is-visible");
-          if (transport.overlayQueueList) transport.overlayQueueList.scrollTop = 0;
-        });
-      } else {
-        transport.overlayQueueSheet.classList.remove("is-visible");
+        // Reflow forcé (14/12/2026) : l'état de départ est posé avant is-visible, la transition d'entrée joue
+        // toujours (un seul rAF pouvait la sauter).
+        void sheet.offsetWidth;
+        sheet.classList.add("is-visible");
+        if (transport.overlayQueueList) transport.overlayQueueList.scrollTop = 0;
+        return;
       }
+      sheet.classList.remove("is-visible");
+      // Sortie (14/12/2026) : cacher tout de suite coupait les transitions CSS (panneau 280 ms, voile 240 ms).
+      // On cache à la fin de la transition du panneau ; sans animation, ou file en page (ordinateur), tout de suite.
+      const panel = transport.overlayQueuePanel;
+      if (sheet.hidden || !panel || prefersReducedMotion() || isNowPlayingQueueInline()) {
+        sheet.hidden = true;
+        return;
+      }
+      let fallbackTimer = 0;
+      const finish = function (event) {
+        if (event && (event.target !== panel || event.propertyName !== "transform")) return;
+        panel.removeEventListener("transitionend", finish);
+        window.clearTimeout(fallbackTimer);
+        if (gen === nowPlayingQueueSheetGen) sheet.hidden = true;
+      };
+      panel.addEventListener("transitionend", finish);
+      fallbackTimer = window.setTimeout(finish, 320);
     }
 
     function syncNowPlayingOverlay() {

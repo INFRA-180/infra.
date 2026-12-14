@@ -1,73 +1,62 @@
 # SITE INFRA.
 
-Site public et PWA audio INFRA.
+Site public et application web (PWA) de musique d'INFRA : https://infra-180.github.io/infra./
 
-## Demarrage rapide
+Seul le dossier `public/` est publié. La musique n'est pas dans ce dépôt : elle est servie par Cloudflare
+(R2 + Worker `infra180-api`), à partir de la bibliothèque Musique d'INFRA.
 
-Prérequis : Node.js 20 ou plus récent et Python 3. Aucune dépendance npm n'est à installer.
+## Démarrer
+
+Prérequis : Node.js 20+, Python 3.
 
 ```bash
 git clone https://github.com/INFRA-180/infra..git
 cd infra.
-npm test
-npm run dev
+npm ci          # outils de construction et de test (Vite, ESLint, Playwright…)
+npm test        # lint, construction, puis tous les contrôles
+npm run dev     # site sur http://localhost:8080
 ```
 
-Le site est alors disponible sur `http://localhost:8080`. La politique de branches,
-validation, publication et sauvegarde est décrite dans `DOCS/GIT_WORKFLOW.md`.
+## Où sont les choses
 
-## Référence
+| Quoi | Où |
+|---|---|
+| Pages publiées | `public/` (accueil `public/index.html`) |
+| Code assemblé | `src/js/` → construit par Vite (`npm run build`, `npm run watch`) dans `public/assets/js/app.js`. Ce fichier construit est **suivi par Git** : le reconstruire avant chaque commit |
+| Scripts servis tels quels | `public/assets/js/` : `bibliotheque.js`, `samples.js`, `samples-mix-*.js`, `credits.js`, `accueil.js`, `applications.js`, `sphragis.js`, `scripts.admin.js` (chargés à la demande par `app.js`) |
+| Style | `public/assets/css/styles.css` (principal), `samples-mix.css`, `applications.css`, `sphragis.css` |
+| Données | `public/data/` (`tracks.json`, `playlists.json`, `samples.json`, `credits.json`…) |
+| Service Worker | `public/sw.js` |
+| Moteur audio | `src/js/audio-core.js`, `src/js/audio-radio/` (préchargement), `src/js/runtime/` |
+| Lecteur | `src/js/transport-ui/`, `src/js/now-playing.js` |
+| Contrôles, construction, version | `tools/` (détail : `tools/README.md`) |
+| Notes de travail | `DOCS/IMPLEMENTATION_NOTES.md` (dernières décisions en haut), `DOCS/LOTS/` |
 
-- Site publié : `public/`
-- Branche : `codex/beta-site`
-- Baseline publiée : `audiofix412-20261105`
-- Service Worker : `infra-shell-20261105-audio412`
-- CSS publié : `audiofix412-20261105`
-- Catalogue : 32 albums, 291 pistes
-- Playlists : 4 pages, 234 occurrences, 225 pistes uniques
-- Play à froid contextuel : Radio sur l’accueil, piste 1 sur un album ou une playlist
-- Accueil tactile : swipe droit sur une carte album ; page album : bouton Play/Pause dédié
-- Navigation PWA : swap atomique simple, cover hero 1200×1200 réservée avant le premier paint
+### Qui fabrique quoi
 
-La validation UX finale est réalisée sur l’iPhone de l’utilisateur. Les contrôles locaux
-restent des vérifications de code et ne remplacent pas ce test réel.
+Ces fichiers de `public/` sont **générés** par des outils privés (`_private/tools/`, hors dépôt, jamais publiés) :
 
-## Points d’entrée
+| Fichiers | Généré par |
+|---|---|
+| `public/music/*-infra.html` (pages album), `public/playlists/*.html`, `public/data/tracks.json` | `_private/tools/sync-itunes-r2-catalog.js` (synchro Musique → Cloudflare → pages) |
+| `public/llms.txt`, `public/llm/` | `_private/tools/build-llm.py` |
+| `public/data/credits.json` | `_private/tools/credits/build-credits.py` |
+| `public/data/samples.json` | `INVENTAIRE_SAMPLES/_outils/publie.py` (hors dépôt) |
 
-- Interface : `public/index.html`
-- JavaScript : sources dans `src/js/`, assemblées par Vite (`npm run build`, ou `npm run watch` pendant les retouches) dans `public/assets/js/app.js`, seul fichier chargé par les pages (avec `bibliotheque.js`, `sphragis.js` et `scripts.admin.js`, servis tels quels)
-- Orchestration : `src/js/scripts.js` (+ `src/js/runtime/`)
-- Moteur audio : `src/js/audio-core.js`
-- Radio et prefetch : `src/js/audio-radio.js` (+ `src/js/audio-radio/`)
-- Lecteur : `src/js/transport-ui.js` (+ `src/js/transport-ui/`)
-- Playlists : `public/data/playlists.json` et `public/playlists/`
-- Service Worker : `public/sw.js`
-- Architecture actuelle : `DOCS/CURRENT_ARCHITECTURE.md`
-- Maintenance : `DOCS/MAINTENANCE_PLAN.md`
-- Hygiène Git : `DOCS/GIT_WORKFLOW.md`
+La mise à jour automatique (Musique surveillée en lecture seule, préparation, page de validation sur
+`http://localhost:8781`, publication après le oui d'INFRA) est pilotée par `_private/tools/auto/orchestre.py`.
 
-## Vérification
+## Publier une version
 
 ```bash
+npm run bump    # monte la version partout (pages, service worker, cache)
 npm test
+git commit …    # un sujet par commit
+git push        # GitHub Actions : contrôles, mise en ligne, puis vérification du site en ligne
 ```
 
-Cette commande contrôle la syntaxe, le catalogue, les pochettes canoniques, les invariants
-audio/PWA, la frontière public/privé et le diff Git.
+Après le push, vérifier le déploiement (`gh run list --workflow deploy-pages.yml`) : « poussé » n'est pas
+« en ligne ». La validation finale se fait sur l'iPhone d'INFRA.
 
-## Publication
-
-GitHub Pages publie uniquement `public/`. Toute modification validée est committée sur
-`codex/beta-site`, puis poussée vers `origin`.
-
-Les secrets, bases SQLite, outils privés, sauvegardes et sources Music restent hors du
-dépôt public.
-
-## Mise à jour musicale automatique
-
-Le Mac surveille Music en lecture seule et vérifie les morceaux et pochettes toutes les
-cinq minutes en complément des événements fichiers. Les pages sont préparées séparément,
-contrôlées, puis publiées ; la réussite de GitHub Pages et les covers sont vérifiées.
-Les travaux utilisateur présents dans le dépôt suspendent la publication, et les échecs
-restent en attente de reprise. Politique validée le 5 novembre 2026 :
-`DOCS/GIT_WORKFLOW.md`. La surveillance nécessite que ce Mac soit allumé.
+Les secrets, bases SQLite, outils privés, sauvegardes et sources Musique restent hors du dépôt.
+Règles détaillées : `DOCS/GIT_WORKFLOW.md`.

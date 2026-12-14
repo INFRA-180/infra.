@@ -1,5 +1,16 @@
 # Implementation Notes
 
+## 2026-12-14 — rangement du code, étapes 1 à 3 (Claude, oui d'INFRA)
+
+- Revue en lecture seule (4 agents) : rapport local `DOCS/AUDIT_CODE_20261214.md`, plan de rangement en 8 étapes.
+- README réécrit (installer, tester, publier, qui génère quoi) ; `tools/README.md` (une ligne par outil).
+- styles.css : 53 règles + 2 animations mortes retirées (26 classes fabriquées nulle part, grep et assemblages
+  vérifiés). Preuve : style calculé de chaque élément (accueil, album, playlist, Samples ; 1280×800 et 375×812)
+  identique à l'original relevé au même moment.
+- Tests renommés : `test-audio-runtime.js`, `test-spa-renderer.js`, `test-fluidity.js`. Les marqueurs
+  `audiofix212` (favoris) et `audiofix113` (télémétrie pochettes) sont des clés de données : NE PAS renommer.
+- À savoir : `npm run visual` est périmé (46/78 en échec sans changement, références d'avant les nouveaux écrans).
+
 ## 2026-12-14 — grand lecteur « pochette en grand » (Claude, validé par INFRA)
 
 - Maquette `DOCS/maquettes/MAQUETTE_POCHETTE_EN_GRAND_20261214.html`, validée sur le site local par INFRA.

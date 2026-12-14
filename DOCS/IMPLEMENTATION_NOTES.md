@@ -10,7 +10,11 @@
 - Mode en un mot (« Dans l'ordre ⌄ » / « Aléatoire » / « Radio ») : `setupModeWord` (transport-builder.js), qui
   passe par les boutons aléatoire et radio existants, cachés. Entre 641 et 980 px : inchangé.
 - Cœur et « ⋯ » replacés aussi après l'ouverture animée (mesure faussée pendant le mouvement).
-- Retour arrière : tag local `sauvegarde-avant-pochette-en-grand-20261214`. Lecteur Samples : maquette seulement.
+- Retour arrière : tag local `sauvegarde-avant-pochette-en-grand-20261214`.
+- Samples (oui d'INFRA, même soir) : plein écran en pochette en grand (samples-mix.css, CSS seul). `.sx-art` montre
+  toujours ce qu'on entend ; l'autre en petit près de sa légende ; « Comment c'est fait » replié sur ordinateur ;
+  file dessous. Remplace la face à face du 29/11 (point rouge retiré). Téléphone : pochette plafonnée pour garder
+  les commandes visibles (iPhone SE). Pas fait : le mot « Mix ⌄ » (BPM et aléatoire restent en boutons).
 
 ## 2026-12-14 — animations propres (Claude)
 

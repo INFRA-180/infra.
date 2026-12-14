@@ -759,3 +759,96 @@
 .sx-main.has-next .sx-bpm[hidden] { display: none; }
 .sx-main.has-next .sx-bpm b { font-size: 22px; }
 .sx-main.has-next .sx-bpm small { margin-top: 0; }
+
+/* 14/12/2026 (maquette « pochette en grand », MAQUETTE_POCHETTE_EN_GRAND_20261214, oui d'INFRA) : plein écran
+   Samples sur ordinateur — la pochette de ce qu'on entend occupe toute la hauteur à gauche et se fond dans le noir
+   (le sample, ou ton morceau quand c'est lui qui joue) ; l'autre passe en petit à côté de sa légende. À droite :
+   le sample, « ensuite · ton morceau », la barre en deux, les commandes ; « Comment c'est fait » replié ; la file
+   « À suivre » dessous, en descendant. */
+@media (min-width: 981px) {
+  .smp-sheet.sx-fs { --sx-big: min(100vh, 52vw); }
+  .smp-sheet.sx-fs, .smp-sheet.sx-fs.on { background: #000; }
+  .smp-sheet.sx-fs::before { display: none; }
+  .smp-sheet.sx-fs .now-playing-backdrop { display: none; }
+  .sx-fs .sx-panel {
+    grid-template-columns: var(--sx-big) minmax(0, 1fr);
+    grid-template-rows: auto minmax(calc(100vh - 108px), auto) auto;
+    column-gap: 0; overflow-x: hidden; overflow-y: auto; padding: 20px 64px 40px 0;
+  }
+  .sx-fs .sx-top { grid-column: 1 / -1; padding-left: 40px; }
+  .sx-fs .sx-main.has-next {
+    grid-column: 2; grid-row: 2; align-self: center; justify-self: start;
+    width: min(460px, 100%); margin: 0 0 0 48px;
+    grid-template-columns: 52px minmax(0, 1fr); column-gap: 0; row-gap: 0;
+  }
+  .sx-fs .sx-queue { grid-column: 2; grid-row: 3; width: min(460px, 100%); height: auto; margin: 72px 0 0 48px; overflow: visible; }
+  /* la grande pochette : .sx-art montre toujours ce qu'on entend (le site échange les images) */
+  .sx-fs .sx-main.has-next > .sx-art,
+  .sx-fs .sx-main.has-next.sx-tp > .sx-art {
+    position: fixed; z-index: 0; left: 0; top: 0; width: var(--sx-big); height: 100vh; margin: 0;
+    border-radius: 0; box-shadow: none; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to right, #000 58%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 58%, transparent 100%);
+  }
+  .sx-fs .sx-main.has-next > .sx-art .sx-cov,
+  .sx-fs .sx-main.has-next > .sx-art .sx-vid { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+  /* la petite (l'autre), à gauche de la légende de ce qu'on n'entend pas */
+  .sx-fs .sx-main.has-next > .sx-next,
+  .sx-fs .sx-main.has-next.sx-tp > .sx-next { grid-column: 1; grid-row: 2; align-self: center; width: 40px; margin: 12px 0 0; }
+  .sx-fs .sx-main.has-next.sx-tp > .sx-next { grid-row: 1; }
+  .sx-fs .sx-main.has-next .sx-next img { width: 40px; height: 40px; border-radius: 6px; opacity: 0.85; object-fit: cover; }
+  .sx-fs .sx-top { position: relative; z-index: 3; }
+  .sx-fs .sx-back-fs { filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.6)); }
+  .sx-fs .sx-main.has-next > .sx-link { display: none; }
+  .sx-fs .sx-main.has-next > .sx-caps { grid-column: 1 / -1; grid-row: 1; }
+  .sx-fs .sx-main.has-next.sx-tp > .sx-caps { grid-column: 2; }
+  .sx-fs .sx-main.has-next > .sx-capt { grid-column: 2; grid-row: 2; }
+  .sx-fs .sx-main.has-next.sx-tp > .sx-capt { grid-column: 1 / -1; }
+  .sx-fs .sx-main.has-next > * { grid-column: 1 / -1; }
+  .sx-fs .sx-main.has-next > .sx-caps > b, .sx-fs .sx-main.has-next.sx-tp > .sx-capt > b { font-size: 46px; line-height: 1.02; letter-spacing: -0.01em; }
+  .sx-fs .sx-main.has-next > .sx-caps > small, .sx-fs .sx-main.has-next.sx-tp > .sx-capt > small { font-size: 15px; }
+  .sx-fs .sx-main.has-next.sx-tp > .sx-caps > b, .sx-fs .sx-main.has-next:not(.sx-tp) > .sx-capt > b { font-size: 15px; }
+  /* « Comment c'est fait » : replié, un clic l'ouvre */
+  .sx-fs .sx-howf { pointer-events: auto; min-height: 40px; }
+  .sx-fs .sx-howf small, .sx-fs .sx-howf svg { display: block; }
+  .sx-fs .sx-howb { display: none; }
+  .sx-fs .sx-how.open .sx-howb { display: grid; }
+}
+
+/* 14/12/2026 (même maquette) : plein écran Samples sur téléphone — la pochette de ce qu'on entend prend toute la
+   largeur dès le haut et se fond dans le fond flou ; l'autre en petit à côté de sa légende. */
+@media (max-width: 640px) {
+  .sx-fs .sx-top { position: relative; z-index: 3; }
+  .sx-fs .sx-back-fs, .sx-fs .sx-tools { filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.6)); }
+  .sx-fs .sx-main.has-next { grid-template-columns: 52px minmax(0, 1fr); column-gap: 0; }
+  .sx-fs .sx-main.has-next > * { grid-column: 1 / -1; }
+  .sx-fs .sx-main.has-next > .sx-art,
+  .sx-fs .sx-main.has-next.sx-tp > .sx-art {
+    grid-column: 1 / -1; grid-row: 1; justify-self: start; width: 100vw; height: 100vw; max-height: 430px;
+    max-height: max(200px, min(430px, calc(100vh - 420px))); max-height: max(200px, min(430px, calc(100dvh - 420px))); /* commandes toujours visibles */
+    margin: calc(-60px - env(safe-area-inset-top)) -16px 0; border-radius: 0; box-shadow: none; pointer-events: none;
+    -webkit-mask-image: linear-gradient(#000 0, #000 60%, transparent 100%);
+    mask-image: linear-gradient(#000 0, #000 60%, transparent 100%);
+  }
+  .sx-fs .sx-main.has-next > .sx-art .sx-cov,
+  .sx-fs .sx-main.has-next > .sx-art .sx-vid { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+  .sx-fs .sx-main.has-next > .sx-link { display: none; }
+  .sx-fs .sx-main.has-next > .sx-caps { grid-column: 1 / -1; grid-row: 2; margin-top: 18px; }
+  .sx-fs .sx-main.has-next.sx-tp > .sx-caps { grid-column: 2; }
+  .sx-fs .sx-main.has-next > .sx-capt { grid-column: 2; grid-row: 3; }
+  .sx-fs .sx-main.has-next.sx-tp > .sx-capt { grid-column: 1 / -1; margin-top: 18px; }
+  .sx-fs .sx-main.has-next > .sx-next,
+  .sx-fs .sx-main.has-next.sx-tp > .sx-next { grid-column: 1; grid-row: 3; align-self: center; width: 44px; margin: 12px 0 0; }
+  .sx-fs .sx-main.has-next.sx-tp > .sx-next { grid-row: 2; }
+  .sx-fs .sx-main.has-next .sx-next img { width: 44px; height: 44px; border-radius: 6px; opacity: 0.85; object-fit: cover; }
+  .sx-fs .sx-main.has-next > .sx-caps > b, .sx-fs .sx-main.has-next.sx-tp > .sx-capt > b { font-size: 34px; line-height: 1.04; }
+  .sx-fs .sx-main.has-next > .sx-caps > small, .sx-fs .sx-main.has-next.sx-tp > .sx-capt > small { font-size: 15px; }
+  .sx-fs .sx-main.has-next.sx-tp > .sx-caps > b, .sx-fs .sx-main.has-next:not(.sx-tp) > .sx-capt > b { font-size: 15px; }
+  .sx-fs .sx-main.has-next > .sx-meta { grid-row: 4; }
+  .sx-fs .sx-main.has-next > .sx-bar { grid-row: 5; }
+  .sx-fs .sx-main.has-next > .sx-times { grid-row: 6; }
+  .sx-fs .sx-main.has-next > .sx-leg { grid-row: 7; }
+  .sx-fs .sx-main.has-next > .sx-vmark { grid-row: 8; }
+  .sx-fs .sx-main.has-next > .sx-ctr { grid-row: 9; }
+  .sx-fs .sx-main.has-next > .sx-how { grid-row: 10; }
+}

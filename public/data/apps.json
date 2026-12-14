@@ -26,12 +26,12 @@
    "fichier": "SEEK-0.9.39.dmg"
   },
   "sync": {
-   "version": "1.78",
-   "taille": 41454393,
-   "sha256": "5f604660bf76a004c413986d329625b98ffbeb44d09eb965a132ca1d9cb42db7",
+   "version": "1.79",
+   "taille": 59366282,
+   "sha256": "0df62fdfa3460cd4419ebee212fc422140dc812524152ed3ebf21d694e287ac1",
    "macos": "15",
-   "url": "https://infra180-api.pages.dev/apps/sync/SYNC-1.78.dmg",
-   "fichier": "SYNC-1.78.dmg"
+   "url": "https://infra180-api.pages.dev/apps/sync/SYNC-1.79.dmg",
+   "fichier": "SYNC-1.79.dmg"
   },
   "extract": {
    "version": "2.6.5",
@@ -49,6 +49,11 @@
   "photo": {
    "version": "0.1",
    "ios": "18",
+   "dans": "sync"
+  },
+  "obd": {
+   "version": "1.2.0",
+   "ios": "17",
    "dans": "sync"
   }
  }

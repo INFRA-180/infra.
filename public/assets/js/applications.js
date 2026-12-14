@@ -20,12 +20,13 @@
     { id: "extract", nom: "EXTRACT", ligne: "Sépare la voix, la batterie, la basse.", p: ["Mac"],
       desc: "Glisse un morceau, EXTRACT le sépare en pistes. À la première ouverture, l'app télécharge ses modèles depuis leur source d'origine ; ensuite tout marche hors ligne.",
       et: ["Au premier lancement, laisse EXTRACT télécharger ses modèles (une seule fois).", "Glisse un morceau dans la fenêtre.", "Récupère les pistes séparées."] },
-    { id: "obd", nom: "OBD", ligne: "Lis ta voiture, classe les réparations.", p: ["Mac", "iPhone"], bientot: true,
-      desc: "Lit le calculateur moteur en lecture seule, classe les réparations par priorité avec preuves, et note tes trajets." },
+    { id: "obd", nom: "OBD", ligne: "Lis ta voiture, classe les réparations.", p: ["iPhone"], ios: true, dans: "sync", icMac: true, // icône déjà détourée (forme arrondie dans l'image)
+      desc: "Avec un boîtier Bluetooth ELM327, OBD lit le calculateur moteur en lecture seule, classe les réparations par priorité avec preuves, et note tes trajets. Les cadrans s'adaptent à ta voiture : thermique, hybride ou électrique. Tout reste sur l'iPhone.",
+      et: ["Télécharge SYNC sur ton Mac.", "Dans SYNC, coche OBD.", "Branche le boîtier ELM327 sur la prise OBD et ouvre OBD sur ton iPhone."] },
     { id: "semilog", nom: "SEMILOG", ligne: "Un assistant IA qui tourne sur ton Mac.", p: ["Mac"], bientot: true,
       desc: "Un agent 100 % local : il explique son raisonnement en phrases claires et vérifie lui-même chaque source citée." },
     { id: "sync", nom: "SYNC", ligne: "Ton Mac et ton iPhone, sans nuage.", p: ["Mac", "iPhone"],
-      desc: "Glisse un fichier, il arrive sur l'iPhone, par câble ou Wi-Fi. SYNC installe aussi BALA et PHOTO sur ton iPhone avec ton propre compte Apple gratuit, et les renouvelle.",
+      desc: "Glisse un fichier, il arrive sur l'iPhone, par câble ou Wi-Fi. SYNC installe aussi BALA, PHOTO et OBD sur ton iPhone avec ton propre compte Apple gratuit, et les renouvelle.",
       et: ["Installe Xcode (gratuit) et ajoute ton identifiant Apple.", "Ouvre SYNC et choisis ton dossier.", "Branche l'iPhone, coche les apps."],
       iph: ["Sur l'iPhone : « Faire confiance à ce Mac ».", "Réglages › Confidentialité et sécurité › Mode développeur, puis redémarre.", "Compte gratuit : réinstallation tous les 7 jours, SYNC le fait pour toi."] },
     { id: "bala", nom: "BALA", ligne: "Sport au poids du corps et yoga.", p: ["iPhone"], ios: true, dans: "sync",
@@ -44,7 +45,8 @@
     ["YTB", "yt-dlp, Unlicense — github.com/yt-dlp/yt-dlp · FFmpeg et FFprobe, GPL — ffmpeg.org · aria2, GPL-2.0 — github.com/aria2/aria2 · Deno, MIT — github.com/denoland/deno."],
     ["SYNC", "FFmpeg 9.0.2 (bibliothèques partagées, non modifiées), LGPL 2.1 — ffmpeg.org · dav1d, BSD 2 clauses — code.videolan.org/videolan/dav1d. Textes dans l'app."],
     ["BALA", "Silhouettes « yoga » par Claire Jones, collection « Yoga », The Noun Project — CC BY 3.0 (creativecommons.org/licenses/by/3.0), recadrées et recolorées."],
-    ["PHOTO", "Polices D-DIN Condensed (© 2017 Datto Inc.) et Martian Mono (© 2021 The Martian Mono Project Authors), SIL Open Font License 1.1."]
+    ["PHOTO", "Polices D-DIN Condensed (© 2017 Datto Inc.) et Martian Mono (© 2021 The Martian Mono Project Authors), SIL Open Font License 1.1."],
+    ["OBD", "GRDB.swift 7.10.0, MIT — github.com/groue/GRDB.swift · SAEJ1979 (OBDb), définitions OBD-II, CC BY-SA 4.0 — github.com/OBDb/SAEJ1979."]
   ];
 
   // Crédits des applications (maquette V1 du 13/12/2026 ; INFRA : rôles « Garde ceux-là », puis « Oui, ajoute »).
@@ -68,7 +70,7 @@
     sync: { plateforme: "Mac et iPhone", kv: [["Signature", "INFRA ●"], ["Réseau", "câble ou Wi-Fi de la maison, sans nuage"], ["Outils Apple", "Xcode et devicectl, gratuits, sur ton Mac (non fournis)"]],
       outils: [["FFmpeg 9.0.2", "lecture des vidéos du diaporama", "LGPL 2.1", "https://ffmpeg.org"],
         ["dav1d", "décodage AV1", "BSD 2 clauses", "https://code.videolan.org/videolan/dav1d"]],
-      note: "SYNC installe BALA et PHOTO sur ton iPhone avec ton compte Apple gratuit." },
+      note: "SYNC installe BALA, PHOTO et OBD sur ton iPhone avec ton compte Apple gratuit." },
     bala: { plateforme: "iPhone, par SYNC", kv: [["Réseau", "aucun"]],
       outils: [["Silhouettes « Yoga »", "Claire Jones, The Noun Project — recadrées et recolorées", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0/"]],
       note: "Pas un avis médical." },
@@ -86,7 +88,7 @@
         ["MSST · BS-RoFormer", "séparation des pistes", "MIT", "https://github.com/ZFTurbo/Music-Source-Separation-Training"],
         ["NumPy · soundfile · lameenc et d'autres", "outils de calcul et de fichiers", "BSD · LGPL · MIT", ""]],
       note: "Aucun modèle n'est dans l'app : chaque fichier est vérifié à l'arrivée. Les pistes faites avec « Deux » ne doivent pas être vendues. Liste complète dans l'app." },
-    obd: { ver: "1.2.0", plateforme: "iPhone · bientôt", kv: [["Réseau", "aucun : boîtier Bluetooth ELM327 seulement"]],
+    obd: { plateforme: "iPhone, par SYNC", kv: [["Réseau", "aucun : boîtier Bluetooth ELM327 seulement"]],
       outils: [["GRDB.swift 7.10.0", "base de données locale", "MIT", "https://github.com/groue/GRDB.swift"],
         ["SAEJ1979 (OBDb)", "définitions des mesures OBD-II", "CC BY-SA 4.0", "https://github.com/OBDb/SAEJ1979"]] },
     semilog: { plateforme: "Mac · bientôt", kv: [["Réseau", "aucun : l'IA tourne sur le Mac"]], outils: [],
@@ -144,7 +146,7 @@
   }
   function icone(a) {
     var v = sombre() ? "blanc" : "noir";
-    return '<img class="iap-img' + (a.ios ? " iap-ios" : "") + '" src="' + siteRoot() + "assets/apps/unis/" + a.id + "-" + v + '.png" alt="" width="256" height="256" decoding="async" />';
+    return '<img class="iap-img' + (a.ios && !a.icMac ? " iap-ios" : "") + '" src="' + siteRoot() + "assets/apps/unis/" + a.id + "-" + v + '.png" alt="" width="256" height="256" decoding="async" />';
   }
   function poids(o) {
     if (!o || !o.taille) return "";
@@ -306,7 +308,7 @@
     // Ligne des applications de l'accueil (accueil.js) : mêmes apps, mêmes phrases.
     liste: function () {
       return APPS.map(function (a) {
-        return { id: a.id, nom: a.nom, ligne: a.ligne, bientot: !!a.bientot, ios: !!a.ios };
+        return { id: a.id, nom: a.nom, ligne: a.ligne, bientot: !!a.bientot, ios: !!a.ios && !a.icMac };
       });
     },
     credits: credits,

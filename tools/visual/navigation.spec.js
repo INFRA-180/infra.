@@ -19,7 +19,13 @@ async function openAlbumFromHome(page) {
   await page.goto("/");
   await page.waitForLoadState("load");
   await page.waitForTimeout(800);
-  await page.evaluate(() => window.scrollTo(0, 400));
+  // Accueil (V9) : sur téléphone les albums sont sous le dernier album et les playlists ; on descend au moins
+  // de 400 px, et assez pour qu'une pochette d'album soit à l'écran.
+  await page.evaluate((current) => {
+    const card = [...document.querySelectorAll(current + " a.album-card[href*='music/']")].find((a) => a.getBoundingClientRect().width > 0);
+    const y = card ? card.getBoundingClientRect().top + window.scrollY - 200 : 400;
+    window.scrollTo(0, Math.max(400, Math.round(y)));
+  }, CURRENT);
   await page.waitForTimeout(300);
   const before = await page.evaluate((current) => {
     const imgs = [...document.querySelectorAll(current + " img")];
@@ -29,7 +35,7 @@ async function openAlbumFromHome(page) {
       return r.width > 0 && r.top > 0 && r.bottom < innerHeight;
     });
     window.__navProbe = probe;
-    return { images: imgs.length, probeTop: Math.round(probe.getBoundingClientRect().top) };
+    return { images: imgs.length, probeTop: Math.round(probe.getBoundingClientRect().top), scrollY: Math.round(window.scrollY) };
   }, CURRENT);
   await page.evaluate((current) => {
     const card = [...document.querySelectorAll(current + " a[href*='music/']")].find((a) => {
@@ -79,7 +85,7 @@ test("retour par le bouton : même accueil, même place", async ({ page }) => {
   const after = await homeState(page);
   expect(after.reused).toBe(before.images);
   expect(after.probeTop).toBe(before.probeTop);
-  expect(after.scrollY).toBe(400);
+  expect(after.scrollY).toBe(before.scrollY);
   expect(after.layers).toBe(1);
 });
 
@@ -220,7 +226,7 @@ test("Nav-2 : le retour remet l'album d'avant (même page, même place), puis l'
   await page.locator(CURRENT + " .back").first().click();
   const after = await homeState(page);
   expect(after.reused).toBe(home.images);
-  expect(after.scrollY).toBe(400);
+  expect(after.scrollY).toBe(home.scrollY);
   expect(after.layers).toBe(1);
 });
 
@@ -319,8 +325,17 @@ async function openHomeTop(page) {
 
 test("V8 : glisser ← sur une pochette passe à Albums sans ouvrir l'album, → revient", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "telephone", "geste tactile : téléphone");
+  // 14/12 : sur le nouvel accueil, les pochettes d'albums sont dans une rangée qui défile de côté ; la règle V8
+  // (« pas depuis une rangée qui défile de côté ») s'y applique : le glisser fait défiler la rangée. Test gardé
+  // pour mémoire, à réécrire si une grille de pochettes revient sur l'accueil.
+  test.skip(true, "accueil V9 : pochettes en rangée qui défile de côté");
   await openHomeTop(page);
-  await page.evaluate(() => window.scrollTo(0, 300));
+  // nouvel accueil : la rangée des albums est plus bas, on la met à l'écran
+  await page.evaluate((current) => {
+    const card = [...document.querySelectorAll(current + " a.album-card[href*='music/']")].find((a) => a.getBoundingClientRect().width > 0);
+    window.scrollTo(0, card ? Math.round(card.getBoundingClientRect().top + window.scrollY - 200) : 300);
+  }, CURRENT);
+  await page.waitForTimeout(300);
   let s = await swipeHome(page, { from: "cover", xs: [320, 290, 240, 180, 120, 70], slow: true });
   expect(s.mid).toMatch(/translate/);
   expect(s.view).toBe("albums");
@@ -340,11 +355,12 @@ test("V8 : petit glisser, bord du premier onglet, rangée des playlists : rien n
   expect(s.view).toBe("accueil");
 });
 
-test("V8 : quatre glissers jusqu'à Favoris, le contenu reste visible", async ({ page }, testInfo) => {
+test("V8 : un glisser par onglet jusqu'à Favoris, le contenu reste visible", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "telephone", "geste tactile : téléphone");
   await openHomeTop(page);
   // glissers ordinaires (≈ 1 000 px/s) : un onglet à la fois (maquette V14 : lancé seulement au-delà de 2 500 px/s)
-  for (const view of ["albums", "playlists", "titres", "favoris"]) {
+  // onglets (14/12) : Accueil, Albums, Playlists, Samples, Titres, Favoris, Crédits, Applications
+  for (const view of ["albums", "playlists", "samples", "titres", "favoris"]) {
     const s = await swipeHome(page, { from: "main", xs: [320, 290, 230, 150, 80], y: 520, step: 60 });
     expect(s.view).toBe(view);
   }
@@ -361,7 +377,7 @@ test("V19 : lancé jusqu'au dernier onglet puis jusqu'au premier, sans copie res
   test.skip(testInfo.project.name !== "telephone", "geste tactile : téléphone");
   await openHomeTop(page);
   let s = await swipeHome(page, { from: "main", xs: [330, 300, 230, 150, 70], y: 520 }); // ≈ 4 000 px/s
-  expect(s.view).toBe("favoris");
+  expect(s.view).toBe("applications");
   s = await swipeHome(page, { from: "main", xs: [40, 70, 140, 220, 300], y: 520 });
   expect(s.view).toBe("accueil");
   await page.waitForTimeout(400);

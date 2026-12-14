@@ -55,6 +55,7 @@ for (const screen of SCREENS) {
       await page.evaluate((y) => window.scrollTo(0, y), screen.scroll);
       await settle(page);
     }
-    await expect(page).toHaveScreenshot(`${screen.name}.png`);
+    // 14/12 : les mosaïques des playlists se tirent au hasard à chaque visite (voulu) : masquées, pas comparées.
+    await expect(page).toHaveScreenshot(`${screen.name}.png`, { mask: [page.locator(".playlist-thumb")] });
   });
 }

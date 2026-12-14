@@ -208,6 +208,9 @@ export function createMiniPlayer(R) {
     );
     const mobileDockVisible = Boolean(isMobileLayout && transportShouldShow);
     const canOpenNowPlaying = Boolean(hasPlaybackSessionActive);
+    // Un original de playlist (bibliotheque.js, data-bib-ext) joue sans morceau du site chargé lors d'une première
+    // visite : son plein écran doit rester ouvert (avant, il se refermait aussitôt).
+    const playlistOriginalOpen = Boolean(transport.overlay && transport.overlay.hasAttribute("data-bib-ext"));
 
     setMiniPlayerVisibility(transport.root, transportShouldShow, {
       isHome,
@@ -220,7 +223,7 @@ export function createMiniPlayer(R) {
     }
     syncDesktopTransportLayout(transport.root, hasPlaybackSessionActive);
     document.body.classList.toggle("has-mobile-player", mobileDockVisible);
-    if (!canOpenNowPlaying && audioState.nowPlayingOpen) {
+    if (!canOpenNowPlaying && !playlistOriginalOpen && audioState.nowPlayingOpen) {
       closeNowPlayingOverlay();
     }
     if (transport.overlay) {

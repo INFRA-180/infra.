@@ -932,7 +932,8 @@
     }
   }
   function orchArrows() {
-    $$("[data-transport-next],[data-transport-prev],[data-now-playing-next],[data-now-playing-prev]").forEach(function (b) {
+    // lecture / pause compris : lors d'une première visite, le site les grisait (aucun de tes morceaux chargé)
+    $$("[data-transport-next],[data-transport-prev],[data-now-playing-next],[data-now-playing-prev],[data-transport-toggle],[data-now-playing-toggle]").forEach(function (b) {
       if (b.disabled) b.disabled = false;
       if (b.getAttribute("aria-disabled") === "true") b.removeAttribute("aria-disabled");
     });
@@ -955,6 +956,8 @@
       // iPhone : la vidéo ne démarre pas sans toucher l'écran ; on passe à ton morceau plutôt que d'attendre
       if (!orch.heard && Date.now() - orch.started > 12000) return orchNext(1);
       extOverlay(s.smp, b);
+      // visite neuve : la barre « en attente » (ton dernier morceau) réécrivait son titre par-dessus l'original
+      if (root && root.classList.contains("bib-idle")) clearIdleMark();
       if (root) {
         root.classList.add("bib-ext");
         root.classList.toggle("is-playing", !!(b && b.playing));
@@ -1978,7 +1981,7 @@
   }
   function paintIdle() {
     var t = transport();
-    if (!t || !data) return;
+    if (!t || !data || orch.on) return;
     var title = $("[data-transport-now-title]", t),
       album = $("[data-transport-now-album]", t);
     if (!title || !album) return;
@@ -2011,6 +2014,8 @@
     function (event) {
       var t = transport();
       if (!t || !t.classList.contains("bib-idle")) return;
+      // une playlist joue un original : ses boutons pilotent la playlist, pas l'album en attente
+      if (orch.on) return;
       var btn =
         event.target && event.target.closest
           ? event.target.closest("[data-transport-toggle],[data-transport-next],[data-transport-prev]")

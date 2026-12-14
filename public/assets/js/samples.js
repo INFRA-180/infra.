@@ -2619,7 +2619,7 @@
       cs.children[3].setAttribute("data-smp-jump", "s" + sgc);
       cs.children[3].hidden = !isFinite(smp.s0);
       cs.children[3].lastChild.textContent = isFinite(smp.s0) ? mmss(smp.s0) : "";
-      ct.children[0].textContent = inTrack ? "Ton morceau" : "Ensuite · ton morceau";
+      ct.children[0].textContent = inTrack ? "Maintenant" : "Ensuite"; // INFRA 14/12 : pas « ton morceau », une phrase courte
       ct.children[1].textContent = cur.track || "";
       ct.children[2].textContent = ["INFRA.", cur.album].filter(Boolean).join(" · ");
       ct.children[3].lastChild.textContent = mmss(isFinite(smp.at) ? Math.max(0, smp.at) : isFinite(cur.at) ? Math.max(0, cur.at) : 0);

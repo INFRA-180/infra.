@@ -58,6 +58,14 @@ function sourcesDigest() {
     hash.update(path.relative(root, file));
     hash.update(fs.readFileSync(file));
   }
+  // 14/12/2026 : style importé tel quel par les modules (« ?raw », ex. track-actions.css) : compte aussi.
+  const cssDir = path.join(root, "src/css");
+  if (fs.existsSync(cssDir)) {
+    for (const name of fs.readdirSync(cssDir).filter((n) => n.endsWith(".css")).sort()) {
+      hash.update(path.join("src/css", name));
+      hash.update(fs.readFileSync(path.join(cssDir, name)));
+    }
+  }
   hash.update(fs.readFileSync(path.join(__dirname, "vite.config.mjs")));
   return hash.digest("hex").slice(0, 16);
 }

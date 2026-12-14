@@ -1,5 +1,24 @@
 # Implementation Notes
 
+## 2026-12-14 — rangement du code, banc de captures et style sorti du code (Claude)
+
+- Banc `npm run visual` remis en état : images de référence refaites sur la version en ligne (538, validée),
+  mosaïques des playlists masquées (tirées au hasard à chaque visite), tests de navigation adaptés au nouvel accueil
+  (défilement jusqu'aux albums, ordre des 8 onglets). Stable : 2 passages identiques.
+  - Test « glisser sur une pochette → Albums » mis de côté : sur le nouvel accueil les pochettes sont dans une rangée
+    qui défile de côté (règle V8).
+  - **Constat ouvert, déjà là avant** : « accueil peint sous l'album, à sa place » échoue (Mac, téléphone, iPhone) :
+    sous un album ouvert, l'accueil gardé n'est plus à sa place quand on avait défilé. Le retour, lui, revient à la
+    bonne place (test vert). À regarder avec INFRA (visible seulement pendant le glisser du bord).
+- Style sorti du code, texte identique : `samples.js` et `credits.js` → fin de `styles.css` (sections « Samples » et
+  « Crédits », même rang dans la cascade : après styles.css, avant samples-mix.css) ; `track-actions.js` →
+  `src/css/track-actions.css`, importé tel quel (`?raw`) et toujours injecté au chargement. `src/css/` compte dans
+  l'empreinte de app.js ; `track-actions.js` lu comme module par ESLint. Preuve : style calculé identique à
+  l'original relevé au même moment (accueil, album, playlist, Samples, Crédits ; Mac et téléphone).
+- Petites fonctions recopiées (`esc`, `mmss`, chargeurs de script…) : **pas réunies** exprès. Sans construction pour les
+  scripts écrits à la main, il faudrait une globale de plus et une copie de secours par fichier. À faire avec l'étape 7
+  (samples.js, bibliotheque.js, credits.js construits par Vite : un seul module importé).
+
 ## 2026-12-14 — rangement du code, étapes 1 à 3 (Claude, oui d'INFRA)
 
 - Revue en lecture seule (4 agents) : rapport local `DOCS/AUDIT_CODE_20261214.md`, plan de rangement en 8 étapes.

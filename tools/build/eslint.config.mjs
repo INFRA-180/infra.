@@ -25,7 +25,8 @@ export default [
       "src/js/audio-radio.js",
       "src/js/audio-radio/**/*.js",
       "src/js/transport-ui.js",
-      "src/js/transport-ui/**/*.js"
+      "src/js/transport-ui/**/*.js",
+      "src/js/track-actions.js" // 14/12/2026 : importe son style (src/css/track-actions.css)
     ],
     languageOptions: { ecmaVersion: 2022, sourceType: "module", globals: { ...globals.browser } },
     rules
@@ -33,7 +34,7 @@ export default [
   {
     // Scripts classiques : sources de app.js (src/js/) et scripts servis tels quels (public/assets/js/).
     files: ["src/js/*.js", "public/assets/js/*.js"],
-    ignores: ["src/js/scripts.js", "src/js/audio-radio.js", "src/js/transport-ui.js"],
+    ignores: ["src/js/scripts.js", "src/js/audio-radio.js", "src/js/transport-ui.js", "src/js/track-actions.js"],
     languageOptions: { ecmaVersion: 2022, sourceType: "script", globals: { ...globals.browser } },
     rules
   }

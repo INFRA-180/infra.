@@ -15,6 +15,20 @@
     const audioState = ctx.audioState || {};
     const PREFETCH_NEXT_ENABLED = Boolean(ctx.PREFETCH_NEXT_ENABLED);
     const PREVIOUS_RESTART_THRESHOLD_SECONDS = 3;
+    // Délais du démarrage d'un morceau (nommés le 14/12/2026, valeurs inchangées, en millisecondes).
+    // iPhone plus lent à rendre l'audio prêt : délais plus longs.
+    const READY_WAIT_MIN_MS = 80; // attente de « prêt » : jamais moins
+    const READY_WAIT_DEFAULT_MS = 180; // attente de « prêt » sans délai donné
+    const RECOVERY_READY_WAIT_MS = { ios: 1200, other: 900 }; // reprise après erreur réseau
+    const RECOVERY_PROBE_DELAY_MS = 800; // reprise : petite pause avant de re-sonder la source
+    const ABORT_RETRY_READY_WAIT_MS = { ios: 900, other: 700 }; // nouvel essai après lecture interrompue
+    const RESET_READY_WAIT_MS = { ios: 900, other: 650 }; // source remise à zéro
+    const FAST_READY_WAIT_MS = { ios: 110, other: 220 }; // attente courte avant de lancer la lecture
+    const AUTO_ADVANCE_DEBOUNCE_MS = 200; // deux fins de morceau rapprochées : une seule avance
+    const START_IN_FLIGHT_GRACE_MS = 450; // démarrage en cours : on n'insiste pas avant ce délai
+    const byDevice = function (pair) {
+      return isIosDevice() ? pair.ios : pair.other;
+    };
 
     const savePlaybackQueueContext = method(ctx, "savePlaybackQueueContext");
     const getCurrentLogicalAudioSrc = method(ctx, "getCurrentLogicalAudioSrc", function () {
@@ -510,7 +524,7 @@
           function () {
             done(false);
           },
-          Math.max(80, Number(timeoutMs) || 180)
+          Math.max(READY_WAIT_MIN_MS, Number(timeoutMs) || READY_WAIT_DEFAULT_MS)
         );
 
         function done(ready) {
@@ -641,7 +655,7 @@
               failRecovery("source_reset_failed", diagnostic);
               return;
             }
-            waitForAudioReadiness(audio, activeRequestToken, isIosDevice() ? 1200 : 900).then(
+            waitForAudioReadiness(audio, activeRequestToken, byDevice(RECOVERY_READY_WAIT_MS)).then(
               function (ready) {
                 if (audioState.trackFailureRecovery !== recoveryRecord) return;
                 if (activeRequestToken !== audioState.startRequestToken) return;
@@ -686,7 +700,7 @@
               result: "network_error"
             });
           });
-      }, 800);
+      }, RECOVERY_PROBE_DELAY_MS);
     }
 
     function startTrack(index, options) {
@@ -968,7 +982,7 @@
             reason: "AbortError",
             strategy: "wait_retry"
           });
-          waitForAudioReadiness(audio, requestToken, isIosDevice() ? 900 : 700).then(function (ready) {
+          waitForAudioReadiness(audio, requestToken, byDevice(ABORT_RETRY_READY_WAIT_MS)).then(function (ready) {
             if (requestToken !== audioState.startRequestToken) return;
             if (audioState.playAbortRetryToken !== requestToken) return;
             if (audioState.trackFailureRecovery) return;
@@ -991,7 +1005,7 @@
           });
           const reset = resetAudioElementForSource(audio, nextSrc);
           if (reset) {
-            waitForAudioReadiness(audio, requestToken, isIosDevice() ? 900 : 650).then(function (ready) {
+            waitForAudioReadiness(audio, requestToken, byDevice(RESET_READY_WAIT_MS)).then(function (ready) {
               if (requestToken !== audioState.startRequestToken) return;
               if (audioState.playAbortRetryToken !== requestToken) return;
               audioState.playAbortRetryToken = 0;
@@ -1055,7 +1069,7 @@
           attemptPlay({ sync: true, immediate: isImmediateUserGesture });
           return;
         }
-        const readinessTimeout = isIosDevice() ? 110 : 220;
+        const readinessTimeout = byDevice(FAST_READY_WAIT_MS);
         logAudioAuditEvent("ready_wait_start", target, index, nextSrc || target.src, {
           request_token: requestToken,
           timeout_ms: readinessTimeout,
@@ -1216,7 +1230,7 @@
       if (!audioState.playlist.length) return;
       if (opts.auto) {
         const now = Date.now();
-        if (audioState.lastAutoAdvanceTs && now - audioState.lastAutoAdvanceTs < 200) return;
+        if (audioState.lastAutoAdvanceTs && now - audioState.lastAutoAdvanceTs < AUTO_ADVANCE_DEBOUNCE_MS) return;
         audioState.lastAutoAdvanceTs = now;
       }
       if (audioState.currentIndex < 0 || audioState.currentIndex >= audioState.playlist.length) {
@@ -1582,7 +1596,7 @@
 
       if (audio.paused && audioState.trackStartInFlight) {
         const requestAt = Number(audioState.playRequestTs || 0);
-        if (!requestAt || Date.now() - requestAt < 450) return;
+        if (!requestAt || Date.now() - requestAt < START_IN_FLIGHT_GRACE_MS) return;
       }
 
       if (audio.paused) {

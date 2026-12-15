@@ -252,8 +252,8 @@
     var who = [];
     vx.forEach(function (v) { if (v[1] && who.indexOf(v[1]) < 0) who.push(v[1]); });
     var body = vx.map(function (v) {
-      var link = v[2] ? '<a class="ext" href="https://www.youtube.com/watch?v=' + encodeURIComponent(v[2]) + '" target="_blank" rel="noopener noreferrer">Écouter l’original ↗</a>' : "";
-      return '<div class="song"><div style="min-width:0"><div class="t">« ' + esc(v[0]) + " »</div>" + (v[1] ? '<div class="x">' + esc(v[1]) + "</div>" : "") + link + "</div><span></span></div>";
+      // 15/12 (INFRA : « rien de YouTube ») : plus de lien « Écouter l'original » vers YouTube
+      return '<div class="song"><div style="min-width:0"><div class="t">« ' + esc(v[0]) + " »</div>" + (v[1] ? '<div class="x">' + esc(v[1]) + "</div>" : "") + "</div><span></span></div>";
     }).join("");
     return fold("Voix", vx.length + " a cappella" + (who.length ? " · " + who.slice(0, 3).map(esc).join(", ") : ""), body);
   }

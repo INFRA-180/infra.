@@ -1,5 +1,22 @@
 # Implementation Notes
 
+## 2026-12-15 — Samples sans YouTube, originaux en entier depuis les fichiers d'INFRA (Claude, « go » d'INFRA)
+
+- Demande d'INFRA : plus rien de YouTube (pas de pub possible), les samples en entier depuis ses fichiers, lisibles en aléatoire comme sa musique. Fichiers de plus de 8 min : 3 min au plus autour du passage samplé.
+- Données : `samples.json` gagne `e = [fichier, début, durée]` pour 250 sons sur 254 (fichiers `<y>_e<début>-<fin>.m4a` sur R2, même dossier que les extraits). Les 4 exclus par INFRA n'ont pas de fichier local et gardent leur extrait.
+  - Fabriqués dans `INVENTAIRE_SAMPLES/_outils/entiers_20261215/` (`entiers.py`) : 235 fichiers (un par fichier source), AAC 256k, 1,74 Go, environ 15 h. 23 longs coupés à 3 min ; le passage vient du site et des clips des projets Ableton qui lisent ce fichier (531 projets lus), qui concordent.
+  - Les 24 extraits refaits le 15/12 depuis les fichiers d'INFRA (`temoins_20261215`) sont appliqués (`applique_v3.py` les lit aussi) : 250 sur 254 viennent maintenant de ses fichiers.
+- `samples.js` :
+  - « Les originaux » (et `playOriginal` de l'onglet Playlists) joue le fichier `e` par le moteur audio (`segsOf` en mode `st.full`), plus la vidéo YouTube ;
+  - plus de secours YouTube : un son sans fichier (ou en échec réseau) est sauté (`unplayable`) ; un original de playlist finit par `bgEnd` ;
+  - plus d'iframe vidéo, de lien « Ouvrir dans YouTube » ni de vignette `i.ytimg.com`. Le code de messages YouTube reste mais ne sert plus (aucune iframe).
+- `credits.js` : plus de lien « Écouter l'original » vers YouTube.
+- Contrôles : `test-samples.js` et `check-data-schemas.js` vérifient `e` (nom, durée ≤ 8 min, couvre les passages).
+- Reste YouTube ailleurs : les clips d'INFRA sur l'accueil (lecteur YouTube), hors de cette demande.
+- **Garde-fou Cloudflare (règle d'INFRA)** : 10 Go gratuits, **jamais plus de 9 Go** sur `infra-audio`. Avant l'envoi : 6,63 Go ; après : environ 8,4 Go.
+  - `_private/tools/garde-r2.sh <octets>` lit la taille (`wrangler r2 bucket info`) et refuse au-delà de 9 Go. Il est appelé par l'envoi des samples (`entiers_20261215/envoi_r2.sh`) et par la publication auto (`auto/orchestre.py`, `publier_vraiment`).
+  - Les albums avaient déjà ce plafond (`sync-itunes-r2-catalog.js`, 9 Go). Les apps (`OUTILS_APPLICATIONS/publier.py`) passent de 8 à 9 Go.
+
 ## 2026-12-14 — accueil gardé sous un album, délais du lecteur nommés (Claude)
 
 - **Accueil gardé sous un album** (défaut déjà là avant ce soir, vu par le banc) : les règles du nouvel accueil

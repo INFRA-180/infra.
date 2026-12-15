@@ -188,6 +188,7 @@
                 bpm: Array.isArray(it.bpm) ? it.bpm : null,
                 tb: Number(it.tb) || 0,
                 x: xList(it.x),
+                e: it.e ? txOf(it.e) : null, // le sample en entier, depuis ton fichier (15/12)
                 tx: txOf(it.tx),
                 c: it.c === 1,
               });
@@ -709,8 +710,8 @@
     ENERGY_MIN = 120;
   var MIXES = [
     { k: "all", t: "Tout le Mix" },
-    // 2e (INFRA, 13/12) : les morceaux d'origine EN ENTIER (vidéo YouTube du début à la fin), à la suite,
-    // sans tes morceaux : une playlist des samples entiers
+    // 2e (INFRA, 13/12) : les morceaux d'origine EN ENTIER, à la suite, sans tes morceaux : une playlist des
+    // samples entiers. 15/12 : depuis tes fichiers (champ e), plus de vidéo YouTube
     { k: "orig", t: "Les originaux", sort: "shuffle", solo: true, full: true },
     { k: "up", t: "Montée", sort: "bpm" },
     { k: "time", t: "Voyage dans le temps", sort: "year", keep: function (i) { return +i.an > 0; } },
@@ -1070,7 +1071,7 @@
   function itemCover(i) {
     return i.c
       ? esc(assetUrl("assets/samples/" + i.y + ".webp"))
-      : "https://i.ytimg.com/vi/" + esc(i.y) + "/mqdefault.jpg";
+      : "";
   }
   function albumItems(a) {
     return a.items.filter(keep(false, secVoix()));
@@ -1750,13 +1751,11 @@
       '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M7 9.6c3.4-1 7.2-.7 10.2 1M7.6 12.6c2.8-.8 5.8-.5 8.3.9M8.3 15.4c2.2-.6 4.4-.3 6.4.7" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></a>' +
       '<a class="smp-ytic" data-smp-am target="_blank" rel="noopener" aria-label="Chercher dans Apple Music" title="Chercher ce sample dans Apple Music">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="currentColor"/><path d="M10 16.3V8.2l6-1.4v7.9" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8.6" cy="16.4" r="1.6" fill="#fff"/><circle cx="14.6" cy="14.8" r="1.6" fill="#fff"/></svg></a>' +
-      '<a class="smp-ytic" data-smp-yt target="_blank" rel="noopener" aria-label="Ouvrir dans YouTube" title="Ouvrir dans YouTube">' +
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="currentColor"/><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff"/></svg></a>' +
       // ⋯ du Mix (T bis) : affiché seulement en lecture Mix, par samples-mix-ui.js
       moreBtn().replace("<button ", "<button hidden ") +
       "</span></div>" +
       '<div class="sx-main">' +
-      '<div class="sx-art"><div class="sx-vid"><iframe data-smp-alt title="Sample suivant" tabindex="-1" aria-hidden="true" allow="autoplay; encrypted-media"></iframe><iframe data-smp-frame title="Sample" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>' +
+      '<div class="sx-art"><div class="sx-vid" hidden></div>' +
       '<img class="sx-cov" data-smp-cov alt="">' +
       // transition du Mix : la pochette suivante glisse sur l'actuelle, picto de l'effet sur le bord
       '<div class="sx-xf" data-sx-xf aria-hidden="true"><img alt=""><span class="sx-xf-edge"><i class="sx-xf-fx"></i></span></div></div>' +
@@ -1922,7 +1921,7 @@
     } else if (start) p.set("start", String(Math.floor(start)));
     return ORIGIN + "/embed/" + encodeURIComponent(id) + "?" + p.toString();
   }
-  var forceFull = false; // « Les originaux » : morceaux entiers sur YouTube, pas les extraits, le temps d'un lancement
+  var forceFull = false; // « Les originaux » : morceaux entiers (fichier e), pas les extraits, le temps d'un lancement
   var forceSort = null; // tri imposé par l'un des 5 mix (Montée, Voyage…), le temps d'un lancement
   function open(list, title, scope, album, voix, cue, start) {
     buildSheet();
@@ -2047,10 +2046,10 @@
   // enchaînement automatique ; sinon passage manuel (fondu SMPXF), saut ou premier son.
   function play(item, fresh, fadeIn, offset, plan) {
     var f = frame();
-    if (!f || !item) return;
+    if (!sheet || !item) return;
     st.cued = false;
-    var useE = useEng(item),
-      hadVoice = !!(eng.on && eng.cur && !eng.paused),
+    if (!useEng(item)) return unplayable(item);
+    var hadVoice = !!(eng.on && eng.cur && !eng.paused),
       prevItem = st.list[st.pos],
       snap = plan && MIXED[plan.kind] ? snapView() : null; // F2 : ce qu'on entend encore
     dropNext();
@@ -2059,28 +2058,10 @@
       // ton morceau → sample suivant : passage programmé (durée et effet du Mix) ; ton morceau sort par
       // son gain dans le moteur, avec l'effet, iPhone compris (M3)
       plan = plan || planOf("out", prevItem, item);
-      if (!useE) {
-        // sample suivant sur YouTube : il monte par son volume pendant que le moteur s'éteint
-        transition(
-          { all: true },
-          {
-            yt: true,
-            set: function (v) {
-              setVideoVolume(v * 100);
-            },
-          },
-          plan,
-        );
-        eng.on = false;
-        eng.paused = false;
-        eng.hold = null;
-      }
     }
     st.pos = st.list.indexOf(item);
     if (snap) holdView(snap, plan.mid || plan.when + plan.dur / 2);
-    var start = offset || 0,
-      vid = item.y,
-      endS = null;
+    var start = offset || 0;
     if (st.mix) {
       var loc = locate(item, offset || 0),
         sg = item.segs[loc.k];
@@ -2091,15 +2072,13 @@
       duo.armed = false;
       duo.segAt = Date.now();
       start = sg.s0 + loc.local;
-      vid = sg.y;
-      endS = endFor(item, loc.k);
     }
     yt.time = start;
     yt.dur = 0;
     yt.state = -1;
-    if (useE) {
+    {
       // extrait audio : aucun lecteur YouTube chargé
-      if (f.getAttribute("src")) f.removeAttribute("src");
+      if (f && f.getAttribute("src")) f.removeAttribute("src");
       st.ready = false;
       var segs = segsOf(item),
         loc0 = locate({ segs: segs }, offset || 0),
@@ -2120,21 +2099,19 @@
           }),
       );
       paint(fresh);
-      return;
     }
-    if (!fadeIn) engStop(0.3);
-    if (fresh || !st.ready) {
-      st.ready = false;
-      f.src = embed(vid, start, endS);
-    } else if (st.mix) {
-      setVideoVolume(fadeIn ? 0 : 100);
-      send("loadVideoById", [
-        { videoId: vid, startSeconds: start, endSeconds: endS },
-      ]);
-    } else if (offset)
-      send("loadVideoById", [{ videoId: item.y, startSeconds: start }]);
-    else send("loadVideoById", [item.y]);
-    paint(fresh);
+  }
+  // 15/12 (INFRA : « tout en local, pas de pub ») : plus de secours YouTube. Son sans fichier (ou en échec
+  // réseau) : on passe au suivant ; original joué pour une playlist : la playlist continue.
+  function unplayable(item) {
+    track("samples_unavailable", {});
+    engStop(0.3);
+    if (st.bg) return bgEnd("unavailable");
+    var list = shownList(),
+      n = list[list.indexOf(item) + 1];
+    st.pos = st.list.indexOf(item);
+    if (n && n !== item && useEng(n)) return play(n, true);
+    paint(true);
   }
   function step(d) {
     setCause(d > 0 ? "skip" : "prev");
@@ -2335,7 +2312,7 @@
           ? esc(assetUrl(i.cover))
           : i.c
             ? esc(assetUrl("assets/samples/" + i.y + ".webp"))
-            : "https://i.ytimg.com/vi/" + esc(i.y) + "/mqdefault.jpg") +
+      : "") +
         '" alt="" loading="lazy" decoding="async"><span><b dir="auto">' +
         esc(i.t) +
         (st.mix && !rq ? ARROW + esc(i.track) : "") +
@@ -2356,20 +2333,6 @@
         "</button></li>";
     });
     $("[data-smp-list]", sheet).innerHTML = html;
-    var from = Math.max(0, list.indexOf(cur));
-    $("[data-smp-yt]", sheet).href = st.mix
-      ? "https://www.youtube.com/watch?v=" +
-        encodeURIComponent(segsM[0].y || cur.y) +
-        "&t=" +
-        Math.floor(segsM[0].s0) +
-        "s"
-      : "https://www.youtube.com/watch_videos?video_ids=" +
-        list
-          .slice(from, from + 50)
-          .map(function (i) {
-            return i.y;
-          })
-          .join(",");
     paintNow();
     var scroller = $(".sx-panel", sheet),
       on = $(".smp-row.on", sheet),
@@ -2551,7 +2514,7 @@
       covSrc = inTrack || !(eng.on || st.cued) ? assetUrl(cur.cover) : smpCover(smp, cur);
     if (cov.getAttribute("src") !== covSrc) cov.setAttribute("src", covSrc);
     cov.classList.toggle("on", inTrack || eng.on || st.cued);
-    $(".sx-vid", sheet).hidden = eng.on || st.cued;
+    $(".sx-vid", sheet).hidden = true; // 15/12 : plus de vidéo YouTube, la pochette reste
     // même asset que le grand lecteur : la pochette de l'album (sample comme morceau)
     $("[data-smp-bg]", sheet).style.backgroundImage =
       'url("' + assetUrl(cur.cover) + '")';
@@ -4960,6 +4923,13 @@
   // Parties jouées d'un item : ses passages (Samples, Acapella) ou les parties de l'enchaînement (Mix).
   function segsOf(i) {
     if (i.segs) return i.segs;
+    // « Les originaux » (15/12, INFRA : « tout en local ») : le sample en entier, depuis ton fichier
+    // (e = [fichier, début, durée] ; fichier de plus de 8 min : 3 min autour du passage samplé)
+    if (st.full) {
+      if (!i.e) return [];
+      if (!i._fsegs) i._fsegs = [{ y: i.y, s0: i.e[1], s1: i.e[1] + i.e[2], ci: 0, from: 0, x: i.e }];
+      return i._fsegs;
+    }
     if (!i._segs) {
       var S = 0,
         out = [];
@@ -4981,7 +4951,7 @@
   }
   function useEng(i) {
     // noX : instant jusqu'auquel l'extrait est mis de côté (échec réseau), plus « toute la session »
-    if (!i || st.full || (i.noX && Date.now() < i.noX) || !audioCtor()) return false;
+    if (!i || (i.noX && Date.now() < i.noX) || !audioCtor()) return false;
     var segs = segsOf(i);
     return (
       segs.length > 0 &&
@@ -5618,13 +5588,18 @@
     eng.armed = true;
     var next = nextOf(v.item),
       t = eng.ctx.currentTime;
+    if (!next && st.bg) {
+      // original joué pour une playlist (15/12, fichier local) : à sa fin, la playlist passe à la suite
+      clockAt(Math.max(t, ctxAt(v, v.sg.s1)), function () { if (st.bg && st.bg.y === v.item.y) bgEnd("end"); }, "eng");
+      return;
+    }
     if (!next) {
       // M7 : fin de la liste (A cappella) : même fin propre que le Mix, lecture repart du début
       if (eng.cur === v) endOfList(v, Math.max(t, ctxAt(v, v.sg.s1 - 0.5)));
       return;
     }
     if (!useEng(next)) {
-      // son suivant sans extrait : YouTube prend le relais à la fin de celui-ci
+      // son suivant sans fichier : à la fin de celui-ci, play() le saute (plus de YouTube, 15/12)
       clockAt(
         Math.max(t, ctxAt(v, v.sg.s1)),
         function () {
@@ -6451,9 +6426,6 @@
     a.click();
     a.remove();
   }
-  function ytUrl(i) {
-    return "https://www.youtube.com/watch?v=" + encodeURIComponent(i.y) + (isFinite(i.s0) ? "&t=" + Math.floor(i.s0) + "s" : "");
-  }
   function ctxFor(t) {
     var el, a, i;
     if ((el = t.closest("[data-smp-album]")) && data) {
@@ -6484,7 +6456,6 @@
           ["Lire", IC.play, function () { openAlbumAt(cur, i); }],
           ["Écouter " + i.track + ", qui le reprend", IC.hook, function () { goToTrack(i); }],
           i.an ? ["Les samples de " + i.an, IC.years, function () { openYears(cur, i.an, el); }] : null,
-          ["Ouvrir sur YouTube", IC.yt, function () { openTab(ytUrl(i)); }],
           ["Copier le lien", IC.link, function () { copyLink(); }],
         ],
       };
@@ -6542,7 +6513,6 @@
         items: [
           ["Écouter l’original dans Spotify", IC.tab, function () { openTab("https://open.spotify.com/search/" + lq); }],
           ["Écouter l’original dans Apple Music", IC.tab, function () { openTab("https://music.apple.com/search?term=" + lq); }],
-          ["Ouvrir sur YouTube", IC.yt, function () { openTab(ytUrl(ls)); }],
         ],
       };
     }
@@ -6558,7 +6528,6 @@
         items: [
           ["Télécharger la pochette", IC.dl, function () { dlFile(img, ""); }],
           ["Ouvrir la pochette dans un nouvel onglet", IC.tab, function () { openTab(img); }],
-          trackSide ? null : ["Ouvrir sur YouTube", IC.yt, function () { openTab(ytUrl(smp)); }],
           trackSide ? null : ["Aller à " + c.track, IC.hook, function () { goToTrack(smp); }],
           trackSide && c.slug && c.tn ? ["Crédits", IC.credits, function () { openTrackCredits(c); }] : null,
           ["Copier le lien", IC.link, function () { copyLink(); }],
@@ -6573,7 +6542,6 @@
         kind: "queue",
         items: [
           ["Lire maintenant", IC.play, function () { play(q); }],
-          ["Ouvrir sur YouTube", IC.yt, function () { openTab(ytUrl(q.chain ? q.chain[0] : q)); }],
         ],
       };
     }
@@ -6767,7 +6735,8 @@
     // Playlists (13/12) : les originaux (samples hors voix), avec ce qu'il faut pour les enchaîner à tes morceaux.
     originals: function () {
       if (!data) return null;
-      return all().filter(keep(false, false)).map(function (i) {
+      // seulement ceux qui ont leur fichier entier (15/12 : plus de YouTube ; 4 n'en ont pas)
+      return all().filter(keep(false, false)).filter(function (i) { return i.e; }).map(function (i) {
         return { y: i.y, t: i.t, a: i.a, an: +i.an || 0, album: i.album, track: i.track, src: i.src, c: i.c,
           cover: i.c ? assetUrl("assets/samples/" + i.y + ".webp") : "", tb: i.tb };
       });
@@ -6793,7 +6762,9 @@
       return true;
     },
     bgState: function () {
-      var on = !!(sheet && !sheet.hidden && st.bg);
+      var on = !!(sheet && !sheet.hidden && st.bg),
+        it = on ? st.list[st.pos] : null;
+      if (it && it.e) return { playing: isPlaying(), time: Math.max(0, (yt.time || 0) - it.e[1]), dur: it.e[2] };
       return on ? { playing: isPlaying(), time: yt.time || 0, dur: yt.dur || 0 } : null;
     },
     bgToggle: function () {

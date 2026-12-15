@@ -134,6 +134,17 @@ for (const album of samples.albums) {
           });
       }
 
+      // 15/12/2026 (INFRA : « tout en local ») : e = le sample en entier depuis son fichier [nom, début, durée] ;
+      // fichier de plus de 8 min : 3 min au plus autour du passage. Il couvre tous les passages.
+      if ("e" in it) {
+        const eName = new RegExp(`^${it.y.replace(/[-]/g, "\\-")}_e\\d+-\\d+$`);
+        const e = it.e;
+        if (!Array.isArray(e) || !eName.test(String(e[0])) || !finite(e[1]) || !(e[2] > 0) || e[2] > 480 + 1)
+          errors.push(`${where} : e mal formé (${e && e[0]})`);
+        else if (!parts.every((q) => e[1] <= q[0] + TOLERANCE_S && q[1] <= e[1] + e[2] + TOLERANCE_S))
+          errors.push(`${where} : le sample entier ne couvre pas le passage`);
+      }
+
       // pochette : présente, pas une image fausse connue, pas celle d'un autre artiste
       if (it.c !== 1) errors.push(`${where} : pochette manquante (c)`);
       else if (!covers.has(`${it.y}.webp`)) errors.push(`${where} : fichier assets/samples/${it.y}.webp absent`);

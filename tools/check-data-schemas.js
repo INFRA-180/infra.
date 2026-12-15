@@ -111,6 +111,9 @@ if (samples) {
         if ("v" in it && it.v !== 1) fail(`${where}.v : 1 ou absent`);
         if ("c" in it && it.c !== 1) fail(`${where}.c : 1 ou absent`);
         if ("tb" in it && !(num(it.tb) && it.tb > 0)) fail(`${where}.tb : BPM > 0 attendu`);
+        // 15/12/2026 : e = le sample en entier depuis le fichier d'INFRA [nom, début, durée]
+        if ("e" in it && !(Array.isArray(it.e) && /^[\w-]{11}_e\d+-\d+$/.test(String(it.e[0])) && num(it.e[1]) && num(it.e[2]) && it.e[2] > 0))
+          fail(`${where}.e : [nom, début, durée] attendu`);
         const timed = ["s0", "s1", "at", "x", "p"].some((key) => key in it);
         if (!timed) return; // son sans temps : exclu du Mix (D4, liste dans tools/test-samples.js)
         need(it, where, { s0: num, s1: num, at: num });

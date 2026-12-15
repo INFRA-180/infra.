@@ -1393,6 +1393,12 @@
         // Position de l'accueil à l'écran, mesurée avant tout changement (classe du body, défilement).
         const sourceTop = retainSource ? Math.round(sourceRoute.getBoundingClientRect().top) : 0;
         freezeSourceRouteForCapture();
+        if (retainSource && sourceRoute) {
+          // 14/12/2026 : les règles du nouvel accueil lisent l'onglet et l'état sur body, qui passe à la fiche ;
+          // l'écran gardé les garde pour lui (styles.css : copies « [data-spa-route-state="retained"] »).
+          sourceRoute.setAttribute("data-retained-view", document.body.getAttribute("data-bib-view") || "");
+          sourceRoute.setAttribute("data-retained-body", document.body.className);
+        }
         document.body.className = bodyClassName;
         destinationRoute.setAttribute("data-spa-route-state", "current");
         destinationRoute.removeAttribute("aria-hidden");

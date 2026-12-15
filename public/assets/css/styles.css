@@ -5307,14 +5307,22 @@ body::after {
 
 /* Vues : chaque onglet montre ses sections */
 .home-screen .bib-panel { order: 7; }
-body.home-screen:not([data-bib-view="titres"]):not([data-bib-view="samples"]):not([data-bib-view="credits"]):not([data-bib-view="applications"]):not(.bib-searching) .bib-panel { display: none; }
+body.home-screen:not([data-bib-view="titres"]):not([data-bib-view="samples"]):not([data-bib-view="credits"]):not([data-bib-view="applications"]):not(.bib-searching) .bib-panel,
+.spa-route-layer[data-spa-route-state="retained"].home-screen:not([data-retained-view="titres"]):not([data-retained-view="samples"]):not([data-retained-view="credits"]):not([data-retained-view="applications"]):not([data-retained-body~="bib-searching"]) .bib-panel { display: none; }
 body.home-screen[data-bib-view="samples"]:not(.bib-searching) .one-page-layout > .module:not(.bib-panel),
 body.home-screen[data-bib-view="credits"]:not(.bib-searching) .one-page-layout > .module:not(.bib-panel),
-body.home-screen[data-bib-view="applications"]:not(.bib-searching) .one-page-layout > .module:not(.bib-panel) { display: none; }
-body.home-screen[data-bib-view="accueil"] .albums-grid > li.bib-hide-home { display: none; }
-body.home-screen[data-bib-view="albums"] .one-page-layout > .module:not([data-module-id="albums"]) { display: none; }
-body.home-screen[data-bib-view="playlists"] .one-page-layout > .module:not([data-module-id="playlists"]) { display: none; }
-body.home-screen[data-bib-view="titres"] .one-page-layout > .module:not(.bib-panel) { display: none; }
+body.home-screen[data-bib-view="applications"]:not(.bib-searching) .one-page-layout > .module:not(.bib-panel),
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="samples"]:not([data-retained-body~="bib-searching"]) .one-page-layout > .module:not(.bib-panel),
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="credits"]:not([data-retained-body~="bib-searching"]) .one-page-layout > .module:not(.bib-panel),
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="applications"]:not([data-retained-body~="bib-searching"]) .one-page-layout > .module:not(.bib-panel) { display: none; }
+body.home-screen[data-bib-view="accueil"] .albums-grid > li.bib-hide-home,
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="accueil"] .albums-grid > li.bib-hide-home { display: none; }
+body.home-screen[data-bib-view="albums"] .one-page-layout > .module:not([data-module-id="albums"]),
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="albums"] .one-page-layout > .module:not([data-module-id="albums"]) { display: none; }
+body.home-screen[data-bib-view="playlists"] .one-page-layout > .module:not([data-module-id="playlists"]),
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="playlists"] .one-page-layout > .module:not([data-module-id="playlists"]) { display: none; }
+body.home-screen[data-bib-view="titres"] .one-page-layout > .module:not(.bib-panel),
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="titres"] .one-page-layout > .module:not(.bib-panel) { display: none; }
 /* Première section sous les onglets : titre à 16 px des onglets au lieu de 43 (INFRA, 11/11/2026).
    43 = marge de section 12 + marge du titre 18 + 13 (titre centré sur le bouton « Tout voir » de 44 px).
    Sans « body.home-screen » : l'accueil gardé sous une fiche (pile d'écrans) doit rester identique. */
@@ -5322,14 +5330,17 @@ body:not([data-bib-view="albums"]):not([data-bib-view="titres"]) .one-page-layou
 body[data-bib-view="albums"] .one-page-layout > [data-module-id="albums"] { margin-top: 0; }
 body:not([data-bib-view="albums"]):not([data-bib-view="titres"]) .one-page-layout > [data-module-id="playlists"] .albums-menu-toggle,
 body[data-bib-view="albums"] .one-page-layout > [data-module-id="albums"] .albums-menu-toggle { padding-top: 3px; }
-body.home-screen.bib-searching .one-page-layout > .module:not(.bib-panel) { display: none; }
+body.home-screen.bib-searching .one-page-layout > .module:not(.bib-panel),
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-body~="bib-searching"] .one-page-layout > .module:not(.bib-panel) { display: none; }
 
 /* Onglet Playlists : grille 2 colonnes (4 sur ordinateur) au lieu de la rangée */
-body.home-screen[data-bib-view="playlists"] .playlists-grid {
+body.home-screen[data-bib-view="playlists"] .playlists-grid,
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="playlists"] .playlists-grid {
   grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; margin: 0; padding: 0; gap: 22px 14px;
 }
 @media (max-width: 639px) {
-  body.home-screen[data-bib-view="playlists"] .playlists-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.home-screen[data-bib-view="playlists"] .playlists-grid,
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="playlists"] .playlists-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Albums en liste */
@@ -5657,7 +5668,8 @@ body.album-screen .page > .back[data-bib-back] {
 .home-screen .albums-grid.bib-list .bib-coverplay,
 .home-screen .playlists-grid .bib-coverplay { display: none; }
 @media (prefers-reduced-motion: reduce) { .bib-coverplay { transition: none; } }
-html body.home-screen .playlist-card .playlist-card-meta { font-weight: 400 !important; }
+html body.home-screen .playlist-card .playlist-card-meta,
+.spa-route-layer[data-spa-route-state="retained"].home-screen .playlist-card .playlist-card-meta { font-weight: 400 !important; }
 /* Au repos, Précédent et Suivant restent visibles comme sur la maquette */
 .global-transport.bib-idle .global-transport-btn[disabled] { opacity: 1 !important; }
 
@@ -5717,8 +5729,10 @@ html body .global-transport.bib-idle .global-transport-mini-time { visibility: h
 /* iPhone (INFRA, 08/11/2026) : sur iOS, scripts.js ajoute `ios-device` au body et styles.css impose alors
    une grille à 1 colonne (`.home-screen.ios-device .albums-grid`), plus précise que la rangée de playlists :
    la colonne explicite écrasait la 1re playlist. La rangée garde ses colonnes automatiques partout. */
-html body.home-screen:not([data-bib-view="playlists"]) .playlists-grid { grid-template-columns: none !important; }
-html body.home-screen .playlists-grid .playlist-card { max-width: none !important; margin: 0 !important; }
+html body.home-screen:not([data-bib-view="playlists"]) .playlists-grid,
+.spa-route-layer[data-spa-route-state="retained"].home-screen:not([data-retained-view="playlists"]) .playlists-grid { grid-template-columns: none !important; }
+html body.home-screen .playlists-grid .playlist-card,
+.spa-route-layer[data-spa-route-state="retained"].home-screen .playlists-grid .playlist-card { max-width: none !important; margin: 0 !important; }
 
 /* Fenêtre d'installation (INFRA, 08/11/2026) : sans cadre, posée au-dessus du lecteur, même verre blanc ;
    une ligne + étapes en pictogrammes, une croix. Montrée une seule fois (pwa-install.js). */
@@ -5777,9 +5791,12 @@ html body.home-screen .playlists-grid .playlist-card { max-width: none !importan
 }
 .home-screen .bib-head h2::before, .home-screen .bib-head::after { content: none; display: none; }
 /* Les albums ne sont plus en bas de page : la réserve du lecteur reste à la fin (one-page-layout) */
-html body.home-screen .albums-grid:not(.playlists-grid) { padding-bottom: 0 !important; }
+html body.home-screen .albums-grid:not(.playlists-grid),
+.spa-route-layer[data-spa-route-state="retained"].home-screen .albums-grid:not(.playlists-grid) { padding-bottom: 0 !important; }
 body.home-screen:not(.bib-clips-open) [data-module-id="clips"] .bib-clips,
-body.home-screen:not(.bib-apps-open) [data-module-id="apps"] .apps-grid { display: none; }
+body.home-screen:not(.bib-apps-open) [data-module-id="apps"] .apps-grid,
+.spa-route-layer[data-spa-route-state="retained"].home-screen:not([data-retained-body~="bib-clips-open"]) [data-module-id="clips"] .bib-clips,
+.spa-route-layer[data-spa-route-state="retained"].home-screen:not([data-retained-body~="bib-apps-open"]) [data-module-id="apps"] .apps-grid { display: none; }
 
 /* Vos favoris : lignes de titres + cœur plein (retirer) */
 .home-screen .bib-favs .bib-list-rows > li { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; }
@@ -5818,7 +5835,8 @@ body.home-screen:not(.bib-apps-open) [data-module-id="apps"] .apps-grid { displa
 .bib-clipclose { flex: none; width: 44px; height: 44px; margin: -12px -13px 0 0; display: grid; place-items: center; border: 0; background: none; padding: 0; color: rgba(17, 17, 17, 0.62); cursor: pointer; }
 .bib-clipclose svg { width: 18px; height: 18px; }
 .home-screen [data-module-id="clips"].is-playing .bib-clips { display: grid; gap: 18px; }
-body.home-screen:not(.bib-clips-open) [data-module-id="clips"].is-playing .bib-clips { display: none; }
+body.home-screen:not(.bib-clips-open) [data-module-id="clips"].is-playing .bib-clips,
+.spa-route-layer[data-spa-route-state="retained"].home-screen:not([data-retained-body~="bib-clips-open"]) [data-module-id="clips"].is-playing .bib-clips { display: none; }
 @media (min-width: 960px) {
   .home-screen [data-module-id="clips"].is-playing .bib-clips { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
   [data-module-id="clips"].is-playing .bib-cliprow { grid-auto-flow: row; grid-auto-columns: auto; overflow: visible; gap: 18px; }
@@ -5872,7 +5890,8 @@ body[data-bib-view="playlists"] .home-screen [data-module-id="playlists"] .bib-s
    5 albums par rangée, 6 au-delà de 1500 px (12 sur l'accueil) ; playlists de l'accueil en rangée fixe
    (plus de boîte qui défile de côté : la molette et le trackpad font défiler la page). */
 @media (max-width: 1499px) {
-  body.home-screen[data-bib-view="accueil"] .albums-grid:not(.playlists-grid) > li:nth-child(n + 11) { display: none; }
+  body.home-screen[data-bib-view="accueil"] .albums-grid:not(.playlists-grid) > li:nth-child(n + 11),
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="accueil"] .albums-grid:not(.playlists-grid) > li:nth-child(n + 11) { display: none; }
 }
 @media (min-width: 960px) {
   .home-screen .bib-tabs { max-width: none; padding-left: 40px; padding-right: 40px; }
@@ -5882,7 +5901,8 @@ body[data-bib-view="playlists"] .home-screen [data-module-id="playlists"] .bib-s
     grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(4, minmax(0, 1fr));
     overflow: visible; scroll-snap-type: none; margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; gap: 22px 20px;
   }
-  html body.home-screen:not([data-bib-view="playlists"]) .playlists-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  html body.home-screen:not([data-bib-view="playlists"]) .playlists-grid,
+.spa-route-layer[data-spa-route-state="retained"].home-screen:not([data-retained-view="playlists"]) .playlists-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
   .global-transport,
   #infraSpaPersist .global-transport { padding-left: 40px !important; padding-right: 40px !important; }
   .global-transport-now { max-width: calc(50% - 66px - 40px - 12px) !important; }
@@ -6255,7 +6275,8 @@ html.smp-open, html.smp-open body { overflow: hidden; }
   .favorites-track-row + .favorites-track-row::before { left: 54px; }
 }
 /* Playlists (13/12) : les 8 nouvelles remplacent tes 4 playlists d avant (toujours dans Musique, plus sur le site) */
-body.bib-pl8 .playlists-grid > li:not(.bib-smp-pl) { display: none; }
+body.bib-pl8 .playlists-grid > li:not(.bib-smp-pl),
+.spa-route-layer[data-spa-route-state="retained"][data-retained-body~="bib-pl8"] .playlists-grid > li:not(.bib-smp-pl) { display: none; }
 /* Titres sur iPhone : l'en-tête tient sur une ligne (« 303 titres · 15 h 26 », Par album · Liste · Tout lire) */
 .bib-panel-head .bib-link, .bib-panel-head h2 { white-space: nowrap; }
 @media (max-width: 639px) {
@@ -6266,37 +6287,55 @@ body.bib-pl8 .playlists-grid > li:not(.bib-smp-pl) { display: none; }
 /* Playlists, 18 cartes (INFRA, 13/12 : « on les voit en entier », puis « un peu plus grosses, pas de blanc ») :
    lignes toujours pleines — 6 par ligne sur ordinateur, 3 sur tablette, 2 sur iPhone. L'accueil montre les 6 premières. */
 @media (min-width: 640px) {
-  html body.home-screen.bib-pl8 .playlists-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; grid-auto-flow: row; overflow: visible; gap: 22px 14px; }
+  html body.home-screen.bib-pl8 .playlists-grid,
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-body~="bib-pl8"] .playlists-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; grid-auto-flow: row; overflow: visible; gap: 22px 14px; }
 }
 @media (min-width: 1100px) {
-  html body.home-screen.bib-pl8 .playlists-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 26px 18px; }
+  html body.home-screen.bib-pl8 .playlists-grid,
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-body~="bib-pl8"] .playlists-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 26px 18px; }
 }
-body.bib-pl8:not([data-bib-view="playlists"]) .playlists-grid > li.bib-pl-more { display: none; }
-body.bib-pl8 .playlists-grid .playlist-card-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.bib-pl8:not([data-bib-view="playlists"]) .playlists-grid > li.bib-pl-more,
+.spa-route-layer[data-spa-route-state="retained"][data-retained-body~="bib-pl8"]:not([data-retained-view="playlists"]) .playlists-grid > li.bib-pl-more { display: none; }
+body.bib-pl8 .playlists-grid .playlist-card-title,
+.spa-route-layer[data-spa-route-state="retained"][data-retained-body~="bib-pl8"] .playlists-grid .playlist-card-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Nouvel accueil (maquette V2 du 13/12/2026, INFRA : « Oui, installe ») : le dernier album en grand avec
    les playlists à côté, puis Albums, Samples, Clips, Applications. Une ligne par section, qui glisse sur
    le côté ; sans cadre ni carte. accueil.js ajoute la tête, les samples et les applications (.acc). */
 body.home-screen:not([data-bib-view="accueil"]) .one-page-layout > .acc,
-body.home-screen.bib-searching .one-page-layout > .acc { display: none; }
+body.home-screen.bib-searching .one-page-layout > .acc,
+.spa-route-layer[data-spa-route-state="retained"].home-screen:not([data-retained-view="accueil"]) .one-page-layout > .acc,
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-body~="bib-searching"] .one-page-layout > .acc { display: none; }
 body.home-screen[data-bib-view="accueil"]:not(.bib-searching) .one-page-layout > [data-module-id="playlists"],
-body.home-screen[data-bib-view="accueil"]:not(.bib-searching) .one-page-layout > [data-module-id="apps"] { display: none; }
-body.home-screen[data-bib-view="accueil"] .one-page-layout > [data-module-id="une"] { order: 0; }
-body.home-screen[data-bib-view="accueil"] .one-page-layout > [data-module-id="albums"] { order: 2; }
-body.home-screen[data-bib-view="accueil"] .one-page-layout > [data-module-id="favoris"] { order: 3; }
-body.home-screen[data-bib-view="accueil"] .one-page-layout > [data-module-id="samplesrow"] { order: 4; }
-body.home-screen[data-bib-view="accueil"] .one-page-layout > [data-module-id="clips"] { order: 5; }
-body.home-screen[data-bib-view="accueil"] .one-page-layout > [data-module-id="appsrow"] { order: 6; }
-body.home-screen[data-bib-view="accueil"] .one-page-layout > .seo-direct-links { order: 7; }
+body.home-screen[data-bib-view="accueil"]:not(.bib-searching) .one-page-layout > [data-module-id="apps"],
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="accueil"]:not([data-retained-body~="bib-searching"]) .one-page-layout > [data-module-id="playlists"],
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="accueil"]:not([data-retained-body~="bib-searching"]) .one-page-layout > [data-module-id="apps"] { display: none; }
+body.home-screen[data-bib-view="accueil"] .one-page-layout > [data-module-id="une"],
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="accueil"] .one-page-layout > [data-module-id="une"] { order: 0; }
+body.home-screen[data-bib-view="accueil"] .one-page-layout > [data-module-id="albums"],
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="accueil"] .one-page-layout > [data-module-id="albums"] { order: 2; }
+body.home-screen[data-bib-view="accueil"] .one-page-layout > [data-module-id="favoris"],
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="accueil"] .one-page-layout > [data-module-id="favoris"] { order: 3; }
+body.home-screen[data-bib-view="accueil"] .one-page-layout > [data-module-id="samplesrow"],
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="accueil"] .one-page-layout > [data-module-id="samplesrow"] { order: 4; }
+body.home-screen[data-bib-view="accueil"] .one-page-layout > [data-module-id="clips"],
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="accueil"] .one-page-layout > [data-module-id="clips"] { order: 5; }
+body.home-screen[data-bib-view="accueil"] .one-page-layout > [data-module-id="appsrow"],
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="accueil"] .one-page-layout > [data-module-id="appsrow"] { order: 6; }
+body.home-screen[data-bib-view="accueil"] .one-page-layout > .seo-direct-links,
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="accueil"] .one-page-layout > .seo-direct-links { order: 7; }
 
 /* « Tout voir › » au bout des titres de section qui ouvrent un onglet */
-body.home-screen[data-bib-view="accueil"] .module-head:has(.bib-headbtn[data-bib-goto]) { position: relative; }
-body.home-screen[data-bib-view="accueil"] .module-head:has(.bib-headbtn[data-bib-goto])::after {
+body.home-screen[data-bib-view="accueil"] .module-head:has(.bib-headbtn[data-bib-goto]),
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="accueil"] .module-head:has(.bib-headbtn[data-bib-goto]) { position: relative; }
+body.home-screen[data-bib-view="accueil"] .module-head:has(.bib-headbtn[data-bib-goto])::after,
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="accueil"] .module-head:has(.bib-headbtn[data-bib-goto])::after {
   content: "Tout voir ›"; display: block; margin-left: auto; font-size: 14px; color: rgba(17, 17, 17, 0.5); letter-spacing: 0; text-transform: none; font-weight: 400; pointer-events: none;
 }
 
 /* 1. Tête */
-body.home-screen .one-page-layout > .acc-une { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 48px; align-items: center; margin-top: 8px; }
+body.home-screen .one-page-layout > .acc-une,
+.spa-route-layer[data-spa-route-state="retained"].home-screen .one-page-layout > .acc-une { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 48px; align-items: center; margin-top: 8px; }
 .acc-poch { display: block; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: #111; }
 .acc-poch img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .acc-lab { margin: 0; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(17, 17, 17, 0.56); font-weight: 600; }
@@ -6321,14 +6360,19 @@ body.home-screen .one-page-layout > .acc-une { display: grid; grid-template-colu
 .acc-rang::-webkit-scrollbar { display: none; }
 .acc-rang > li { min-width: 0; scroll-snap-align: start; }
 .acc-rang button { display: block; width: 100%; border: 0; background: none; padding: 0; font: inherit; color: var(--ink); text-align: inherit; cursor: pointer; }
-body.home-screen[data-bib-view="accueil"] .albums-grid:not(.playlists-grid):not(.bib-list) {
+body.home-screen[data-bib-view="accueil"] .albums-grid:not(.playlists-grid):not(.bib-list),
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="accueil"] .albums-grid:not(.playlists-grid):not(.bib-list) {
   grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 5 * 18px) / 6); gap: 18px;
   overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
 }
-body.home-screen[data-bib-view="accueil"] .albums-grid:not(.playlists-grid)::-webkit-scrollbar { display: none; }
-body.home-screen[data-bib-view="accueil"] .albums-grid:not(.playlists-grid) > li { scroll-snap-align: start; }
-body.home-screen[data-bib-view="accueil"] .albums-grid:not(.playlists-grid) > li:first-child { display: none; }
-body.home-screen[data-bib-view="accueil"] .albums-grid:not(.playlists-grid) > li:nth-child(n + 2):not(.bib-hide-home) { display: block; }
+body.home-screen[data-bib-view="accueil"] .albums-grid:not(.playlists-grid)::-webkit-scrollbar,
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="accueil"] .albums-grid:not(.playlists-grid)::-webkit-scrollbar { display: none; }
+body.home-screen[data-bib-view="accueil"] .albums-grid:not(.playlists-grid) > li,
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="accueil"] .albums-grid:not(.playlists-grid) > li { scroll-snap-align: start; }
+body.home-screen[data-bib-view="accueil"] .albums-grid:not(.playlists-grid) > li:first-child,
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="accueil"] .albums-grid:not(.playlists-grid) > li:first-child { display: none; }
+body.home-screen[data-bib-view="accueil"] .albums-grid:not(.playlists-grid) > li:nth-child(n + 2):not(.bib-hide-home),
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="accueil"] .albums-grid:not(.playlists-grid) > li:nth-child(n + 2):not(.bib-hide-home) { display: block; }
 
 /* 3. Samples */
 .acc-smp { grid-auto-columns: calc((100% - 7 * 18px) / 8); }
@@ -6339,11 +6383,15 @@ body.home-screen[data-bib-view="accueil"] .albums-grid:not(.playlists-grid) > li
 .acc-smp u::before { content: "↳ "; color: #e0353b; }
 
 /* 4. Clips : toujours ouverts sur l'accueil, trois par ligne */
-body.home-screen[data-bib-view="accueil"] [data-module-id="clips"] .bib-clips { display: block; }
-body.home-screen[data-bib-view="accueil"] [data-module-id="clips"].is-playing .bib-clips { display: grid; }
-body.home-screen[data-bib-view="accueil"] [data-module-id="clips"] .bib-sectools { display: none; }
+body.home-screen[data-bib-view="accueil"] [data-module-id="clips"] .bib-clips,
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="accueil"] [data-module-id="clips"] .bib-clips { display: block; }
+body.home-screen[data-bib-view="accueil"] [data-module-id="clips"].is-playing .bib-clips,
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="accueil"] [data-module-id="clips"].is-playing .bib-clips { display: grid; }
+body.home-screen[data-bib-view="accueil"] [data-module-id="clips"] .bib-sectools,
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="accueil"] [data-module-id="clips"] .bib-sectools { display: none; }
 @media (min-width: 761px) {
-  body.home-screen[data-bib-view="accueil"] [data-module-id="clips"]:not(.is-playing) .bib-cliprow { grid-auto-columns: calc((100% - 2 * 18px) / 3); gap: 18px; }
+  body.home-screen[data-bib-view="accueil"] [data-module-id="clips"]:not(.is-playing) .bib-cliprow,
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="accueil"] [data-module-id="clips"]:not(.is-playing) .bib-cliprow { grid-auto-columns: calc((100% - 2 * 18px) / 3); gap: 18px; }
 }
 
 /* 5. Applications : icônes un peu plus petites qu'une pochette */
@@ -6360,18 +6408,23 @@ body.home-screen[data-bib-view="accueil"] [data-module-id="clips"] .bib-sectools
 
 /* Téléphone */
 @media (max-width: 760px) {
-  body.home-screen .one-page-layout > .acc-une { grid-template-columns: 1fr; gap: 20px; }
+  body.home-screen .one-page-layout > .acc-une,
+.spa-route-layer[data-spa-route-state="retained"].home-screen .one-page-layout > .acc-une { grid-template-columns: 1fr; gap: 20px; }
   .acc-actions { margin: 18px 0 26px; }
   .acc-pls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  body.home-screen[data-bib-view="accueil"] .albums-grid:not(.playlists-grid):not(.bib-list) { grid-auto-columns: 42%; gap: 14px; }
+  body.home-screen[data-bib-view="accueil"] .albums-grid:not(.playlists-grid):not(.bib-list),
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="accueil"] .albums-grid:not(.playlists-grid):not(.bib-list) { grid-auto-columns: 42%; gap: 14px; }
   .acc-smp { grid-auto-columns: 38%; gap: 14px; }
   .acc-ic { grid-auto-columns: 40%; gap: 14px; }
-  .acc-rang, body.home-screen[data-bib-view="accueil"] .albums-grid:not(.playlists-grid):not(.bib-list) { margin-right: -16px; padding-right: 16px; }
+  .acc-rang, body.home-screen[data-bib-view="accueil"] .albums-grid:not(.playlists-grid):not(.bib-list),
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="accueil"] .albums-grid:not(.playlists-grid):not(.bib-list) { margin-right: -16px; padding-right: 16px; }
 }
 /* Page d'une playlist (INFRA, 13/12 : « tu rentres dedans… tu vois la liste… et après t'appuies sur play ») :
    les cartes se cachent, la tête (pochettes, titre, Lecture) puis la liste. Pas de cadre. */
-body.home-screen.bib-plopen:not(.bib-searching) .one-page-layout > .module:not(.bib-panel) { display: none !important; }
-body.home-screen.bib-plopen:not(.bib-searching) .bib-panel { display: block !important; }
+body.home-screen.bib-plopen:not(.bib-searching) .one-page-layout > .module:not(.bib-panel),
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-body~="bib-plopen"]:not([data-retained-body~="bib-searching"]) .one-page-layout > .module:not(.bib-panel) { display: none !important; }
+body.home-screen.bib-plopen:not(.bib-searching) .bib-panel,
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-body~="bib-plopen"]:not([data-retained-body~="bib-searching"]) .bib-panel { display: block !important; }
 .bib-plhead { margin: 4px 0 22px; }
 .bib-plback { font-size: 14px; color: var(--muted, #6b6b6b); background: none; border: 0; padding: 0; cursor: pointer; }
 .bib-plback:hover { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

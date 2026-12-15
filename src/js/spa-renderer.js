@@ -235,6 +235,9 @@
         ["transform", "filter", "opacity", "z-index", "will-change", "transition"].forEach(function (name) {
           layer.style.removeProperty(name);
         });
+        layer.querySelectorAll(":scope > .spa-dim").forEach(function (veil) {
+          veil.remove();
+        });
         ["data-spa-receded", "data-spa-retained-top", "data-spa-push-exit", "data-spa-swiped-out"].forEach(
           function (name) {
             layer.removeAttribute(name);
@@ -469,7 +472,20 @@
     // (styles.css, pwa-swap-active et état « retained »).
     const SPA_PUSH_MS = 320;
     const SPA_PUSH_EASE = "cubic-bezier(.2,.8,.2,1)";
-    const SPA_RECEDED_FILTER = "brightness(0.78)";
+    // Assombrissement par un voile (15/12/2026) au lieu de filter: brightness(0.78) : même couleur,
+    // sans repeindre tout l'écran à chaque image (styles.css, .spa-dim).
+    const SPA_RECEDED_DIM = 0.22;
+
+    function spaDimVeil(layer) {
+      let veil = layer.querySelector(":scope > .spa-dim");
+      if (!veil) {
+        veil = document.createElement("div");
+        veil.className = "spa-dim";
+        veil.setAttribute("aria-hidden", "true");
+        layer.appendChild(veil);
+      }
+      return veil;
+    }
 
     function spaReducedMotion() {
       return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -512,15 +528,17 @@
         arrival.oncancel = settleArrival;
         destination.style.transform = "";
         if (!under.isConnected || !under.hasAttribute("data-spa-receded")) return;
-        under.animate(
-          [
-            { transform: recededTransform(under, 0), filter: "brightness(1)" },
-            { transform: recededTransform(under, 1), filter: SPA_RECEDED_FILTER }
-          ],
-          { duration: SPA_PUSH_MS, easing: SPA_PUSH_EASE }
-        );
+        under.animate([{ transform: recededTransform(under, 0) }, { transform: recededTransform(under, 1) }], {
+          duration: SPA_PUSH_MS,
+          easing: SPA_PUSH_EASE
+        });
         under.style.transform = recededTransform(under, 1);
-        under.style.filter = SPA_RECEDED_FILTER;
+        const veil = spaDimVeil(under);
+        veil.animate([{ opacity: 0 }, { opacity: SPA_RECEDED_DIM }], {
+          duration: SPA_PUSH_MS,
+          easing: SPA_PUSH_EASE
+        });
+        veil.style.opacity = String(SPA_RECEDED_DIM);
       };
       window.requestAnimationFrame(function () {
         window.requestAnimationFrame(start);
@@ -1627,13 +1645,16 @@
           ) {
             coveringOutgoing.setAttribute("data-spa-push-exit", "");
             retainedHome.animate(
-              [
-                { transform: "translate3d(-28%, 0, 0)", filter: SPA_RECEDED_FILTER },
-                { transform: "translate3d(0, 0, 0)", filter: "brightness(1)" }
-              ],
+              [{ transform: "translate3d(-28%, 0, 0)" }, { transform: "translate3d(0, 0, 0)" }],
               { duration: SPA_PUSH_MS, easing: SPA_PUSH_EASE }
             );
+            spaDimVeil(retainedHome).animate([{ opacity: SPA_RECEDED_DIM }, { opacity: 0 }], {
+              duration: SPA_PUSH_MS,
+              easing: SPA_PUSH_EASE
+            });
           }
+          const restoredVeil = retainedHome.querySelector(":scope > .spa-dim");
+          if (restoredVeil) restoredVeil.style.opacity = "";
           retainedHome.style.transform = "";
           retainedHome.style.filter = "";
           retainedHome.style.zIndex = "";

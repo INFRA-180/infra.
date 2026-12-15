@@ -1,5 +1,16 @@
 # Implementation Notes
 
+## 2026-12-15 — animations : voile et ouverture du grand lecteur (Claude, « fais au mieux » d'INFRA)
+
+- Écran qui recule (fiche ouverte depuis une fiche, glisser du bord, changement d'onglet) : un voile noir `.spa-dim`
+  (opacité 0,22) remplace `filter: brightness(0.78)`. Même couleur (WebKit : écart max 2/255 ; Chrome : quelques points
+  d'images rééchantillonnés), mais l'opacité s'anime sans repeindre tout l'écran. `spa-renderer.js` (`spaDimVeil`),
+  `bibliotheque.js` (`dimVeil`, glissé d'onglet), `styles.css`. Gain sur iPhone non mesuré (pas d'iPhone ici).
+- Grand lecteur : l'ouverture part de la barre à échelle uniforme (même taille que la fermeture), plus d'écrasement.
+- Barres de progression : gardées en largeur (gain minime ; une mise à l'échelle déformerait les bouts arrondis).
+- Tests : `navigation.spec.js` (voile 0,22), `test-bibliotheque.js` ; navigation verte sur téléphone, moteur iPhone,
+  ordinateur.
+
 ## 2026-12-15 — Samples sans YouTube, originaux en entier depuis les fichiers d'INFRA (Claude, « go » d'INFRA)
 
 - Demande d'INFRA : plus rien de YouTube (pas de pub possible), les samples en entier depuis ses fichiers, lisibles en aléatoire comme sa musique. Fichiers de plus de 8 min : 3 min au plus autour du passage samplé.

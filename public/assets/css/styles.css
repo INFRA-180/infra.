@@ -282,6 +282,17 @@ body::before {
   min-height: 100dvh;
 }
 
+/* Écran qui recule (15/12/2026) : voile noir au lieu de filter: brightness(). Opacité 0,22 = luminosité 0,78
+   (même couleur), mais animée par la carte graphique seule, sans repeindre tout l'écran (saccades iPhone). */
+.spa-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 2147483000;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* Pile d'écrans (INFRA, 11/11/2026 ; maquette V7) : l'accueil gardé reste PEINT sous la page ouverte,
    figé à l'endroit exact où on l'a quitté (transform posée par spa-renderer.js). La page ouverte le
    recouvre entièrement (fond blanc plein écran de son ::before). Avant : opacité 0 et coupé à un écran,

@@ -472,7 +472,7 @@
   // Playlists (INFRA, 13/12/2026, maquette « Playlists · 8 nouvelles » validée) : tes 4 playlists d'avant ne sont
   // plus montrées (elles restent dans Musique). 4 de tes morceaux seuls, rangés par tempo (lu dans les projets
   // Ableton ; 32 morceaux sans tempo vont seulement dans Mélange), et 4 avec les samples. Tout est joué en entier,
-  // en lecture simple : tes morceaux dans le lecteur du site, les originaux en son seul (vidéo cachée).
+  // en lecture simple : tes morceaux dans le lecteur du site, les originaux en son seul (ton fichier, 15/12).
   var PL_SONS = [
     { k: "nuit", t: "Nuit", sub: "lents, moins de 100 BPM", keep: function (t) { return t.bpm > 0 && t.bpm < 100; } },
     { k: "groove", t: "Groove", sub: "100 à 119 BPM", keep: function (t) { return t.bpm >= 100 && t.bpm < 120; } },
@@ -2252,12 +2252,24 @@
       var top = Number(under.getAttribute("data-spa-retained-top")) || 0;
       return "translate3d(" + -28 * ratio + "%, " + top + "px, 0)";
     }
+    // Voile noir de l'écran du dessous (15/12/2026, styles.css .spa-dim) : opacité 0,22 = l'ancienne
+    // luminosité 0,78, sans repeindre tout l'écran à chaque mouvement du doigt.
+    function dimVeil(el) {
+      var v = el.querySelector(":scope > .spa-dim");
+      if (!v) {
+        v = document.createElement("div");
+        v.className = "spa-dim";
+        v.setAttribute("aria-hidden", "true");
+        el.appendChild(v);
+      }
+      return v;
+    }
     function paintEdge(layer, dx) {
       var p = Math.min(1, Math.max(0, dx / Math.max(1, window.innerWidth)));
       layer.style.transform = "translate3d(" + dx + "px, 0, 0)";
       var under = underLayer();
       if (!under) return;
-      under.style.filter = "brightness(" + (0.78 + 0.22 * p).toFixed(3) + ")";
+      dimVeil(under).style.opacity = (0.22 * (1 - p)).toFixed(3);
       if (under.hasAttribute("data-spa-receded")) under.style.transform = underTransform(under, 1 - p);
     }
     function settleEdge(layer, toX, done) {
@@ -2268,27 +2280,26 @@
       if (under) {
         // Les transitions CSS de la couche gardée sont coupées : animation du navigateur.
         var receded = under.hasAttribute("data-spa-receded");
+        var veil = dimVeil(under);
         var fromT = under.style.transform,
-          fromF = under.style.filter || "brightness(1)";
+          fromD = veil.style.opacity || "0";
         var toT = receded ? underTransform(under, toX > 0 ? 0 : 1) : fromT;
-        var toF = toX > 0 ? "brightness(1)" : receded ? "brightness(0.78)" : "brightness(.78)";
+        var toD = toX > 0 ? "0" : "0.22";
         if (!reduce && typeof under.animate === "function") {
-          under.animate(
-            [
-              { transform: fromT || "none", filter: fromF },
-              { transform: toT || "none", filter: toF }
-            ],
-            { duration: 260, easing: "cubic-bezier(.2,.8,.2,1)" }
-          );
+          under.animate([{ transform: fromT || "none" }, { transform: toT || "none" }], {
+            duration: 260,
+            easing: "cubic-bezier(.2,.8,.2,1)"
+          });
+          veil.animate([{ opacity: fromD }, { opacity: toD }], { duration: 260, easing: "cubic-bezier(.2,.8,.2,1)" });
         }
         under.style.transform = toT;
-        under.style.filter = toF;
+        veil.style.opacity = toD;
         // Retour confirmé : la fiche du dessous est déjà en place, pas de deuxième animation au retour.
         if (toX > 0) under.removeAttribute("data-spa-receded");
       }
       window.setTimeout(
         function () {
-          if (under && toX <= 0 && !under.hasAttribute("data-spa-receded")) under.style.filter = "";
+          if (under && toX <= 0 && !under.hasAttribute("data-spa-receded")) dimVeil(under).style.opacity = "";
           done();
         },
         reduce ? 0 : 270
@@ -2536,22 +2547,32 @@
       snap.remove();
       return;
     }
+    // Voile (15/12/2026) au lieu de filter: brightness(.78) : même couleur, sans repeindre la page.
+    var mv = m.querySelector(":scope > .spa-dim");
+    if (!mv) {
+      mv = document.createElement("div");
+      mv.className = "spa-dim";
+      mv.setAttribute("aria-hidden", "true");
+      m.appendChild(mv);
+    }
     m.style.transition = "none";
-    m.style.willChange = "transform, filter";
+    mv.style.transition = "none";
+    m.style.willChange = "transform";
     m.style.transform = "translate3d(" + dir * window.innerWidth * 0.28 + "px, 0, 0)";
-    m.style.filter = "brightness(.78)";
+    mv.style.opacity = "0.22";
     void m.offsetWidth;
-    m.style.transition = "transform 260ms " + EASE + ", filter 260ms " + EASE;
+    m.style.transition = "transform 260ms " + EASE;
+    mv.style.transition = "opacity 260ms " + EASE;
     m.style.transform = "";
-    m.style.filter = "";
+    mv.style.opacity = "";
     snap.style.transition = "transform 260ms " + EASE;
     snap.style.transform = "translate3d(" + -dir * window.innerWidth + "px, 0, 0)";
     slideEnd = function () {
       snap.remove();
       m.style.transition = "";
       m.style.transform = "";
-      m.style.filter = "";
       m.style.willChange = "";
+      mv.remove();
     };
     slideTimer = window.setTimeout(finishTabSlide, 270);
   }

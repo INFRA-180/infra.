@@ -423,13 +423,16 @@ test("V7-2 : album ouvert depuis un album arrive par la droite, celui du dessous
       receded: under.hasAttribute("data-spa-receded"),
       transform: under.style.transform,
       filter: under.style.filter,
+      dim: (under.querySelector(":scope > .spa-dim") || {}).style?.opacity || "",
       homeReceded: all[all.length - 1].hasAttribute("data-spa-receded")
     };
   }, RETAINED);
   expect(s.anims).toEqual(["current", "retained"]);
   expect(s.receded).toBe(true);
   expect(s.transform).toContain("-28%");
-  expect(s.filter).toBe("brightness(0.78)");
+  // voile noir 0,22 = ancienne luminosité 0,78 (15/12/2026)
+  expect(s.filter).toBe("");
+  expect(s.dim).toBe("0.22");
   expect(s.homeReceded).toBe(false);
 
   await page.locator(CURRENT + " .back").first().click();

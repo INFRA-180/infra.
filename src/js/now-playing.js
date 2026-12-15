@@ -385,9 +385,10 @@
         const panelCy = panelRect.top + panelRect.height / 2;
         const miniCx = miniRect.left + miniRect.width / 2;
         const miniCy = miniRect.top + miniRect.height / 2;
-        const scaleX = Math.max(0.18, Math.min(1, miniRect.width / panelRect.width));
-        const scaleY = Math.max(0.08, Math.min(1, miniRect.height / panelRect.height));
-        fromFrame.transform = `translate3d(${miniCx - panelCx}px, ${miniCy - panelCy}px, 0) scale(${scaleX}, ${scaleY})`;
+        // Échelle uniforme (15/12/2026) : avant, largeur et hauteur à part (barre large et fine) écrasaient
+        // la pochette au départ. Même taille de départ que la fermeture : l'ouverture en est l'exact inverse.
+        const scale = Math.max(0.12, Math.min(0.4, (miniRect.height * 2.5) / panelRect.height));
+        fromFrame.transform = `translate3d(${miniCx - panelCx}px, ${miniCy - panelCy}px, 0) scale(${scale})`;
         toFrame.transform = "translate3d(0, 0, 0) scale(1)";
         panel.style.transformOrigin = "center center";
       } else {

@@ -6741,7 +6741,7 @@
           cover: i.c ? assetUrl("assets/samples/" + i.y + ".webp") : "", tb: i.tb };
       });
     },
-    // Joue un original en entier, son seul (lecteur caché). onEnd(why) à la fin, ou si la vidéo est indisponible.
+    // Joue un original en entier, son seul (lecteur caché). onEnd(why) à la fin, ou si son fichier manque.
     playOriginal: function (y, onEnd) {
       if (!data) return false;
       var it = all().filter(function (i) { return i.y === y; })[0];

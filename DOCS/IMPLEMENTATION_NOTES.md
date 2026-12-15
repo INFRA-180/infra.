@@ -1,5 +1,24 @@
 # Implementation Notes
 
+## 2026-12-14 — accueil gardé sous un album, délais du lecteur nommés (Claude)
+
+- **Accueil gardé sous un album** (défaut déjà là avant ce soir, vu par le banc) : les règles du nouvel accueil
+  (13/12) lisent l'onglet et l'état sur `body` (`body.home-screen[data-bib-view=…]`, `bib-pl8`, `bib-searching`).
+  À l'ouverture d'un album, `body` passe en `album-screen` : sous la fiche, l'accueil gardé perdait ses règles
+  (playlists et apps réaffichés, ordre des sections perdu, hauteur 2271 → 7924 px). Visible pendant le glisser du bord.
+  - `spa-renderer.js` (applySwap) : avant de changer `body`, l'écran gardé reçoit `data-retained-view` et
+    `data-retained-body` (copie de l'onglet et des classes).
+  - `styles.css` : chaque règle `body.home-screen…` / `body.bib-pl8…` reçoit une copie
+    `.spa-route-layer[data-spa-route-state="retained"]…` (48 règles, 53 sélecteurs ajoutés, script, aucune retirée).
+  - Preuves : l'accueil gardé est identique élément par élément à l'accueil affiché (Mac : 0 différence ;
+    téléphone : 2, le cœur des lignes, réglé par l'état « lecture ») ; écrans normaux : style calculé identique ;
+    navigation 37/37, banc complet vert (une capture iPhone instable une fois, verte 2 fois ensuite).
+- **Délais du lecteur nommés** (`audio-core.js`) : 11 nombres en dur deviennent des constantes commentées en tête
+  (`READY_WAIT_*`, `RECOVERY_*`, `AUTO_ADVANCE_DEBOUNCE_MS`…), mêmes valeurs, iPhone et autres.
+- **Étape 7 reportée** (Samples, Crédits, Bibliothèque construits par Vite) : essai sur credits.js, 805 → 1063 lignes,
+  commentaires perdus, et les tests exécutent ces fichiers tels quels. Gros chantier sur 9 000 lignes sans gain visible :
+  à faire en lot à part, avec l'accord d'INFRA. Les petites fonctions recopiées attendent ce lot.
+
 ## 2026-12-14 — rangement du code, banc de captures et style sorti du code (Claude)
 
 - Banc `npm run visual` remis en état : images de référence refaites sur la version en ligne (538, validée),
@@ -7,9 +26,7 @@
   (défilement jusqu'aux albums, ordre des 8 onglets). Stable : 2 passages identiques.
   - Test « glisser sur une pochette → Albums » mis de côté : sur le nouvel accueil les pochettes sont dans une rangée
     qui défile de côté (règle V8).
-  - **Constat ouvert, déjà là avant** : « accueil peint sous l'album, à sa place » échoue (Mac, téléphone, iPhone) :
-    sous un album ouvert, l'accueil gardé n'est plus à sa place quand on avait défilé. Le retour, lui, revient à la
-    bonne place (test vert). À regarder avec INFRA (visible seulement pendant le glisser du bord).
+  - « accueil peint sous l'album, à sa place » : **réparé** (voir l'entrée suivante).
 - Style sorti du code, texte identique : `samples.js` et `credits.js` → fin de `styles.css` (sections « Samples » et
   « Crédits », même rang dans la cascade : après styles.css, avant samples-mix.css) ; `track-actions.js` →
   `src/css/track-actions.css`, importé tel quel (`?raw`) et toujours injecté au chargement. `src/css/` compte dans

@@ -6573,9 +6573,12 @@ body.home-screen.bib-plopen:not(.bib-searching) .bib-panel,
     width: 100vw; max-width: none; justify-self: start;
     margin: calc(-60px - env(safe-area-inset-top)) -18px 0; /* 18 = marge du panneau ; la colonne ne s'élargit pas */
     border-radius: 0;
-    -webkit-mask-image: linear-gradient(#000 0, #000 60%, transparent 100%);
-    mask-image: linear-gradient(#000 0, #000 60%, transparent 100%);
+    /* 16/12 (INFRA : « on voit un trait ») : fondu adouci, il ralentit vers la fin */
+    -webkit-mask-image: linear-gradient(#000 0, #000 52%, rgba(0,0,0,.82) 64%, rgba(0,0,0,.55) 75%, rgba(0,0,0,.28) 85%, rgba(0,0,0,.1) 93%, transparent 100%);
+    mask-image: linear-gradient(#000 0, #000 52%, rgba(0,0,0,.82) 64%, rgba(0,0,0,.55) 75%, rgba(0,0,0,.28) 85%, rgba(0,0,0,.1) 93%, transparent 100%);
   }
+  /* 16/12 : fond plein sous le lecteur ; la page de l'album (pochette arrondie, titre) se voyait au travers */
+  .now-playing-overlay { background: rgb(6, 7, 10); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .now-playing-cover { border-radius: 0; }
   .now-playing-main-controls [data-now-playing-shuffle],
   .now-playing-main-controls [data-now-playing-radio] { display: none; }

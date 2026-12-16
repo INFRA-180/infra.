@@ -2118,8 +2118,43 @@
     var list = shownList();
     var cur = list.indexOf(st.list[st.pos]);
     var next = list[cur + d];
-    if (!next && d > 0) return; // fin de la playlist
+    // fin de la liste : ouvert depuis un morceau (« Aller vers le sample »), Suivant passe au sample du
+    // morceau suivant (INFRA, 16/12) ; sinon fin de la playlist
+    if (!next && d > 0) return nextTrackSamples();
     if (next) play(next);
+  }
+  // Morceau suivant qui a des samples : même album d'abord, puis les albums suivants (on reboucle).
+  function nextTrackSamples() {
+    if (st.scope !== "track" || !st.album || st.bg || st.inline || !data) return;
+    var as = data.albums,
+      ai = as.indexOf(st.album);
+    if (ai < 0) return;
+    var past = false;
+    for (var k = 0; k <= as.length; k++) {
+      var a = as[(ai + k) % as.length],
+        titles = [];
+      a.items.forEach(function (i) {
+        if (i.track && titles.indexOf(i.track) < 0) titles.push(i.track);
+      });
+      for (var j = 0; j < titles.length; j++) {
+        if (k === 0 && !past) {
+          if (same(titles[j], st.title)) past = true;
+          continue;
+        }
+        if (k === as.length && same(titles[j], st.title)) return; // tour complet
+        var t = titles[j],
+          items = a.items.filter(function (i) {
+            return same(i.track, t);
+          });
+        if (!items.length) continue;
+        var sec = pref.sec;
+        pref.sec = "samples";
+        open(items, t, "track", a, true, false, null);
+        pref.sec = sec;
+        return;
+      }
+      past = true;
+    }
   }
   // Précédent : revient au début du son en cours s'il a joué plus de 3 s, sinon son précédent.
   function prev() {

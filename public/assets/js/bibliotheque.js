@@ -2938,8 +2938,9 @@
         var layer = edgeGesture.layer();
         return e.deltaX < 0 && layer && layer.querySelector(".back") ? sheetSession() : null;
       }
-      // Samples (INFRA, 13/12, choix A) : plus de changement d'onglet au glissement de côté.
-      if (state.view === "samples") return null;
+      // Samples : le glissement d'onglet revient (INFRA, 16/12 : « à partir de Samples ça marche plus »).
+      // Coupé le 13/12 parce que la page glissait en descendant ; le seuil ci-dessous (12 px, deux fois plus
+      // de côté que de vertical) règle désormais ce cas partout.
       var bar = $("[data-bib-tabs]");
       if (state.q || (bar && bar.classList.contains("searching"))) return null;
       var target = e.target && e.target.closest ? e.target : null;

@@ -175,8 +175,12 @@
   function colors() {
     var cs = getComputedStyle(document.body);
     var bg = cs.backgroundColor && cs.backgroundColor !== "rgba(0, 0, 0, 0)" ? cs.backgroundColor : "#fff";
+    // 16/12 (INFRA : « hyper grisé ») : grand lecteur ouvert, le fond est sombre mais l'encre restait noire ;
+    // l'encre suit désormais la clarté du fond.
+    var m = String(bg).match(/\d+(\.\d+)?/g),
+      dark = m && m.length >= 3 && 0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2] < 110;
     root.style.setProperty("--icr-bg", bg);
-    root.style.setProperty("--icr-ink", cs.color || "#111");
+    root.style.setProperty("--icr-ink", dark ? "#f2f2f2" : cs.color || "#111");
   }
   function show(view) {
     build();

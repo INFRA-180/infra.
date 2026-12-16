@@ -1986,38 +1986,44 @@ export function createTransportBuilder(R) {
   };
 }
 
-// 14/12/2026 (maquette « pochette en grand ») : le mode de lecture en un mot (« Dans l'ordre ⌄ »). Un clic déplie
-// les trois mots sur place, sans cadre ; le choix passe par les boutons aléatoire et radio existants (même logique).
+// 16/12/2026 (maquette MAQUETTE_MODES_PLEIN_ECRAN_20261216, choix B d'INFRA) : les trois modes toujours visibles,
+// en pictos, un toucher suffit ; celui en cours est blanc et souligné de rouge. Avant (14/12) : un mot et un menu.
+// Le choix passe par les boutons aléatoire et radio existants (même logique).
 const MODE_WORDS = [
   ["order", "Dans l'ordre"],
   ["shuffle", "Aléatoire"],
   ["radio", "Radio"],
 ];
+const MODE_ICONS = {
+  order:
+    '<path d="M4 7h11M4 12h11M4 17h7"/><path d="M17 14l3 3-3 3"/><path d="M20 17h-6"/>',
+  shuffle:
+    '<path d="M3 7h3.5c4 0 6 10 10 10H21M3 17h3.5c1.6 0 2.8-1.6 3.9-3.6M13.6 9.6C14.7 8.1 15.6 7 16.5 7H21"/><path d="M18 4l3 3-3 3M18 14l3 3-3 3"/>',
+  radio:
+    '<circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/>',
+};
 
 function setupModeWord(panel, shuffleBtn, radioBtn) {
   if (panel.querySelector("[data-now-playing-mode]")) return;
   const wrap = document.createElement("div");
   wrap.className = "now-playing-mode";
   wrap.setAttribute("data-now-playing-mode", "");
-  const current = document.createElement("button");
-  current.type = "button";
-  current.className = "now-playing-mode-current";
-  current.setAttribute("aria-haspopup", "true");
-  current.setAttribute("aria-expanded", "false");
-  const list = document.createElement("div");
-  list.className = "now-playing-mode-list";
-  list.setAttribute("role", "group");
-  list.setAttribute("aria-label", "Mode de lecture");
+  wrap.setAttribute("role", "group");
+  wrap.setAttribute("aria-label", "Mode de lecture");
   const options = MODE_WORDS.map(function (pair) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "now-playing-mode-option";
     b.dataset.mode = pair[0];
-    b.textContent = pair[1];
-    list.appendChild(b);
+    b.title = pair[1];
+    b.setAttribute("aria-label", pair[1]);
+    b.innerHTML =
+      '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+      MODE_ICONS[pair[0]] +
+      "</svg>";
+    wrap.appendChild(b);
     return b;
   });
-  wrap.append(list, current);
   panel.appendChild(wrap);
 
   function mode() {
@@ -2027,12 +2033,6 @@ function setupModeWord(panel, shuffleBtn, radioBtn) {
   }
   function paint() {
     const m = mode();
-    const label = MODE_WORDS.find(function (p) {
-      return p[0] === m;
-    })[1];
-    current.innerHTML = "";
-    current.append(label, Object.assign(document.createElement("span"), { className: "now-playing-mode-caret", textContent: "⌄" }));
-    current.setAttribute("aria-label", "Mode de lecture : " + label);
     options.forEach(function (b) {
       const on = b.dataset.mode === m;
       b.classList.toggle("is-on", on);
@@ -2040,15 +2040,7 @@ function setupModeWord(panel, shuffleBtn, radioBtn) {
       b.disabled = b.dataset.mode === "shuffle" && shuffleBtn.disabled && !on;
     });
   }
-  function setOpen(open) {
-    wrap.classList.toggle("is-open", open);
-    current.setAttribute("aria-expanded", open ? "true" : "false");
-  }
-  current.addEventListener("click", function (event) {
-    event.stopPropagation();
-    setOpen(!wrap.classList.contains("is-open"));
-  });
-  list.addEventListener("click", function (event) {
+  wrap.addEventListener("click", function (event) {
     const b = event.target.closest(".now-playing-mode-option");
     if (!b || b.disabled) return;
     event.stopPropagation();
@@ -2060,14 +2052,7 @@ function setupModeWord(panel, shuffleBtn, radioBtn) {
       const shuffleOn = shuffleBtn.classList.contains("is-on");
       if ((want === "shuffle") !== shuffleOn && !shuffleBtn.disabled) shuffleBtn.click();
     }
-    setOpen(false);
     paint();
-  });
-  document.addEventListener("click", function (event) {
-    if (wrap.classList.contains("is-open") && !wrap.contains(event.target)) setOpen(false);
-  });
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && wrap.classList.contains("is-open")) setOpen(false);
   });
   const watch = new MutationObserver(paint);
   watch.observe(shuffleBtn, { attributes: true, attributeFilter: ["class", "disabled"] });

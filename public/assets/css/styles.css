@@ -6535,34 +6535,23 @@ body.home-screen.bib-plopen:not(.bib-searching) .bib-panel,
   .now-playing-overlay.is-queue-inline .now-playing-mode { top: calc(50px + var(--np-scroll, 0px) - var(--np-bar-shift, 0px)); }
 }
 
-/* Le mode en un mot : « Dans l'ordre ⌄ » souligné de rouge ; ouvert, les trois mots s'alignent à sa gauche. */
+/* 16/12 (choix B d'INFRA) : les trois modes en pictos, toujours visibles ; celui en cours blanc, souligné de rouge. */
 .now-playing-mode { display: none; }
 @media (min-width: 981px) {
-  .now-playing-mode {
-    position: absolute; z-index: 5; display: flex; align-items: center; gap: 22px; height: 44px;
-  }
-  .now-playing-mode-current,
-  .now-playing-mode-option {
-    padding: 4px 0; border: 0; background: none; color: #fff; font: inherit; font-size: 14px;
-    letter-spacing: 0.04em; cursor: pointer; -webkit-tap-highlight-color: transparent;
-  }
-  .now-playing-mode-current { display: inline-flex; align-items: baseline; gap: 6px; box-shadow: inset 0 -2px 0 rgb(229, 44, 49); }
-  .now-playing-mode-caret { font-size: 12px; opacity: 0.7; transition: transform 0.2s ease; }
-  .now-playing-mode.is-open .now-playing-mode-caret { transform: rotate(180deg); }
-  .now-playing-mode-list { display: flex; gap: 18px; opacity: 0; visibility: hidden; transform: translateX(8px);
-    transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.22s; }
-  .now-playing-mode.is-open .now-playing-mode-list { opacity: 1; visibility: visible; transform: none;
-    transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s; }
-  .now-playing-mode-option { color: rgba(255, 255, 255, 0.62); }
-  .now-playing-mode-option.is-on { display: none; }
-  .now-playing-mode-option:disabled { opacity: 0.35; cursor: default; }
-  @media (hover: hover) and (pointer: fine) { .now-playing-mode-option:hover { color: #fff; } }
-  .now-playing-mode-current:focus-visible,
-  .now-playing-mode-option:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.6); outline-offset: 3px; }
+  .now-playing-mode { position: absolute; z-index: 5; display: flex; align-items: center; gap: 14px; height: 44px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .now-playing-mode-list, .now-playing-mode-caret { transition: none !important; transform: none !important; }
+.now-playing-mode-option {
+  display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0 0 2px; border: 0; background: none;
+  color: rgba(255, 255, 255, 0.62); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  box-shadow: inset 0 -2px 0 transparent; transition: color 0.18s ease, box-shadow 0.18s ease;
 }
+.now-playing-mode-option svg { width: 22px; height: 22px; filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.55)); }
+.now-playing-mode-option.is-on { color: #fff; box-shadow: inset 0 -2px 0 rgb(229, 44, 49); }
+.now-playing-mode-option:disabled { opacity: 0.35; cursor: default; }
+@media (hover: hover) and (pointer: fine) { .now-playing-mode-option:not(:disabled):hover { color: #fff; } }
+.now-playing-mode-option:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.6); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .now-playing-mode-option { transition: none; } }
+
 
 /* 14/12/2026 (maquette « pochette en grand ») : téléphone — la pochette prend toute la largeur dès le haut de
    l'écran et se fond dans le fond flou de sa propre couleur. Même hauteur occupée qu'avant (le titre ne bouge pas) :
@@ -6584,25 +6573,10 @@ body.home-screen.bib-plopen:not(.bib-searching) .bib-panel,
   .now-playing-main-controls [data-now-playing-radio] { display: none; }
   .now-playing-main-controls { grid-template-columns: auto auto auto; justify-content: center; column-gap: 44px; }
   .now-playing-mode {
-    position: absolute; z-index: 5; top: calc(12px + env(safe-area-inset-top)); right: 18px;
-    display: flex; align-items: center; gap: 18px; height: 36px;
+    position: absolute; z-index: 5; top: calc(8px + env(safe-area-inset-top)); right: 12px;
+    display: flex; align-items: center; gap: 6px; height: 44px;
   }
-  .now-playing-mode-current,
-  .now-playing-mode-option {
-    padding: 4px 0; border: 0; background: none; color: #fff; font: inherit; font-size: 14px;
-    letter-spacing: 0.04em; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65); -webkit-tap-highlight-color: transparent;
-  }
-  .now-playing-mode-current { display: inline-flex; align-items: baseline; gap: 6px; box-shadow: inset 0 -2px 0 rgb(229, 44, 49); }
-  .now-playing-mode-caret { font-size: 12px; opacity: 0.75; transition: transform 0.2s ease; }
-  .now-playing-mode.is-open .now-playing-mode-caret { transform: rotate(180deg); }
-  .now-playing-mode-list { position: absolute; top: 100%; right: 0; display: flex; flex-direction: column; align-items: flex-end;
-    gap: 4px; opacity: 0; visibility: hidden; transform: translateY(-6px);
-    transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.22s; }
-  .now-playing-mode.is-open .now-playing-mode-list { opacity: 1; visibility: visible; transform: none;
-    transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s; }
-  .now-playing-mode-option { min-height: 40px; color: rgba(255, 255, 255, 0.82); font-size: 15px; }
-  .now-playing-mode-option.is-on { display: none; }
-  .now-playing-mode-option:disabled { opacity: 0.35; }
+  .now-playing-mode-option { width: 40px; height: 40px; }
 }
 
 /* ===== Samples : liste et plein écran (déplacé de samples.js le 14/12/2026, texte identique ;

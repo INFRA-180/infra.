@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -41,6 +42,19 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: public
+      # 16/12/2026 : GitHub met parfois quelques secondes à lister l'archive envoyée ; Deploy Pages,
+      # lancé tout de suite, ne la trouvait pas (« No artifacts named github-pages », 4 essais pour la v544).
+      # On attend qu'elle soit visible (2 min au plus), puis on publie.
+      - name: Wait for site archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 24); do
+            n=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --jq '[.artifacts[] | select(.name == "github-pages")] | length' || echo 0)
+            if [ "$n" -gt 0 ]; then echo "archive visible après $((i * 5 - 5)) s"; sleep 5; exit 0; fi
+            sleep 5
+          done
+          echo "archive toujours invisible après 2 min, on tente quand même"
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v4

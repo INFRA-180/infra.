@@ -14,10 +14,10 @@ Registre des demandes d'INFRA (après la v541, samples en entier).
 
 | # | Demande | Où | État |
 |---|---|---|---|
-| F6 | Grand lecteur › clic droit › « Aller vers le sample », puis Suivant : rien. Suivant doit passer au sample suivant | les deux | codé v543 : en fin de liste, Suivant ouvre les samples du morceau suivant (même album, puis albums suivants, on reboucle). Essayé : SHKADOV → LAVERNA → DURGA → AIRE → VENUS. Attend le oui pour publier |
-| F7 | Glisser de côté entre les sections : bloqué à partir de Samples (Favoris → Titres → Samples, puis plus rien) | Mac (pavé) | codé v543 : glissement rétabli dans Samples (coupé le 13/12, choix A ; le seuil 12 px / deux fois plus de côté règle le problème d'alors). Descendre dans Samples : aucun décalage de côté mesuré |
+| F6 | Grand lecteur › clic droit › « Aller vers le sample », puis Suivant : rien. Suivant doit passer au sample suivant | les deux | **publié v543** (638edaa0) : en fin de liste, Suivant ouvre les samples du morceau suivant (même album, puis albums suivants, on reboucle). Essayé : SHKADOV → LAVERNA → DURGA → AIRE → VENUS. |
+| F7 | Glisser de côté entre les sections : bloqué à partir de Samples (Favoris → Titres → Samples, puis plus rien) | Mac (pavé) | **publié v543** : glissement rétabli dans Samples (coupé le 13/12, choix A ; le seuil 12 px / deux fois plus de côté règle le problème d'alors). Descendre dans Samples : aucun décalage de côté mesuré |
 | F8 | « Les animations, elles sont bof, pas beaucoup d'animations » | les deux | à préciser avec INFRA : lesquelles manquent |
 | F9 | Miniature YouTube d'un clip = l'image envoyée (montagnes, coucher de soleil, logo INFRA) | YouTube | image prête en 1280×720 : `SITE_INFRA./MINIATURES/miniature_clip_montagnes.jpg`. Brave non pilotable par l'agent ; quel clip ? |
 | F10 | Plein écran : modes (dans l'ordre, aléatoire, radio) tous affichés ou en pictos, maquette | les deux | maquette `DOCS/maquettes/MAQUETTE_MODES_PLEIN_ECRAN_20261216.html` (A mots, B pictos recommandé) : attend le choix |
-| F11 | Crédits ouverts depuis le grand lecteur : « hyper grisé » | les deux | cause : fond sombre du lecteur, encre noire gardée. Codé v543 : encre claire sur fond sombre (vérifié Mac et iPhone) |
-| F12 | iPhone, grand lecteur : un trait, le fondu entre la pochette et le noir n'est pas propre | iPhone | cause : lecteur pas opaque, la page de l'album (pochette arrondie, titre) se voyait derrière. Codé v543 : fond plein + fondu adouci |
+| F11 | Crédits ouverts depuis le grand lecteur : « hyper grisé » | les deux | cause : fond sombre du lecteur, encre noire gardée. **Publié v543** : encre claire sur fond sombre (vérifié Mac et iPhone) |
+| F12 | iPhone, grand lecteur : un trait, le fondu entre la pochette et le noir n'est pas propre | iPhone | cause : lecteur pas opaque, la page de l'album (pochette arrondie, titre) se voyait derrière. **Publié v543** : fond plein + fondu adouci |

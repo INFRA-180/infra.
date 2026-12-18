@@ -782,6 +782,8 @@
     openArtist: function (name) { return open(function () { return artistView(name); }, "artist"); },
     renderPage: renderPage,
     close: close,
-    load: load
+    load: load,
+    // Préparé dès que le doigt part vers l'onglet Crédits : rien à charger pendant le glissement.
+    preload: function () { return Promise.all([load(), loadPageJs()]).catch(function () {}); }
   };
 })();

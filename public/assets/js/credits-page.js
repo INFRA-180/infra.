@@ -107,8 +107,11 @@
   }
 
   // ---------- La page ----------
+  var CACHE = null;
   function render(el, data, root) {
-    var D = preparer(data, root), S = statistiques(D), marqueDe = {};
+    // Calculs gardés : revenir sur l'onglet ne refait pas tout (glissement entre sections plus fluide).
+    if (!CACHE || CACHE.data !== data || CACHE.root !== root) { var D0 = preparer(data, root); CACHE = { data, root, D: D0, S: statistiques(D0) }; }
+    var D = CACHE.D, S = CACHE.S, marqueDe = {};
     D.plugins.forEach(p => marqueDe[p.nom] = p.marque);
     var STUDIO = "Chez INFRA";
 
@@ -354,6 +357,9 @@
         maj();
       }
       fiche.scrollTop = e.y || 0;
+      // Fondu court d'une fiche à l'autre (le tiroir déjà ouvert), la barre du haut ne bouge pas.
+      if (document.body.classList.contains("cn-ouvert") && fiche.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+        [...fiche.children].forEach(c => { if (!c.classList.contains("barre")) c.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 180, easing: "cubic-bezier(.2,.8,.2,1)" }); });
       // Le tiroir s'arrête au-dessus du lecteur du site (toujours en bas), qui reste visible et utilisable.
       var gt = document.querySelector(".global-transport"), r = gt && getComputedStyle(gt).display !== "none" ? gt.getBoundingClientRect() : null;
       document.body.style.setProperty("--cn-bas", (r && r.bottom >= innerHeight - 2 ? Math.round(innerHeight - r.top) : 0) + "px");
@@ -379,7 +385,7 @@
     }
 
     // ---------- Le jeu « Le chemin » (14) ----------
-    var ADJ = {}, deEsc = s => s.replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+    var ADJ = CACHE.ADJ || (CACHE.ADJ = {}), deEsc = s => s.replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
     function voisins(k) {
       if (ADJ[k]) return ADJ[k];
       var v = vue(k), s = new Set();
@@ -453,6 +459,47 @@
     var x0 = null, y0 = 0;
     fiche.ontouchstart = e => { var t = e.touches[0]; x0 = t.clientX - fiche.getBoundingClientRect().left < 28 ? t.clientX : null; y0 = t.clientY; };
     fiche.ontouchend = e => { if (x0 == null) return; var t = e.changedTouches[0]; if (t.clientX - x0 > 70 && Math.abs(t.clientY - y0) < 60) retour(); x0 = null; };
+    // iPhone : la feuille suit le doigt vers le bas (depuis la barre, ou quand la fiche est en haut) ; lâchée
+    // assez bas ou d'un geste vif, elle se ferme, sinon elle remonte.
+    var dg = null, petit = () => matchMedia("(max-width: 700px)").matches;
+    // Un seul jeu d'écouteurs : la page est refaite à chaque retour sur l'onglet, le tiroir reste.
+    (fiche.__cnG || []).forEach(([t, f]) => fiche.removeEventListener(t, f));
+    var on = (t, f, o) => { fiche.addEventListener(t, f, o); fiche.__cnG.push([t, f]); };
+    fiche.__cnG = [];
+    on("touchstart", e => {
+      if (!petit() || e.touches.length !== 1) { dg = null; return; }
+      var t = e.touches[0];
+      dg = { y: t.clientY, x: t.clientX, dy: 0, ok: null, haut: fiche.scrollTop <= 0 || !!e.target.closest(".barre"), pts: [[Date.now(), t.clientY]] };
+    }, { passive: true });
+    on("touchmove", e => {
+      if (!dg) return;
+      var t = e.touches[0], dy = t.clientY - dg.y, dx = t.clientX - dg.x;
+      if (dg.ok === null) { if (Math.abs(dy) < 8 && Math.abs(dx) < 8) return; dg.ok = dg.haut && dy > 0 && Math.abs(dy) > Math.abs(dx); if (!dg.ok) { dg = null; return; } dg.y = t.clientY; dy = 0; fiche.classList.add("cn-doigt"); voile.classList.add("cn-doigt"); }
+      if (e.cancelable) e.preventDefault();
+      dg.dy = Math.max(0, dy); dg.pts.push([Date.now(), t.clientY]); if (dg.pts.length > 6) dg.pts.shift();
+      fiche.style.transform = "translateY(" + dg.dy + "px)";
+      voile.style.opacity = String(Math.max(0, 1 - dg.dy / fiche.offsetHeight));
+    }, { passive: false });
+    var lacher = () => {
+      if (!dg || !dg.ok) { dg = null; return; }
+      var a = dg.pts[0], z = dg.pts[dg.pts.length - 1], v = (z[1] - a[1]) / Math.max(1, z[0] - a[0]), part = dg.dy > fiche.offsetHeight * 0.3 || (v > 0.5 && dg.dy > 30);
+      dg = null;
+      fiche.classList.remove("cn-doigt"); voile.classList.remove("cn-doigt");
+      fiche.style.transform = ""; voile.style.opacity = "";
+      if (part) fermer();
+    };
+    on("touchend", lacher); on("touchcancel", lacher);
+    // Le jeu se prépare en avance, par petits morceaux, pendant qu'on lit la page : « Le chemin » s'ouvre sans attendre.
+    (function chauffer() {
+      var file = Object.keys(NAV.ART).map(a => "artiste:" + a).concat(Object.values(NAV.SMP).map(s => s.k), NAV.TR.map(t => t.cle)), vu = new Set(file);
+      var pas = () => {
+        if (!el.isConnected) return;
+        var t = performance.now();
+        while (file.length && performance.now() - t < 6) for (var n of voisins(file.pop())) if (!vu.has(n)) { vu.add(n); file.push(n); }
+        if (file.length) setTimeout(pas, 40);
+      };
+      setTimeout(pas, 1200);
+    })();
     // Quitter l'onglet ferme le tiroir.
     fermer();
     return { ouvrir, fermer, nouveauChemin, _vue: vue, _jeu: () => JEU, _pile: () => PILE, _parcours: parcours, _stats: S };

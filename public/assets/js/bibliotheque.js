@@ -2497,6 +2497,47 @@
       window.InfraSamples.albumOpen()
     );
   }
+  // Copie de l'écran quitté (18/12/2026) : seulement ce qui est à l'écran. Copier toute la liste des Titres
+  // (4 000 éléments) figeait l'iPhone au moment de lâcher le doigt. Ce qui est sous l'écran n'est pas copié
+  // (rien ne vient après) ; ce qui est au-dessus reste, pour garder la mise en page.
+  function cloneVisible(root) {
+    var limit = window.innerHeight + 40;
+    function copy(n) {
+      var c = n.cloneNode(false);
+      for (var k = n.firstChild; k; k = k.nextSibling) {
+        if (k.nodeType === 1) {
+          var b = k.getBoundingClientRect();
+          if (b.top > limit) continue;
+          if (b.bottom < -40 && b.height > 0) {
+            // Au-dessus de l'écran : une boîte vide de la même taille suffit.
+            var e = k.cloneNode(false);
+            e.style.boxSizing = "border-box";
+            e.style.height = b.height + "px";
+            e.style.width = b.width + "px";
+            e.style.visibility = "hidden";
+            c.appendChild(e);
+          } else c.appendChild(!k.firstElementChild ? k.cloneNode(true) : copy(k));
+        } else c.appendChild(k.cloneNode(false));
+      }
+      return c;
+    }
+    return copy(root);
+  }
+  // L'onglet d'à côté se prépare dès que le doigt part de côté : scripts chargés avant de lâcher.
+  function prepareTab(view) {
+    if (view === "samples")
+      loadSamplesJs()
+        .then(function (api) {
+          if (api.load) return api.load();
+        })
+        .catch(function () {});
+    if (view === "credits")
+      loadCreditsJs()
+        .then(function (api) {
+          if (api.preload) api.preload();
+        })
+        .catch(function () {});
+  }
   function slideToTab(view, dir, main) {
     finishTabSlide();
     main = main || homeMain();
@@ -2510,7 +2551,7 @@
       return;
     }
     var r = main.getBoundingClientRect(),
-      snap = main.cloneNode(true);
+      snap = cloneVisible(main);
     snap.removeAttribute("id");
     snap.setAttribute("aria-hidden", "true");
     snap.setAttribute("inert", "");
@@ -2711,6 +2752,8 @@
           for (var k = g.i - 1; k <= g.i + 1; k++) if (k >= 0 && k < g.order.length) g.pos[k] = tabDotPos(g.order[k]);
           g.main.style.transition = "none";
           g.main.style.willChange = "transform";
+          if (g.order[g.i + 1]) prepareTab(g.order[g.i + 1]);
+          if (g.order[g.i - 1]) prepareTab(g.order[g.i - 1]);
         }
         if (!g.horiz) return;
         if (e.cancelable) e.preventDefault(); // pas de défilement vertical pendant le geste

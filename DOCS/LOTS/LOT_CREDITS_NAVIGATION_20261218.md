@@ -9,7 +9,7 @@ type: LOT
 Maquettes : `DOCS/maquettes/credits/` (non suivies), validée : `14_chemin.html` (12 symétrique + 13 navigation + écoute + Le chemin).
 
 ## Registre (phrases d'INFRA)
-1. 17/12 « Oui » : garder la 14 pour la mettre sur le site. — fait en local (`credits-page.js`, styles.css § « page 14 »), attend « publie »
+1. 17/12 « Oui » : garder la 14 pour la mettre sur le site. — fait, **en ligne v545** (`2625e516`)
 2. 18/12 « c'était fait chez moi » : pas de nom de studio ; le studio, c'est chez INFRA, à Marseille. — fait : « Chez INFRA », « à Marseille, 234 jours de studio »
 3. 18/12 « H2O, c'est pas de 2022 » : enlever la date de 2022 partout (aussi le panneau d'un morceau). — fait : retirée de credits.json et de llm/morceaux/he-4-0026/11.json ; règle des 180 jours dans `_private/tools/credits/build-credits.py` pour qu'elle ne revienne pas
 4. 18/12 « Tu vérifies, vas-y » : go du plan (page 14 dans l'onglet Crédits, calculs dans le navigateur, écoute par le vrai lecteur, panneau d'un morceau inchangé sauf H2o, captures côte à côte avant « publie »). — fait, tests verts (npm test, code 0), 4 configurations sans erreur, sans son
@@ -23,3 +23,4 @@ Maquettes : `DOCS/maquettes/credits/` (non suivies), validée : `14_chemin.html`
 - Studio « Chez INFRA » ; Freeze Corleone au lieu de Jul ; 130 artistes de voix (noms regroupés) au lieu de 148 ; 234 jours (date de 2022 de H2o retirée).
 - Pas de lien « le récit » (le récit n'est pas sur le site). L'écoute passe par le lecteur du site ; le tiroir s'arrête au-dessus de lui.
 - Les crédits des applications (13/12) restent sous la page.
+6. 18/12 « Oui, publie » : — fait, en ligne audiofix545-20261218 (`88657b9e` H2o, `2625e516` page), déploiement vert, relu en ligne (Chrome/Safari, Mac/iPhone, sans son, aucune erreur). Reste : 4e album avec Freeze Corleone à demander ; écoute à vérifier à l'oreille par INFRA.

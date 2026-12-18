@@ -8,6 +8,9 @@ type: REPRISE
 
 État courant et tâches en attente.
 
+## 18/12 (Claude, session « Crédits navigation ») — registre `LOT_CREDITS_NAVIGATION_20261218.md`
+- **En ligne v545** (`2625e516`, déploiement vert, relu en ligne) : onglet Crédits = maquette 14 « Le chemin » (`credits-page.js`), Freeze Corleone en tête (36 voix), studio « Chez INFRA », H2o sans 2022. Reste : 4e album avec Freeze à demander ; écoute à vérifier par INFRA.
+
 ## 13/12 (Claude, session « Samples V2 ») — registre `LOT_SAMPLES_V2_20261213.md`
 - **En ligne v515** (`5785dd56`, déploiement vert, relu en ligne) : geste Mac, 6 mix alignés sur les albums (réglage en haut), lecture sur place (2 pochettes, barre en deux), qualité (vrai fichier, morceau non baissé), police Bricolage Grotesque. Générateur privé mis à jour. Reste : écoute et essai iPhone par INFRA. La copie `SITE/` a 9 commits locaux d'une autre session (Applications) : non touchée, à réunir avec ce lot avant son prochain envoi.
 

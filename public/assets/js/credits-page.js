@@ -108,10 +108,38 @@
 
   // ---------- La page ----------
   var CACHE = null;
+  // Les samples du site (samples.json par samples.js) : quel sample a un son, et son rang dans le morceau.
+  var SMP = { idx: {}, pret: null, data: null };
+  var memeNom = (x, y) => String(x || "").normalize("NFC").trim().toLocaleUpperCase("fr") === String(y || "").normalize("NFC").trim().toLocaleUpperCase("fr");
+  function chargerSamples(root) {
+    if (SMP.pret) return SMP.pret;
+    var js = () => window.InfraSamples ? Promise.resolve(window.InfraSamples) : new Promise((ok, ko) => {
+      var deja = document.querySelector('script[src*="assets/js/samples.js"]'), sc = deja || document.createElement("script");
+      sc.addEventListener("load", () => window.InfraSamples ? ok(window.InfraSamples) : ko(new Error("samples")));
+      sc.addEventListener("error", ko);
+      if (!deja) { sc.src = root + "assets/js/samples.js?v=" + (window.INFRA_BUILD_TAG || ""); sc.async = true; document.head.appendChild(sc); }
+    });
+    SMP.pret = js().then(api => api.load()).then(d => { SMP.data = d; return d; }).catch(() => { SMP.pret = null; return null; });
+    return SMP.pret;
+  }
+  // "s|ai|j|titre" : a un son (le fichier entier ou un extrait) ? Rang retenu pour ouvrir le lecteur dessus.
+  function aSampleDe(D) {
+    return c => {
+      if (!SMP.data || !c || !c.startsWith("s|")) return false;
+      if (c in SMP.idx) return SMP.idx[c] >= 0;
+      var p = c.split("|"), a = D.albums[+p[1]], t = a && a.titres[+p[2]], titre = p.slice(3).join("|"), r = -1;
+      var al = t && SMP.data.albums.find(x => memeNom(x.title, a.titre));
+      if (al) { var it = al.items.filter(i => memeNom(i.track, t.titre)); r = it.findIndex(i => memeNom(i.t, titre) && (i.e || (i.x && i.x.length))); }
+      SMP.idx[c] = r;
+      return r >= 0;
+    };
+  }
   function render(el, data, root) {
     // Calculs gardés : revenir sur l'onglet ne refait pas tout (glissement entre sections plus fluide).
     if (!CACHE || CACHE.data !== data || CACHE.root !== root) { var D0 = preparer(data, root); CACHE = { data, root, D: D0, S: statistiques(D0) }; }
-    var D = CACHE.D, S = CACHE.S, marqueDe = {};
+    var D = CACHE.D, S = CACHE.S, marqueDe = {}, aSample = aSampleDe(D);
+    // Les samples se chargent pendant qu'on lit la page ; une fiche ouverte avant se refait avec ses ▶.
+    if (!SMP.data) chargerSamples(root).then(d => { if (d && document.body.classList.contains("cn-ouvert") && PILE.length) rendre(); });
     D.plugins.forEach(p => marqueDe[p.nom] = p.marque);
     var STUDIO = "Chez INFRA";
 
@@ -181,6 +209,17 @@
     var proche = (liste, cle, val, sauf) => liste.filter(x => x !== sauf).sort((a, b) => Math.abs(cle(a) - val) - Math.abs(cle(b) - val))[0];
     var bouton = (cle, txt) => '<button type="button" class="ecouter" data-ecoute="' + cle + '"><span>▶</span> ' + txt + "</button>";
     var aSon = (ai, j) => !!(D.albums[ai] && D.albums[ai].titres[j] && D.albums[ai].titres[j].src);
+    // Écouter partout (INFRA, 18/12 : « toujours avoir possibilité d'écouter un son, le samplé ou le sample »).
+    // Clé d'écoute : "ai:j" = le morceau d'INFRA ; "s|ai|j|titre" = le sample (ou la voix) de ce morceau.
+    var smpK = (tr, t) => "s|" + tr.ai + "|" + tr.j + "|" + t;
+    var sonDe = k => {
+      if (!k) return "";
+      var p = k.split(/:(.*)/s);
+      if (p[0] === "morceau") { var q = p[1].split(":").map(Number); return aSon(q[0], q[1]) ? q[0] + ":" + q[1] : ""; }
+      if (p[0] === "sample") { var sm = NAV.SMP[p[1]]; return sm && sm.uses[0] && aSample(smpK(sm.uses[0], sm.t)) ? smpK(sm.uses[0], sm.t) : ""; }
+      return "";
+    };
+    var jouer = (son, quoi) => aSample(son) || /^\d+:\d+$/.test(son) ? '<button type="button" class="tr2p" data-ecoute="' + esc(son) + '" aria-label="' + esc(quoi || "Écouter") + '">▶</button>' : "";
 
     var VUES = {
       album(i) {
@@ -202,8 +241,9 @@
       },
       morceau(cle) {
         var [ai, j] = cle.split(":").map(Number), t = NAV.TR.find(x => x.ai === ai && x.j === j), sec = [];
-        if (t.samples.length) sec.push(["Samples", t.samples.map(s => { var sk = s.t + "|" + (s.a || ""); return "<p>" + L("sample:" + sk, "« " + esc(s.t) + " »") + " · " + (s.a ? L("artiste:" + s.a, esc(s.a)) : "") + (+s.an ? " · " + L("annee:" + s.an, s.an) : "") + "</p>"; }).join("")]);
-        if (t.voix && t.voix.length) sec.push(["Voix", t.voix.map(v => "<p>« " + esc(v.t) + " »" + v.aa.filter(a => NAV.ART[a]).map(a => " · " + L("artiste:" + a, esc(a))).join("") + "</p>").join("")]);
+        var lj = son => aSample(son) ? '<p class="lj">' + jouer(son, "Écouter le sample") : "<p>";
+        if (t.samples.length) sec.push(["Samples", t.samples.map(s => { var sk = s.t + "|" + (s.a || ""); return lj(smpK(t, s.t)) + L("sample:" + sk, "« " + esc(s.t) + " »") + " · " + (s.a ? L("artiste:" + s.a, esc(s.a)) : "") + (+s.an ? " · " + L("annee:" + s.an, s.an) : "") + "</p>"; }).join("")]);
+        if (t.voix && t.voix.length) sec.push(["Voix", t.voix.map(v => lj(smpK(t, v.t)) + "« " + esc(v.t) + " »" + v.aa.filter(a => NAV.ART[a]).map(a => " · " + L("artiste:" + a, esc(a))).join("") + "</p>").join("")]);
         var ses = [t.debut && "Commencé le " + jourL(t.debut) + (t.debut.length > 10 ? " à " + t.debut.slice(11, 13) + " h" : ""), t.fin && t.fin !== t.debut && "Dernière session le " + jourL(t.fin),
           t.bpm && "Tempo : " + L(bpmK(t.bpm), Math.round(t.bpm) + " bpm"), t.k && "Pistes : " + [t.k[0] && t.k[0] + " audio", t.k[1] && t.k[1] + " MIDI", t.k[2] && pluriel(t.k[2], "retour")].filter(Boolean).join(", "),
           t.version && "Ableton Live " + esc(t.version)].filter(Boolean);
@@ -233,7 +273,8 @@
         var memeAn = +s.an && NAV.AN[s.an].find(x => x !== s), autres = Object.keys(NAV.AN).map(Number), proAn = +s.an && autres.filter(y => y !== +s.an).sort((a, b) => Math.abs(a - s.an) - Math.abs(b - s.an))[0];
         return {
           label: "« " + s.t + " »",
-          html: '<p class="tp">Sample</p><h3 class="ti">« ' + esc(s.t) + ' »</h3><p class="tp big">' + (s.a ? L("artiste:" + s.a, esc(s.a)) : "Artiste inconnu") + (+s.an ? " · " + L("annee:" + s.an, s.an) : "") + "</p><h4 class='h4'>Chez INFRA</h4>",
+          html: '<p class="tp">Sample</p><h3 class="ti">« ' + esc(s.t) + ' »</h3><p class="tp big">' + (s.a ? L("artiste:" + s.a, esc(s.a)) : "Artiste inconnu") + (+s.an ? " · " + L("annee:" + s.an, s.an) : "") + "</p>" +
+            (s.uses[0] && aSample(smpK(s.uses[0], s.t)) ? bouton(smpK(s.uses[0], s.t), "Écouter le sample") : "") + "<h4 class='h4'>Chez INFRA</h4>",
           rows: s.uses.map(tr => ligneM(tr)),
           rebonds: pres([memeA && rebond("Du même artiste : « " + esc(memeA.t) + " »", memeA.k), memeAn && rebond("Aussi de " + s.an + " : « " + esc(memeAn.t) + " », " + esc(memeAn.a || ""), memeAn.k),
             proAn && rebond("L'année la plus proche : " + proAn, "annee:" + proAn)])
@@ -241,8 +282,10 @@
       },
       artiste(a) {
         var A = NAV.ART[a], Sa = [...A.s].map(sk => NAV.SMP[sk]);
-        var rows = Sa.flatMap(s => s.uses.map(tr => ["<b>« " + esc(s.t) + " »</b><small>sample" + (+s.an ? ", " + s.an : "") + "</small>", "dans " + esc(tr.titre), s.t + " " + tr.titre, s.k]))
-          .concat(A.v.map(({ v, tr }) => ["<b>« " + esc(v.t) + " »</b><small>voix</small>", "dans " + esc(tr.titre), v.t + " " + tr.titre + " voix", tr.cle]));
+        // Les voix a cappella d'origine ne sont pas sur le site : ▶ joue alors le morceau d'INFRA.
+        var ou = (k, tr) => aSample(k) ? k : (tr && aSon(tr.ai, tr.j) ? tr.ai + ":" + tr.j : "-");
+        var rows = Sa.flatMap(s => s.uses.map(tr => ["<b>« " + esc(s.t) + " »</b><small>sample" + (+s.an ? ", " + s.an : "") + "</small>", "dans " + esc(tr.titre), s.t + " " + tr.titre, s.k, ou(smpK(tr, s.t))]))
+          .concat(A.v.map(({ v, tr }) => ["<b>« " + esc(v.t) + " »</b><small>voix</small>", "dans " + esc(tr.titre), v.t + " " + tr.titre + " voix", tr.cle, ou(smpK(tr, v.t), tr)]));
         var voisins = {};
         Sa.flatMap(s => s.uses).concat(A.v.map(x => x.tr)).forEach(tr => tr.samples.map(s => s.a).concat((tr.voix || []).flatMap(v => v.aa)).forEach(b => { if (b && b !== a) voisins[b] = (voisins[b] || 0) + 1; }));
         return {
@@ -351,7 +394,11 @@
         var maj = () => {
           var mots = sansAccent(q ? q.value : "").split(/\s+/).filter(Boolean), ok = v.rows.filter(l => mots.every(m => sansAccent(l[2]).includes(m)));
           n.textContent = mots.length ? pluriel(ok.length, "résultat") : (cherche ? pluriel(v.rows.length, "ligne") : "");
-          liste.innerHTML = ok.map(([g, d, , k]) => (k ? '<button type="button" class="tr2" data-k="' + esc(k) + '">' : '<div class="tr2">') + '<span class="g">' + g + '</span><span class="d">' + (d || "") + (k ? " ›" : "") + "</span>" + (k ? "</button>" : "</div>")).join("") || '<p class="tv">Rien trouvé.</p>';
+          liste.innerHTML = ok.map(([g, d, , k, son]) => {
+            var ligne = (k ? '<button type="button" class="tr2" data-k="' + esc(k) + '">' : '<div class="tr2">') + '<span class="g">' + g + '</span><span class="d">' + (d || "") + (k ? " ›" : "") + "</span>" + (k ? "</button>" : "</div>");
+            son = son === "-" ? "" : son || sonDe(k);
+            return son ? '<div class="tr2l">' + jouer(son) + ligne + "</div>" : ligne;
+          }).join("") || '<p class="tv">Rien trouvé.</p>';
         };
         if (q) { q.value = e.q || ""; q.addEventListener("input", () => { e.q = q.value; maj(); }); }
         maj();
@@ -377,11 +424,21 @@
 
     // ---------- L'écoute : le vrai lecteur du site (même chemin que la Bibliothèque) ----------
     function ecouter(c) {
+      if (c.startsWith("s|")) return ecouterSample(c);
       var api = window.InfraLibraryPlayback; if (!api || typeof api.playPaths !== "function") return;
       var p = c.split(":"), ai = p[0] === "album" ? +p[1] : +p[0], j = p[0] === "album" ? 0 : +p[1], a = D.albums[ai];
       var srcs = a.titres.map(t => t.src).filter(Boolean), deb = srcs.indexOf(a.titres[j].src);
       api.playPaths(srcs, Math.max(0, deb));
       track("credits_play", { kind: p[0] === "album" ? "album" : "track" });
+    }
+
+    // Le sample : le lecteur des Samples du site (plein écran, par-dessus le tiroir), lancé dans le geste (iPhone).
+    function ecouterSample(c) {
+      var p = c.split("|"), tr = NAV.TR.find(x => x.ai === +p[1] && x.j === +p[2]), api = window.InfraSamples;
+      if (!tr || !api) return;
+      var i = SMP.idx[c];
+      api.openTrack(tr.album, tr.titre, i >= 0 ? i : undefined);
+      track("credits_play", { kind: "sample" });
     }
 
     // ---------- Le jeu « Le chemin » (14) ----------
@@ -454,7 +511,8 @@
     voile.onclick = fermer;
     // Échap = retour ; sur iPhone, glisser depuis le bord gauche du tiroir = retour.
     if (window.__cnEchap) window.removeEventListener("keydown", window.__cnEchap, true);
-    window.__cnEchap = e => { if (e.key === "Escape" && document.body.classList.contains("cn-ouvert")) { e.stopPropagation(); retour(); } };
+    // (le lecteur des Samples ouvert par-dessus se ferme seul avec Échap : le tiroir reste)
+    window.__cnEchap = e => { if (e.key === "Escape" && document.body.classList.contains("cn-ouvert") && !document.querySelector(".smp-sheet:not([hidden])")) { e.stopPropagation(); retour(); } };
     window.addEventListener("keydown", window.__cnEchap, true);
     var x0 = null, y0 = 0;
     fiche.ontouchstart = e => { var t = e.touches[0]; x0 = t.clientX - fiche.getBoundingClientRect().left < 28 ? t.clientX : null; y0 = t.clientY; };

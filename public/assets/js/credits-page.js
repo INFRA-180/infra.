@@ -1,0 +1,462 @@
+// Onglet Crédits, page « 14 · Le chemin » (maquette validée par INFRA le 17-18/12/2026 : « Oui », « vas-y »).
+// Maquettes : DOCS/maquettes/credits/ (12_symetrique, 13_navigation, 14_chemin). Reproduit à l'identique, avec :
+// - le studio « Chez INFRA, à Marseille » (INFRA, 18/12 : « c'était fait chez moi ») ;
+// - les voix regroupées par artiste (noms écrits autrement et featurings comptés : Freeze Corleone, pas Jul) ;
+// - l'écoute par le vrai lecteur du site (InfraLibraryPlayback), pas un lecteur à part.
+// Données : les trois fichiers déjà chargés par credits.js (credits.json, samples.json, tracks.json). Rien d'écrit à la main.
+// Chargé à la demande par credits.js ; expose window.InfraCreditsPage.render(el, data, root).
+(function () {
+  "use strict";
+  if (window.InfraCreditsPage) return;
+
+  var MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+  var COUL = { FabFilter: "#f2a33a", "Universal Audio": "#8d8d8d", Soundtoys: "#e2474b", Arturia: "#3d7be0", "Analog Obsession": "#6aa36f",
+    "Plugin Alliance": "#c9a227", Ableton: "#5a5a5a", Sonnox: "#5aa6d8", Cableguys: "#9a62d6", "SIR Audio Tools": "#5fbfb0", Korg: "#d9772b", "": "#cfcfcf" };
+  var esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  var moisAn = d => d ? MOIS[+d.slice(5, 7) - 1] + " " + d.slice(0, 4) : "";
+  var duree = m => m >= 60 ? Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0") : m + " min";
+  var mille = n => n.toLocaleString("fr").replace(/\s/g, "\u00a0"); // espace insécable ordinaire : l'espace fine manque à certaines polices
+  var pluriel = (n, m) => n + " " + m + (n > 1 ? "s" : "");
+  var coul = m => COUL[m] || "#b8b8b8";
+  var sansAccent = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  var jourFr = d => +d.slice(8, 10) + " " + MOIS[+d.slice(5, 7) - 1] + " " + d.slice(0, 4);
+  var track = (n, x) => { try { if (window.InfraTrackEvent) window.InfraTrackEvent(n, x || {}); } catch (_e) { /* télémétrie seulement */ } };
+
+  // ---------- Voix : un artiste = un nom, featurings compris (18/12, INFRA : « Freeze Corleone… vérifie bien ») ----------
+  // Les noms connus sont ceux écrits seuls dans un champ « artiste ». Une voix compte pour chaque nom connu trouvé
+  // dans son champ artiste ou dans le « feat. » de son titre. L'orthographe la plus fréquente sert d'affichage (Jul, pas JuL).
+  function artistesDesVoix(credits) {
+    var seuls = {}, toutes = [];
+    Object.values(credits.albums || {}).forEach(al => Object.values(al).forEach(e => (e.vx || []).forEach(v => {
+      toutes.push(v);
+      var a = (v[1] || "").trim();
+      if (a && !/,|&| feat\.?| ft\.?| x /i.test(a)) { var k = sansAccent(a); seuls[k] = seuls[k] || {}; seuls[k][a] = (seuls[k][a] || 0) + 1; }
+    })));
+    var noms = Object.keys(seuls).map(k => ({ k, nom: Object.entries(seuls[k]).sort((x, y) => y[1] - x[1])[0][0],
+      re: new RegExp("(^|[^a-z0-9])" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "($|[^a-z0-9])") }));
+    return function (v) {
+      var champ = sansAccent(v[1] || ""), feat = (/\((?:feat|ft)\.?([^)]*)\)/i.exec(v[0] || "") || [])[1];
+      var dans = champ + (feat ? " , " + sansAccent(feat) : ""), r = noms.filter(n => n.re.test(dans)).map(n => n.nom);
+      if (!r.length && v[1]) r.push(v[1].trim());
+      return r;
+    };
+  }
+
+  // ---------- Les données (même calcul que DOCS/maquettes/credits/preparer2.js, fait ici dans le navigateur) ----------
+  function preparer(data, root) {
+    var C = data.credits, T = data.tracks, S = data.samples, PL = C.plugins || [];
+    var sAlb = {}; (S.albums || []).forEach(a => sAlb[a.title.toLowerCase()] = a);
+    var nomPl = id => PL[id] ? PL[id][0] : null, qui = artistesDesVoix(C);
+    var G = { heures: Array(24).fill(0), jours: {}, instances: 0, master: {}, usage: {}, instruments: {}, versions: {} };
+    var quand = d => { if (!d) return; var p = d.split(" "); G.jours[p[0]] = (G.jours[p[0]] || 0) + 1; if (p[1]) G.heures[+p[1].slice(0, 2)]++; };
+    var albums = (T.albums || []).map(a => {
+      var sa = sAlb[a.title.toLowerCase()];
+      var titres = a.tracks.map((t, i) => {
+        var c = (C.albums[a.slug] || {})[String(i + 1)];
+        var st = sa && sa.tracks.find(x => x.title.toLowerCase() === t.title.toLowerCase());
+        var smp = st ? st.items.map(x => ({ t: x.t, a: x.a || "", an: x.an || "" })) : [];
+        var r = { n: i + 1, titre: t.title, duree: t.duration, sec: t.seconds || 0, samples: smp, src: t.src };
+        if (!c) return r;
+        var voix = (c.vx || []).map(v => { var aa = qui(v); return { t: v[0], a: aa[0] || "", aa }; });
+        if (!c.p) return Object.assign(r, { voix });
+        quand(c.h || c.s); if (c.he && c.he !== c.h) quand(c.he);
+        if (c.v) G.versions[c.v] = (G.versions[c.v] || 0) + 1;
+        var m = (c.m || []).map(nomPl).filter(Boolean);
+        if (m.length) { var k = m.join(" → "); G.master[k] = (G.master[k] || 0) + 1; }
+        var vu = {}, inst = m.length;
+        var pistes = (c.p || []).map(p => { inst += p[1].length; p[1].forEach(id => vu[id] = 1); return [p[0], p[1].map(nomPl).filter(Boolean)]; }).filter(p => p[1].length);
+        (c.m || []).forEach(id => vu[id] = 1); G.instances += inst;
+        Object.keys(vu).forEach(id => { if (PL[id]) G.usage[id] = (G.usage[id] || 0) + 1; });
+        (c.in || []).forEach(x => { var n = x[0] + (x[1] ? " · " + x[1] : ""); G.instruments[n] = (G.instruments[n] || 0) + 1; });
+        return Object.assign(r, { bpm: c.b || null, debut: c.h || c.s, fin: c.he || c.e || null, version: c.v || "", k: c.k || null,
+          master: m, pistes, nbPlugins: Object.keys(vu).length, instances: inst,
+          instruments: (c.in || []).map(x => x[0] + (x[1] ? " · " + x[1] : "")),
+          sons: (c.sp || []).map(x => x[1] ? x[0] + " — " + x[1] : x[0]), voix });
+      });
+      var d = titres.map(t => t.debut).filter(Boolean).sort(), f = titres.map(t => t.fin || t.debut).filter(Boolean).sort();
+      return { slug: a.slug, titre: a.title, annee: a.year, pochette: a.cover ? root + a.cover : "", titres,
+        minutes: Math.round(titres.reduce((s, t) => s + t.sec, 0) / 60), debut: d[0] || null, fin: f.pop() || null };
+    });
+    var tri = o => Object.entries(o).sort((a, b) => b[1] - a[1]);
+    return { lieu: C.lieu || "Marseille", morceaux: albums.reduce((s, a) => s + a.titres.length, 0),
+      heures: G.heures, jours: G.jours, instances: G.instances, versions: tri(G.versions), masters: tri(G.master).slice(0, 5),
+      plugins: Object.keys(G.usage).sort((a, b) => G.usage[b] - G.usage[a]).map(id => ({ nom: PL[id][0], marque: PL[id][2], famille: PL[id][3], morceaux: G.usage[id] })),
+      instruments: tri(G.instruments), albums };
+  }
+
+  function statistiques(D) {
+    var T = []; D.albums.forEach((a, ai) => a.titres.forEach(t => T.push(Object.assign({ album: a.titre, ai }, t))));
+    var C = T.filter(t => t.bpm !== undefined);
+    var J = a => Math.round((Date.parse(a.fin.slice(0, 10)) - Date.parse(a.debut.slice(0, 10))) / 864e5) + 1;
+    var al = D.albums.map((a, i) => Object.assign({ i }, a)).filter(a => a.debut).sort((a, b) => J(a) - J(b));
+    var samples = T.flatMap(t => t.samples.map(s => Object.assign({ titre: t.titre, album: t.album, ai: t.ai }, s)));
+    var dates = samples.filter(s => +s.an).sort((a, b) => a.an - b.an);
+    var vx = {}, nVoix = 0;
+    T.forEach(t => { if (t.voix && t.voix.length) nVoix++; (t.voix || []).forEach(v => v.aa.forEach(a => (vx[a] = vx[a] || []).push(v))); });
+    var H = D.heures, tot = H.reduce((a, b) => a + b, 0), nuit = H.filter((v, h) => h >= 22 || h < 5).reduce((a, b) => a + b, 0);
+    var bp = C.filter(t => t.bpm).sort((a, b) => a.bpm - b.bpm);
+    var debuts = al.map(a => a.debut.slice(0, 10)).sort(), fins = al.map(a => a.fin.slice(0, 10)).sort();
+    var unJour = C.filter(t => t.debut && t.fin && t.debut.slice(0, 10) === t.fin.slice(0, 10));
+    return { T, C, J, samples, joursStudio: Object.keys(D.jours).length,
+      anneeMin: debuts[0].slice(0, 4), anneeMax: fins[fins.length - 1].slice(0, 4), premier: moisAn(debuts[0]), dernier: moisAn(fins[fins.length - 1]),
+      vieux: dates[0], recent: dates[dates.length - 1], artistesSamples: new Set(samples.map(s => s.a).filter(Boolean)).size,
+      voixArtistes: Object.entries(vx).map(([a, l]) => [a, l.length]).sort((a, b) => b[1] - a[1]), nVoix,
+      pcNuit: Math.round(nuit / tot * 100), heureReine: H.indexOf(Math.max(...H)),
+      vite: { j: J(al[0]), a: al[0] }, long: { j: J(al[al.length - 1]), a: al[al.length - 1] }, unJourN: unJour.length,
+      bpmMin: bp[0], bpmMax: bp[bp.length - 1], record: C.filter(t => t.instances).sort((a, b) => b.instances - a.instances)[0] };
+  }
+
+  // ---------- La page ----------
+  function render(el, data, root) {
+    var D = preparer(data, root), S = statistiques(D), marqueDe = {};
+    D.plugins.forEach(p => marqueDe[p.nom] = p.marque);
+    var STUDIO = "Chez INFRA";
+
+    var CR = [
+      ["Production · Arrangement", "INFRA", D.albums.length + " albums, " + D.morceaux + " morceaux", "albums"],
+      ["Ingénieur du son", "INFRA", "le mixage de chaque morceau", "albums"],
+      ["Mastering", "INFRA", "la même chaîne sur " + D.masters[0][1] + " morceaux", "chaine"],
+      ["Studio", STUDIO, "à " + D.lieu + ", " + S.joursStudio + " jours de studio", "studio"],
+      ["Années", S.anneeMin + " – " + S.anneeMax, "de " + S.premier + " à " + S.dernier, "annees"],
+      ["Samples", S.samples.length + " samples", S.artistesSamples + " artistes, de " + S.vieux.an + " à " + S.recent.an, "samples"],
+      ["Voix", S.voixArtistes.length + " artistes", S.nVoix + " morceaux avec une voix a cappella", "voix"],
+      ["Matériel", "Mac M1 Max", "Ableton Live 11 · casque Beyerdynamic · test en Golf 4 GTI", "materiel"]
+    ];
+    var FA = [
+      ["La moitié,", "la nuit.", "<b>" + S.pcNuit + " %</b> des sessions entre 22 h et 5 h.", "nuit"],
+      [S.vite.j + " jours,", "le plus rapide.", "<b>" + esc(S.vite.a.titre) + "</b>.", "album:" + S.vite.a.i],
+      [S.long.j + " jours,", "le plus long.", "<b>" + esc(S.long.a.titre) + "</b>.", "album:" + S.long.a.i],
+      [S.unJourN + " morceaux", "en un jour.", "Commencés et finis le même jour.", "unjour"],
+      // Deux lignes comme les autres cases : le premier mot du nom en grand, le nom entier dessous.
+      [esc(S.voixArtistes[0][0].split(" ")[0]) + ",", S.voixArtistes[0][1] + " fois.", (S.voixArtistes[0][0].includes(" ") ? "<b>" + esc(S.voixArtistes[0][0]) + "</b>, l" : "L") + "a voix qui revient le plus.", "artiste:" + S.voixArtistes[0][0]],
+      [S.vieux.an + ".", "Le plus vieux.", "Sample de <b>" + esc(S.vieux.a) + "</b>.", "sample:" + S.vieux.t + "|" + (S.vieux.a || "")],
+      [Math.round(S.bpmMin.bpm) + " à", Math.round(S.bpmMax.bpm) + " bpm.", "Du plus lent au plus rapide.", "tempo:" + Math.round(S.bpmMax.bpm)],
+      [mille(D.instances), "plugins.", "Record : <b>" + esc(S.record.titre) + "</b>, " + S.record.instances + ".", "materiel"]
+    ];
+    el.innerHTML = '<div class="cnp"><h1 class="cn-h1">Crédits</h1>' +
+      '<div class="bloc4">' + CR.map(([l, v, s, t]) => '<button type="button" class="c" data-t="' + t + '"><span class="l">' + l + '</span><span class="v">' + esc(v) + '</span><span class="s">' + esc(s) + "</span></button>").join("") + "</div>" +
+      '<div class="bloc4">' + FA.map(([a, b, s, t]) => '<button type="button" class="c" data-t="' + esc(t) + '"><span class="tt"><h2>' + a + "<br><em>" + b + '</em></h2></span><span class="s2">' + s + "</span></button>").join("") + "</div>" +
+      '<div class="bas"><span>Touche une case, puis n\'importe quel mot : tout mène quelque part.</span><span class="bts"><button type="button" data-cn="jeu">Le chemin</button><button type="button" data-cn="hasard">Au hasard</button></span></div></div>';
+
+    // Le tiroir : un seul pour la page, posé sur <body>.
+    var voile = document.getElementById("cn-voile"), fiche = document.getElementById("cn-fiche");
+    if (!fiche) {
+      document.body.insertAdjacentHTML("beforeend", '<div class="cn-voile" id="cn-voile"></div><aside class="cnf" id="cn-fiche" aria-label="Crédits"></aside>');
+      voile = document.getElementById("cn-voile"); fiche = document.getElementById("cn-fiche");
+    }
+
+    // ---------- Navigation au clic (13) ----------
+    var NAV = (() => {
+      var TR = [], SMP = {}, ART = {}, PLG = {}, INS = {}, SON = {}, JOUR = {}, AN = {};
+      var add = (m, k, v) => (m[k] = m[k] || []).push(v);
+      D.albums.forEach((a, ai) => a.titres.forEach((t, j) => {
+        var tr = Object.assign({ ai, j, album: a.titre, cle: "morceau:" + ai + ":" + j }, t); TR.push(tr);
+        t.samples.forEach(s => {
+          var sk = s.t + "|" + (s.a || "");
+          if (!SMP[sk]) { SMP[sk] = { t: s.t, a: s.a, an: s.an, k: "sample:" + sk, uses: [] }; if (+s.an) add(AN, s.an, SMP[sk]); }
+          SMP[sk].uses.push(tr);
+          if (s.a) { ART[s.a] = ART[s.a] || { s: new Set(), v: [] }; ART[s.a].s.add(sk); }
+        });
+        (t.voix || []).forEach(v => v.aa.forEach(a => { ART[a] = ART[a] || { s: new Set(), v: [] }; ART[a].v.push({ v, tr }); }));
+        var cpt = {}; (t.pistes || []).forEach(p => p[1].forEach(n => cpt[n] = (cpt[n] || 0) + 1)); (t.master || []).forEach(n => cpt[n] = (cpt[n] || 0) + 1);
+        Object.entries(cpt).forEach(([n, c]) => add(PLG, n, { tr, c }));
+        (t.instruments || []).forEach(n => add(INS, n, tr));
+        (t.sons || []).forEach(n => add(SON, n, tr));
+        if (t.debut) add(JOUR, t.debut.slice(0, 10), { tr, r: "commencé" });
+        if (t.fin && (!t.debut || t.fin.slice(0, 10) !== t.debut.slice(0, 10))) add(JOUR, t.fin.slice(0, 10), { tr, r: "dernière session" });
+      }));
+      return { TR, SMP, ART, PLG, INS, SON, JOUR, AN, infoPlg: Object.fromEntries(D.plugins.map(p => [p.nom, p])) };
+    })();
+
+    var L = (k, txt) => '<button type="button" class="ln" data-k="' + esc(k) + '">' + txt + "</button>";
+    var nM = n => n + (n > 1 ? " morceaux" : " morceau");
+    var jourL = d => L("jour:" + d.slice(0, 10), jourFr(d.slice(0, 10)));
+    var bpmK = b => "tempo:" + Math.round(b);
+    var ligneM = (tr, d) => ["<b>" + esc(tr.titre) + "</b><small>" + esc(tr.album) + "</small>", d || "", tr.titre + " " + tr.album + " " + (d || ""), tr.cle];
+    var rebond = (txt, k) => k ? ["<b>" + txt + "</b>", "", txt, k] : null;
+    var pres = (arr, n) => arr.filter(Boolean).slice(0, n || 4);
+    var proche = (liste, cle, val, sauf) => liste.filter(x => x !== sauf).sort((a, b) => Math.abs(cle(a) - val) - Math.abs(cle(b) - val))[0];
+    var bouton = (cle, txt) => '<button type="button" class="ecouter" data-ecoute="' + cle + '"><span>▶</span> ' + txt + "</button>";
+    var aSon = (ai, j) => !!(D.albums[ai] && D.albums[ai].titres[j] && D.albums[ai].titres[j].src);
+
+    var VUES = {
+      album(i) {
+        var a = D.albums[+i], T = NAV.TR.filter(t => t.ai === +i), smp = T.reduce((s, t) => s + t.samples.length, 0);
+        var ord = D.albums.map((x, k) => [x, k]).filter(([x]) => x.debut).sort((x, y) => x[0].debut.localeCompare(y[0].debut)), p = ord.findIndex(([, k]) => k === +i);
+        var vite = T.filter(t => t.bpm).sort((x, y) => y.bpm - x.bpm)[0];
+        return {
+          label: a.titre,
+          html: '<div class="fh"><img src="' + esc(a.pochette) + '" alt=""><div><h3>' + esc(a.titre) + "</h3><p>" + [L("annee-album:" + a.annee, a.annee), pluriel(T.length, "titre"), duree(a.minutes)].join(" · ") + "</p></div></div>" +
+            (T.some(t => aSon(t.ai, t.j)) ? bouton("album:" + i, "Écouter l'album") : "") +
+            '<dl class="fc">' + [["Production · Arrangement", "INFRA"], ["Ingénieur du son", "INFRA"], ["Mastering", L("liste:chaine", "INFRA")], ["Studio", L("liste:studio", esc(STUDIO + ", " + D.lieu))],
+              ["En studio", a.debut ? "du " + jourL(a.debut) + " au " + jourL(a.fin || a.debut) : ""], ["Samples", smp ? pluriel(smp, "sample") : "aucun"]]
+              .filter(r => r[1]).map(r => "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>").join("") + "</dl><h4 class='h4'>Les titres</h4>",
+          rows: T.map(t => ["<b>" + t.n + ". " + esc(t.titre) + "</b>", [t.bpm ? Math.round(t.bpm) + " bpm" : "", t.duree].filter(Boolean).join(" · "), t.titre, t.cle]),
+          rebonds: pres([p > 0 && rebond("L'album d'avant : " + esc(ord[p - 1][0].titre), "album:" + ord[p - 1][1]),
+            p >= 0 && p < ord.length - 1 && rebond("L'album d'après : " + esc(ord[p + 1][0].titre), "album:" + ord[p + 1][1]),
+            vite && rebond("Le plus rapide de l'album : " + esc(vite.titre) + ", " + Math.round(vite.bpm) + " bpm", vite.cle)])
+        };
+      },
+      morceau(cle) {
+        var [ai, j] = cle.split(":").map(Number), t = NAV.TR.find(x => x.ai === ai && x.j === j), sec = [];
+        if (t.samples.length) sec.push(["Samples", t.samples.map(s => { var sk = s.t + "|" + (s.a || ""); return "<p>" + L("sample:" + sk, "« " + esc(s.t) + " »") + " · " + (s.a ? L("artiste:" + s.a, esc(s.a)) : "") + (+s.an ? " · " + L("annee:" + s.an, s.an) : "") + "</p>"; }).join("")]);
+        if (t.voix && t.voix.length) sec.push(["Voix", t.voix.map(v => "<p>« " + esc(v.t) + " »" + v.aa.filter(a => NAV.ART[a]).map(a => " · " + L("artiste:" + a, esc(a))).join("") + "</p>").join("")]);
+        var ses = [t.debut && "Commencé le " + jourL(t.debut) + (t.debut.length > 10 ? " à " + t.debut.slice(11, 13) + " h" : ""), t.fin && t.fin !== t.debut && "Dernière session le " + jourL(t.fin),
+          t.bpm && "Tempo : " + L(bpmK(t.bpm), Math.round(t.bpm) + " bpm"), t.k && "Pistes : " + [t.k[0] && t.k[0] + " audio", t.k[1] && t.k[1] + " MIDI", t.k[2] && pluriel(t.k[2], "retour")].filter(Boolean).join(", "),
+          t.version && "Ableton Live " + esc(t.version)].filter(Boolean);
+        if (ses.length) sec.push(["Session", ses.map(x => "<p>" + x + "</p>").join("")]);
+        if (t.master && t.master.length) sec.push(["Master, dans l'ordre", '<ol class="etapes">' + t.master.map(n => '<li style="--c:' + coul(marqueDe[n]) + '">' + L("plugin:" + n, esc(n)) + "</li>").join("") + "</ol>"]);
+        if (t.instruments && t.instruments.length) sec.push(["Instruments", "<p>" + t.instruments.map(n => L("instrument:" + n, esc(n.split(" · ")[0]))).join(" · ") + "</p>"]);
+        if (t.pistes && t.pistes.length) sec.push(["Pistes et plugins", t.pistes.map(p => '<p><b class="pn">' + esc(p[0]) + "</b> " + p[1].map(n => L("plugin:" + n, esc(n))).join(" · ") + "</p>").join("")]);
+        if (t.sons && t.sons.length) sec.push(["Banques de sons", "<p>" + t.sons.map(n => L("son:" + n, esc(n))).join(" · ") + "</p>"]);
+        var avecBpm = NAV.TR.filter(x => x.bpm), memeT = t.bpm && proche(avecBpm, x => x.bpm, t.bpm, t);
+        var memeJ = t.debut && (NAV.JOUR[t.debut.slice(0, 10)] || []).map(x => x.tr).find(x => x !== t);
+        var arts = t.samples.map(s => s.a).concat((t.voix || []).flatMap(v => v.aa)).filter(Boolean), memeA = null;
+        for (var a of arts) { var o = NAV.ART[a].v.map(x => x.tr).concat([...NAV.ART[a].s].flatMap(sk => NAV.SMP[sk].uses)).find(x => x !== t); if (o) { memeA = [a, o]; break; } }
+        var suiv = NAV.TR.find(x => x.ai === t.ai && x.j === t.j + 1);
+        return {
+          label: t.titre,
+          html: '<h3 class="ti">' + esc(t.titre) + '</h3><p class="tp">' + L("album:" + t.ai, esc(t.album)) + " · titre " + t.n + " · " + esc(t.duree) + "</p>" +
+            (aSon(ai, j) ? bouton(ai + ":" + j, "Écouter") : "") +
+            sec.map(([h, c]) => '<h4 class="h4">' + h + '</h4><div class="bl">' + c + "</div>").join(""),
+          rebonds: pres([memeT && rebond("Même tempo : " + esc(memeT.titre) + ", " + Math.round(memeT.bpm) + " bpm", memeT.cle),
+            memeJ && rebond("Le même jour en studio : " + esc(memeJ.titre), memeJ.cle),
+            memeA && rebond("Aussi avec " + esc(memeA[0]) + " : " + esc(memeA[1].titre), memeA[1].cle),
+            suiv && rebond("Juste après sur l'album : " + esc(suiv.titre), suiv.cle)])
+        };
+      },
+      sample(sk) {
+        var s = NAV.SMP[sk], memeA = s.a && [...NAV.ART[s.a].s].filter(x => x !== sk).map(x => NAV.SMP[x])[0];
+        var memeAn = +s.an && NAV.AN[s.an].find(x => x !== s), autres = Object.keys(NAV.AN).map(Number), proAn = +s.an && autres.filter(y => y !== +s.an).sort((a, b) => Math.abs(a - s.an) - Math.abs(b - s.an))[0];
+        return {
+          label: "« " + s.t + " »",
+          html: '<p class="tp">Sample</p><h3 class="ti">« ' + esc(s.t) + ' »</h3><p class="tp big">' + (s.a ? L("artiste:" + s.a, esc(s.a)) : "Artiste inconnu") + (+s.an ? " · " + L("annee:" + s.an, s.an) : "") + "</p><h4 class='h4'>Chez INFRA</h4>",
+          rows: s.uses.map(tr => ligneM(tr)),
+          rebonds: pres([memeA && rebond("Du même artiste : « " + esc(memeA.t) + " »", memeA.k), memeAn && rebond("Aussi de " + s.an + " : « " + esc(memeAn.t) + " », " + esc(memeAn.a || ""), memeAn.k),
+            proAn && rebond("L'année la plus proche : " + proAn, "annee:" + proAn)])
+        };
+      },
+      artiste(a) {
+        var A = NAV.ART[a], Sa = [...A.s].map(sk => NAV.SMP[sk]);
+        var rows = Sa.flatMap(s => s.uses.map(tr => ["<b>« " + esc(s.t) + " »</b><small>sample" + (+s.an ? ", " + s.an : "") + "</small>", "dans " + esc(tr.titre), s.t + " " + tr.titre, s.k]))
+          .concat(A.v.map(({ v, tr }) => ["<b>« " + esc(v.t) + " »</b><small>voix</small>", "dans " + esc(tr.titre), v.t + " " + tr.titre + " voix", tr.cle]));
+        var voisins = {};
+        Sa.flatMap(s => s.uses).concat(A.v.map(x => x.tr)).forEach(tr => tr.samples.map(s => s.a).concat((tr.voix || []).flatMap(v => v.aa)).forEach(b => { if (b && b !== a) voisins[b] = (voisins[b] || 0) + 1; }));
+        return {
+          label: a,
+          html: '<p class="tp">Artiste</p><h3 class="ti">' + esc(a) + '</h3><p class="tp">' + [Sa.length && pluriel(Sa.length, "sample"), A.v.length && A.v.length + " voix a cappella"].filter(Boolean).join(" · ") + " chez INFRA.</p>",
+          rows, aide: "Un titre, un morceau…",
+          rebonds: pres(Object.entries(voisins).sort((x, y) => y[1] - x[1]).slice(0, 3).map(([b]) => rebond("Dans les mêmes morceaux : " + esc(b), "artiste:" + b)))
+        };
+      },
+      plugin(n) {
+        var P = NAV.infoPlg[n] || {}, U = (NAV.PLG[n] || []).slice().sort((x, y) => y.c - x.c), tot = U.reduce((s, x) => s + x.c, 0);
+        var memeF = D.plugins.filter(p => p.famille === P.famille && p.nom !== n && p.morceaux).sort((x, y) => y.morceaux - x.morceaux).slice(0, 2);
+        var memeM = D.plugins.filter(p => p.marque === P.marque && p.nom !== n && p.morceaux && !memeF.includes(p)).sort((x, y) => y.morceaux - x.morceaux)[0];
+        return {
+          label: n,
+          html: '<p class="tp">Plugin</p><h3 class="ti">' + esc(n) + '</h3><p class="tp">' + [P.marque && esc(P.marque), P.famille && esc(P.famille)].filter(Boolean).join(" · ") + "<br>Sur " + nM(U.length) + ", posé " + tot + " fois.</p>",
+          rows: U.map(x => ligneM(x.tr, x.c > 1 ? x.c + " fois" : "")), aide: "Un morceau, un album…",
+          rebonds: pres(memeF.map(p => rebond("Même famille : " + esc(p.nom), "plugin:" + p.nom)).concat([memeM && rebond("Même marque : " + esc(memeM.nom), "plugin:" + memeM.nom)]))
+        };
+      },
+      instrument(n) {
+        var U = NAV.INS[n] || [], autres = D.instruments.filter(x => x[0] !== n).slice(0, 3);
+        return { label: n.split(" · ")[0], html: '<p class="tp">Instrument</p><h3 class="ti">' + esc(n.split(" · ")[0]) + '</h3><p class="tp">' + esc(n.split(" · ")[1] || "") + ", sur " + nM(U.length) + ".</p>",
+          rows: U.map(tr => ligneM(tr)), rebonds: pres(autres.map(([m, c]) => rebond("Autre instrument : " + esc(m.split(" · ")[0]) + ", " + nM(c), "instrument:" + m))) };
+      },
+      son(n) {
+        var U = NAV.SON[n] || [], lab = n.split(" — ")[0], meme = Object.keys(NAV.SON).filter(x => x !== n && x.split(" — ")[0] === lab).slice(0, 3);
+        return { label: n.split(" — ")[1] || n, html: '<p class="tp">Banque de sons · ' + esc(lab) + '</p><h3 class="ti">' + esc(n.split(" — ")[1] || n) + '</h3><p class="tp">Sur ' + nM(U.length) + ".</p>",
+          rows: U.map(tr => ligneM(tr)), rebonds: pres(meme.map(x => rebond("Aussi chez " + esc(lab) + " : " + esc(x.split(" — ")[1] || x), "son:" + x))) };
+      },
+      jour(d) {
+        var U = NAV.JOUR[d] || [], js = Object.keys(D.jours).sort(), p = js.indexOf(d);
+        return { label: jourFr(d), html: '<p class="tp">En studio</p><h3 class="ti">' + jourFr(d) + '</h3><p class="tp">' + nM(U.length) + " ce jour-là. " + L("mois:" + d.slice(0, 7), "Tout " + moisAn(d)) + "</p>",
+          rows: U.map(x => ligneM(x.tr, x.r)),
+          rebonds: pres([p > 0 && rebond("Le jour de studio d'avant : " + jourFr(js[p - 1]), "jour:" + js[p - 1]), p >= 0 && p < js.length - 1 && rebond("Le jour d'après : " + jourFr(js[p + 1]), "jour:" + js[p + 1])]) };
+      },
+      mois(m) {
+        var js = Object.keys(NAV.JOUR).filter(d => d.startsWith(m)).sort(), ms = [...new Set(Object.keys(NAV.JOUR).map(d => d.slice(0, 7)))].sort(), p = ms.indexOf(m);
+        return { label: moisAn(m + "-01"), html: '<p class="tp">En studio</p><h3 class="ti">' + moisAn(m + "-01") + '</h3><p class="tp">' + pluriel(js.length, "jour") + " de studio.</p>",
+          rows: js.map(d => ["<b>" + jourFr(d) + "</b>", nM(NAV.JOUR[d].length), jourFr(d), "jour:" + d]),
+          rebonds: pres([p > 0 && rebond("Le mois d'avant : " + moisAn(ms[p - 1] + "-01"), "mois:" + ms[p - 1]), p < ms.length - 1 && rebond("Le mois d'après : " + moisAn(ms[p + 1] + "-01"), "mois:" + ms[p + 1])]) };
+      },
+      tempo(b) {
+        b = +b; var U = NAV.TR.filter(t => t.bpm && Math.abs(t.bpm - b) <= 2).sort((x, y) => Math.abs(x.bpm - b) - Math.abs(y.bpm - b));
+        var tous = [...new Set(NAV.TR.filter(t => t.bpm).map(t => Math.round(t.bpm)))].sort((x, y) => x - y), plus = tous.find(x => x > b + 2), moins = tous.filter(x => x < b - 2).pop();
+        return { label: b + " bpm", html: '<p class="tp">Tempo</p><h3 class="ti">' + b + ' bpm</h3><p class="tp">' + nM(U.length) + " entre " + (b - 2) + " et " + (b + 2) + ".</p>",
+          rows: U.map(t => ligneM(t, Math.round(t.bpm) + " bpm")),
+          rebonds: pres([moins && rebond("Plus lent : " + moins + " bpm", "tempo:" + moins), plus && rebond("Plus rapide : " + plus + " bpm", "tempo:" + plus)]) };
+      },
+      annee(y) {
+        var Sy = NAV.AN[y] || [], ys = Object.keys(NAV.AN).sort(), p = ys.indexOf(String(y));
+        return { label: String(y), html: '<p class="tp">Samples de</p><h3 class="ti">' + y + '</h3><p class="tp">' + pluriel(Sy.length, "sample") + " sorti" + (Sy.length > 1 ? "s" : "") + " en " + y + ".</p>",
+          rows: Sy.map(s => ["<b>« " + esc(s.t) + " »</b><small>" + esc(s.a || "") + "</small>", "dans " + esc(s.uses[0].titre), s.t + " " + s.a, s.k]),
+          rebonds: pres([p > 0 && rebond("L'année d'avant : " + ys[p - 1], "annee:" + ys[p - 1]), p < ys.length - 1 && rebond("L'année d'après : " + ys[p + 1], "annee:" + ys[p + 1])]) };
+      },
+      "annee-album"(y) {
+        var A = D.albums.map((a, i) => [a, i]).filter(([a]) => String(a.annee) === String(y));
+        return { label: String(y), html: '<p class="tp">Albums de</p><h3 class="ti">' + y + '</h3><p class="tp">' + pluriel(A.length, "album") + ".</p>",
+          rows: A.map(([a, i]) => ["<b>" + esc(a.titre) + "</b>", pluriel(a.titres.length, "titre"), a.titre, "album:" + i]), rebonds: [] };
+      },
+      liste(n) {
+        if (n === "albums") return { label: "Albums", html: '<h3 class="ti">Les albums.</h3><p class="tp">' + D.albums.length + " albums, " + D.morceaux + " morceaux.</p>",
+          rows: D.albums.map((a, i) => ["<b>" + esc(a.titre) + "</b><small>" + pluriel(a.titres.length, "titre") + "</small>", a.debut ? moisAn(a.debut) : String(a.annee), a.titre + " " + a.annee, "album:" + i]), aide: "Un album, une année…" };
+        if (n === "annees") return { label: "Années", html: '<h3 class="ti">Les années.</h3><p class="tp">Du premier jour en studio, ' + S.premier + ", au dernier, " + S.dernier + ".</p>",
+          rows: D.albums.map((a, i) => [a, i]).filter(([a]) => a.debut).sort((x, y) => x[0].debut.localeCompare(y[0].debut)).map(([a, i]) => ["<b>" + esc(a.titre) + "</b><small>" + moisAn(a.debut) + " – " + moisAn(a.fin) + "</small>", pluriel(S.J(a), "jour"), a.titre + " " + moisAn(a.debut), "album:" + i]), aide: "2025, juin, un album…" };
+        if (n === "studio") { var ms = [...new Set(Object.keys(NAV.JOUR).map(d => d.slice(0, 7)))].sort();
+          return { label: STUDIO, html: '<h3 class="ti">' + STUDIO + ".</h3><p class=\"tp\">À " + esc(D.lieu) + ", " + S.joursStudio + " jours de studio. Touche un mois.</p>",
+            rows: ms.map(m => ["<b>" + moisAn(m + "-01") + "</b>", pluriel(Object.keys(NAV.JOUR).filter(d => d.startsWith(m)).length, "jour"), moisAn(m + "-01"), "mois:" + m]), aide: "Un mois, une année…" }; }
+        if (n === "chaine") { var f = D.masters[0][0].split(" → ");
+          return { label: "Mastering", html: '<h3 class="ti">La chaîne de mastering.</h3><p class="tp">La même sur ' + D.masters[0][1] + ' morceaux, dans cet ordre :</p><ol class="etapes">' + f.map(x => '<li style="--c:' + coul(marqueDe[x]) + '">' + L("plugin:" + x, esc(x)) + "</li>").join("") + "</ol><h4 class='h4'>Les morceaux qui ont une autre chaîne</h4>",
+            rows: S.C.filter(t => t.master && t.master.join(" → ") !== D.masters[0][0]).map(t => ligneM(NAV.TR.find(x => x.ai === t.ai && x.titre === t.titre), pluriel(t.master.length, "plugin"))), aide: "Un morceau, un album…" }; }
+        if (n === "samples") return { label: "Samples", html: '<h3 class="ti">Les samples.</h3><p class="tp">' + S.samples.length + " samples, " + S.artistesSamples + " artistes, de " + S.vieux.an + " à " + S.recent.an + ".</p>",
+          rows: Object.values(NAV.SMP).map(s => ["<b>« " + esc(s.t) + " »</b><small>" + esc([s.a, s.an].filter(Boolean).join(" · ")) + "</small>", "dans " + esc(s.uses[0].titre), [s.t, s.a, s.an, s.uses[0].titre].join(" "), s.k]), aide: "Un artiste, un titre, une année…" };
+        if (n === "voix") return { label: "Voix", html: '<h3 class="ti">Les voix.</h3><p class="tp">' + S.nVoix + " morceaux avec une voix a cappella, " + S.voixArtistes.length + " artistes.</p>",
+          rows: S.voixArtistes.map(([a, c]) => ["<b>" + esc(a) + "</b>", c + " voix", a, "artiste:" + a]), aide: "Un artiste…" };
+        if (n === "materiel") return { label: "Matériel", html: '<h3 class="ti">Le matériel.</h3><p class="tp">' + mille(D.instances) + " plugins posés, " + D.plugins.filter(p => p.morceaux).length + " différents.</p>",
+          rows: [["<b>Mac M1 Max</b><small>l'ordinateur</small>", "", "mac ordinateur"], ["<b>Ableton Live 11</b><small>" + D.versions.map(v => v[0]).join(", ") + "</small>", "", "ableton live"],
+            ["<b>Beyerdynamic</b><small>le casque</small>", "", "casque beyerdynamic"], ["<b>Golf 4 GTI</b><small>le test en voiture</small>", "", "voiture golf"]]
+            .concat(D.instruments.map(([m, c]) => ["<b>" + esc(m.split(" · ")[0]) + "</b><small>instrument · " + esc(m.split(" · ")[1] || "") + "</small>", nM(c), m + " instrument synthe", "instrument:" + m]))
+            .concat(D.plugins.filter(p => p.morceaux).map(p => ["<b>" + esc(p.nom) + "</b><small>" + esc(p.marque + " · " + p.famille) + "</small>", nM(p.morceaux), [p.nom, p.marque, p.famille].join(" "), "plugin:" + p.nom])), aide: "Pro-Q, Korg, compresseur…" };
+        if (n === "nuit") { var nuit = d => d && d.length > 10 && (+d.slice(11, 13) >= 22 || +d.slice(11, 13) < 5);
+          return { label: "La nuit", html: '<h3 class="ti">La nuit.</h3><p class="tp">' + S.pcNuit + " % des sessions commencent ou finissent entre 22 h et 5 h. L'heure qui revient le plus : " + S.heureReine + " h du matin.</p>",
+            rows: NAV.TR.filter(t => nuit(t.debut) || nuit(t.fin)).map(t => ligneM(t, (nuit(t.debut) ? t.debut : t.fin).slice(11, 13) + " h")), aide: "Un morceau, un album…" }; }
+        if (n === "unjour") return { label: "En un jour", html: '<h3 class="ti">En un jour.</h3><p class="tp">' + S.unJourN + " morceaux commencés et finis le même jour.</p>",
+          rows: NAV.TR.filter(t => t.debut && t.fin && t.debut.slice(0, 10) === t.fin.slice(0, 10)).map(t => ligneM(t, jourFr(t.debut.slice(0, 10)))), aide: "Un morceau, un mois…" };
+        return { label: "Tempos", html: '<h3 class="ti">Les tempos.</h3><p class="tp">Du plus lent au plus rapide.</p>',
+          rows: NAV.TR.filter(t => t.bpm).sort((x, y) => x.bpm - y.bpm).map(t => ligneM(t, Math.round(t.bpm) + " bpm")), aide: "Un morceau, un tempo…" };
+      }
+    };
+    var vue = k => { var p = k.split(/:(.*)/s); return VUES[p[0]](p[1]); };
+
+    // ---------- La pile ----------
+    var PILE = [], JEU = null;
+    function rendre() {
+      var e = PILE[PILE.length - 1], v = vue(e.k);
+      e.label = v.label;
+      var chemin = PILE.length > 1 ? '<nav class="chemin">' + PILE.map((x, i) => [x, i]).filter(([, i]) => PILE.length <= 5 || i === 0 || i >= PILE.length - 3)
+        .map(([x, i], m, arr) => (m === 1 && arr[1][1] > 1 ? "<i>…</i><i> · </i>" : "") + (i < PILE.length - 1 ? '<button type="button" class="ln" data-niv="' + i + '">' + esc(x.label) + "</button>" : "<span>" + esc(x.label) + "</span>")).join("<i> · </i>") + "</nav>" : "";
+      var cherche = v.rows && v.rows.length > 12;
+      fiche.innerHTML = '<div class="barre">' + (PILE.length > 1 ? '<button type="button" class="retour" aria-label="Retour">‹ Retour</button>' : "<span></span>") + '<button type="button" class="fermer" aria-label="Fermer">×</button></div>' +
+        bandeauJeu(e.k) + chemin + v.html +
+        (v.rows ? (cherche ? '<input class="tq" type="search" placeholder="' + esc(v.aide || "Chercher") + '" aria-label="Chercher">' : "") + '<p class="tn"></p><div class="tl"></div>' : "") +
+        (v.rebonds && v.rebonds.length ? '<h4 class="h4 pa">Pareil ailleurs</h4><div class="rb">' + v.rebonds.map(r => '<button type="button" class="tr2" data-k="' + esc(r[3]) + '"><span class="g">' + r[0] + '</span><span class="d">›</span></button>').join("") + "</div>" : "");
+      if (v.rows) {
+        var q = fiche.querySelector(".tq"), liste = fiche.querySelector(".tl"), n = fiche.querySelector(".tn");
+        var maj = () => {
+          var mots = sansAccent(q ? q.value : "").split(/\s+/).filter(Boolean), ok = v.rows.filter(l => mots.every(m => sansAccent(l[2]).includes(m)));
+          n.textContent = mots.length ? pluriel(ok.length, "résultat") : (cherche ? pluriel(v.rows.length, "ligne") : "");
+          liste.innerHTML = ok.map(([g, d, , k]) => (k ? '<button type="button" class="tr2" data-k="' + esc(k) + '">' : '<div class="tr2">') + '<span class="g">' + g + '</span><span class="d">' + (d || "") + (k ? " ›" : "") + "</span>" + (k ? "</button>" : "</div>")).join("") || '<p class="tv">Rien trouvé.</p>';
+        };
+        if (q) { q.value = e.q || ""; q.addEventListener("input", () => { e.q = q.value; maj(); }); }
+        maj();
+      }
+      fiche.scrollTop = e.y || 0;
+      // Le tiroir s'arrête au-dessus du lecteur du site (toujours en bas), qui reste visible et utilisable.
+      var gt = document.querySelector(".global-transport"), r = gt && getComputedStyle(gt).display !== "none" ? gt.getBoundingClientRect() : null;
+      document.body.style.setProperty("--cn-bas", (r && r.bottom >= innerHeight - 2 ? Math.round(innerHeight - r.top) : 0) + "px");
+      document.body.classList.add("cn-ouvert");
+    }
+    function aller(k) {
+      if (JEU && !JEU.fini) { JEU.pas++; if (k === JEU.arr) JEU.fini = true; }
+      if (PILE.length) PILE[PILE.length - 1].y = fiche.scrollTop;
+      PILE.push({ k }); rendre();
+      track("credits_nav", { type: k.split(":")[0], niveau: PILE.length });
+    }
+    function retour() { if (PILE.length > 1) { PILE.pop(); rendre(); } else fermer(); }
+    function fermer() { PILE = []; JEU = null; document.body.classList.remove("cn-ouvert"); }
+    function ouvrir(k) { k = String(k); if (!k.includes(":")) k = "liste:" + k; JEU = null; PILE = []; aller(k); }
+
+    // ---------- L'écoute : le vrai lecteur du site (même chemin que la Bibliothèque) ----------
+    function ecouter(c) {
+      var api = window.InfraLibraryPlayback; if (!api || typeof api.playPaths !== "function") return;
+      var p = c.split(":"), ai = p[0] === "album" ? +p[1] : +p[0], j = p[0] === "album" ? 0 : +p[1], a = D.albums[ai];
+      var srcs = a.titres.map(t => t.src).filter(Boolean), deb = srcs.indexOf(a.titres[j].src);
+      api.playPaths(srcs, Math.max(0, deb));
+      track("credits_play", { kind: p[0] === "album" ? "album" : "track" });
+    }
+
+    // ---------- Le jeu « Le chemin » (14) ----------
+    var ADJ = {}, deEsc = s => s.replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+    function voisins(k) {
+      if (ADJ[k]) return ADJ[k];
+      var v = vue(k), s = new Set();
+      for (var m of (v.html || "").matchAll(/data-k="([^"]*)"/g)) s.add(deEsc(m[1]));
+      (v.rows || []).forEach(r => r[3] && s.add(r[3]));
+      (v.rebonds || []).forEach(r => r && r[3] && s.add(r[3]));
+      s.delete(k);
+      return (ADJ[k] = [...s]);
+    }
+    function parcours(dep) {
+      var dist = { [dep]: 0 }, par = {}, file = [dep];
+      for (var i = 0; i < file.length; i++) for (var n of voisins(file[i])) if (!(n in dist)) { dist[n] = dist[file[i]] + 1; par[n] = file[i]; file.push(n); }
+      return { dist, par };
+    }
+    var nom = k => [{ artiste: "l'artiste ", sample: "le sample ", morceau: "le morceau ", plugin: "le plugin ", instrument: "l'instrument ", annee: "l'année " }[k.split(":")[0]] || "", vue(k).label];
+    var dit = (p, [a, l]) => (a.startsWith("le ") ? (p === "De" ? "Du " : "au ") + a.slice(3) : p + " " + a) + "<b>" + esc(l) + "</b>";
+    var hasardDe = a => a[Math.floor(Math.random() * a.length)];
+    function nouveauChemin() {
+      var departs = Object.keys(NAV.ART).map(a => "artiste:" + a).concat(Object.values(NAV.SMP).map(s => s.k), NAV.TR.map(t => t.cle));
+      var parlant = /^(artiste|sample|morceau|plugin|instrument|annee):/;
+      for (var essai = 0; essai < 20; essai++) {
+        var dep = hasardDe(departs), r = parcours(dep), loin = Math.min(5, Math.max(...Object.values(r.dist)));
+        if (loin < 3) continue;
+        var vise = 3 + Math.floor(Math.random() * (loin - 2)), cand = Object.keys(r.dist).filter(k => r.dist[k] === vise && parlant.test(k));
+        if (!cand.length) continue;
+        var arr = hasardDe(cand), court = [arr]; while (court[0] !== dep) court.unshift(r.par[court[0]]);
+        JEU = null; PILE = []; aller(dep);
+        JEU = { dep, arr, court, pas: 0, fini: false, abandon: false, nDep: nom(dep), nArr: nom(arr) };
+        rendre(); track("credits_chemin", { pas: court.length - 1 });
+        return;
+      }
+    }
+    function bandeauJeu(ici) {
+      if (!JEU) return "";
+      var nPas = n => n + " pas", lc = JEU.court.length - 1;
+      var suite = JEU.court.map((k, i) => i === 0 || i === lc ? "<b>" + esc(vue(k).label) + "</b>" : '<button type="button" class="ln" data-k="' + esc(k) + '">' + esc(vue(k).label) + "</button>").join("<i> · </i>");
+      if (JEU.fini && !JEU.abandon && ici === JEU.arr) return '<div class="jeu fini"><p class="jt">Le chemin</p><h3 class="ti">Arrivé, en ' + nPas(JEU.pas) + ".</h3>" +
+        '<p class="jp">' + (JEU.pas <= lc ? "C'est le plus court. Bravo." : "Le plus court en faisait " + lc + " :") + "</p>" + (JEU.pas > lc ? '<p class="jc">' + suite + "</p>" : "") +
+        '<p class="jb"><button type="button" class="ln" data-jeu="rejouer">Rejouer</button></p></div>';
+      if (JEU.abandon) return '<div class="jeu fini"><p class="jt">Le chemin</p><p class="jp">Le plus court, en ' + nPas(lc) + ' :</p><p class="jc">' + suite + '</p><p class="jb"><button type="button" class="ln" data-jeu="rejouer">Rejouer</button></p></div>';
+      if (JEU.fini) return "";
+      return '<div class="jeu"><p class="jt">Le chemin</p><p class="jq">' + dit("De", JEU.nDep) + " " + dit("à", JEU.nArr) + ".</p>" +
+        '<p class="jp">' + (JEU.pas ? nPas(JEU.pas) : "Touche les mots pour y aller") + " · le plus court : " + lc + ' · <button type="button" class="ln" data-jeu="abandon">Voir le chemin</button></p></div>';
+    }
+    function auHasard() {
+      var k = Math.floor(Math.random() * 3);
+      ouvrir(k === 0 ? hasardDe(Object.values(NAV.SMP)).k : k === 1 ? "artiste:" + hasardDe(Object.keys(NAV.ART)) : hasardDe(NAV.TR).cle);
+    }
+
+    // ---------- Les gestes ----------
+    el.querySelector(".cnp").addEventListener("click", e => {
+      var c = e.target.closest(".c"); if (c) { track("credits_case", { t: c.dataset.t.split(":")[0] }); return ouvrir(c.dataset.t); }
+      var b = e.target.closest("[data-cn]"); if (!b) return;
+      if (b.dataset.cn === "jeu") nouveauChemin(); else auHasard();
+    });
+    fiche.onclick = e => {
+      var b = e.target.closest("[data-k],[data-niv],[data-jeu],[data-ecoute],.retour,.fermer"); if (!b) return;
+      if (b.dataset.ecoute) return ecouter(b.dataset.ecoute);
+      if (b.dataset.jeu === "rejouer") return nouveauChemin();
+      if (b.dataset.jeu === "abandon") { JEU.abandon = true; JEU.fini = true; return rendre(); }
+      if (b.classList.contains("fermer")) return fermer();
+      if (b.classList.contains("retour")) return retour();
+      if (b.dataset.niv != null) { PILE = PILE.slice(0, +b.dataset.niv + 1); return rendre(); }
+      aller(b.dataset.k);
+    };
+    voile.onclick = fermer;
+    // Échap = retour ; sur iPhone, glisser depuis le bord gauche du tiroir = retour.
+    if (window.__cnEchap) window.removeEventListener("keydown", window.__cnEchap, true);
+    window.__cnEchap = e => { if (e.key === "Escape" && document.body.classList.contains("cn-ouvert")) { e.stopPropagation(); retour(); } };
+    window.addEventListener("keydown", window.__cnEchap, true);
+    var x0 = null, y0 = 0;
+    fiche.ontouchstart = e => { var t = e.touches[0]; x0 = t.clientX - fiche.getBoundingClientRect().left < 28 ? t.clientX : null; y0 = t.clientY; };
+    fiche.ontouchend = e => { if (x0 == null) return; var t = e.changedTouches[0]; if (t.clientX - x0 > 70 && Math.abs(t.clientY - y0) < 60) retour(); x0 = null; };
+    // Quitter l'onglet ferme le tiroir.
+    fermer();
+    return { ouvrir, fermer, nouveauChemin, _vue: vue, _jeu: () => JEU, _pile: () => PILE, _parcours: parcours, _stats: S };
+  }
+
+  window.InfraCreditsPage = { render };
+})();

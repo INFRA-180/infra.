@@ -730,44 +730,21 @@
     if (fxCard) { fxCard.remove(); fxCard = null; }
   }
 
-  // ---------- Onglet Crédits (V26, validée par INFRA le 28/11/2026) ----------
-  function pageHtml() {
-    var albums = data.tracks.albums || [];
-    var nTracks = 0, nSamples = 0, vers = [], years = [], use = {};
-    albums.forEach(function (a) {
-      nTracks += (a.tracks || []).length;
-      (a.tracks || []).forEach(function (t, i) {
-        var c = creditOf(a.slug, i + 1);
-        if (samplesOf(a.title, t.title).length) nSamples++;
-        if (!c || !c.p) return;
-        if (c.v && vers.indexOf(c.v) < 0) vers.push(c.v);
-        if (c.s) years.push(c.s.slice(0, 4));
-        var seen = {};
-        c.p.forEach(function (p) { p[1].forEach(function (id) { seen[id] = 1; }); });
-        (c.m || []).forEach(function (id) { seen[id] = 1; });
-        Object.keys(seen).forEach(function (id) { use[id] = (use[id] || 0) + 1; });
-      });
+  // ---------- Onglet Crédits : page « 14 · Le chemin » (maquette validée par INFRA le 17-18/12/2026) ----------
+  // La page vit dans credits-page.js, chargé au premier passage sur l'onglet (remplace la V26 du 28/11/2026).
+  var pageJs = null;
+  function loadPageJs() {
+    if (window.InfraCreditsPage) return Promise.resolve(window.InfraCreditsPage);
+    if (pageJs) return pageJs;
+    pageJs = new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = siteRoot() + "assets/js/credits-page.js?v=" + encodeURIComponent(BUILD);
+      s.async = true;
+      s.onload = function () { if (window.InfraCreditsPage) resolve(window.InfraCreditsPage); else reject(new Error("credits-page")); };
+      s.onerror = function () { pageJs = null; reject(new Error("credits-page")); };
+      document.head.appendChild(s);
     });
-    vers.sort(function (a, b) { return a.localeCompare(b, "fr", { numeric: true }); });
-    years.sort();
-    var labs = {};
-    (data.samples.albums || []).forEach(function (a) { (a.tracks || []).forEach(function (t) { (t.items || []).forEach(function (x) { if (x.a) labs[x.a] = 1; }); }); });
-    var top = Object.keys(use).filter(function (id) { return data.credits.plugins[id] && data.credits.plugins[id][1]; })
-      .sort(function (a, b) { return use[b] - use[a]; }).slice(0, 10).map(function (id) {
-        var pl = data.credits.plugins[id];
-        return fxButton({ id: id, name: pl[0], vst: 1, on: [] }, [plural(use[id], "morceau").replace("morceaus", "morceaux")]);
-      }).join("");
-    var grid = albums.map(function (a) {
-      return '<button type="button" data-album="' + esc(a.slug) + '" title="Crédits de ' + esc(a.title) + '"><img src="' + esc(cover(a)) + '" alt="" loading="lazy" decoding="async"><span>' + esc(a.title) + "</span></button>";
-    }).join("");
-    return '<h1>Crédits</h1>' +
-      '<div class="who"><b>' + esc(data.credits.by || "INFRA") + "</b><span>" + esc(ROLE_ORDER.join(" · ")) + " — " + nTracks + " morceaux, " + albums.length + " albums</span></div>" +
-      '<div class="cols"><div>' + kv([["Logiciel", vers.length ? "Ableton Live " + (vers.length > 1 ? vers[0] + " → " + vers[vers.length - 1] : vers[0]) : ""], ["Lieu", data.credits.lieu],
-        ["Écoute", data.credits.materiel], ["Depuis", years.length ? years[0] + " → aujourd’hui" : ""]]).replace(">Session<", ">Studio<") + "</div>" +
-      '<div><h2 class="sec">Plugins les plus utilisés</h2><div class="fxl">' + top + "</div></div></div>" +
-      '<h2 class="sec">Crédits par album</h2><div class="alg">' + grid + "</div>" +
-      '<h2 class="sec">Samples et voix</h2><div class="line">' + nSamples + " morceaux contiennent un sample · " + plural(Object.keys(labs).length, "artiste samplé").replace("artistes samplé", "artistes samplés") +
-      ' · <button type="button" class="sxgo" data-goto-samples>Voir dans Samples ›</button></div>';
+    return pageJs;
   }
   function renderPage(el) {
     if (!el) return Promise.resolve(false);
@@ -778,11 +755,12 @@
       el.addEventListener("pointerover", function (e) { if (e.pointerType === "mouse" && el.querySelector(".icr-page")) { var b = e.target.closest("[data-fx]"); if (b) showFx(b); } });
       el.addEventListener("pointerout", function (e) { if (e.pointerType === "mouse" && e.target.closest("[data-fx]")) hideFx(); });
     }
-    return load().then(function () {
+    return Promise.all([load(), loadPageJs()]).then(function (r) {
       // On a pu changer d'onglet pendant le chargement : ne jamais écraser Samples ou une recherche.
       if (document.body.getAttribute("data-bib-view") !== "credits" || document.body.classList.contains("bib-searching")) return false;
-      colors();
-      el.innerHTML = '<div class="icr icr-page">' + pageHtml() + "</div>";
+      // .icr-page garde l'emplacement des crédits des applications (applications.js), ajoutés dessous.
+      el.innerHTML = '<div class="icr-page cn-page"></div>';
+      r[1].render(el.firstChild, data, siteRoot());
       track("credits_page", {});
       return true;
     });

@@ -261,7 +261,12 @@
     saveLive(view);
     document.body.setAttribute("data-bib-view", view);
     setCurrent(view);
-    render();
+    switching = true;
+    try {
+      render();
+    } finally {
+      switching = false;
+    }
     var tabs = $("[data-bib-tabs]");
     if (tabs && !options.noScroll) {
       var top = tabs.getBoundingClientRect().top + window.scrollY;
@@ -278,13 +283,18 @@
     renderPlaylistTools();
     renderFoldTools();
     renderHomeFavorites();
+    // En quittant Crédits, son tiroir se ferme (il est posé sur toute la page).
+    if (state.view !== "credits" || state.q) document.body.classList.remove("cn-ouvert");
     if (state.q) renderTracksView();
-    else if (state.view === "titres") renderTracksView();
+    else if (reuseKept(state.view)) {
+      /* déjà prête */
+    } else if (state.view === "titres") renderTracksView();
     else if (state.view === "samples") renderSamplesView();
     else if (state.view === "credits") renderCreditsView();
     else if (state.view === "applications") renderAppsView();
     else if (state.view === "playlists" && state.pl) renderPlaylistView();
     else clearPanel();
+    if (!state.q) markBuilt(state.view);
     document.body.classList.toggle("bib-plopen", state.view === "playlists" && !!state.pl && !state.q);
     if (state.view === "accueil" && !state.q) renderAccueil();
   }
@@ -1238,6 +1248,19 @@
     if (window.InfraSamples) return Promise.resolve(window.InfraSamples);
     if (samplesJs) return samplesJs;
     samplesJs = new Promise(function (resolve, reject) {
+      // Déjà demandé par la page Crédits (écoute des samples) : on attend le même script.
+      var deja = document.querySelector('script[src*="assets/js/samples.js"]');
+      if (deja) {
+        deja.addEventListener("load", function () {
+          if (window.InfraSamples) resolve(window.InfraSamples);
+          else reject(new Error("samples"));
+        });
+        deja.addEventListener("error", function () {
+          samplesJs = null;
+          reject(new Error("samples"));
+        });
+        return;
+      }
       var s = document.createElement("script");
       s.src = scriptUrl
         ? new URL("samples.js?v=" + (window.INFRA_BUILD_TAG || ""), scriptUrl).href
@@ -1351,22 +1374,76 @@
   }
 
   // Panneau des titres (onglet Titres et résultats de recherche)
-  function panel() {
-    var p = $("[data-bib-panel]");
+  // ---------- Sections gardées toutes prêtes (INFRA, 18/12/2026 : « garde les sections toutes prêtes ») ----------
+  // Titres, Samples, Crédits et Applications ont chacun leur panneau, construit une fois puis caché quand on
+  // change d'onglet. Revenir dessus le remontre tel quel : plus rien à reconstruire pendant le glissement.
+  // Le panneau visible est toujours le seul à porter [data-bib-panel] : tout le reste du code le trouve pareil.
+  // La recherche et les autres onglets gardent le panneau commun (slot "").
+  var KEEP = { titres: ".bib-list-rows, .bib-alb", samples: "[data-sx-page]", credits: ".cnp", applications: ".iap-page" },
+    kept = {},
+    switching = false;
+  function slotOf() {
+    return !state.q && KEEP[state.view] ? state.view : "";
+  }
+  function stashPanel(p) {
+    var s = p.getAttribute("data-bib-slot") || "";
+    p.removeAttribute("data-bib-panel");
+    p.removeAttribute("aria-live");
+    // !important : la règle « playlist ouverte » affiche tous les .bib-panel en !important.
+    p.style.setProperty("display", "none", "important");
+    if (s) {
+      kept[s] = kept[s] || {};
+      kept[s].el = p;
+      kept[s].shown = shownTracks;
+    } else kept[""] = { el: p };
+  }
+  function slotPanel(want, create) {
+    var cur = $("[data-bib-panel]"),
+      layout = homeLayout();
+    // Un panneau d'une ancienne page (retour de navigation) ne compte plus : seul celui de la page d'accueil actuelle.
+    if (cur && layout && !layout.contains(cur)) cur = null;
+    if (cur && (cur.getAttribute("data-bib-slot") || "") === want) return cur;
+    var k = kept[want],
+      p = k && k.el && layout && layout.contains(k.el) ? k.el : null;
+    if (!p && !create) {
+      if (cur) stashPanel(cur);
+      return null;
+    }
+    if (!layout) return null;
+    if (cur) stashPanel(cur);
     if (!p) {
-      var layout = homeLayout();
-      if (!layout) return null;
       p = document.createElement("section");
       p.className = "module one-col bib-panel";
-      p.setAttribute("data-bib-panel", "");
-      p.setAttribute("aria-live", "polite");
+      if (want) p.setAttribute("data-bib-slot", want);
       layout.appendChild(p);
-    }
+      if (k) k.built = null;
+    } else if (want && k.shown) shownTracks = k.shown;
+    p.style.removeProperty("display");
+    p.setAttribute("data-bib-panel", "");
+    p.setAttribute("aria-live", "polite");
     return p;
   }
+  function panel() {
+    return slotPanel(slotOf(), true);
+  }
   function clearPanel() {
-    var p = $("[data-bib-panel]");
+    var p = slotPanel("", false);
     if (p) p.innerHTML = "";
+  }
+  // Remontre une section déjà construite (seulement en changeant d'onglet) ; false = à construire.
+  function reuseKept(view) {
+    if (!switching || state.q || !KEEP[view]) return false;
+    var p = panel(),
+      k = kept[view];
+    if (!p || !k || k.el !== p || k.data !== data || !p.querySelector(KEEP[view])) return false;
+    syncNowRows();
+    syncTrackHearts();
+    return true;
+  }
+  function markBuilt(view) {
+    if (!KEEP[view]) return;
+    kept[view] = kept[view] || {};
+    kept[view].data = data;
   }
 
   // Ligne de titre (maquette V9-V19, validée par INFRA le 12/11/2026) : sur ordinateur, numéro · pochette ·
@@ -2506,6 +2583,7 @@
       var c = n.cloneNode(false);
       for (var k = n.firstChild; k; k = k.nextSibling) {
         if (k.nodeType === 1) {
+          if (k.style.display === "none") continue; // section gardée, cachée
           var b = k.getBoundingClientRect();
           if (b.top > limit) continue;
           if (b.bottom < -40 && b.height > 0) {

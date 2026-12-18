@@ -6877,6 +6877,14 @@ body.cn-ouvert .cn-voile { opacity: 1; pointer-events: auto; }
 .cnf .bl .pn { font-weight: 400; color: #555; margin-right: 6px; }
 .cnf .pa { margin-top: 36px; color: var(--rouge); }
 .cnf .rb .tr2 .g b { white-space: normal; }
+/* ▶ devant une ligne : écouter le morceau ou le sample sans quitter la fiche (18/12). Pas de rond, juste le signe. */
+.cnf .tr2l { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: stretch; border-top: 1px solid var(--trait); }
+.cnf .tr2l .tr2 { border-top: 0; }
+.cnf .tr2p { all: unset; cursor: pointer; display: grid; place-items: center start; font-size: 14px; color: var(--ink); }
+.cnf .tr2p:hover { color: var(--rouge); }
+.cnf .tr2p:focus-visible { outline: 2px solid var(--rouge); outline-offset: -2px; }
+.cnf .bl p.lj { position: relative; padding-left: 34px; }
+.cnf .bl p.lj .tr2p { position: absolute; left: 0; top: 0; bottom: 0; width: 34px; }
 .cnf .ecouter { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; margin: 16px 0 4px; font-size: 19px; font-weight: 800; }
 .cnf .ecouter span { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 15px; }
 .cnf .ecouter:hover span { background: var(--rouge); }
@@ -6896,3 +6904,8 @@ body.cn-ouvert .cn-voile { opacity: 1; pointer-events: auto; }
   .cnf .barre { top: -18px; margin: 0 -16px; padding: 0 16px 8px; } .cnf .barre::before { height: 18px; }
   .cnf .jeu .jq { font-size: 18px; }
 }
+
+/* Sections gardées (18/12) : dans la longue liste des Titres, seules les lignes à l'écran sont mises en page
+   et peintes ; la taille des autres est retenue. Remontrer Titres ne recalcule plus toute la liste. */
+.bib-panel[data-bib-slot="titres"] .bib-alb { content-visibility: auto; contain-intrinsic-size: auto 520px; }
+.bib-panel[data-bib-slot="titres"] .bib-list-rows > li { content-visibility: auto; contain-intrinsic-size: auto 56px; }

@@ -1,0 +1,436 @@
+/* Réglages (maquette du 19/12/2026, DOCS/maquettes/reglages/1_reglages.html). Classes rg-.
+   Jamais de cadre : mots soulignés, choix en gras + trait rouge ; seuls les ronds de couleur sont pleins.
+   Espacements 4 · 8 · 12 · 16 · 20 · 24 · 32. Les couleurs viennent de reglages.js (variables --rg-*, posées sur <html>). */
+
+:root {
+  --infra-accent: #e52c31;
+  --rg-ink: var(--ink);
+  --rg-gris: #6b6b6b;
+  --rg-trait: rgba(0, 0, 0, 0.09);
+}
+
+/* ---------- La page ---------- */
+.rg-page { padding: 0 0 96px; color: var(--rg-ink); min-width: 0; max-width: 100%; }
+.rg-page p { margin: 0; }
+.rg-titre { margin: 32px 0 0; font-size: clamp(40px, 5vw, 64px); line-height: 0.95; letter-spacing: -0.04em; font-weight: 800; }
+.rg-titre em { font-style: normal; color: var(--infra-accent); }
+.rg-sous { margin: 12px 0 0 !important; font-size: 18px; color: var(--rg-gris); }
+.rg-h { margin: 48px 0 8px; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rg-gris); font-weight: 600; }
+.rg-ligne { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--rg-trait); }
+.rg-ligne > b { font-size: 18px; }
+.rg-ligne small { display: block; font-weight: 400; font-size: 14px; color: var(--rg-gris); }
+.rg-choix { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 18px; }
+.rg-page .rg-choix button, .rg-page .rg-act {
+  all: unset; cursor: pointer; color: var(--rg-gris); padding-bottom: 2px; border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+.rg-page .rg-choix button.on { color: var(--rg-ink); font-weight: 700; border-color: var(--infra-accent); }
+.rg-page .rg-choix button:hover, .rg-page .rg-act:hover { color: var(--rg-ink); }
+.rg-page .rg-choix button:focus-visible, .rg-page .rg-act:focus-visible, .rg-page .rg-rond:focus-visible { outline: 2px solid var(--infra-accent); outline-offset: 4px; }
+.rg-page .rg-act { color: var(--rg-ink); font-weight: 700; border-color: var(--rg-trait); }
+.rg-page .rg-act:hover { border-color: var(--rg-ink); }
+
+/* les ronds : 4 familles de 15 (les 5 de base puis leurs déclinaisons) + « D'origine » */
+.rg-fam { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 0; }
+.rg-fam:first-child { padding-top: 0; }
+.rg-fam > span { font-size: 15px; color: var(--rg-gris); }
+.rg-ronds { display: flex; flex-wrap: wrap; gap: 8px; }
+.rg-page .rg-rond {
+  all: unset; cursor: pointer; width: 32px; height: 32px; border-radius: 50%; position: relative;
+  transition: transform 0.15s; box-shadow: inset 0 0 0 1px rgba(127, 127, 127, 0.25);
+}
+.rg-page .rg-rond:hover { transform: scale(1.1); }
+.rg-page .rg-rond.on::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; box-shadow: 0 0 0 2px var(--rg-ink); }
+.rg-nom { margin-top: 12px !important; font-size: 18px; }
+.rg-nom b { font-weight: 800; }
+.rg-sig { margin-top: 8px !important; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+.rg-sig i { display: inline-block; width: 0.42em; height: 0.42em; border-radius: 50%; background: var(--infra-accent); margin-left: 0.12em; }
+.rg-sig small { display: inline; font-size: 14px; font-weight: 400; color: var(--rg-gris); letter-spacing: 0; margin-left: 12px; }
+.rg-donnees p { font-size: 17px; }
+
+/* bulle (Annuler) */
+.rg-bulle {
+  position: fixed; left: 50%; bottom: calc(24px + var(--mobile-player-space, 0px) + env(safe-area-inset-bottom, 0px)); z-index: 2147483000;
+  transform: translate(-50%, 20px); opacity: 0; max-width: calc(100vw - 32px);
+  background: var(--rg-ink); color: var(--rg-bg, #fff); padding: 12px 20px; border-radius: 24px; font-size: 16px;
+  transition: opacity 0.25s, transform 0.25s; pointer-events: none;
+}
+.rg-bulle.vue { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.rg-bulle button { all: unset; cursor: pointer; margin-left: 16px; font-weight: 700; text-decoration: underline; }
+
+@media (max-width: 700px) {
+  .rg-titre { margin-top: 24px; }
+  .rg-ligne { grid-template-columns: 1fr; gap: 8px; }
+  .rg-fam { grid-template-columns: 1fr; gap: 8px; }
+  /* 15 ronds par famille : 8 + 7 sur deux lignes (pas de rond seul sur une 3e ligne) */
+  .rg-ronds { display: grid; grid-template-columns: repeat(8, 36px); gap: 8px 6px; }
+  .rg-page .rg-rond { width: 36px; height: 36px; }
+  .rg-sig small { display: block; margin: 4px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rg-page *, .rg-bulle { transition: none !important; }
+}
+
+/* ---------- Animations : Réduites (tout le site) ---------- */
+/* 0.001 ms et non 0 : les « transitionend » / « animationend » attendus par le site arrivent toujours. */
+html[data-rg-anim="reduites"] *, html[data-rg-anim="reduites"] *::before, html[data-rg-anim="reduites"] *::after {
+  animation-duration: 0.001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important; transition-delay: 0s !important;
+}
+html[data-rg-anim="reduites"] { scroll-behavior: auto !important; }
+
+/* ===== GÉNÉRÉ par DOCS/maquettes/reglages/generer_reglages_css.py : ne pas modifier à la main ===== */
+/* styles.css */
+html[data-rg-theme] .transport-pip-detach-hint.is-armed { border-color: var(--infra-accent); color: var(--rg-accent-texte); }
+html[data-rg-theme] .share-dialog { color: var(--rg-ink); }
+html[data-rg-theme] .share-dialog[data-glass="clair"] .share-dialog-panel { border-color: color-mix(in srgb, var(--rg-ink) 10%, transparent); }
+html[data-rg-theme] .share-qr { color: var(--rg-ink); }
+html[data-rg-theme] .share-qr.is-loading::before { border-color: color-mix(in srgb, var(--rg-ink) 24%, transparent); border-top-color: var(--rg-ink); }
+@media (max-width: 980px) {
+  html[data-rg-theme] .album-screen .play-btn { color: var(--rg-ink); }
+  html[data-rg-theme] .album-screen .play-btn.is-playing { color: var(--rg-ink); }
+}
+html[data-rg-theme] .bib-tabs { background-color: color-mix(in srgb, var(--rg-panneau) 92%, transparent); background-image: none; }
+html[data-rg-theme] .bib-tab[aria-current="true"]::after { background-color: var(--infra-accent); }
+html[data-rg-theme] .home-screen [data-module-id="albums"] .module-head h2,
+html[data-rg-theme] .home-screen [data-module-id="playlists"] .module-head h2,
+html[data-rg-theme] .home-screen [data-module-id="apps"] .module-head h2 { color: var(--rg-gris); }
+html[data-rg-theme] .home-screen .playlist-card .playlist-card-meta { color: var(--rg-gris); }
+html[data-rg-theme] .bib-tab .n { color: var(--rg-gris); }
+html[data-rg-theme] .bib-ico { color: var(--rg-gris); }
+html[data-rg-theme] .bib-ico[aria-pressed="true"]::after,
+html[data-rg-theme] .bib-ico.set::after { background-color: var(--infra-accent); }
+html[data-rg-theme] .bib-search { color: var(--rg-gris); }
+html[data-rg-theme] .bib-search input::placeholder { color: var(--rg-gris); }
+html[data-rg-theme] .bib-cancel { color: var(--rg-gris); }
+html[data-rg-theme] .bib-link { color: var(--rg-gris); }
+html[data-rg-theme] .bib-sortrow .k { color: var(--rg-gris); }
+html[data-rg-theme] .bib-sortrow button { color: var(--rg-gris); }
+html[data-rg-theme] .bib-sortrow button[aria-checked="true"]::after { background-color: var(--infra-accent); }
+html[data-rg-theme] .home-screen .albums-grid .album-card > span.bib-meta { color: var(--rg-gris); }
+html[data-rg-theme] .bib-panel-head h2,
+html[data-rg-theme] .bib-h { color: var(--rg-gris); }
+html[data-rg-theme] .bib-row img { background-color: color-mix(in srgb, var(--rg-panneau) 92%, var(--rg-ink)); background-image: none; }
+html[data-rg-theme] .bib-row .a { color: var(--rg-gris); }
+html[data-rg-theme] .bib-row .d { color: var(--rg-gris); }
+html[data-rg-theme] .bib-letter { color: var(--rg-gris); }
+html[data-rg-theme] .bib-empty { color: var(--rg-gris); }
+html[data-rg-theme] .global-transport,
+html[data-rg-theme] #infraSpaPersist .global-transport { background-color: color-mix(in srgb, var(--rg-panneau) 86%, transparent) !important; background-image: none !important; }
+html[data-rg-theme] .global-transport-now-album { color: var(--rg-gris) !important; }
+html[data-rg-theme] .global-transport.is-playing .global-transport-now-title::after { background-color: var(--infra-accent); }
+html[data-rg-theme] .spa-route-layer.album-screen .page > .back[data-bib-back],
+html[data-rg-theme] body.album-screen .page > .back[data-bib-back] { color: var(--rg-gris); }
+html[data-rg-theme] .album-screen .bib-meta-row h2,
+html[data-rg-theme] .album-screen .bib-collection-info .bib-meta-row h2 { color: var(--rg-gris); }
+html[data-rg-theme] .bib-meta-row .album-header-actions .bib-collection-action,
+html[data-rg-theme] .bib-meta-row .album-header-actions [data-download-url] { color: var(--rg-gris); }
+html[data-rg-theme] .album-screen .tracks:has(.bib-collection-hero) .play-btn { color: var(--rg-gris); }
+html[data-rg-theme] .album-screen .tracks:has(.bib-collection-hero) .track-duration { color: var(--rg-gris); }
+html[data-rg-theme] .album-screen .tracks:has(.bib-collection-hero) .track-favorite-btn { color: var(--rg-gris); }
+html[data-rg-theme] .album-screen .tracks:has(.bib-collection-hero) .track-favorite-btn.is-on { color: var(--rg-accent-texte); }
+html[data-rg-theme] body .global-transport .global-transport-mini-fill { background-color: var(--infra-accent) !important; }
+html[data-rg-theme] body .global-transport .global-transport-mini-time { color: var(--rg-gris) !important; }
+html[data-rg-theme] .bib-install { background-color: color-mix(in srgb, var(--rg-panneau) 94%, transparent); background-image: none; }
+html[data-rg-theme] .bib-install-steps { color: var(--rg-gris); }
+html[data-rg-theme] .bib-install-sep { color: var(--rg-gris); }
+html[data-rg-theme] .bib-install-icon { color: var(--rg-gris); }
+html[data-rg-theme] .bib-install-close { color: var(--rg-gris); }
+html[data-rg-theme] .home-screen .bib-head h2,
+html[data-rg-theme] .home-screen [data-module-id="apps"] .module-head h2 { color: var(--rg-gris); }
+html[data-rg-theme] .bib-noimg { background-color: color-mix(in srgb, var(--rg-panneau) 92%, var(--rg-ink)); background-image: none; }
+html[data-rg-theme] .bib-heart { color: var(--rg-accent-texte); }
+html[data-rg-theme] .bib-clipbar .bib-cliptitle::before { background-color: var(--infra-accent); }
+html[data-rg-theme] .bib-clipclose { color: var(--rg-gris); }
+html[data-rg-theme] .home-screen .module-head:has(.bib-headbtn:focus-visible) h2 { text-decoration-color: var(--infra-accent); }
+html[data-rg-theme] .bib-sum { color: var(--rg-gris); }
+html[data-rg-theme] .bib-li.now .bib-row .t { color: var(--rg-accent-texte); }
+html[data-rg-theme] .bib-trackheart { color: var(--rg-gris); }
+html[data-rg-theme] .bib-trackheart[aria-pressed="true"] { color: var(--rg-accent-texte); }
+@media (min-width: 960px) {
+  html[data-rg-theme] .bib-li .bib-lead { color: var(--rg-gris); }
+  html[data-rg-theme] .bib-li .al { color: var(--rg-gris); }
+}
+@media (min-width: 960px) and (hover: hover) {
+  html[data-rg-theme] .bib-li.playing-now:hover .bib-lead .hp-pause,
+  html[data-rg-theme] .bib-li.playing-now .bib-row:focus-visible .bib-lead .hp-pause { color: var(--rg-accent-texte); }
+}
+@media (min-width: 960px) and (hover: hover) and (pointer: fine) {
+  html[data-rg-theme] .album-screen .track-player:hover .play-btn.is-playing::after,
+  html[data-rg-theme] .album-screen .track-player .play-btn.is-playing:focus-visible::after { background-color: var(--infra-accent); }
+}
+html[data-rg-theme] .bib-tabdot { background-color: var(--infra-accent); }
+html[data-rg-theme] .smp-play { background-color: color-mix(in srgb, var(--rg-panneau) 92%, transparent); background-image: none; color: var(--rg-ink); }
+html[data-rg-theme] .smp-al small { color: var(--rg-gris); }
+html[data-rg-theme] .smp-kicker { color: var(--rg-gris); }
+html[data-rg-theme] .smp-grp { color: var(--rg-gris); }
+html[data-rg-theme] .smp-row { border-bottom-color: color-mix(in srgb, var(--rg-ink) 8%, transparent); }
+html[data-rg-theme] .smp-row small { color: var(--rg-gris); }
+html[data-rg-theme] .smp-row.on b { color: var(--rg-accent-texte); }
+html[data-rg-theme] .smp-ytic { color: var(--rg-gris); }
+html[data-rg-theme] .smp-ytic:hover { color: var(--rg-accent-texte); }
+html[data-rg-theme] .alb-seg button { color: var(--rg-gris); }
+html[data-rg-theme] .alb-seg button.on { background-color: var(--rg-panneau); background-image: none; color: var(--rg-ink); }
+html[data-rg-theme] .alb-seg button i { background-color: var(--infra-accent); }
+html[data-rg-theme] .alb-pairs-wait { color: var(--rg-gris); }
+html[data-rg-theme] .bib-li .al .y { color: var(--rg-gris); }
+html[data-rg-theme] .bib-alb-cover img { background-color: color-mix(in srgb, var(--rg-panneau) 92%, var(--rg-ink)); background-image: none; }
+html[data-rg-theme] .bib-alb-meta { color: var(--rg-gris); }
+html[data-rg-theme] .bib-albs .bib-li .bib-lead { color: var(--rg-gris); }
+html[data-rg-theme] .bib-albs .bib-row .d { color: var(--rg-gris); }
+@media (min-width: 960px) {
+  html[data-rg-theme] .favorites-view-header h2 { color: var(--rg-gris); }
+  html[data-rg-theme] .favorites-track-row .infra-track-album { color: var(--rg-gris); }
+}
+html[data-rg-theme] body.home-screen[data-bib-view="accueil"] .module-head:has(.bib-headbtn[data-bib-goto])::after,
+html[data-rg-theme] .spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="accueil"] .module-head:has(.bib-headbtn[data-bib-goto])::after { color: var(--rg-gris); }
+html[data-rg-theme] .acc-lab { color: var(--rg-gris); }
+html[data-rg-theme] .acc-meta { color: var(--rg-gris); }
+html[data-rg-theme] .acc-jouer:focus-visible { text-decoration-color: var(--infra-accent); }
+@media (hover: hover) and (pointer: fine) {
+  html[data-rg-theme] .acc-jouer:hover i { border-left-color: var(--infra-accent); }
+  html[data-rg-theme] .acc-jouer:hover { text-decoration-color: var(--infra-accent); }
+}
+html[data-rg-theme] .acc-lien { color: var(--rg-gris); text-decoration-color: color-mix(in srgb, var(--rg-ink) 20%, transparent); }
+html[data-rg-theme] .acc-pls .playlist-card-meta { color: var(--rg-gris); }
+html[data-rg-theme] .acc-sous { color: var(--rg-gris); }
+html[data-rg-theme] .acc-smp img { background-color: color-mix(in srgb, var(--rg-panneau) 92%, var(--rg-ink)); background-image: none; }
+html[data-rg-theme] .acc-smp span { color: var(--rg-gris); }
+html[data-rg-theme] .acc-smp u { text-decoration-color: var(--infra-accent); }
+html[data-rg-theme] .acc-smp u::before { color: var(--rg-accent-texte); }
+html[data-rg-theme] .acc-ic span { color: var(--rg-gris); }
+html[data-rg-theme] .acc-ic em { color: var(--rg-accent-texte); }
+html[data-rg-theme] .acc-fin .acc-cn-h { color: var(--rg-gris); }
+html[data-rg-theme] .acc-cr .acc-k { color: var(--rg-gris); }
+html[data-rg-theme] .acc-cr .acc-tiret { color: var(--rg-gris); }
+html[data-rg-theme] .acc-cr .acc-v:focus-visible,
+html[data-rg-theme] .acc-pied button:focus-visible { text-decoration-color: var(--infra-accent); }
+@media (hover: hover) and (pointer: fine) {
+  html[data-rg-theme] .acc-cr .acc-v:hover,
+  html[data-rg-theme] .acc-pied button:hover { text-decoration-color: var(--infra-accent); }
+}
+html[data-rg-theme] .acc-pt { background-color: var(--infra-accent); }
+html[data-rg-theme] .acc-pied { color: var(--rg-gris); }
+html[data-rg-theme] .acc-pied u { text-decoration-color: var(--infra-accent); }
+html[data-rg-theme] .sx-all small { color: var(--rg-gris); }
+html[data-rg-theme] .sx-ic { color: var(--rg-gris); }
+html[data-rg-theme] .sx-ic:hover,
+html[data-rg-theme] .sx-ic:focus-visible { color: var(--rg-gris); }
+html[data-rg-theme] .sx-ic.on { color: var(--rg-ink); }
+html[data-rg-theme] .sx-fs .smp-ytic [fill='#fff'] { fill: var(--rg-ink); }
+html[data-rg-theme] .sx-fs .smp-ytic [stroke='#fff'] { stroke: var(--rg-ink); }
+html[data-rg-theme] .cnp .c .l { color: var(--rg-gris); }
+html[data-rg-theme] .cnp .c .s { color: var(--rg-gris); }
+html[data-rg-theme] .cnp .c .s2 { color: var(--rg-gris); }
+html[data-rg-theme] .cnp .bas { color: var(--rg-gris); }
+html[data-rg-theme] .cnf { background-color: var(--rg-panneau); background-image: none; }
+html[data-rg-theme] .cnf .fh p { color: var(--rg-gris); }
+html[data-rg-theme] .cnf .fc dt { color: var(--rg-gris); }
+html[data-rg-theme] .cnf .tp { color: var(--rg-gris); }
+html[data-rg-theme] .cnf .tq::placeholder { color: var(--rg-gris); }
+html[data-rg-theme] .cnf .tn { color: var(--rg-gris); }
+html[data-rg-theme] .cnf .tr2 .g small { color: var(--rg-gris); }
+html[data-rg-theme] .cnf .tr2 .d { color: var(--rg-gris); }
+html[data-rg-theme] .cnf .tv { color: var(--rg-gris); }
+html[data-rg-theme] .cnf .ln { text-decoration-color: var(--rg-ligne); }
+html[data-rg-theme] .cnf .barre { background-color: var(--rg-panneau); background-image: none; }
+html[data-rg-theme] .cnf .barre::before { background-color: var(--rg-panneau); background-image: none; }
+html[data-rg-theme] .cnf .chemin { color: var(--rg-gris); }
+html[data-rg-theme] .cnf .chemin .ln { color: var(--rg-gris); }
+html[data-rg-theme] .cnf .chemin i { color: var(--rg-gris); }
+html[data-rg-theme] .cnf .h4 { color: var(--rg-gris); }
+html[data-rg-theme] .cnf .bl .pn { color: var(--rg-gris); }
+html[data-rg-theme] .cnf .jeu .jp { color: var(--rg-gris); }
+html[data-rg-theme] .cnf .jeu .jc i { color: var(--rg-gris); }
+
+/* applications.css */
+html[data-rg-theme] .iap-pl em,
+html[data-rg-theme] .iap-bientot { color: var(--rg-accent-texte); }
+html[data-rg-theme] .iap-btn:hover { border-bottom-color: var(--infra-accent) !important; }
+html[data-rg-theme] .iap-sync b { border-bottom-color: var(--infra-accent); }
+html[data-rg-theme] .iap-cr-rang button[aria-pressed="true"] b { text-decoration-color: var(--infra-accent); }
+html[data-rg-theme] .iap-cr-rang em { color: var(--rg-accent-texte); }
+html[data-rg-theme] .iap-cr-ver { color: var(--rg-gris); }
+html[data-rg-theme] .iap-cr-moi b i { background-color: var(--infra-accent); }
+html[data-rg-theme] .iap-cr-moi span { color: var(--rg-gris); }
+html[data-rg-theme] .iap-cr-lab { color: var(--rg-gris); }
+html[data-rg-theme] .iap-cr-kv dt { color: var(--rg-gris); }
+html[data-rg-theme] .iap-cr-t th { color: var(--rg-gris); }
+html[data-rg-theme] .iap-cr-nc { color: var(--rg-accent-texte); }
+html[data-rg-theme] .iap-cr-t a { color: var(--rg-gris); text-decoration-color: color-mix(in srgb, var(--rg-ink) 20%, transparent); }
+html[data-rg-theme] .iap-cr-note { color: var(--rg-gris); }
+
+/* samples-mix.css */
+html[data-rg-theme] .sx-mixtitle small { color: var(--rg-gris); }
+html[data-rg-theme] .sx-opts { color: var(--rg-gris); }
+html[data-rg-theme] .sx-sep { color: var(--rg-gris); }
+html[data-rg-theme] .sx-pl small { color: var(--rg-gris); }
+html[data-rg-theme] .sx-back { color: var(--rg-gris); }
+html[data-rg-theme] .sx-atx p { color: var(--rg-gris); }
+html[data-rg-theme] .sx-aacts .sx-aplay { color: var(--rg-accent-texte); }
+html[data-rg-theme] .sx-yr:hover,
+html[data-rg-theme] .sx-yr:focus-visible { color: var(--rg-accent-texte); }
+html[data-rg-theme] .sx-alist { border-top-color: color-mix(in srgb, var(--rg-ink) 8%, transparent); }
+html[data-rg-theme] .sx-litx small { color: var(--rg-gris); }
+html[data-rg-theme] .sx-lir { color: var(--rg-gris); }
+html[data-rg-theme] .sx-res { border-bottom-color: color-mix(in srgb, var(--rg-ink) 8%, transparent); }
+html[data-rg-theme] .sx-res .sx-hook { color: var(--rg-gris); }
+html[data-rg-theme] .sx-yp { color: var(--rg-ink); }
+html[data-rg-theme] .sx-yp:not(.sheet) { background-color: color-mix(in srgb, var(--rg-panneau) 86%, transparent); background-image: none; }
+html[data-rg-theme] .sx-wheel:focus-visible .sx-win { border-bottom-color: var(--infra-accent); }
+html[data-rg-theme] .sx-idx { background-color: var(--infra-accent); }
+html[data-rg-theme] .sx-drum button.c:hover { color: var(--rg-accent-texte); }
+html[data-rg-theme] .sx-wgo { color: var(--rg-accent-texte); }
+html[data-rg-theme] .ta-menu.sx-ctx { background-color: color-mix(in srgb, var(--rg-panneau) 90%, transparent); background-image: none; }
+html[data-rg-theme] .sx-wh { border-bottom-color: color-mix(in srgb, var(--rg-ink) 8%, transparent); }
+html[data-rg-theme] .sx-wh small { color: var(--rg-gris); }
+html[data-rg-theme] .sx-wt small { color: var(--rg-gris); }
+html[data-rg-theme] .sx-wt .sx-wh2 { color: var(--rg-gris); }
+html[data-rg-theme] .sx-lir small { color: var(--rg-gris); }
+html[data-rg-theme] .sx-whx small { color: var(--rg-gris); }
+html[data-rg-theme] .sx-wh em { color: var(--rg-gris); }
+html[data-rg-theme] .sx-csep { color: var(--rg-gris); }
+html[data-rg-theme] .sx-crumb b { color: var(--rg-gris); }
+html[data-rg-theme] .sx-phead { color: var(--rg-gris); }
+html[data-rg-theme] .sx-pair { border-top-color: color-mix(in srgb, var(--rg-ink) 8%, transparent); }
+html[data-rg-theme] .sx-ptx small { color: var(--rg-gris); }
+html[data-rg-theme] .sx-ptx .sx-pn { color: var(--rg-gris); }
+html[data-rg-theme] .sx-pmid small { color: var(--rg-gris); }
+html[data-rg-theme] .sx-pempty { color: var(--rg-gris); }
+@media (max-width: 640px) {
+  html[data-rg-theme] .sx-pr .sx-pto { color: var(--rg-gris); }
+}
+
+/* samples-monde.css */
+html[data-rg-theme] .smo-sous { color: var(--rg-gris); }
+html[data-rg-theme] .smo-muet { color: var(--rg-gris); }
+html[data-rg-theme] .smo-bt { color: var(--rg-gris); }
+html[data-rg-theme] .smo-ln { text-decoration-color: var(--rg-ligne); }
+html[data-rg-theme] .smo-aide { color: var(--rg-gris); }
+html[data-rg-theme] .smo-carte .smo-fond path { fill: var(--rg-ligne); stroke: var(--rg-panneau); }
+html[data-rg-theme] .smo-carte .smo-fond path[data-k]:hover { fill: var(--rg-ligne); }
+html[data-rg-theme] .smo-carte circle.smo-pt { stroke: var(--rg-panneau); }
+html[data-rg-theme] .smo-carte text { stroke: var(--rg-panneau); }
+html[data-rg-theme] .smo-carte text .smo-pc { fill: var(--rg-gris); }
+html[data-rg-theme] .smo-rang button span { color: var(--rg-gris); }
+html[data-rg-theme] .smo-rang .smo-sp b { color: var(--rg-gris); }
+html[data-rg-theme] .smo-stats { color: var(--rg-gris); }
+html[data-rg-theme] .smo-pile button { background-color: color-mix(in srgb, var(--rg-panneau) 92%, var(--rg-ink)); background-image: none; }
+html[data-rg-theme] .smo-dh small { color: var(--rg-gris); }
+html[data-rg-theme] .smo-mrsd p { color: var(--rg-gris); }
+html[data-rg-theme] .smo-nom small { color: var(--rg-gris); }
+html[data-rg-theme] .smo-v button { background-color: color-mix(in srgb, var(--rg-panneau) 92%, var(--rg-ink)); background-image: none; }
+html[data-rg-theme] .smo-tp0 { color: var(--rg-gris); }
+html[data-rg-theme] .smo-morceau p:not(.smo-tp0) { color: var(--rg-gris); }
+html[data-rg-theme] .smo-n { color: var(--rg-gris); }
+html[data-rg-theme] .smo-qui small { color: var(--rg-gris); }
+html[data-rg-theme] .smo-app { color: var(--rg-gris); }
+html[data-rg-theme] .smo-lexique p { color: var(--rg-gris); }
+html[data-rg-theme] .smo-fiche { background-color: var(--rg-panneau); background-image: none; }
+html[data-rg-theme] .smo-barre .smo-fermer { color: var(--rg-gris); }
+html[data-rg-theme] .smo-chemin { color: var(--rg-gris); }
+html[data-rg-theme] .smo-chemin .smo-ln { color: var(--rg-gris); }
+html[data-rg-theme] .smo-tp { color: var(--rg-gris); }
+html[data-rg-theme] .smo-tx { color: var(--rg-gris); }
+html[data-rg-theme] .smo-h4 { color: var(--rg-gris); }
+html[data-rg-theme] .smo-fh img,
+html[data-rg-theme] .smo-fh .smo-vi { background-color: color-mix(in srgb, var(--rg-panneau) 92%, var(--rg-ink)); background-image: none; }
+html[data-rg-theme] .smo-ch li span { color: var(--rg-gris); }
+html[data-rg-theme] .smo-li img,
+html[data-rg-theme] .smo-li .smo-vi { background-color: color-mix(in srgb, var(--rg-panneau) 92%, var(--rg-ink)); background-image: none; }
+html[data-rg-theme] .smo-li small { color: var(--rg-gris); }
+html[data-rg-theme] .smo-li i { color: var(--rg-gris); }
+html[data-rg-theme] .smo-vg img,
+html[data-rg-theme] .smo-vg .smo-vi { background-color: color-mix(in srgb, var(--rg-panneau) 92%, var(--rg-ink)); background-image: none; color: var(--rg-gris); }
+html[data-rg-theme] .smo-vg small { color: var(--rg-gris); }
+html[data-rg-theme] .smo-muet2 { color: var(--rg-gris); }
+html[data-rg-theme] .smo-arbre b { color: var(--rg-gris); }
+html[data-rg-theme] .smo-arbre button small { color: var(--rg-gris); }
+html[data-rg-theme] .smo-arbre button em { color: var(--rg-gris); }
+
+/* credits-monde.css */
+html[data-rg-theme] .cmo-sous { color: var(--rg-gris); }
+html[data-rg-theme] .cmo-modes button { color: var(--rg-gris); }
+html[data-rg-theme] .cmo-carte .fond path { fill: var(--rg-ligne); stroke: var(--rg-panneau); }
+html[data-rg-theme] .cmo-carte .fond path[data-p]:hover { fill: var(--rg-ligne); }
+html[data-rg-theme] .cmo-carte circle { stroke: var(--rg-panneau); }
+html[data-rg-theme] .cmo-carte text { stroke: var(--rg-panneau); }
+html[data-rg-theme] .cmo-carte text .pc { fill: var(--rg-gris); }
+html[data-rg-theme] .cmo-rang { color: var(--rg-gris); }
+html[data-rg-theme] .cmo-rang i { color: var(--rg-gris); }
+html[data-rg-theme] .cmo-ln { text-decoration-color: color-mix(in srgb, var(--rg-ink) 28%, transparent); }
+html[data-rg-theme] .cmo-rang .cmo-sp .cmo-ln { color: var(--rg-gris); }
+html[data-rg-theme] .cmo-c .s2 { color: var(--rg-gris); }
+html[data-rg-theme] .cmo-pan .tp { color: var(--rg-gris); }
+html[data-rg-theme] .cmo-pan .big { color: var(--rg-gris); }
+html[data-rg-theme] .cmo-pan h4 { color: var(--rg-gris); }
+html[data-rg-theme] .cmo-pan .fermer { color: var(--rg-gris); }
+html[data-rg-theme] .cmo-row .d { color: var(--rg-gris); }
+html[data-rg-theme] .cmo-cherche::placeholder { color: var(--rg-gris); }
+html[data-rg-theme] .cmo-fam button { color: var(--rg-gris); }
+html[data-rg-theme] .cmo-lx .l { stroke: var(--rg-ligne); }
+html[data-rg-theme] .cmo-lx .hub text { stroke: var(--rg-panneau); }
+html[data-rg-theme] .cmo-lx .m circle { fill: var(--rg-ligne); }
+html[data-rg-theme] .cmo-lx .m text { fill: var(--rg-gris); }
+html[data-rg-theme] .cmo-lxl p { color: var(--rg-gris); }
+/* ===== FIN DU GÉNÉRÉ ===== */
+
+/* ---------- Thème choisi : tout le site ---------- */
+/* Les variables du site (--ink, --bg-*, --panel-bg…) sont posées par reglages.js ; ici, les fonds et encres
+   écrits en dur dans styles.css et les autres feuilles. Rien ne change avec « D'origine » (pas de data-rg-theme). */
+html[data-rg-theme] { background-color: var(--rg-bg) !important; color-scheme: light; }
+html[data-rg-theme][data-rg-clair="0"] { color-scheme: dark; }
+html[data-rg-theme] body {
+  background: var(--rg-bg) !important; background-image: var(--rg-grad) !important; background-attachment: fixed !important;
+  color: var(--rg-ink) !important;
+}
+/* fond de page : body::before et le calque de chaque page (.spa-route-layer::before), [class] pour passer devant
+   « .spa-route-layer.home-screen::before { #fff !important } » de styles.css */
+html[data-rg-theme] body::before, html[data-rg-theme] body[class]::before,
+html[data-rg-theme] .spa-route-layer::before, html[data-rg-theme] .spa-route-layer[class]::before {
+  background-color: var(--rg-bg) !important; background-image: var(--rg-grad) !important;
+  background-size: cover !important; background-repeat: no-repeat !important;
+}
+/* voile sous l'heure (PWA) et barres collantes : le verre prend la couleur du thème */
+html[data-rg-theme] body::after { background: color-mix(in srgb, var(--rg-panneau) 92%, transparent) !important; }
+/* logo : lettres blanches sur fond sombre, point rouge gardé. Filtres CSS seuls (inverser, retourner la teinte,
+   resaturer : noir → blanc, #e52c31 → #ff2a33) : l'ancien filtre SVG (#rg-logo-clair) laissait les lettres noires,
+   donc un haut de page vide, dès que son <svg> manquait (Safari, page rechargée par la navigation du site).
+   Sur fond rouge, le point prend la couleur du texte (tout blanc, ou tout noir sur un fond clair). */
+html[data-rg-theme][data-rg-clair="0"] .hero-title-logo { filter: invert(1) hue-rotate(181deg) saturate(4.4); }
+html[data-rg-theme][data-rg-clair="0"][data-rg-point="texte"] .hero-title-logo { filter: brightness(0) invert(1); }
+html[data-rg-theme][data-rg-clair="1"][data-rg-point="texte"] .hero-title-logo { filter: brightness(0); }
+
+/* Crédits (credits-page.js) : la feuille redéfinit ses couleurs sur .cnp / .cnf / .cn-voile */
+html[data-rg-theme] .cnp, html[data-rg-theme] .cnf, html[data-rg-theme] .cn-voile {
+  --ink: var(--rg-ink); --gris: var(--rg-gris); --gris2: var(--rg-gris2); --trait: var(--rg-trait); --rouge: var(--rg-accent-texte);
+}
+/* Le point rouge des Crédits et les accents rouges écrits en dur suivent --infra-accent. */
+html[data-rg-theme] .cn-pt { background: var(--infra-accent) !important; }
+html[data-rg-theme] .iap-pl em, html[data-rg-theme] .iap-bientot { color: var(--infra-accent); }
+html[data-rg-theme] .iap-btn:hover { border-bottom-color: var(--infra-accent) !important; }
+html[data-rg-theme] .iap-sync b { border-bottom-color: var(--infra-accent); }
+
+/* Le monde des Samples (.smo) et des Crédits (.cmo) : leurs propres variables, puis les cartes et le lexique
+   (pays peu / moyennement / très samplés = teintes de l'accent mêlées au panneau, terres = un voile d'encre). */
+html[data-rg-theme] .smo, html[data-rg-theme] .smo-tiroir {
+  --smo-ink: var(--rg-ink); --smo-rouge: var(--infra-accent); --smo-trait: var(--rg-trait);
+}
+html[data-rg-theme] .cmo { --ink: var(--rg-ink); --gris: var(--rg-gris); --rouge: var(--rg-accent-texte); }
+html[data-rg-theme] .cmo-carte circle { fill: var(--infra-accent); }
+/* mots en rouge (titres en deux lignes, repères) : lisibles sur tous les fonds */
+html[data-rg-theme] .rg-titre em, html[data-rg-theme] .smo-titre em, html[data-rg-theme] .smo-infra .smo-n b,
+html[data-rg-theme] .smo-mot span, html[data-rg-theme] .smo-mrsd .smo-dh { color: var(--rg-accent-texte); }
+html[data-rg-theme] .smo-carte .smo-fond path, html[data-rg-theme] .cmo-carte .fond path {
+  fill: color-mix(in srgb, var(--rg-ink) 14%, var(--rg-panneau)); stroke: var(--rg-panneau);
+}
+html[data-rg-theme] .smo-carte .smo-fond path.smo-t1, html[data-rg-theme] .cmo-carte .fond path.t1 { fill: color-mix(in srgb, var(--infra-accent) 30%, var(--rg-panneau)); }
+html[data-rg-theme] .smo-carte .smo-fond path.smo-t2, html[data-rg-theme] .cmo-carte .fond path.t2 { fill: color-mix(in srgb, var(--infra-accent) 50%, var(--rg-panneau)); }
+html[data-rg-theme] .smo-carte .smo-fond path.smo-t3, html[data-rg-theme] .cmo-carte .fond path.t3 { fill: color-mix(in srgb, var(--infra-accent) 70%, var(--rg-panneau)); }
+html[data-rg-theme] .smo-carte .smo-fond path[data-k]:hover, html[data-rg-theme] .cmo-carte .fond path[data-p]:hover { fill: color-mix(in srgb, var(--rg-ink) 32%, var(--rg-panneau)); }
+html[data-rg-theme] .smo-carte circle.smo-pt, html[data-rg-theme] .cmo-carte circle { stroke: var(--rg-panneau); }
+html[data-rg-theme] .smo-carte text, html[data-rg-theme] .cmo-carte text { stroke: var(--rg-panneau); }
+html[data-rg-theme] .smo-pile button.smo-sv, html[data-rg-theme] .smo-sample .smo-bande i { background-color: color-mix(in srgb, var(--infra-accent) 50%, var(--rg-panneau)); }
+html[data-rg-theme] .cmo-lx .l.pont { stroke: color-mix(in srgb, var(--infra-accent) 50%, var(--rg-panneau)); }
+html[data-rg-theme] .smo-ln { text-decoration-color: var(--rg-ligne); }
+html[data-rg-theme] .smo-ln:hover, html[data-rg-theme] .smo-ln:focus-visible { text-decoration-color: var(--infra-accent); }

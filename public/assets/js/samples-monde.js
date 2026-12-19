@@ -183,7 +183,6 @@
       return { label: "« " + v.t + " »", html: '<div class="smo-fh">' + vignette(v.img) + '<div><p class="smo-tp">A cappella</p><h3 class="smo-h3">« ' + esc(v.t) + ' »</h3></div></div><p class="smo-tx">La voix seule, sans la musique d\'origine, posée par INFRA sur sa propre musique.</p>' + motAl(v.al) +
         etapes([["La voix", Lk("r:" + v.a, esc(v.a)) + (v.p ? ", " + Lk("pv:" + v.iso, esc(v.p)) + (v.v ? " (" + ville(v.v) + ")" : "") + conf(v) : "")],
           ["Le morceau d'origine", "« " + esc(v.t) + " »" + (v.alb ? ", sur " + esc(v.alb) : "") + (v.an ? " (" + esc(v.an) + ")" : "")],
-          ["Le studio", v.d ? "Posé le " + jourFr(v.d) + ", à Marseille" : "À Marseille"],
           ["Le morceau d'INFRA", Lk("m:" + v.al + "|" + v.tr, esc(v.tr)) + " · " + esc(v.al) + (autres(v, 1) ? "<br>" + autres(v, 1).replace(/^a/, "A") : "")]]) + origine(v) +
         (aussi.length ? '<h4 class="smo-h4">Aussi de ' + esc(v.a) + "</h4>" + aussi.map(ligneV).join("") : "") }; },
     r(a) { const l = (SM.ac || []).filter(v => v.a === a), v0 = l[0] || {}, alb = [...new Set(l.map(v => v.alb).filter(Boolean))], B = (D.bios || {})[a];

@@ -12,12 +12,13 @@
   // sans ces règles, les ▶ s'affichaient en boutons encadrés (vu par INFRA le 19/12). Jamais de cadre.
   if (!document.getElementById("cn-sur")) {
     var st = document.createElement("style"); st.id = "cn-sur";
-    st.textContent = ".cnf .tr2l{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:stretch;border-top:1px solid rgba(0,0,0,.09)}.cnf .tr2l .tr2{border-top:0}" +
+    st.textContent = ".cnf .tr2l{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:stretch;border-top:1px solid rgba(0,0,0,.09)}.cnf .tr2l .tr2{border-top:0}" +
       ".cnf .tr2p,.cnf .ecouter{-webkit-appearance:none;appearance:none;border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer}" +
-      ".cnf .tr2p{display:flex;align-items:center;justify-content:flex-start;font-size:0}.cnf .tr2p::before{content:\"\";border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:2px}" +
-      ".cnf .ecouter{display:inline-flex;align-items:center;gap:12px;margin:16px 0 4px;font-size:19px;font-weight:800}.cnf .ecouter span{display:inline-block;width:0;height:0;font-size:0;background:none;border-left:16px solid currentColor;border-top:10px solid transparent;border-bottom:10px solid transparent}" +
-      ".cnp .c:focus-visible,.cnf .tr2p:focus-visible,.cnf .ecouter:focus-visible{outline:none}.cnf .bl p.lj{position:relative;padding-left:34px}.cnf .bl p.lj .tr2p{position:absolute;left:0;top:0;bottom:0;width:34px}" +
+      ".cnf .tr2p{display:flex;align-items:center;justify-content:flex-start;font-size:0}.cnf .tr2p::before{content:\"\";border-left:12px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:0}" +
+      ".cnf .ecouter{display:inline-flex;align-items:center;gap:20px;margin:16px 0 4px;font-size:19px;font-weight:800}.cnf .ecouter span{display:inline-block;flex:none;width:0;height:0;font-size:0;background:none;border-left:12px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}" +
+      ".cnp .c:focus-visible,.cnf .tr2p:focus-visible,.cnf .ecouter:focus-visible{outline:none}.cnf .bl p.lj{position:relative;padding-left:32px}.cnf .bl p.lj .tr2p{position:absolute;left:0;top:0;bottom:0;width:32px}" +
       ".cnf .fh{align-items:end}.cnf .fh p{margin:8px 0 0;line-height:1}.cnf .fh>div{padding-bottom:1px}" +
+      ".cnf .fc{row-gap:0}.cnf .fc>div{display:grid;grid-row:span 2;grid-template-rows:subgrid;align-content:start;padding-bottom:12px}.cnf .fc+.h4{margin-top:20px}.cnf .barre+*{margin-top:0!important}.cnf .tr2 .g b,.cnf .tr2 .g small{white-space:normal;overflow:visible;overflow-wrap:anywhere}" +
       ".cn-pt{display:inline-block;width:.42em;height:.42em;border-radius:50%;background:#e0353b;margin-left:.12em;vertical-align:baseline}";
     document.head.appendChild(st);
   }
@@ -529,6 +530,19 @@
     // (le lecteur des Samples ouvert par-dessus se ferme seul avec Échap : le tiroir reste)
     window.__cnEchap = e => { if (e.key === "Escape" && document.body.classList.contains("cn-ouvert") && !document.querySelector(".smp-sheet:not([hidden])")) { e.stopPropagation(); retour(); } };
     window.addEventListener("keydown", window.__cnEchap, true);
+
+    // « Le monde » et « Le lexique » (maquettes 15 et 16, INFRA 19/12/2026 : « envoie tout… tu le connectes ») :
+    // credits-monde.js, chargé à la demande, ajouté sous les faits. Une clé inconnue de la page n'ouvre rien.
+    var cnp = el.querySelector(".cnp"), ouvrirSur = k => { try { vue(k); } catch (_e) { return; } ouvrir(k); };
+    var monde = () => window.InfraCreditsMonde && cnp && cnp.isConnected && window.InfraCreditsMonde.render(cnp, root, ouvrirSur);
+    if (window.InfraCreditsMonde) monde();
+    else if (cnp) {
+      var sm = document.createElement("script");
+      sm.src = root + "assets/js/credits-monde.js" + (window.INFRA_BUILD_TAG ? "?v=" + window.INFRA_BUILD_TAG : "");
+      sm.async = true;
+      sm.onload = monde;
+      document.head.appendChild(sm);
+    }
     var x0 = null, y0 = 0;
     fiche.ontouchstart = e => { var t = e.touches[0]; x0 = t.clientX - fiche.getBoundingClientRect().left < 28 ? t.clientX : null; y0 = t.clientY; };
     fiche.ontouchend = e => { if (x0 == null) return; var t = e.changedTouches[0]; if (t.clientX - x0 > 70 && Math.abs(t.clientY - y0) < 60) retour(); x0 = null; };
@@ -578,5 +592,10 @@
     return { ouvrir, fermer, nouveauChemin, _vue: vue, _jeu: () => JEU, _pile: () => PILE, _parcours: parcours, _stats: S };
   }
 
-  window.InfraCreditsPage = { render };
+  // Chiffres du générique de fin de l'accueil (accueil.js) : les mêmes calculs que les cases Studio, Samples et Voix.
+  function chiffres(data, root) {
+    if (!CACHE || CACHE.data !== data || CACHE.root !== root) { var D0 = preparer(data, root); CACHE = { data, root, D: D0, S: statistiques(D0) }; }
+    return { lieu: CACHE.D.lieu, albums: CACHE.D.albums.length, artistesSamples: CACHE.S.artistesSamples, voixArtistes: CACHE.S.voixArtistes.length };
+  }
+  window.InfraCreditsPage = { render, chiffres };
 })();

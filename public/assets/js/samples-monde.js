@@ -131,7 +131,7 @@
     const c = x.cr; if (!c) return "";
     const L = labelDe(x), lb = c.l ? (L ? Lk("l:" + L.k, esc(nomLabel(c.l))) + esc(c.l.slice(nomLabel(c.l).length)) : esc(c.l)) : "";
     const r = [["Album", c.al ? esc(c.al) + (x.an ? " (" + esc(x.an) + ")" : "") : ""], ["Label", lb + (lb && c.ca ? " · " + esc(c.ca) : "")],
-      ["Composition", liste(c.c || [])], ["Paroles", liste(c.w || [])], ["Production", liste(c.p || [])], ["Arrangements", liste(c.ar || [])], ["Musiciens", liste(c.m || [])]].filter(e => e[1]);
+      ["Composition", liste(c.c || [])], ["Paroles", liste(c.w || [])], ["Production", liste(c.p || [])], ["Arrangements", liste(c.ar || [])], ["Musiciens", liste(c.m || [])], ["Studio", c.st ? esc(c.st) : ""]].filter(e => e[1]);
     if (!r.length) return "";
     return '<h4 class="smo-h4">Le disque d\'origine' + (c.k === "probable" ? ' <span class="smo-prob">probable</span>' : "") + '</h4><dl class="smo-or">' + r.map(([h, v]) => "<dt>" + h + "</dt><dd>" + v + "</dd>").join("") + "</dl>" +
       (c.src && c.src.length ? '<p class="smo-src">Sources : ' + [...new Map(c.src.map(u => [hote(u), u])).entries()].filter(e => e[0]).map(([h, u]) => '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(h) + "</a>").join(" · ") + "</p>" : "");

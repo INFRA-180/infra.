@@ -14,8 +14,18 @@
   if (window.__infraBibliotheque) return;
   window.__infraBibliotheque = true;
   var scriptUrl = document.currentScript && document.currentScript.src;
+  // Réglages du visiteur (19/12/2026) : si une couleur a été choisie, reglages.js est chargé tout de suite pour la poser
+  // (l'audit de publication n'autorise que app.js, bibliotheque.js et sphragis.js en balises dans les pages).
+  try {
+    var rg = JSON.parse(localStorage.getItem("infra-reglages-v1") || "null");
+    if (rg && ((rg.theme && rg.theme !== "origine") || rg.anim === "reduites") && !window.InfraReglages && scriptUrl) {
+      var rgs = document.createElement("script");
+      rgs.src = new URL("reglages.js?v=" + (window.INFRA_BUILD_TAG || ""), scriptUrl).href;
+      document.head.appendChild(rgs);
+    }
+  } catch (_e) {}
 
-  var VIEWS = ["accueil", "albums", "playlists", "samples", "titres", "favoris", "credits", "applications"];
+  var VIEWS = ["accueil", "albums", "playlists", "samples", "titres", "favoris", "credits", "applications", "reglages"];
   var SORTS = { site: "Ordre du site", az: "A → Z", duree: "Durée", titres: "Nombre de titres" };
   var HOME_ALBUMS = 12; // 12 sur un écran très large (6 par rangée) ; 10 ailleurs (CSS, maquette V19)
   var store = {
@@ -87,6 +97,42 @@
   }
   function reduced() {
     return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+  // Haut du contenu sous la barre d'onglets (collée en haut : sa propre position ne dit rien une fois défilé).
+  // Diagnostic du 19/12/2026 : on calculait avec la barre collée, donc toujours scrollY, et la page n'était jamais recadrée.
+  function contentTop() {
+    var tabs = $("[data-bib-tabs]"),
+      layout = homeLayout();
+    if (!layout) return tabs ? tabs.getBoundingClientRect().top + window.scrollY : 0;
+    return Math.max(0, layout.getBoundingClientRect().top + window.scrollY - (tabs ? tabs.offsetHeight : 0));
+  }
+  // Recadrage (19/12/2026, vérification) : en changeant d'onglet, l'ancienne section part et la nouvelle n'affiche
+  // parfois que « Chargement… » (Samples, Crédits, Réglages…). Deux défauts mesurés : la page devenait plus courte
+  // que l'écran et remontait tout en haut (section sous le grand titre) ; puis, le contenu arrivé, l'ancrage de
+  // défilement du navigateur la faisait redescendre (iPhone : 77 → 862 px en arrivant sur Applications).
+  // tenir(), AVANT le changement : au moins un écran de haut, et pas d'ancrage jusqu'au prochain geste du visiteur.
+  var ancrageCoupe = false;
+  function tenir() {
+    var lay = homeLayout(),
+      html = document.documentElement;
+    if (lay) lay.style.minHeight = window.innerHeight + "px";
+    if (ancrageCoupe) return;
+    ancrageCoupe = true;
+    html.style.overflowAnchor = "none";
+    var rendre = function (e) {
+      if (e && e.type === "wheel" && Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return; // élan du glisser d'onglet
+      ancrageCoupe = false;
+      html.style.overflowAnchor = "";
+      ["wheel", "touchstart", "keydown"].forEach(function (t) {
+        window.removeEventListener(t, rendre, true);
+      });
+    };
+    // au geste suivant (après celui qui a changé d'onglet) : défilement vertical, toucher ou clavier
+    setTimeout(function () {
+      ["wheel", "touchstart", "keydown"].forEach(function (t) {
+        window.addEventListener(t, rendre, { capture: true, passive: true });
+      });
+    }, 400);
   }
   function homeLayout() {
     return $(".home-screen .one-page-layout");
@@ -255,6 +301,7 @@
     // une playlist ouverte se referme quand on change d'onglet ou qu'on retouche « Playlists »
     if (!options.keepPlaylist) state.pl = null;
     if (view !== state.view) tabEvent(view, options.trigger || "tap");
+    tenir(); // avant data-bib-view : ce changement-là cache déjà l'Accueil et raccourcit la page
     state.view = view;
     state.sortOpen = false;
     store.set("view", view);
@@ -269,8 +316,8 @@
     }
     var tabs = $("[data-bib-tabs]");
     if (tabs && !options.noScroll) {
-      var top = tabs.getBoundingClientRect().top + window.scrollY;
-      if (window.scrollY > top) window.scrollTo({ top: top, behavior: reduced() ? "auto" : "smooth" });
+      var top = contentTop();
+      if (window.scrollY > top) window.scrollTo(0, top); // recadré tout de suite : la nouvelle section commence en haut
     }
   }
 
@@ -285,6 +332,8 @@
     renderHomeFavorites();
     // En quittant Crédits, son tiroir se ferme (il est posé sur toute la page).
     if (state.view !== "credits" || state.q) document.body.classList.remove("cn-ouvert");
+    // smo (19/12/2026) : de même, le tiroir des Samples (fiches pays, sample, artiste) se ferme hors de Samples.
+    if ((state.view !== "samples" || state.q) && window.InfraSamplesMonde) window.InfraSamplesMonde.fermer();
     if (state.q) renderTracksView();
     else if (reuseKept(state.view)) {
       /* déjà prête */
@@ -292,6 +341,7 @@
     else if (state.view === "samples") renderSamplesView();
     else if (state.view === "credits") renderCreditsView();
     else if (state.view === "applications") renderAppsView();
+    else if (state.view === "reglages") renderReglagesView();
     else if (state.view === "playlists" && state.pl) renderPlaylistView();
     else clearPanel();
     if (!state.q) markBuilt(state.view);
@@ -1278,17 +1328,151 @@
     });
     return samplesJs;
   }
+  // Samples : une sous-navigation (maquettes validées par INFRA le 19/12/2026 : « tu peux naviguer soit par date,
+  // soit par pays, soit par genre ») au-dessus du contenu. « Par album » = l'onglet Samples d'avant (samples.js),
+  // les autres vues viennent de samples-monde.js (carte du monde, dates, genres, « Comment ça marche »).
+  var SMO_VUES = [["album", "Par album"], ["pays", "Par pays"], ["date", "Par date"], ["genre", "Par genre"], ["voyage", "Comment ça marche"]],
+    smoVue = "album",
+    mondeJs = null;
+  try { smoVue = localStorage.getItem("infra-samples-vue") || "album"; } catch (_e) {}
+  if (!SMO_VUES.some(function (v) { return v[0] === smoVue; })) smoVue = "album";
+  function siteRoot() {
+    return scriptUrl ? new URL("../../", scriptUrl).href : "";
+  }
+  function loadCss(href, id) {
+    if (document.getElementById(id)) return;
+    var l = document.createElement("link");
+    l.rel = "stylesheet";
+    l.id = id;
+    l.href = href;
+    document.head.appendChild(l);
+  }
+  function loadModule(nom, globale, css) {
+    if (window[globale]) return Promise.resolve(window[globale]);
+    var v = "?v=" + (window.INFRA_BUILD_TAG || "");
+    if (css) loadCss(scriptUrl ? new URL("../css/" + css + v, scriptUrl).href : "assets/css/" + css, "css-" + nom);
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = scriptUrl ? new URL(nom + v, scriptUrl).href : "assets/js/" + nom;
+      s.async = true;
+      s.onload = function () {
+        if (window[globale]) resolve(window[globale]);
+        else reject(new Error(nom));
+      };
+      s.onerror = function () {
+        reject(new Error(nom));
+      };
+      document.head.appendChild(s);
+    });
+  }
+  // Style de la sous-navigation posé ici : elle s'affiche avant que les feuilles des vues soient chargées.
+  // Comme les onglets : mots gris, le choisi en gras souligné de rouge ; jamais de cadre.
+  function smoStyle() {
+    if (document.getElementById("smo-vues-css")) return;
+    var st = document.createElement("style");
+    st.id = "smo-vues-css";
+    st.textContent =
+      ".smo-vues{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0 0 24px;font-size:17px}" +
+      ".smo-vues button{-webkit-appearance:none;appearance:none;border:0;background:none;padding:0 0 4px;margin:0;font:inherit;color:var(--muted,#6b6b6b);cursor:pointer;border-bottom:2px solid transparent;outline:none}" +
+      ".smo-vues button.on{color:var(--ink,#111);font-weight:700;border-bottom-color:var(--infra-accent,#e52c31)}" +
+      "@media (hover:hover) and (pointer:fine){.smo-vues button:hover{color:var(--ink,#111)}}" +
+      ".smo-vues button:focus-visible{color:var(--ink,#111);text-decoration:underline;text-underline-offset:4px}" +
+      "@media (max-width:700px){.smo-vues{gap:8px 16px;font-size:16px}}";
+    document.head.appendChild(st);
+  }
+  function samplesCadre(p) {
+    smoStyle();
+    var nav = p.querySelector(":scope > .smo-vues"),
+      corps = p.querySelector(":scope > .smo-corps");
+    if (!nav || !corps) {
+      p.innerHTML =
+        '<nav class="smo-vues" aria-label="Samples">' +
+        SMO_VUES.map(function (v) {
+          return '<button type="button" data-smo-vue="' + v[0] + '">' + v[1] + "</button>";
+        }).join("") +
+        '</nav><div class="smo-corps" data-smo-page></div>';
+      nav = p.querySelector(".smo-vues");
+      corps = p.querySelector(".smo-corps");
+      nav.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-smo-vue]");
+        if (!b || b.getAttribute("data-smo-vue") === smoVue) return;
+        smoVue = b.getAttribute("data-smo-vue");
+        try { localStorage.setItem("infra-samples-vue", smoVue); } catch (_e) {}
+        tabEvent("samples:" + smoVue, "touch");
+        renderSamplesView();
+      });
+    }
+    Array.prototype.forEach.call(nav.querySelectorAll("[data-smo-vue]"), function (b) {
+      var on = b.getAttribute("data-smo-vue") === smoVue;
+      b.classList.toggle("on", on);
+      if (on) b.setAttribute("aria-current", "true");
+      else b.removeAttribute("aria-current");
+    });
+    return corps;
+  }
   function renderSamplesView() {
     var p = panel();
     if (!p) return;
-    if (window.InfraSamples) return window.InfraSamples.render(p);
-    p.innerHTML = '<p class="bib-empty">Chargement…</p>';
+    var corps = samplesCadre(p);
+    if (smoVue !== "album") {
+      if (!corps.querySelector("[data-smo-ok]")) corps.innerHTML = '<p class="bib-empty">Chargement…</p>';
+      mondeJs = mondeJs || loadModule("samples-monde.js", "InfraSamplesMonde", "samples-monde.css");
+      mondeJs
+        .then(function (api) {
+          if (state.view === "samples" && !state.q && smoVue !== "album") {
+            // ▶ d'une fiche : le lecteur des Samples du site, sur le morceau d'INFRA du sample. Le lecteur est
+            // préparé ici pour qu'au toucher la lecture parte dans le geste (iPhone).
+            loadSamplesJs()
+              .then(function (smp) {
+                if (smp.load) return smp.load();
+              })
+              .catch(function () {});
+            api.ecouter = function (sm) {
+              var smp = window.InfraSamples;
+              if (smp && smp.openTrack) return smp.openTrack(sm.al, sm.tr);
+              loadSamplesJs().then(function (x) {
+                return Promise.resolve(x.load && x.load()).then(function () {
+                  x.openTrack(sm.al, sm.tr);
+                });
+              });
+            };
+            api.render(corps, smoVue, siteRoot());
+            corps.setAttribute("data-smo-ok", "");
+          }
+        })
+        .catch(function () {
+          mondeJs = null;
+          corps.innerHTML = '<p class="bib-empty">Cette vue n\'a pas pu être chargée.</p>';
+        });
+      return;
+    }
+    corps.removeAttribute("data-smo-ok");
+    if (window.InfraSamples) return window.InfraSamples.render(corps);
+    corps.innerHTML = '<p class="bib-empty">Chargement…</p>';
     loadSamplesJs()
       .then(function (api) {
-        if (state.view === "samples" && !state.q) api.render(panel());
+        if (state.view === "samples" && !state.q && smoVue === "album") api.render(corps);
       })
       .catch(function () {
-        p.innerHTML = '<p class="bib-empty">Les samples n\'ont pas pu être chargés.</p>';
+        corps.innerHTML = '<p class="bib-empty">Les samples n\'ont pas pu être chargés.</p>';
+      });
+  }
+
+  // Onglet Réglages (maquette du 19/12/2026 : couleurs de la charte, lecture, export / import des favoris) : reglages.js.
+  var reglagesJs = null;
+  function renderReglagesView() {
+    var p = panel();
+    if (!p) return;
+    if (!p.querySelector(".rg-page")) p.innerHTML = '<p class="bib-empty">Chargement…</p>';
+    reglagesJs = reglagesJs || loadModule("reglages.js", "InfraReglages", "reglages.css");
+    reglagesJs
+      .then(function (api) {
+        if (state.view === "reglages" && !state.q) api.render(panel());
+      })
+      .catch(function () {
+        reglagesJs = null;
+        var q = panel();
+        if (q) q.innerHTML = '<p class="bib-empty">Les réglages n\'ont pas pu être chargés.</p>';
       });
   }
 
@@ -1379,7 +1563,7 @@
   // change d'onglet. Revenir dessus le remontre tel quel : plus rien à reconstruire pendant le glissement.
   // Le panneau visible est toujours le seul à porter [data-bib-panel] : tout le reste du code le trouve pareil.
   // La recherche et les autres onglets gardent le panneau commun (slot "").
-  var KEEP = { titres: ".bib-list-rows, .bib-alb", samples: "[data-sx-page]", credits: ".cnp", applications: ".iap-page" },
+  var KEEP = { titres: ".bib-list-rows, .bib-alb", samples: "[data-sx-page], [data-smo-page]", credits: ".cnp", applications: ".iap-page", reglages: ".rg-page" },
     kept = {},
     switching = false;
   function slotOf() {
@@ -2659,7 +2843,7 @@
     var y = window.scrollY;
     selectView(view, { noScroll: true, trigger: "swipe" });
     var tabs = $("[data-bib-tabs]"),
-      top = tabs ? tabs.getBoundingClientRect().top + window.scrollY : 0;
+      top = tabs ? contentTop() : 0;
     if (y > top) window.scrollTo(0, top); // même endroit, sans défilement animé pendant le geste
     var m = homeMain();
     if (!m || !m.isConnected) {
@@ -3031,12 +3215,12 @@
           if (!atEdge) dotBetween(order[i], order[next], d / 110);
         },
         // lancé (≈ 2 500 px/s au seuil : > 40 px par événement) = jusqu'au premier / dernier onglet
-        commit: function (fast) {
+        commit: function (_fast) {
           if (dir < 0 && samplesAlbumOpen()) {
             slideBackInPlace(main);
             return window.InfraSamples.back("swipe");
           }
-          var far = fast > 40 && state.view !== "samples";
+          var far = false; // un glisser = une section (un lancé allait jusqu'au bout : Albums → Applications)
           slideToTab(order[far ? (dir > 0 ? order.length - 1 : 0) : next], dir, main);
         },
         cancel: function () {
@@ -3095,7 +3279,9 @@
       function (e) {
         if (e.ctrlKey) return; // pincer = zoom
         if (inSamples(e)) return; // lecteur de samples ouvert : défilement normal de sa liste
-        var t = now(),
+        // Heure de l'événement, pas du traitement : une section lourde à construire (51 ms) faisait croire à un
+        // nouveau geste, et un seul glisser sautait une section (diagnostic du 19/12/2026).
+        var t = e.timeStamp || now(),
           gap = t - lastEvt;
         lastEvt = t;
         if (!s && t < quietUntil && gap > 60) quietUntil = 0; // un blanc = les doigts se sont levés

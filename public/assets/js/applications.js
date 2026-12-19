@@ -322,6 +322,10 @@
       });
     },
     credits: credits,
+    // « Licences et sources » du bas de l'accueil (accueil.js) : l'onglet s'ouvre sur cette page.
+    licences: function () {
+      vue = { nom: "licences" };
+    },
     ouvrir: function (id) {
       vue = { nom: "fiche", id: id };
       track("app_open", { app: id, depuis: "accueil" });

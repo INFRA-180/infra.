@@ -20,10 +20,10 @@ const styles = read("public/assets/css/styles.css");
 
 // Accueil : phrase retirée, sept onglets dans l'ordre validé (V5 : « Apps & clips » retiré ; Samples ajouté
 // après Playlists, maquette Samples v2 validée par INFRA le 18/11/2026 ; Crédits, V26 validée le 28/11/2026 ; Applications en
-// dernier, maquette V2 validée le 13/12/2026), recherche
+// avant Réglages, maquette V2 validée le 13/12/2026 ; Réglages en dernier, INFRA 19/12/2026 : « envoie tout »), recherche
 expect(!codeTest(/class="hero-sub"/, index), "la phrase sous le logo est revenue");
 const tabs = [...index.matchAll(/data-bib-tab="([a-z]+)"/g)].map((m) => m[1]);
-expect(tabs.join(",") === "accueil,albums,playlists,samples,titres,favoris,credits,applications", "onglets attendus : " + tabs.join(","));
+expect(tabs.join(",") === "accueil,albums,playlists,samples,titres,favoris,credits,applications,reglages", "onglets attendus : " + tabs.join(","));
 expect(codeTest(/data-bib-search/, index) && codeTest(/data-bib-searchbtn/, index), "recherche absente");
 // Ordre du HTML gardé pour l'outil de mise à jour du catalogue ; ordre visuel en CSS
 expect(codeIndexOf(index, 'data-module-id="albums"') < codeIndexOf(index, 'data-module-id="playlists"'), "l'ordre du HTML a changé");

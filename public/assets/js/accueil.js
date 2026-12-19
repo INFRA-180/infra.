@@ -1,5 +1,5 @@
 // Nouvel accueil (maquette V2 du 13/12/2026, INFRA : « Oui, installe »). Ordre : le dernier album en grand avec
-// les playlists à côté, les albums sur une ligne, les samples, les clips, les applications en bas.
+// les playlists à côté, les albums sur une ligne, les samples, les clips, les applications, puis le générique de fin.
 // Sans cadre ni carte. Les albums, les playlists et les clips restent ceux du site (mêmes liens, même lecture) :
 // ce fichier ajoute seulement la tête de page, la ligne des samples et la ligne des applications.
 // Chargé par bibliotheque.js, qui l'appelle à chaque rendu de l'accueil.
@@ -161,9 +161,108 @@
           return '<li><button type="button" data-acc-app="' + esc(a.id) + '" aria-label="' + esc(a.nom) + '">' +
             '<img class="' + (a.ios ? "ios" : "") + '" src="' + esc(url("assets/apps/unis/" + a.id + "-" + ton + ".png" + (BUILD ? "?v=" + BUILD : ""))) + '" alt="" loading="lazy" width="256" height="256">' +
             "<b>" + esc(a.nom) + "</b><span>" + (a.bientot ? "<em>bientôt</em>" : esc(a.ligne)) + "</span></button></li>";
-        }).join("") +
-        '</ul><p class="acc-promesse"><u>100 % local</u></p>';
+        }).join("") + "</ul>";
     }, function () {});
+  }
+
+  // 6. Générique de fin (19/12, proposition A) : une courte colonne de crédits, à gauche, dans le style des titres
+  // de section, puis « 100 % local » · « Licences et sources » · « © INFRA ». Chaque crédit ouvre sa fiche dans
+  // l'onglet Crédits. Les nombres viennent des mêmes calculs que l'onglet Crédits (credits-page.js, chiffres()),
+  // chargés seulement quand le bas de page approche. Les pays : data/samples-monde.json s'il est publié.
+  var LIGNES = [
+    ["musique", "Musique", "albums"],
+    ["prod", "Production · Mixage · Mastering", "chaine"],
+    ["studio", "Studio", "studio"],
+    ["samples", "Samples", "samples"],
+    ["voix", "Voix", "voix"]
+  ];
+  var MOI = 'INFRA<i class="acc-pt" aria-hidden="true"></i>';
+  var chiffres = null, chiffresEnCours = false, obsFin = null;
+  function fin() {
+    var s = section("fin", "acc-fin");
+    if (!s) return;
+    if (!s.querySelector(".acc-cr")) {
+      s.innerHTML = '<h2 class="acc-cn-h">Crédits</h2><ul class="acc-cr" aria-label="Crédits">' +
+        LIGNES.map(function (l) {
+          return '<li><span class="acc-k">' + esc(l[1]) + '</span> <span class="acc-vv"><span class="acc-tiret" aria-hidden="true">— </span>' +
+            '<button type="button" class="acc-v" data-acc-cr="' + l[2] + '" data-acc-l="' + l[0] + '">' + (l[0] === "musique" || l[0] === "prod" ? MOI : "&nbsp;") + "</button></span></li>";
+        }).join("") + "</ul>" +
+        '<p class="acc-pied"><u>100 % local</u><span aria-hidden="true"> · </span><button type="button" data-acc-lic>Licences et sources</button><span aria-hidden="true"> · </span>© ' + new Date().getFullYear() + " INFRA</p>";
+    }
+    if (chiffres) return remplir(s);
+    if (obsFin || typeof IntersectionObserver !== "function") return chargerChiffres();
+    obsFin = new IntersectionObserver(function (en) {
+      if (!en.some(function (e) { return e.isIntersecting; })) return;
+      obsFin.disconnect();
+      chargerChiffres();
+    }, { rootMargin: "800px 0px" });
+    obsFin.observe(s);
+  }
+  function script(nom, pret) {
+    if (pret()) return Promise.resolve();
+    return new Promise(function (ok, ko) {
+      var deja = document.querySelector('script[src*="assets/js/' + nom + '"]'), sc = deja || document.createElement("script");
+      sc.addEventListener("load", function () { pret() ? ok() : ko(new Error(nom)); });
+      sc.addEventListener("error", ko);
+      if (!deja) { sc.src = url("assets/js/" + nom + (BUILD ? "?v=" + BUILD : "")); sc.async = true; document.head.appendChild(sc); }
+    });
+  }
+  function chargerChiffres() {
+    if (chiffres || chiffresEnCours) return;
+    chiffresEnCours = true;
+    var pays = (function () {
+      // Pays comptés sur les seuls samples du site (254, comme les Crédits), pas sur ceux trouvés en plus dans les projets.
+      var u = new URL(url("data/credits-monde.json"));
+      if (BUILD) u.searchParams.set("v", BUILD);
+      return fetch(u, { credentials: "same-origin" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          var l = j && j.s;
+          if (!Array.isArray(l)) return 0;
+          var p = {};
+          l.forEach(function (x) { if (x && x[8] && x[3]) p[x[3]] = 1; });
+          return Object.keys(p).length;
+        })
+        .catch(function () { return 0; });
+    })();
+    script("credits.js", function () { return !!window.InfraCredits; })
+      .then(function () { return window.InfraCredits.preload(); })
+      .then(function () { return window.InfraCredits.load(); })
+      .then(function (data) {
+        if (!window.InfraCreditsPage || !window.InfraCreditsPage.chiffres) throw new Error("chiffres");
+        var c = window.InfraCreditsPage.chiffres(data, url(""));
+        return pays.then(function (n) { c.pays = n; return c; });
+      })
+      .then(function (c) {
+        chiffres = c;
+        chiffresEnCours = false;
+        var s = layout() && layout().querySelector(':scope > [data-module-id="fin"]');
+        if (s) remplir(s);
+      }, function () { chiffresEnCours = false; });
+  }
+  function remplir(s) {
+    var c = chiffres, pl = function (n, m) { return n + " " + m + (n > 1 ? "s" : ""); };
+    var v = {
+      studio: esc("Chez INFRA, " + c.lieu),
+      samples: esc(pl(c.artistesSamples, "artiste") + (c.pays ? " de " + c.pays + " pays" : "")),
+      voix: esc(pl(c.voixArtistes, "artiste"))
+    };
+    Object.keys(v).forEach(function (k) {
+      var b = s.querySelector('[data-acc-l="' + k + '"]');
+      if (b && b.innerHTML !== v[k]) b.innerHTML = v[k];
+    });
+  }
+  // Un crédit touché : l'onglet Crédits, puis la case du même nom (sa fiche s'ouvre dans le tiroir).
+  function ouvrirCredit(t) {
+    var tab = document.querySelector('[data-bib-tab="credits"]');
+    if (!tab) return;
+    tab.click();
+    var n = 0;
+    (function essai() {
+      var c = document.querySelector('.cnp .c[data-t="' + t + '"]');
+      if (c) { window.scrollTo(0, 0); return c.click(); }
+      if (++n < 60) setTimeout(essai, 100);
+    })();
   }
   function sombre() {
     var c = getComputedStyle(document.body).color.match(/\d+/g);
@@ -173,6 +272,18 @@
 
   var ctxLast = null;
   document.addEventListener("click", function (e) {
+    var cr = e.target && e.target.closest ? e.target.closest("[data-acc-cr]") : null;
+    if (cr) return ouvrirCredit(cr.getAttribute("data-acc-cr"));
+    var lic = e.target && e.target.closest ? e.target.closest("[data-acc-lic]") : null;
+    if (lic && ctxLast) {
+      ctxLast.loadApps().then(function (api) {
+        if (api.licences) api.licences();
+        var tab = document.querySelector('[data-bib-tab="applications"]');
+        if (tab) tab.click();
+        window.scrollTo(0, 0);
+      }, function () {});
+      return;
+    }
     var b = e.target && e.target.closest ? e.target.closest("[data-acc-app]") : null;
     if (!b || !ctxLast) return;
     var id = b.getAttribute("data-acc-app");
@@ -189,6 +300,7 @@
       une(ctx);
       rangSamples();
       rangApps(ctx);
+      fin();
     }
   };
 })();

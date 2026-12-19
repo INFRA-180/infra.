@@ -817,15 +817,18 @@
     close();
     if (cb) setTimeout(function () { cb(why); }, 0);
   }
-  // Pas de ligne de mix à moitié vide : si les mix débordent d'une ligne, on n'en montre qu'un nombre de lignes
-  // pleines (8 sur un écran à 8 colonnes, 6 à 6 colonnes, 6 sur iPhone à 3 colonnes). Recalculé au redimensionnement.
+  // 19/12/2026 (INFRA : « j'ai pas vu tout ce qu'on a ajouté ») : plus aucun mix caché. La grille de
+  // samples-mix.css tombe juste (8 sur une ligne, ou 2 lignes de 4) ; ici on ne fait que tout montrer.
   function fitMixes() {
     var ul = document.querySelector(".sx-mxs");
     if (!ul) return;
-    var li = [].slice.call(ul.children),
-      cols = getComputedStyle(ul).gridTemplateColumns.split(" ").filter(Boolean).length || 1,
-      n = li.length > cols ? li.length - (li.length % cols) : li.length;
-    li.forEach(function (x, k) { x.hidden = k >= n; });
+    [].slice.call(ul.children).forEach(function (x) { x.hidden = false; });
+    // noms sur 1 ou 2 lignes : même hauteur pour tous, les sous-titres restent sur un seul axe
+    var bs = [].slice.call(ul.querySelectorAll(".sx-mx > b")),
+      h = 0;
+    bs.forEach(function (b) { b.style.minHeight = ""; });
+    bs.forEach(function (b) { h = Math.max(h, b.offsetHeight); });
+    if (h) bs.forEach(function (b) { b.style.minHeight = h + "px"; });
   }
   var fitT = 0;
   window.addEventListener("resize", function () {
@@ -1690,7 +1693,16 @@
         hh = el.offsetHeight;
       el.style.left = clamp(r.left, 12, window.innerWidth - w - 12) + "px";
       el.style.top = clamp(r.bottom + 6, 12, window.innerHeight - hh - 12) + "px";
-    } else el.classList.add("sheet");
+    } else {
+      el.classList.add("sheet");
+      // 19/12 : la feuille se pose au-dessus du lecteur du bas (« Écouter » était caché dessous)
+      var gt = document.querySelector(".global-transport"),
+        gr = gt && !document.documentElement.classList.contains("smp-open") ? gt.getBoundingClientRect() : null;
+      if (gr && gr.height && gr.top > window.innerHeight / 2 && gr.top < window.innerHeight) {
+        el.style.bottom = Math.round(window.innerHeight - gr.top) + "px";
+        el.classList.add("sx-lift");
+      }
+    }
     wh.focus({ preventScroll: true });
     track("samples_years", { n: W.ys.length });
   }
@@ -1754,7 +1766,8 @@
       // ⋯ du Mix (T bis) : affiché seulement en lecture Mix, par samples-mix-ui.js
       moreBtn().replace("<button ", "<button hidden ") +
       "</span></div>" +
-      '<div class="sx-main">' +
+      // sx-big (19/12) : la mise en page plein écran Mac / iPhone, posée toujours — aussi en solo (Les originaux)
+      '<div class="sx-main sx-big">' +
       '<div class="sx-art"><div class="sx-vid" hidden></div>' +
       '<img class="sx-cov" data-smp-cov alt="">' +
       // transition du Mix : la pochette suivante glisse sur l'actuelle, picto de l'effet sur le bord

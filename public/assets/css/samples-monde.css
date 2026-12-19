@@ -1,0 +1,184 @@
+/* Le monde des samples (19/12/2026, Claude) : maquettes validées DOCS/maquettes/samples_monde/ (16 à 19).
+   Tout est préfixé smo- : aucune règle globale. Charte : jamais de cadre (des traits fins, des soulignés),
+   espacements 4·8·12·16·20·24·32, une seule marge gauche (celle du site), rien sous le lecteur fixe. */
+.smo, .smo-tiroir { --smo-ink: #111; --smo-rouge: #e52c31; --smo-trait: rgba(0,0,0,.09); color: var(--smo-ink); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+.smo { padding-bottom: calc(var(--mobile-player-space, 0px) + env(safe-area-inset-bottom, 0px) + 96px); line-height: 1.45; overflow-x: clip; }
+.smo-charge { min-height: 60vh; }
+.smo *, .smo-tiroir * { box-sizing: border-box; }
+.smo button, .smo-tiroir button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+.smo button:focus, .smo-tiroir button:focus, .smo-fiche:focus { outline: none; }
+
+/* En-tête de vue */
+.smo-titre { margin: 24px 0 0; font-size: clamp(32px, 3.6vw, 52px); line-height: .98; font-weight: 800; letter-spacing: -.035em; }
+.smo-titre em { font-style: normal; color: var(--smo-rouge); }
+.smo-sous { margin: 12px 0 0; font-size: 17px; color: #444; max-width: 60ch; }
+.smo-muet { font-size: 13px; color: #888; margin: 32px 0 0; }
+
+/* Boutons texte : soulignés, jamais encadrés */
+.smo-bt { all: unset; cursor: pointer; font-size: 17px; color: #555; }
+.smo-bt.smo-on { color: var(--smo-ink); font-weight: 800; text-decoration: underline; text-decoration-color: var(--smo-rouge); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.smo-bt:focus-visible { text-decoration: underline; text-decoration-color: var(--smo-rouge); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.smo-ln { all: unset; cursor: pointer; font-weight: 700; text-decoration: underline; text-decoration-color: #c4c4c4; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.smo-ln:hover, .smo-ln:focus-visible { text-decoration-color: var(--smo-rouge); }
+.smo-ln.smo-fort { font-weight: 800; }
+
+/* 16 · Par pays */
+.smo-outils { display: flex; gap: 24px; margin-top: 16px; flex-wrap: wrap; }
+.smo-o2 { align-items: baseline; }
+.smo-o2 .smo-bt { font-size: 15px; }
+.smo-aide { font-size: 13px; color: #888; }
+.smo-carte { margin-top: 12px; }
+.smo-carte svg { display: block; width: 100%; height: auto; overflow: hidden; touch-action: none; cursor: grab; }
+.smo-carte svg.smo-tire { cursor: grabbing; }
+.smo-carte .smo-fond path { fill: #ededed; stroke: #fff; stroke-width: .5; stroke-linejoin: round; }
+.smo-carte .smo-fond path.smo-t1 { fill: #f7d3d4; } .smo-carte .smo-fond path.smo-t2 { fill: #f0a9ab; } .smo-carte .smo-fond path.smo-t3 { fill: #e98a8d; }
+.smo-carte .smo-fond path[data-k] { cursor: pointer; } .smo-carte .smo-fond path[data-k]:hover { fill: #d9d9d9; }
+.smo-carte circle.smo-pt { fill: var(--smo-rouge); fill-opacity: .9; stroke: #fff; stroke-width: 1; cursor: pointer; }
+.smo-carte circle.smo-pt:hover { fill: var(--smo-ink); }
+.smo-carte .smo-mrs circle { fill: var(--smo-ink); } .smo-carte .smo-mrs text { font-size: 11px; font-weight: 800; }
+.smo-carte text { font-size: 12px; fill: var(--smo-ink); paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.smo-carte text .smo-pc { fill: #555; font-weight: 400; } .smo-carte text .smo-pn { font-weight: 800; }
+.smo-carte .smo-routes path { fill: none; stroke: var(--smo-rouge); stroke-opacity: .55; stroke-linecap: round; }
+.smo-carte .smo-routes.smo-dessin path { stroke-dasharray: var(--l); stroke-dashoffset: var(--l); animation: smo-trace 1.6s cubic-bezier(.3,.7,.2,1) forwards; animation-delay: var(--t); }
+@keyframes smo-trace { to { stroke-dashoffset: 0; } }
+.smo-phrase { margin: 12px 0 0; font-size: 20px; font-weight: 800; letter-spacing: -.01em; min-height: 1.4em; }
+.smo-rang { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; margin-top: 20px; }
+.smo-rang button { all: unset; cursor: pointer; display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--smo-trait); font-size: 17px; }
+.smo-rang button b { font-weight: 700; } .smo-rang button span { color: #555; }
+.smo-rang button:hover b, .smo-rang button:focus-visible b { text-decoration: underline; text-decoration-color: var(--smo-rouge); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.smo-rang .smo-sp b { font-weight: 400; color: #555; }
+
+/* 17 · Par date */
+.smo-stats { display: flex; gap: 32px; flex-wrap: wrap; margin-top: 16px; font-size: 17px; color: #444; }
+.smo-stats b { display: block; font-size: 30px; color: var(--smo-ink); letter-spacing: -.02em; }
+/* contain: la frise défile dans sa largeur sans élargir la page (sinon iPhone dézoomé à 948 px, 19/12) */
+.smo-frise { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(118px, 1fr); gap: 12px; margin-top: 24px; overflow-x: auto; padding-bottom: 12px; align-items: end; overscroll-behavior-x: contain; contain: inline-size; }
+.smo-dec { display: flex; flex-direction: column; justify-content: flex-end; }
+.smo-pile { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; align-content: end; padding-bottom: 4px; }
+.smo-pile button { all: unset; cursor: pointer; aspect-ratio: 1; border-radius: 3px; background: #e9e9e9 center / cover; position: relative; }
+.smo-pile button.smo-sv { background-color: #f0a9ab; }
+/* survol : un trait rouge sous la pochette (le souligné de la charte, pas de cadre) */
+.smo-pile button::after, .smo-v button::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--smo-rouge); opacity: 0; }
+.smo-pile button:hover::after, .smo-pile button:focus-visible::after, .smo-v button:hover::after, .smo-v button:focus-visible::after { opacity: 1; }
+.smo-dh { margin: 8px 0 0; padding-top: 8px; border-top: 2px solid var(--smo-ink); font-size: 22px; font-weight: 800; line-height: 1.2; letter-spacing: -.02em; cursor: pointer; }
+.smo-dh small { display: block; font-size: 14px; color: #555; font-weight: 400; letter-spacing: 0; }
+.smo-mrsd .smo-dh { border-color: var(--smo-rouge); color: var(--smo-rouge); cursor: default; }
+.smo-mrsd p { margin: 0; font-size: 15px; color: #444; }
+
+/* 18 · Par genre */
+.smo-genres { margin-top: 24px; }
+.smo-gr { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 24px; align-items: center; padding: 16px 0; border-top: 1px solid var(--smo-trait); }
+.smo-nom { all: unset; cursor: pointer; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+.smo-nom small { display: block; margin-top: 8px; font-size: 15px; font-weight: 400; color: #555; letter-spacing: 0; }
+.smo-nom:hover span, .smo-nom:focus-visible span { text-decoration: underline; text-decoration-color: var(--smo-rouge); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.smo-v { display: flex; gap: 4px; overflow: hidden; padding-bottom: 4px; }
+.smo-v button { all: unset; cursor: pointer; flex: 0 0 52px; height: 52px; border-radius: 4px; background: #e9e9e9 center / cover; position: relative; }
+
+/* 19 · Comment ça marche */
+.smo-choix { display: flex; gap: 20px; align-items: baseline; flex-wrap: wrap; margin-top: 20px; font-size: 17px; }
+.smo-choix select { font: inherit; font-weight: 700; color: var(--smo-ink); border: 0; border-bottom: 2px solid var(--smo-ink); border-radius: 0; background: none; padding: 4px 0; max-width: 100%; outline: none; }
+.smo-choix select:focus-visible { border-bottom-color: var(--smo-rouge); }
+.smo-morceau { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; align-items: end; margin-top: 24px; }
+.smo-morceau img { width: 120px; height: 120px; border-radius: 8px; object-fit: cover; display: block; }
+.smo-tp0 { margin: 0; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #777; }
+.smo-mt { margin: 0; font-size: clamp(34px, 4vw, 56px); font-weight: 800; letter-spacing: -.035em; line-height: .95; overflow-wrap: anywhere; }
+.smo-morceau p:not(.smo-tp0) { margin: 8px 0 0; font-size: 17px; color: #444; }
+.smo-couches { margin-top: 32px; }
+.smo-cc { display: grid; grid-template-columns: 210px minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; padding: 20px 0; border-top: 1px solid var(--smo-trait); align-items: start; opacity: .25; transition: opacity .4s; }
+.smo-cc.smo-vue { opacity: 1; }
+.smo-n { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #777; }
+.smo-n b { display: block; margin-top: 8px; font-size: 26px; letter-spacing: -.02em; text-transform: none; color: var(--smo-ink); }
+.smo-infra .smo-n b { color: var(--smo-rouge); }
+.smo-qui { font-size: 18px; line-height: 1.45; }
+.smo-qui small { display: block; font-size: 15px; color: #555; }
+.smo-app { font-size: 16px; line-height: 1.5; color: #333; }
+.smo-app p { margin: 0 0 8px; }
+.smo-app b { color: var(--smo-ink); }
+.smo-bande { display: flex; gap: 3px; height: 26px; margin-top: 12px; }
+.smo-bande i { flex: 1; border-radius: 3px; background: #d8d8d8; }
+.smo-voix .smo-bande i { background: var(--smo-ink); } .smo-infra .smo-bande i { background: var(--smo-rouge); } .smo-sample .smo-bande i { background: #e98a8d; }
+.smo-voix .smo-bande i:nth-child(3n) { opacity: .35; }
+.smo-suite { display: flex; gap: 24px; margin-top: 20px; }
+.smo-lexique { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 32px; padding-top: 24px; border-top: 2px solid var(--smo-ink); }
+.smo-lexique h3 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+.smo-lexique p { margin: 8px 0 0; font-size: 16px; color: #333; line-height: 1.5; }
+
+/* Le mot d'INFRA (fiche et Comment ça marche) */
+.smo-mot { margin: 16px 0 8px; font-size: 21px; font-weight: 800; line-height: 1.3; letter-spacing: -.01em; }
+.smo-mot span { display: block; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--smo-rouge); font-weight: 700; margin-bottom: 4px; }
+
+/* Tiroir (comme la page Crédits) : sous le lecteur fixe, jamais par-dessus */
+.smo-tiroir { line-height: 1.45; font-size: 16px; }
+.smo-voile { position: fixed; inset: 0; background: rgba(0,0,0,.18); opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 11000; }
+.smo-fiche { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100vw); background: #fff; z-index: 11001; overflow-y: auto; overscroll-behavior: contain; padding: 24px 32px calc(var(--mobile-player-space, 0px) + env(safe-area-inset-bottom, 0px) + 64px); transform: translateX(100%); visibility: hidden; transition: transform .3s cubic-bezier(.2,.8,.2,1), visibility 0s linear .3s; box-shadow: -1px 0 0 var(--smo-trait); }
+.smo-ouvert .smo-voile { opacity: 1; pointer-events: auto; }
+.smo-ouvert .smo-fiche { transform: none; visibility: visible; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.smo-barre { display: flex; justify-content: space-between; align-items: center; }
+.smo-barre button { all: unset; cursor: pointer; font-size: 17px; font-weight: 700; }
+.smo-barre .smo-fermer { font-size: 30px; line-height: 1; color: #777; padding: 4px 0 4px 12px; }
+.smo-barre button:focus-visible { text-decoration: underline; text-decoration-color: var(--smo-rouge); text-underline-offset: 4px; }
+.smo-chemin { margin: 8px 0 0; font-size: 15px; color: #777; }
+.smo-chemin .smo-ln { font-weight: 400; color: #444; } .smo-chemin span { color: var(--smo-ink); font-weight: 700; }
+.smo-h3 { margin: 4px 0 0; font-size: 30px; font-weight: 800; line-height: 1.05; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.smo-tp { margin: 16px 0 0; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #777; }
+.smo-tx { font-size: 17px; color: #333; margin: 16px 0 0; }
+.smo-h4 { margin: 24px 0 4px; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #555; }
+.smo-fh { display: grid; grid-template-columns: 120px minmax(0,1fr); gap: 16px; align-items: end; margin-top: 12px; }
+.smo-fh img, .smo-fh .smo-vi { width: 120px; height: 120px; object-fit: cover; border-radius: 8px; background: #eee; display: block; }
+.smo-fh .smo-tp { margin-top: 0; }
+.smo-ec { all: unset; cursor: pointer; margin-top: 8px; font-weight: 800; font-size: 17px; }
+.smo-ec:hover, .smo-ec:focus-visible { text-decoration: underline; text-decoration-color: var(--smo-rouge); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.smo-ch { list-style: none; margin: 20px 0 0; padding: 0; counter-reset: smo-c; }
+.smo-ch li { display: grid; grid-template-columns: 32px minmax(0,1fr); gap: 4px 12px; padding: 12px 0; border-top: 1px solid var(--smo-trait); counter-increment: smo-c; position: relative; }
+.smo-ch li::before { content: counter(smo-c); grid-row: span 2; width: 24px; height: 24px; border-radius: 50%; background: var(--smo-ink); color: #fff; font-size: 13px; font-weight: 700; display: grid; place-items: center; }
+.smo-ch li:last-child::before { background: var(--smo-rouge); }
+.smo-ch li span { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #777; }
+.smo-ch li div { font-size: 17px; line-height: 1.5; }
+.smo-ap { margin: 4px 0 8px; font-size: 16px; line-height: 1.45; }
+.smo-li { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 48px minmax(0,1fr) auto; gap: 12px; align-items: center; width: 100%; padding: 8px 0; border-top: 1px solid var(--smo-trait); }
+.smo-li img, .smo-li .smo-vi { width: 48px; height: 48px; border-radius: 5px; object-fit: cover; background: #eee; display: block; }
+.smo-li b { display: block; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.smo-li small { display: block; font-size: 14px; color: #555; } .smo-li i { font-style: normal; color: #999; }
+.smo-li:hover b, .smo-li:focus-visible b { text-decoration: underline; }
+.smo-vv { display: grid !important; place-items: center; font-weight: 800; font-size: 20px; color: #fff; background: var(--smo-ink) !important; }
+.smo-grille { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px 12px; margin-top: 16px; }
+.smo-vg { all: unset; cursor: pointer; min-width: 0; }
+.smo-vg img, .smo-vg .smo-vi { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; background: #eee; display: grid; place-items: center; font-weight: 800; color: #999; font-size: 22px; }
+.smo-vg b { display: block; margin-top: 8px; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.smo-vg small { display: block; font-size: 13px; color: #555; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.smo-vg:hover b, .smo-vg:focus-visible b { text-decoration: underline; }
+.smo-muet2 { color: #888; font-size: 15px; }
+.smo-bio { font-size: 18px; line-height: 1.5; }
+/* L'arbre d'un artiste : un trait vertical, une pochette par album, les morceaux dans l'ordre où INFRA les a faits */
+.smo-arbre { list-style: none; margin: 12px 0 0; padding: 0; position: relative; }
+.smo-arbre::before { content: ""; position: absolute; left: 21px; top: 8px; bottom: 8px; width: 2px; background: var(--smo-rouge); opacity: .35; }
+.smo-arbre li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding: 8px 0; position: relative; }
+.smo-arbre img { width: 44px; height: 44px; border-radius: 4px; object-fit: cover; position: relative; }
+.smo-arbre b { display: block; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #777; margin-bottom: 4px; }
+.smo-arbre button { all: unset; cursor: pointer; display: block; padding: 4px 0; font-size: 18px; font-weight: 700; line-height: 1.3; }
+.smo-arbre button small { display: inline-block; min-width: 82px; font-size: 14px; font-weight: 400; color: #777; }
+.smo-arbre button em { display: block; margin-left: 82px; font-style: normal; font-weight: 400; font-size: 15px; color: #555; }
+.smo-arbre button:hover, .smo-arbre button:focus-visible { text-decoration: underline; text-decoration-color: var(--smo-rouge); text-underline-offset: 4px; }
+
+@media (max-width: 1100px) {
+  .smo-rang { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .smo-cc { grid-template-columns: 170px minmax(0, 1fr); } .smo-app { grid-column: 2; }
+  .smo-lexique { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+  .smo-titre { font-size: 32px; }
+  .smo-carte text { font-size: 24px; stroke-width: 6px; } .smo-carte text.smo-pe { display: none; } .smo-carte .smo-mrs text { font-size: 22px; }
+  .smo-rang { grid-template-columns: 1fr 1fr; gap: 0 16px; } .smo-rang button { font-size: 16px; } .smo-phrase { font-size: 18px; }
+  .smo-frise { grid-auto-columns: 104px; } .smo-stats b { font-size: 24px; }
+  .smo-gr { grid-template-columns: 1fr; gap: 8px; } .smo-v button { flex-basis: 44px; height: 44px; }
+  .smo-cc { grid-template-columns: 1fr; gap: 8px; } .smo-app { grid-column: auto; }
+  .smo-morceau { grid-template-columns: 84px minmax(0, 1fr); } .smo-morceau img { width: 84px; height: 84px; }
+  .smo-lexique { grid-template-columns: 1fr; }
+  .smo-choix select { width: 100%; }
+  /* tiroir en feuille du bas */
+  .smo-fiche { top: auto; height: 92vh; height: 92dvh; width: 100vw; border-radius: 14px 14px 0 0; transform: translateY(100%); padding: 16px 16px calc(var(--mobile-player-space, 0px) + env(safe-area-inset-bottom, 0px) + 48px); box-shadow: 0 -1px 0 var(--smo-trait); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .smo-carte .smo-routes.smo-dessin path { animation: none; stroke-dashoffset: 0; }
+  .smo-cc, .smo-voile, .smo-fiche, .smo-ouvert .smo-fiche { transition: none; }
+}

@@ -276,37 +276,75 @@
       }
     }
 
+    // Fluidité (19/12/2026, profil ralenti ×4) : la couleur de la pochette se lisait pendant l'animation
+    // d'ouverture, en réduisant l'image 1200 px à 1 pixel (71 ms). Maintenant : vignette 400 px quand elle
+    // existe (repli sur l'image donnée), lecture après l'animation (360 ms) dans un temps mort, couleur gardée
+    // par pochette (une même pochette ne se relit plus).
+    const themeColorByArtwork = new Map();
+    const THEME_COLOR_DELAY_MS = 420;
+
+    function themeColorSources(url) {
+      const match = url.match(/\/assets\/music\/responsive\/([a-z0-9-]+)-cover-1200\.webp(?:[?#].*)?$/);
+      if (!match) return [url];
+      const small = url.slice(0, match.index) + `/assets/thumbnails/music/${match[1]}-400.webp`;
+      return [small, url];
+    }
+
+    function readImageThemeColor(image) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1;
+      canvas.height = 1;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return "";
+      ctx.drawImage(image, 0, 0, 1, 1);
+      const data = ctx.getImageData(0, 0, 1, 1).data;
+      const red = Math.max(0, Math.min(255, data[0] || 0));
+      const green = Math.max(0, Math.min(255, data[1] || 0));
+      const blue = Math.max(0, Math.min(255, data[2] || 0));
+      const color = `#${[red, green, blue].map((part) => part.toString(16).padStart(2, "0")).join("")}`;
+      return isDarkColor(color) ? color : "#14141c";
+    }
+
     function extractImageThemeColor(src, token) {
       const url = toAbsoluteUrlOrEmpty(src || "");
       if (!url || typeof Image !== "function") return;
-
-      const image = new Image();
-      image.decoding = "async";
-      image.onload = function () {
-        if (token !== audioState.nowPlayingThemeToken || !audioState.nowPlayingOpen) return;
-        try {
-          const canvas = document.createElement("canvas");
-          canvas.width = 1;
-          canvas.height = 1;
-          const ctx = canvas.getContext("2d");
-          if (!ctx) return;
-          ctx.drawImage(image, 0, 0, 1, 1);
-          const data = ctx.getImageData(0, 0, 1, 1).data;
-          const red = Math.max(0, Math.min(255, data[0] || 0));
-          const green = Math.max(0, Math.min(255, data[1] || 0));
-          const blue = Math.max(0, Math.min(255, data[2] || 0));
-          const color = `#${[red, green, blue].map((part) => part.toString(16).padStart(2, "0")).join("")}`;
-          setNowPlayingSafeAreaColor(isDarkColor(color) ? color : "#14141c");
-        } catch (_err) {
-          setNowPlayingSafeAreaColor(getFallbackNowPlayingThemeColor());
-        }
+      const isCurrent = () => token === audioState.nowPlayingThemeToken && audioState.nowPlayingOpen;
+      if (themeColorByArtwork.has(url)) {
+        setNowPlayingSafeAreaColor(themeColorByArtwork.get(url));
+        return;
+      }
+      const sources = themeColorSources(url);
+      const idle = (fn) =>
+        typeof window.requestIdleCallback === "function"
+          ? window.requestIdleCallback(fn, { timeout: 400 })
+          : window.setTimeout(fn, 0);
+      const tryLoad = (index) => {
+        if (!isCurrent()) return;
+        const image = new Image();
+        image.decoding = "async";
+        image.onload = function () {
+          idle(function () {
+            if (!isCurrent()) return;
+            try {
+              const color = readImageThemeColor(image);
+              if (!color) return;
+              themeColorByArtwork.set(url, color);
+              setNowPlayingSafeAreaColor(color);
+            } catch (_err) {
+              setNowPlayingSafeAreaColor(getFallbackNowPlayingThemeColor());
+            }
+          });
+        };
+        image.onerror = function () {
+          if (index + 1 < sources.length) {
+            tryLoad(index + 1);
+            return;
+          }
+          if (isCurrent()) setNowPlayingSafeAreaColor(getFallbackNowPlayingThemeColor());
+        };
+        image.src = sources[index];
       };
-      image.onerror = function () {
-        if (token === audioState.nowPlayingThemeToken && audioState.nowPlayingOpen) {
-          setNowPlayingSafeAreaColor(getFallbackNowPlayingThemeColor());
-        }
-      };
-      image.src = url;
+      window.setTimeout(() => tryLoad(0), THEME_COLOR_DELAY_MS);
     }
 
     function applyNowPlayingThemeColor(artwork) {

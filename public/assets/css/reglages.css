@@ -347,6 +347,7 @@ html[data-rg-theme] .smo-muet2 { color: var(--rg-gris); }
 html[data-rg-theme] .smo-arbre b { color: var(--rg-gris); }
 html[data-rg-theme] .smo-arbre button small { color: var(--rg-gris); }
 html[data-rg-theme] .smo-arbre button em { color: var(--rg-gris); }
+html[data-rg-theme] .smo-carte circle.smo-vpt { stroke: var(--rg-panneau); }
 
 /* credits-monde.css */
 html[data-rg-theme] .cmo-sous { color: var(--rg-gris); }

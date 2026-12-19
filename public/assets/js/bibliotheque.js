@@ -301,23 +301,27 @@
     // une playlist ouverte se referme quand on change d'onglet ou qu'on retouche « Playlists »
     if (!options.keepPlaylist) state.pl = null;
     if (view !== state.view) tabEvent(view, options.trigger || "tap");
+    // Fluidité (19/12/2026, profil ralenti ×4) : la position et la rangée d'onglets se lisent AVANT de changer de
+    // section. Lues après data-bib-view, elles forçaient tout le calcul de la nouvelle section en plein clic
+    // (166 ms à la 1re ouverture de Samples, 58 ms ensuite). Le haut du contenu ne dépend pas de la section
+    // (mesuré : 126 px Mac, 77 px iPhone sur chaque onglet) ; recadrer l'ancienne page revient au même, rien
+    // n'est affiché entre les deux.
+    if ($("[data-bib-tabs]") && !options.noScroll) {
+      var top = contentTop();
+      if (window.scrollY > top) window.scrollTo(0, top); // recadré tout de suite : la nouvelle section commence en haut
+    }
+    setCurrent(view);
     tenir(); // avant data-bib-view : ce changement-là cache déjà l'Accueil et raccourcit la page
     state.view = view;
     state.sortOpen = false;
     store.set("view", view);
     saveLive(view);
     document.body.setAttribute("data-bib-view", view);
-    setCurrent(view);
     switching = true;
     try {
       render();
     } finally {
       switching = false;
-    }
-    var tabs = $("[data-bib-tabs]");
-    if (tabs && !options.noScroll) {
-      var top = contentTop();
-      if (window.scrollY > top) window.scrollTo(0, top); // recadré tout de suite : la nouvelle section commence en haut
     }
   }
 
@@ -1331,7 +1335,7 @@
   // Samples : une sous-navigation (maquettes validées par INFRA le 19/12/2026 : « tu peux naviguer soit par date,
   // soit par pays, soit par genre ») au-dessus du contenu. « Par album » = l'onglet Samples d'avant (samples.js),
   // les autres vues viennent de samples-monde.js (carte du monde, dates, genres, « Comment ça marche »).
-  var SMO_VUES = [["album", "Par album"], ["pays", "Par pays"], ["date", "Par date"], ["genre", "Par genre"], ["voyage", "Comment ça marche"]],
+  var SMO_VUES = [["album", "Par album"], ["pays", "Par pays"], ["date", "Par date"], ["genre", "Par genre"], ["labels", "Par label"], ["voyage", "Comment ça marche"]],
     smoVue = "album",
     mondeJs = null;
   try { smoVue = localStorage.getItem("infra-samples-vue") || "album"; } catch (_e) {}
@@ -1371,13 +1375,14 @@
     if (document.getElementById("smo-vues-css")) return;
     var st = document.createElement("style");
     st.id = "smo-vues-css";
+    // INFRA 19/12 : « pas aligné aux sections, elles sont plus grandes, respecte les échelles » : même taille, graisse,
+    // couleur et pas (24 px) que les onglets du site (.bib-tab) ; le choisi en gras comme l'onglet choisi, sans trait.
     st.textContent =
-      ".smo-vues{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0 0 24px;font-size:17px}" +
-      ".smo-vues button{-webkit-appearance:none;appearance:none;border:0;background:none;padding:0 0 4px;margin:0;font:inherit;color:var(--muted,#6b6b6b);cursor:pointer;border-bottom:2px solid transparent;outline:none}" +
-      ".smo-vues button.on{color:var(--ink,#111);font-weight:700;border-bottom-color:var(--infra-accent,#e52c31)}" +
+      ".smo-vues{display:flex;flex-wrap:wrap;gap:0 24px;margin:0 0 8px;font-size:16px}" +
+      ".smo-vues button{-webkit-appearance:none;appearance:none;border:0;background:none;padding:6px 0 10px;margin:0;font:inherit;font-size:16px;line-height:normal;color:var(--ink-soft,rgba(17,17,17,.66));white-space:nowrap;cursor:pointer;outline:none}" +
+      ".smo-vues button.on{color:var(--ink,#111);font-weight:700}" +
       "@media (hover:hover) and (pointer:fine){.smo-vues button:hover{color:var(--ink,#111)}}" +
-      ".smo-vues button:focus-visible{color:var(--ink,#111);text-decoration:underline;text-underline-offset:4px}" +
-      "@media (max-width:700px){.smo-vues{gap:8px 16px;font-size:16px}}";
+      ".smo-vues button:focus-visible{color:var(--ink,#111);text-decoration:underline;text-decoration-color:var(--infra-accent,#e52c31);text-decoration-thickness:2px;text-underline-offset:4px}";
     document.head.appendChild(st);
   }
   function samplesCadre(p) {
@@ -2195,11 +2200,39 @@
         }
         return;
       }
+      // Lecteur des Samples en plein écran (son bouton dit « Retour (Échap) », Échap ne faisait rien, 19/12/2026).
+      // La carte des années ouverte dessus garde Échap.
+      var sheet = samplesSheet();
+      if (sheet) {
+        if (isEscape && document.querySelector(".sx-yp")) return;
+        var sc = sheet.querySelector("[data-smp-close]");
+        event.preventDefault();
+        event.stopPropagation(); // le tiroir ouvert dessous reste ouvert
+        if (sc) sc.click();
+        return;
+      }
+      // Tiroir (Crédits, Samples « Par pays ») : Échap y est déjà traité ; Alt + ← / Cmd + [ font pareil.
+      var drawer = openDrawer();
+      if (drawer) {
+        if (!isEscape) {
+          event.preventDefault();
+          drawer.up();
+        }
+        return;
+      }
       if (isHome()) {
         var bar = $("[data-bib-tabs]");
         if (!isEscape && (state.q || (bar && bar.classList.contains("searching")))) {
           event.preventDefault();
           closeSearch();
+          return;
+        }
+        // Page en profondeur de l'onglet : Alt + ← / Cmd + [ (et Échap pour une fiche d'app ; l'album des
+        // Samples traite déjà Échap dans samples.js) = retour.
+        var sub = !state.q && homeSubBack();
+        if (sub && (!isEscape || state.view === "applications")) {
+          event.preventDefault();
+          sub();
         }
         return; // Échap sur l'accueil : recherche et tri, gérés plus bas
       }
@@ -2475,6 +2508,132 @@
   //    d'un tiers de l'écran (ou d'un geste vif) = retour, sinon la fiche revient.
   // 2. Barre du lecteur : glisser ← / → = titre suivant / précédent ; glisser ↑ = grand lecteur.
   var edgeGesture = {}; // dessin du « retour » partagé avec le trackpad (maquette V11)
+
+  // ---------- Les niveaux de « retour » (INFRA, 19/12/2026 : « vérifie les retours ») ----------
+  // Ce qui s'ouvre par-dessus, du plus haut au plus bas : grand lecteur, lecteur des Samples (plein écran),
+  // tiroir des Samples (« Par pays »…), tiroir des Crédits, puis la page (album, fiche d'app, album Samples).
+  // Le trackpad (deux doigts → ou ↓) et le doigt (bord gauche, tirer vers le bas) remontent d'un seul niveau.
+  function samplesSheet() {
+    var s = document.querySelector(".smp-sheet.on:not([hidden]):not(.sx-inline)");
+    return s && s.querySelector(".sx-panel") ? s : null;
+  }
+  // Tiroir ouvert : sa fiche, son voile, et ses boutons (« ‹ Retour » = fiche d'avant de sa pile, × = fermer).
+  function openDrawer() {
+    var smo = document.querySelector(".smo-tiroir.smo-ouvert"),
+      cn = document.body.classList.contains("cn-ouvert") ? document.getElementById("cn-fiche") : null;
+    var d = smo
+      ? { fiche: smo.querySelector(".smo-fiche"), voile: smo.querySelector(".smo-voile"), back: ".smo-retour", close: ".smo-fermer" }
+      : cn
+        ? { fiche: cn, voile: document.getElementById("cn-voile"), back: ".retour", close: ".fermer" }
+        : null;
+    if (!d || !d.fiche) return null;
+    d.deep = function () {
+      return !!d.fiche.querySelector(d.back);
+    };
+    // Un niveau : la fiche d'avant si la pile en a une, sinon le tiroir se ferme.
+    d.up = function () {
+      var b = d.fiche.querySelector(d.back) || d.fiche.querySelector(d.close);
+      if (b) b.click();
+    };
+    return d;
+  }
+  // Page de l'accueil ouverte « en profondeur » (album des Samples, fiche d'une app, licences) : son retour.
+  function homeSubBack() {
+    if (!isHome()) return null;
+    if (samplesAlbumOpen())
+      return function () {
+        window.InfraSamples.back("swipe");
+      };
+    // (pas de clic sur « ← Applications » : le clic qui suit un glisser au doigt est avalé, plus bas)
+    var apps = window.InfraApps;
+    if (state.view === "applications" && !state.q && apps && apps.profond && apps.profond())
+      return function () {
+        apps.retour();
+      };
+    return null;
+  }
+  // Une rangée qui défile de côté sous le doigt garde le geste « retour » tant qu'elle n'est pas à son début.
+  function rowKeepsBack(el, stop) {
+    for (var n = el; n && n !== stop && n !== document.body; n = n.parentElement) {
+      if (n.scrollWidth > n.clientWidth + 2 && n.scrollLeft > 1) {
+        var ox = window.getComputedStyle(n).overflowX;
+        if (ox === "auto" || ox === "scroll") return true;
+      }
+    }
+    return false;
+  }
+  // La zone sous le pointeur est-elle tout en haut de son défilement ? (plein écran : ↓ ferme seulement là)
+  function atTop(el, stop) {
+    for (var n = el; n && n !== document.body; n = n.parentElement) {
+      if (n.scrollTop > 1 && n.scrollHeight > n.clientHeight + 2) return false;
+      if (n === stop) break;
+    }
+    return true;
+  }
+  // Glisser une feuille plein écran hors de l'écran puis la fermer (lecteur des Samples) : pas de saut.
+  function slideOut(panel, axis, close) {
+    if (reduced()) {
+      panel.style.transition = panel.style.transform = "";
+      close();
+      return;
+    }
+    panel.style.transition = "transform 240ms " + EASE;
+    panel.style.transform = axis === "y" ? "translate3d(0, 100vh, 0)" : "translate3d(100vw, 0, 0)";
+    close(); // le fondu du lecteur part en même temps
+    window.setTimeout(function () {
+      panel.style.transition = panel.style.transform = "";
+    }, 320);
+  }
+  // Tiroir : la fiche suit le geste, puis remonte d'un niveau ou revient en place.
+  function drawerFollow(d, axis) {
+    var f = d.fiche,
+      v = d.voile,
+      deep = d.deep(),
+      size = axis === "y" ? f.offsetHeight : f.offsetWidth;
+    f.style.transition = "none";
+    f.style.willChange = "transform";
+    if (v) v.style.transition = "none";
+    return {
+      move: function (px) {
+        f.style.transform = axis === "y" ? "translate3d(0, " + px + "px, 0)" : "translate3d(" + px + "px, 0, 0)";
+        // fermer : le voile s'efface avec le doigt ; fiche d'avant : il reste
+        if (v && (!deep || axis === "y")) v.style.opacity = String(Math.max(0, 1 - px / Math.max(1, size)).toFixed(3));
+      },
+      commit: function () {
+        f.style.willChange = "";
+        if (axis === "x" && deep) {
+          d.up(); // la fiche d'avant arrive, la feuille revient en place
+          f.style.transition = reduced() ? "none" : "transform 260ms " + EASE;
+          f.style.transform = "";
+          if (v) v.style.transition = v.style.opacity = "";
+          window.setTimeout(function () {
+            f.style.transition = "";
+          }, 280);
+          return;
+        }
+        // Fermer : la transition du tiroir (CSS) part de là où est le doigt.
+        f.style.transition = f.style.transform = "";
+        if (v) v.style.transition = v.style.opacity = "";
+        if (axis === "y") {
+          var c = f.querySelector(d.close);
+          if (c) c.click();
+        } else d.up();
+      },
+      cancel: function () {
+        f.style.willChange = "";
+        f.style.transition = reduced() ? "none" : "transform 260ms " + EASE;
+        f.style.transform = "";
+        if (v) {
+          v.style.transition = reduced() ? "none" : "opacity 260ms " + EASE;
+          v.style.opacity = "";
+        }
+        window.setTimeout(function () {
+          f.style.transition = "";
+          if (v) v.style.transition = "";
+        }, 280);
+      }
+    };
+  }
   (function gestures() {
     var g = null;
     function currentLayer() {
@@ -2483,7 +2642,8 @@
     document.addEventListener(
       "touchstart",
       function (e) {
-        if (!e.touches || e.touches.length !== 1 || inSamples(e)) {
+        // Tiroir ou lecteur ouvert par-dessus : ses propres gestes (plus bas), pas le retour de la page dessous.
+        if (!e.touches || e.touches.length !== 1 || inSamples(e) || openDrawer() || samplesSheet()) {
           g = null;
           return;
         }
@@ -2657,6 +2817,103 @@
     );
   })();
 
+  // Journal (sans contenu privé) : quel retour, par quel geste.
+  function backEvent(what, how) {
+    try {
+      if (typeof window.InfraTrackEvent === "function") window.InfraTrackEvent("swipe_back", { what: what, how: how });
+    } catch (_e) {}
+  }
+
+  // ---------- Tiroirs au doigt (Crédits, Samples « Par pays »…) — INFRA, 19/12/2026 ----------
+  // Un seul moteur pour les deux tiroirs : depuis le bord gauche de la fiche, glisser → = fiche d'avant (ou
+  // fermer) ; sur iPhone (feuille du bas), tirer vers le bas quand la fiche est en haut = fermer. La fiche
+  // suit le doigt ; lâchée trop tôt, elle revient.
+  (function drawerTouch() {
+    var g = null;
+    function small() {
+      return window.matchMedia && window.matchMedia("(max-width: 700px)").matches;
+    }
+    document.addEventListener(
+      "touchstart",
+      function (e) {
+        g = null;
+        var d = openDrawer();
+        if (!d || !e.touches || e.touches.length !== 1 || !d.fiche.contains(e.target)) return;
+        var t = e.touches[0],
+          r = d.fiche.getBoundingClientRect(),
+          target = e.target.closest ? e.target : d.fiche;
+        if (target.closest("input, textarea, select")) return;
+        g = {
+          d: d,
+          x: t.clientX,
+          y: t.clientY,
+          edge: t.clientX - r.left < 28,
+          top: small() && (d.fiche.scrollTop <= 0 || !!target.closest(".barre, .smo-barre")),
+          axis: null,
+          px: 0,
+          pts: [[Date.now(), 0]]
+        };
+        if (!g.edge && !g.top) g = null;
+      },
+      { passive: true, capture: true }
+    );
+    document.addEventListener(
+      "touchmove",
+      function (e) {
+        if (!g || !e.touches || !e.touches[0]) return;
+        var t = e.touches[0],
+          mx = t.clientX - g.x,
+          my = t.clientY - g.y;
+        if (!g.axis) {
+          if (Math.abs(mx) < 8 && Math.abs(my) < 8) return;
+          g.axis = g.edge && mx > 0 && mx > Math.abs(my) ? "x" : g.top && my > 0 && my > Math.abs(mx) ? "y" : "";
+          if (!g.axis) {
+            g = null;
+            return;
+          }
+          g.x = t.clientX; // le geste part d'ici : pas de saut de la zone morte
+          g.y = t.clientY;
+          mx = my = 0;
+          g.f = drawerFollow(g.d, g.axis);
+        }
+        if (e.cancelable) e.preventDefault();
+        e.stopPropagation(); // ni défilement, ni onglet derrière
+        g.px = Math.max(0, g.axis === "x" ? mx : my);
+        g.pts.push([Date.now(), g.px]);
+        if (g.pts.length > 6) g.pts.shift();
+        g.f.move(g.px);
+      },
+      { passive: false, capture: true }
+    );
+    function end(cancel) {
+      var x = g;
+      g = null;
+      if (!x || !x.f) return;
+      var a = x.pts[0],
+        z = x.pts[x.pts.length - 1],
+        v = (z[1] - a[1]) / Math.max(1, z[0] - a[0]),
+        size = x.axis === "x" ? x.d.fiche.offsetWidth : x.d.fiche.offsetHeight;
+      if (!cancel && (x.px > size * (x.axis === "x" ? 0.33 : 0.3) || (v > 0.5 && x.px > 30))) {
+        backEvent(x.d.back === ".retour" ? "credits" : "samples_tiroir", x.axis === "x" ? "edge" : "pull_down");
+        x.f.commit();
+      } else x.f.cancel();
+    }
+    document.addEventListener(
+      "touchend",
+      function () {
+        end(false);
+      },
+      true
+    );
+    document.addEventListener(
+      "touchcancel",
+      function () {
+        end(true);
+      },
+      true
+    );
+  })();
+
   // ---------- Fondu à droite des onglets seulement s'il reste des onglets cachés (V8) ----------
   (function tabsRowEnd() {
     function update() {
@@ -2672,11 +2929,25 @@
       true
     );
     window.addEventListener("resize", update);
-    document.addEventListener("click", function () {
-      window.setTimeout(update, 50);
-    });
+    // Fluidité (19/12/2026, profil ralenti ×4) : relu juste après un changement d'onglet, il forçait le calcul
+    // complet de la nouvelle section (143 ms à la 1re ouverture de Samples). Relu maintenant après l'image
+    // suivante, dans un temps mort, quand la page est déjà calculée : la lecture ne coûte presque plus rien.
+    var pending = false;
+    function later() {
+      if (pending) return;
+      pending = true;
+      var go = function () {
+        pending = false;
+        update();
+      };
+      requestAnimationFrame(function () {
+        if (window.requestIdleCallback) window.requestIdleCallback(go, { timeout: 300 });
+        else window.setTimeout(go, 0);
+      });
+    }
+    document.addEventListener("click", later);
     if (typeof MutationObserver === "function" && document.body) {
-      new MutationObserver(update).observe(document.body, {
+      new MutationObserver(later).observe(document.body, {
         attributes: true,
         attributeFilter: ["data-bib-view"]
       });
@@ -2840,11 +3111,10 @@
     main.style.transition = "none";
     main.style.transform = "";
     main.style.opacity = "";
-    var y = window.scrollY;
-    selectView(view, { noScroll: true, trigger: "swipe" });
-    var tabs = $("[data-bib-tabs]"),
-      top = tabs ? contentTop() : 0;
+    var y = window.scrollY,
+      top = $("[data-bib-tabs]") ? contentTop() : 0; // lu avant de changer de section (sinon calcul forcé)
     if (y > top) window.scrollTo(0, top); // même endroit, sans défilement animé pendant le geste
+    selectView(view, { noScroll: true, trigger: "swipe" });
     var m = homeMain();
     if (!m || !m.isConnected) {
       snap.remove();
@@ -2863,7 +3133,9 @@
     m.style.willChange = "transform";
     m.style.transform = "translate3d(" + dir * window.innerWidth * 0.28 + "px, 0, 0)";
     mv.style.opacity = "0.22";
-    void m.offsetWidth;
+    // point de départ posé par un calcul de style seul (offsetWidth calculait aussi toute la mise en page)
+    void getComputedStyle(m).transform;
+    void getComputedStyle(mv).opacity;
     m.style.transition = "transform 260ms " + EASE;
     mv.style.transition = "opacity 260ms " + EASE;
     m.style.transform = "";
@@ -2949,9 +3221,11 @@
       var bar = $("[data-bib-tabs]");
       if (state.q || (bar && bar.classList.contains("searching"))) return false;
       if (document.body.classList.contains("now-playing-open")) return false;
+      if (openDrawer() || samplesSheet()) return false; // tiroir ouvert : glisser de côté ne change pas d'onglet
       var t = e.touches[0],
         target = e.target && e.target.closest ? e.target : null;
-      if (!target || t.clientX < 24) return false;
+      // Bord gauche : réservé au retour ; une page en profondeur de l'onglet (album Samples, fiche d'app) le prend ici.
+      if (!target || (t.clientX < 24 && !homeSubBack())) return false;
       if (
         target.closest(
           "input, textarea, select, .bib-sortrow, [data-bib-tabs], .global-transport, .now-playing-overlay"
@@ -2979,6 +3253,7 @@
           horiz: null,
           order: order,
           i: order.indexOf(state.view),
+          sub: !!homeSubBack(),
           pts: [[t0, e.touches[0].clientX]]
         };
         if (g.i < 0) g = null;
@@ -3021,8 +3296,9 @@
         if (e.cancelable) e.preventDefault(); // pas de défilement vertical pendant le geste
         var next = g.i + (mx < 0 ? 1 : -1),
           atEdge = next < 0 || next >= g.order.length;
+        if (g.sub && mx > 0) atEdge = false; // retour dans l'onglet : la page suit le doigt
         g.dx = atEdge ? mx / 3 : mx; // élastique au premier et au dernier onglet
-        g.to = atEdge ? null : next; // au bord, le point ne bouge pas
+        g.to = atEdge || (g.sub && mx > 0) ? null : next; // au bord (ou retour), le point ne bouge pas
         g.ratio = Math.abs(mx) / (window.innerWidth * SWIPE.half);
         if (!raf) raf = requestAnimationFrame(paintSwipe);
       },
@@ -3054,11 +3330,13 @@
         order = g.order;
       g = null;
       swallowUntil = Date.now() + 450; // le toucher qui suit le glisser n'ouvre pas la pochette
+      var sub = dir < 0 ? homeSubBack() : null;
+      if (sub && target == null) target = swipeTarget(1, dir, Math.abs(dx), v, 3); // retour possible même au 1er onglet
       if (target == null) slideBackInPlace(main);
-      else if (dir < 0 && samplesAlbumOpen()) {
-        // Page d'un album de Samples : glisser vers la droite = retour au mur, pas l'onglet d'avant.
+      else if (sub) {
+        // Page d'un album de Samples, fiche d'une app : glisser vers la droite = retour, pas l'onglet d'avant.
         slideBackInPlace(main);
-        window.InfraSamples.back("swipe");
+        sub();
       } else slideToTab(order[target], dir, main);
     }
     document.addEventListener("touchend", end, true);
@@ -3089,7 +3367,11 @@
       pre = { x: 0, y: 0, t: 0 }, // geste pas encore décidé (INFRA, 13/12 : la page glissait de côté en descendant)
       quietUntil = 0,
       quietAxis = "",
-      lastNpScroll = 0;
+      lastNpScroll = 0,
+      streamT0 = 0, // début du flot d'événements en cours (doigts posés)
+      lastScrollX = -1, // dernier défilement de côté / vertical d'une zone de la page (heure d'événement)
+      lastScrollY = -1,
+      scrollPos = typeof WeakMap === "function" ? new WeakMap() : null;
     var lastAbs = 0,
       rising = 0,
       peak = 0,
@@ -3112,6 +3394,13 @@
       function (e) {
         if (e.target && e.target.classList && e.target.classList.contains("now-playing-panel"))
           lastNpScroll = now();
+        var n = e.target;
+        if (!scrollPos || !n || n.nodeType !== 1) return;
+        var p = scrollPos.get(n) || { l: 0, t: 0 },
+          at = e.timeStamp || now();
+        if (n.scrollLeft !== p.l) lastScrollX = at;
+        if (n.scrollTop !== p.t) lastScrollY = at;
+        scrollPos.set(n, { l: n.scrollLeft, t: n.scrollTop });
       },
       true
     );
@@ -3204,6 +3493,8 @@
       if (!main || i < 0) return null;
       main.style.transition = "none";
       main.style.willChange = "transform";
+      var sub = dir < 0 ? homeSubBack() : null; // retour dans l'onglet : le point rouge ne bouge pas
+      if (sub) atEdge = false;
       return {
         axis: "x",
         limit: atEdge ? Infinity : 160,
@@ -3212,13 +3503,13 @@
         },
         move: function (d) {
           main.style.transform = "translate3d(" + -dir * (atEdge ? d / 3 : d) + "px, 0, 0)";
-          if (!atEdge) dotBetween(order[i], order[next], d / 110);
+          if (!atEdge && !sub) dotBetween(order[i], order[next], d / 110);
         },
         // lancé (≈ 2 500 px/s au seuil : > 40 px par événement) = jusqu'au premier / dernier onglet
         commit: function (_fast) {
-          if (dir < 0 && samplesAlbumOpen()) {
+          if (sub) {
             slideBackInPlace(main);
-            return window.InfraSamples.back("swipe");
+            return sub();
           }
           var far = false; // un glisser = une section (un lancé allait jusqu'au bout : Albums → Applications)
           slideToTab(order[far ? (dir > 0 ? order.length - 1 : 0) : next], dir, main);
@@ -3228,20 +3519,86 @@
         }
       };
     }
+    // Lecteur des Samples en plein écran (Samples, Mix, Les originaux) : → ou ↓ le ferme, comme le grand lecteur.
+    function fsSession(sheet, axis) {
+      var panel = sheet.querySelector(".sx-panel");
+      panel.style.transition = "none";
+      return {
+        axis: axis,
+        limit: 150,
+        delta: function (e) {
+          return axis === "y" ? -e.deltaY : -e.deltaX;
+        },
+        move: function (d) {
+          panel.style.transform = axis === "y" ? "translate3d(0, " + d + "px, 0)" : "translate3d(" + d + "px, 0, 0)";
+          // le fond noir s'éclaircit avec le geste : la page du dessous apparaît
+          sheet.style.transition = "none";
+          sheet.style.opacity = (1 - Math.min(0.45, d / 400)).toFixed(3);
+        },
+        commit: function () {
+          sheet.style.transition = sheet.style.opacity = ""; // le fondu de fermeture part d'ici
+          slideOut(panel, axis, function () {
+            var c = sheet.querySelector("[data-smp-close]");
+            if (c) c.click();
+          });
+        },
+        cancel: function () {
+          panel.style.transition = reduced() ? "none" : "transform 260ms " + EASE;
+          panel.style.transform = "";
+          sheet.style.transition = reduced() ? "none" : "opacity 260ms " + EASE;
+          sheet.style.opacity = "";
+          window.setTimeout(function () {
+            panel.style.transition = sheet.style.transition = "";
+          }, 270);
+        }
+      };
+    }
+    // Tiroir (Crédits, Samples « Par pays »…) : → = fiche d'avant de sa pile, ou fermer s'il n'y en a qu'une.
+    function drawerSession(d) {
+      var f = drawerFollow(d, "x");
+      return {
+        axis: "x",
+        limit: 120,
+        delta: function (e) {
+          return -e.deltaX;
+        },
+        move: f.move,
+        commit: f.commit,
+        cancel: f.cancel
+      };
+    }
+    // Un plein écran ne se ferme vers le bas que si ce geste a commencé tout en haut : un défilement qui
+    // remonte la liste puis bute en haut (élan compris) ne ferme rien.
+    function freshAtTop(e, stop) {
+      return atTop(e.target && e.target.nodeType === 1 ? e.target : stop, stop) && lastScrollY < streamT0;
+    }
+    function backBlocked(e) {
+      var target = e.target && e.target.closest ? e.target : null;
+      return lastScrollX >= streamT0 || (target && rowKeepsBack(target, document.body));
+    }
     function start(e) {
       if (document.body.classList.contains("now-playing-open")) {
         var panel = npPanel();
         if (!panel) return null;
-        if (vert(e) && e.deltaY < 0 && panel.scrollTop <= 0 && now() - lastNpScroll > 250)
+        if (vert(e) && e.deltaY < 0 && panel.scrollTop <= 0 && now() - lastNpScroll > 250 && freshAtTop(e, panel))
           return npSession("y");
         if (horiz(e) && e.deltaX < 0) return npSession("x");
         return null;
       }
-      if (!leansX(e)) return null;
       if ($(".is-open[aria-hidden='false']")) return null; // fenêtre ouverte (partage, installation…)
+      var sheet = samplesSheet();
+      if (sheet) {
+        if (vert(e) && e.deltaY < 0 && freshAtTop(e, sheet.querySelector(".sx-panel"))) return fsSession(sheet, "y");
+        if (horiz(e) && e.deltaX < 0 && !backBlocked(e)) return fsSession(sheet, "x");
+        return null;
+      }
+      if (!leansX(e)) return null;
+      // Tiroir ouvert : le geste lui revient, jamais à l'onglet de dessous (avant : → changeait d'onglet).
+      var drawer = openDrawer();
+      if (drawer) return e.deltaX < 0 && !backBlocked(e) ? drawerSession(drawer) : null;
       if (!isHome()) {
         var layer = edgeGesture.layer();
-        return e.deltaX < 0 && layer && layer.querySelector(".back") ? sheetSession() : null;
+        return e.deltaX < 0 && layer && layer.querySelector(".back") && !backBlocked(e) ? sheetSession() : null;
       }
       // Samples : le glissement d'onglet revient (INFRA, 16/12 : « à partir de Samples ça marche plus »).
       // Coupé le 13/12 parce que la page glissait en descendant ; le seuil ci-dessous (12 px, deux fois plus
@@ -3249,8 +3606,10 @@
       var bar = $("[data-bib-tabs]");
       if (state.q || (bar && bar.classList.contains("searching"))) return null;
       var target = e.target && e.target.closest ? e.target : null;
-      if (target && (target.closest("input, textarea, select") || scrollsSideways(target, document.body)))
-        return null;
+      if (target && target.closest("input, textarea, select")) return null;
+      // Page en profondeur (album des Samples, fiche d'app) : → = retour, une rangée au début n'y fait pas obstacle.
+      if (e.deltaX < 0 && homeSubBack()) return backBlocked(e) ? null : tabSession(-1);
+      if (target && scrollsSideways(target, document.body)) return null;
       return tabSession(e.deltaX > 0 ? 1 : -1);
     }
     function end(how) {
@@ -3278,12 +3637,14 @@
       "wheel",
       function (e) {
         if (e.ctrlKey) return; // pincer = zoom
-        if (inSamples(e)) return; // lecteur de samples ouvert : défilement normal de sa liste
+        // Déjà pris par la zone sous le pointeur (molette des années, carte zoomée…) : rien.
+        if (e.defaultPrevented) return;
         // Heure de l'événement, pas du traitement : une section lourde à construire (51 ms) faisait croire à un
         // nouveau geste, et un seul glisser sautait une section (diagnostic du 19/12/2026).
         var t = e.timeStamp || now(),
           gap = t - lastEvt;
         lastEvt = t;
+        if (gap > 150) streamT0 = t; // doigts levés puis reposés (l'élan suit les doigts sans blanc)
         if (!s && t < quietUntil && gap > 60) quietUntil = 0; // un blanc = les doigts se sont levés
         if (!s && t < quietUntil) {
           // élan du geste précédent : absorbé tant qu'il décroît ; des valeurs qui remontent deux fois de suite
@@ -3303,7 +3664,7 @@
         if (!s) {
           // Rien ne bouge tant que le geste n'est pas franchement de côté : au moins 12 px, et deux fois plus
           // de côté que de vertical (avant : un seul événement à peine penché suffisait, la page tremblait).
-          if (!document.body.classList.contains("now-playing-open")) {
+          if (!document.body.classList.contains("now-playing-open") && !samplesSheet()) {
             if (t - pre.t > 80) pre.x = pre.y = 0;
             pre.t = t;
             pre.x += Math.abs(e.deltaX);

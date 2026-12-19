@@ -212,7 +212,9 @@
         if (t.debut) add(JOUR, t.debut.slice(0, 10), { tr, r: "commencé" });
         if (t.fin && (!t.debut || t.fin.slice(0, 10) !== t.debut.slice(0, 10))) add(JOUR, t.fin.slice(0, 10), { tr, r: "dernière session" });
       }));
-      return { TR, SMP, ART, PLG, INS, SON, JOUR, AN, infoPlg: Object.fromEntries(D.plugins.map(p => [p.nom, p])) };
+      // Index gardés (fluidité 19/12/2026) : les banques d'un même éditeur et les morceaux avec tempo, calculés une fois.
+      var SONLAB = {}; Object.keys(SON).forEach(n => add(SONLAB, n.split(" — ")[0], n));
+      return { TR, SMP, ART, PLG, INS, SON, SONLAB, JOUR, AN, BPM: TR.filter(x => x.bpm), infoPlg: Object.fromEntries(D.plugins.map(p => [p.nom, p])) };
     })();
 
     var L = (k, txt) => '<button type="button" class="ln" data-k="' + esc(k) + '">' + txt + "</button>";
@@ -222,7 +224,8 @@
     var ligneM = (tr, d) => ["<b>" + esc(tr.titre) + "</b><small>" + esc(tr.album) + "</small>", d || "", tr.titre + " " + tr.album + " " + (d || ""), tr.cle];
     var rebond = (txt, k) => k ? ["<b>" + txt + "</b>", "", txt, k] : null;
     var pres = (arr, n) => arr.filter(Boolean).slice(0, n || 4);
-    var proche = (liste, cle, val, sauf) => liste.filter(x => x !== sauf).sort((a, b) => Math.abs(cle(a) - val) - Math.abs(cle(b) - val))[0];
+    // Le plus proche (le premier de la liste à égalité, comme l'ancien tri stable) : un passage, sans trier.
+    var proche = (liste, cle, val, sauf) => { var m, d = Infinity; for (var x of liste) { if (x === sauf) continue; var e = Math.abs(cle(x) - val); if (e < d) { d = e; m = x; } } return m; };
     var bouton = (cle, txt) => '<button type="button" class="ecouter" data-ecoute="' + cle + '"><span>▶</span> ' + txt + "</button>";
     var aSon = (ai, j) => !!(D.albums[ai] && D.albums[ai].titres[j] && D.albums[ai].titres[j].src);
     // Écouter partout (INFRA, 18/12 : « toujours avoir possibilité d'écouter un son, le samplé ou le sample »).
@@ -268,7 +271,7 @@
         if (t.instruments && t.instruments.length) sec.push(["Instruments", "<p>" + t.instruments.map(n => L("instrument:" + n, esc(n.split(" · ")[0]))).join(" · ") + "</p>"]);
         if (t.pistes && t.pistes.length) sec.push(["Pistes et plugins", t.pistes.map(p => '<p><b class="pn">' + esc(p[0]) + "</b> " + p[1].map(n => L("plugin:" + n, esc(n))).join(" · ") + "</p>").join("")]);
         if (t.sons && t.sons.length) sec.push(["Banques de sons", "<p>" + t.sons.map(n => L("son:" + n, esc(n))).join(" · ") + "</p>"]);
-        var avecBpm = NAV.TR.filter(x => x.bpm), memeT = t.bpm && proche(avecBpm, x => x.bpm, t.bpm, t);
+        var memeT = t.bpm && proche(NAV.BPM, x => x.bpm, t.bpm, t);
         var memeJ = t.debut && (NAV.JOUR[t.debut.slice(0, 10)] || []).map(x => x.tr).find(x => x !== t);
         var arts = t.samples.map(s => s.a).concat((t.voix || []).flatMap(v => v.aa)).filter(Boolean), memeA = null;
         for (var a of arts) { var o = NAV.ART[a].v.map(x => x.tr).concat([...NAV.ART[a].s].flatMap(sk => NAV.SMP[sk].uses)).find(x => x !== t); if (o) { memeA = [a, o]; break; } }
@@ -328,7 +331,7 @@
           rows: U.map(tr => ligneM(tr)), rebonds: pres(autres.map(([m, c]) => rebond("Autre instrument : " + esc(m.split(" · ")[0]) + ", " + nM(c), "instrument:" + m))) };
       },
       son(n) {
-        var U = NAV.SON[n] || [], lab = n.split(" — ")[0], meme = Object.keys(NAV.SON).filter(x => x !== n && x.split(" — ")[0] === lab).slice(0, 3);
+        var U = NAV.SON[n] || [], lab = n.split(" — ")[0], meme = (NAV.SONLAB[lab] || []).filter(x => x !== n).slice(0, 3);
         return { label: n.split(" — ")[1] || n, html: '<p class="tp">Banque de sons · ' + esc(lab) + '</p><h3 class="ti">' + esc(n.split(" — ")[1] || n) + '</h3><p class="tp">Sur ' + nM(U.length) + ".</p>",
           rows: U.map(tr => ligneM(tr)), rebonds: pres(meme.map(x => rebond("Aussi chez " + esc(lab) + " : " + esc(x.split(" — ")[1] || x), "son:" + x))) };
       },
@@ -543,49 +546,28 @@
       sm.onload = monde;
       document.head.appendChild(sm);
     }
-    var x0 = null, y0 = 0;
-    fiche.ontouchstart = e => { var t = e.touches[0]; x0 = t.clientX - fiche.getBoundingClientRect().left < 28 ? t.clientX : null; y0 = t.clientY; };
-    fiche.ontouchend = e => { if (x0 == null) return; var t = e.changedTouches[0]; if (t.clientX - x0 > 70 && Math.abs(t.clientY - y0) < 60) retour(); x0 = null; };
-    // iPhone : la feuille suit le doigt vers le bas (depuis la barre, ou quand la fiche est en haut) ; lâchée
-    // assez bas ou d'un geste vif, elle se ferme, sinon elle remonte.
-    var dg = null, petit = () => matchMedia("(max-width: 700px)").matches;
-    // Un seul jeu d'écouteurs : la page est refaite à chaque retour sur l'onglet, le tiroir reste.
+    // Gestes du tiroir au doigt (bord gauche = retour, tirer vers le bas = fermer) : bibliotheque.js
+    // (drawerTouch, INFRA 19/12/2026), le même moteur que le tiroir des Samples. Anciens écouteurs retirés.
+    fiche.ontouchstart = fiche.ontouchend = null;
     (fiche.__cnG || []).forEach(([t, f]) => fiche.removeEventListener(t, f));
-    var on = (t, f, o) => { fiche.addEventListener(t, f, o); fiche.__cnG.push([t, f]); };
     fiche.__cnG = [];
-    on("touchstart", e => {
-      if (!petit() || e.touches.length !== 1) { dg = null; return; }
-      var t = e.touches[0];
-      dg = { y: t.clientY, x: t.clientX, dy: 0, ok: null, haut: fiche.scrollTop <= 0 || !!e.target.closest(".barre"), pts: [[Date.now(), t.clientY]] };
-    }, { passive: true });
-    on("touchmove", e => {
-      if (!dg) return;
-      var t = e.touches[0], dy = t.clientY - dg.y, dx = t.clientX - dg.x;
-      if (dg.ok === null) { if (Math.abs(dy) < 8 && Math.abs(dx) < 8) return; dg.ok = dg.haut && dy > 0 && Math.abs(dy) > Math.abs(dx); if (!dg.ok) { dg = null; return; } dg.y = t.clientY; dy = 0; fiche.classList.add("cn-doigt"); voile.classList.add("cn-doigt"); }
-      if (e.cancelable) e.preventDefault();
-      dg.dy = Math.max(0, dy); dg.pts.push([Date.now(), t.clientY]); if (dg.pts.length > 6) dg.pts.shift();
-      fiche.style.transform = "translateY(" + dg.dy + "px)";
-      voile.style.opacity = String(Math.max(0, 1 - dg.dy / fiche.offsetHeight));
-    }, { passive: false });
-    var lacher = () => {
-      if (!dg || !dg.ok) { dg = null; return; }
-      var a = dg.pts[0], z = dg.pts[dg.pts.length - 1], v = (z[1] - a[1]) / Math.max(1, z[0] - a[0]), part = dg.dy > fiche.offsetHeight * 0.3 || (v > 0.5 && dg.dy > 30);
-      dg = null;
-      fiche.classList.remove("cn-doigt"); voile.classList.remove("cn-doigt");
-      fiche.style.transform = ""; voile.style.opacity = "";
-      if (part) fermer();
-    };
-    on("touchend", lacher); on("touchcancel", lacher);
     // Le jeu se prépare en avance, par petits morceaux, pendant qu'on lit la page : « Le chemin » s'ouvre sans attendre.
+    // Fluidité (19/12/2026, profil ralenti ×4) : seulement dans les temps morts du navigateur (requestIdleCallback,
+    // 4 ms au plus par tranche), et en pause tant que l'onglet Crédits n'est pas affiché (avant : des blocs de
+    // 57 à 79 ms qui continuaient sur les autres onglets et pendant les animations).
     (function chauffer() {
       var file = Object.keys(NAV.ART).map(a => "artiste:" + a).concat(Object.values(NAV.SMP).map(s => s.k), NAV.TR.map(t => t.cle)), vu = new Set(file);
-      var pas = () => {
-        if (!el.isConnected) return;
-        var t = performance.now();
-        while (file.length && performance.now() - t < 6) for (var n of voisins(file.pop())) if (!vu.has(n)) { vu.add(n); file.push(n); }
-        if (file.length) setTimeout(pas, 40);
+      var jeton = (el.__cnChauffe = (el.__cnChauffe || 0) + 1);
+      var ric = window.requestIdleCallback ? f => window.requestIdleCallback(f, { timeout: 2000 }) : f => setTimeout(() => f(null), 60);
+      var affiche = () => { var v = document.body.getAttribute("data-bib-view"); return !v || v === "credits"; };
+      var pas = dl => {
+        if (!el.isConnected || el.__cnChauffe !== jeton) return;
+        if (!affiche()) return void setTimeout(() => ric(pas), 1500); // onglet quitté : on attend son retour
+        var t = performance.now(), fin = t + Math.min(4, dl && !dl.didTimeout ? dl.timeRemaining() : 4);
+        do { for (var n of voisins(file.pop())) if (!vu.has(n)) { vu.add(n); file.push(n); } } while (file.length && performance.now() < fin);
+        if (file.length) ric(pas);
       };
-      setTimeout(pas, 1200);
+      setTimeout(() => ric(pas), 1200);
     })();
     // Quitter l'onglet ferme le tiroir.
     fermer();

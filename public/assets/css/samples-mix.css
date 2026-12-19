@@ -787,7 +787,7 @@
    « À suivre » dessous, en descendant. */
 @media (min-width: 981px) {
   .smp-sheet.sx-fs { --sx-big: min(100vh, 52vw); }
-  .smp-sheet.sx-fs, .smp-sheet.sx-fs.on { background: #000; }
+  .smp-sheet.sx-fs, .smp-sheet.sx-fs.on { background: #000; -webkit-backdrop-filter: none; backdrop-filter: none; } /* noir plein : le flou ne se voyait pas, il coûtait 8 images perdues sur 90 au repos (19/12, Claude) */
   .smp-sheet.sx-fs::before { display: none; }
   .smp-sheet.sx-fs .now-playing-backdrop { display: none; }
   .sx-fs .sx-panel {

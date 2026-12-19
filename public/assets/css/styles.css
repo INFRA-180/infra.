@@ -6977,3 +6977,51 @@ html .home-screen .container,
 /* Hauteur seule retenue (19/12) : « auto 520px » donnait aussi 520 px de LARGEUR, la page Titres s'élargissait à 552 px sur iPhone. */
 .bib-panel[data-bib-slot="titres"] .bib-alb { content-visibility: auto; contain-intrinsic-size: auto none auto 520px; }
 .bib-panel[data-bib-slot="titres"] .bib-list-rows > li { content-visibility: auto; contain-intrinsic-size: auto none auto 56px; }
+
+/* Responsive et fluidité (19/12/2026, Claude) ----------------------------------------------------------------
+   1. Plein écran lecteur sur ordinateur : le fond est noir plein, le flou d'arrière-plan ne se voit pas mais se
+      recalcule à chaque image (fondu d'ouverture compris) → retiré, rendu identique. */
+@media (min-width: 981px) {
+  .now-playing-overlay { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+/* 2. Une seule marge gauche : entre 640 et 959 px le lecteur du bas partait à 20 px, le contenu à 16 (ci-dessous).
+   3. iPhone en paysage (viewport-fit=cover) : l'encoche et les coins prenaient le début des onglets, des titres
+      et du lecteur. La page est rentrée de la zone sûre ; en portrait elle vaut 0, rien ne bouge. */
+body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+@media (max-width: 639px) {
+  .global-transport, #infraSpaPersist .global-transport {
+    padding-left: calc(16px + env(safe-area-inset-left, 0px)) !important; padding-right: calc(6px + env(safe-area-inset-right, 0px)) !important;
+  }
+}
+@media (min-width: 640px) and (max-width: 959px) {
+  .global-transport, #infraSpaPersist .global-transport {
+    padding-left: calc(16px + env(safe-area-inset-left, 0px)) !important; padding-right: calc(10px + env(safe-area-inset-right, 0px)) !important;
+  }
+}
+/* 4. Cibles tactiles : les onglets font 34 px de haut ; la zone de toucher est portée à 44 sans rien changer
+      à l'écran (calque invisible, 8 px de chaque côté dans les 24 px entre deux onglets). */
+@media (pointer: coarse) {
+  .bib-tab::before { content: ""; position: absolute; inset: -5px -8px; }
+  .bib-tab:nth-last-child(1 of .bib-tab)::before { right: 0; } /* sinon la rangée défile 8 px de plus */
+}
+/* 5. iPhone en paysage (≤ 859 × 500) : le lecteur plein écran empilait une pochette de 540 px, titre et commandes
+      sortaient de l’écran. Pochette à gauche à la hauteur de l’écran, titre, barre et commandes à droite
+      (même idée que le plein écran Mac). Au-delà de 860 px la mise en page existante tient déjà. */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 859px) {
+  .now-playing-panel {
+    width: calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+    --now-playing-content-width: 100%;
+    grid-template-columns: min(calc(100dvh - 96px - env(safe-area-inset-bottom, 0px)), 36vw) minmax(0, 1fr);
+    column-gap: 24px; row-gap: 12px; align-content: start;
+    margin: 0 auto;
+  }
+  .now-playing-swipe-zone { grid-column: 1 / -1; width: 100%; }
+  .now-playing-panel > .now-playing-cover-wrap {
+    grid-column: 1; grid-row: 2 / span 4; align-self: start;
+    width: 100%; max-width: none; height: auto; aspect-ratio: 1 / 1; margin: 0;
+  }
+  .now-playing-panel > .now-playing-cover-wrap .now-playing-cover { width: 100%; height: 100%; }
+  .now-playing-side > .now-playing-meta, .now-playing-side > .now-playing-progress-wrap,
+  .now-playing-side > .now-playing-controls, .now-playing-panel > .now-playing-up-next { grid-column: 2; width: 100%; max-width: none; }
+  .now-playing-main-controls { column-gap: 0; } /* iPhone SE en paysage : les 5 boutons tiennent dans la colonne */
+}

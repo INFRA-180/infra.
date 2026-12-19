@@ -326,6 +326,17 @@
     licences: function () {
       vue = { nom: "licences" };
     },
+    // Gestes de retour (bibliotheque.js, INFRA 19/12/2026) : fiche d'app ou licences ouvertes ? et y revenir.
+    profond: function () {
+      return vue.nom !== "grille" && !!root && root.isConnected;
+    },
+    retour: function () {
+      if (vue.nom === "grille") return false;
+      vue = { nom: "grille" };
+      track("app_back", { via: "geste" });
+      afficher();
+      return true;
+    },
     ouvrir: function (id) {
       vue = { nom: "fiche", id: id };
       track("app_open", { app: id, depuis: "accueil" });

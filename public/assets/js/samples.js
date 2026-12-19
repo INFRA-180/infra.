@@ -136,6 +136,7 @@
     );
   }
   function load() {
+    prewarmCtx();
     if (data) return Promise.resolve(data);
     if (loading) return loading;
     loading = Promise.all([
@@ -1005,6 +1006,7 @@
     if (!panel) return;
     lastPanel = panel;
     injectCss();
+    prewarmCtx();
     if (!data) {
       panel.innerHTML = '<p class="bib-empty">Chargement…</p>';
       load()
@@ -1972,7 +1974,8 @@
     }
     if (!first) return;
     if (st.mix) loadMixData(); // F1 : volume égal (fichier absent : rien ne change)
-    ensureCtx(true); // dans le geste : indispensable sur iPhone
+    // dans le geste : indispensable sur iPhone. Ouvert sans lecture (cue) : attend le premier appui sur ▶.
+    if (!(cue && !st.mix)) ensureCtx(true);
     // F3 : eng.lastEnd restait celui de la fermeture d'avant : le silence se compte depuis l'ouverture
     if (eng.ctx) eng.lastEnd = eng.ctx.currentTime;
     // M3 : ton morceau passe par le moteur (lecteur du lot) ; le lecteur du site n'est plus débloqué ni
@@ -4927,6 +4930,72 @@
     } catch (_e) {}
     track("samples_lock", { cause: "ctx_new", ctx: old.state });
   }
+  function makeCtx(AC) {
+    eng.ctx = newCtx(AC);
+    if (!eng.ctx) return null;
+    // M6 : coupure du contexte venue de l'extérieur (appel, Siri, verrouillage) notée ; au retour, les
+    // passages en retard et la position sont relus tout de suite.
+    var c0 = eng.ctx,
+      last = c0.state;
+    c0.onstatechange = function () {
+      var s = c0.state;
+      if (s === last || !sheet || sheet.hidden) return (last = s);
+      last = s;
+      if (!eng.ownSuspend) track("samples_lock", { cause: "ctx", ctx: s });
+      if (s === "running")
+        setTimeout(function () {
+          clockTick();
+          engTick();
+        }, 0);
+    };
+    return eng.ctx;
+  }
+  // Fluidité (19/12/2026, profil ralenti ×4) : créer l'AudioContext prend 140 ms ; fait à l'ouverture du
+  // tiroir, il saccadait son animation. Sur ordinateur (souris), il se prépare à l'arrêt (suspend) après un
+  // premier geste : dans un temps mort quand la page est calme depuis 1,5 s, ou dès l'appui de la souris sur
+  // une tuile du mur (avant le clic qui ouvre le tiroir). ensureCtx(true) le relance dans le geste de lecture.
+  // iPhone / iPad (doigt) : inchangé, créé dans le geste (WebKit : un contexte préparé hors geste peut ne
+  // jamais repartir).
+  var prewarmOn = false;
+  function prewarmCtx() {
+    if (prewarmOn || !eng || eng.ctx) return;
+    var AC = audioCtor();
+    if (!AC || !window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
+    prewarmOn = true;
+    var timer = 0,
+      kinds = ["pointerdown", "wheel", "keydown", "touchstart"];
+    var stop = function () {
+      clearTimeout(timer);
+      kinds.forEach(function (k) {
+        window.removeEventListener(k, onInput, true);
+      });
+    };
+    var go = function () {
+      stop();
+      if (eng.ctx || !makeCtx(AC)) return;
+      try {
+        if (eng.ctx.state === "running" && (!sheet || sheet.hidden)) eng.ctx.suspend();
+      } catch (_e) {}
+    };
+    var quiet = function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        if (window.requestIdleCallback) window.requestIdleCallback(go, { timeout: 1000 });
+        else go();
+      }, 1500);
+    };
+    function onInput(e) {
+      if (eng.ctx) return stop();
+      var t = e.target;
+      if (e.type === "pointerdown" && e.pointerType === "mouse" && t && t.closest && t.closest("[data-smp-wall]")) return go();
+      quiet();
+    }
+    kinds.forEach(function (k) {
+      window.addEventListener(k, onInput, { capture: true, passive: true });
+    });
+    quiet();
+  }
   // À appeler DANS le geste (clic, touche) : sur iPhone, l'AudioContext ne démarre qu'ainsi.
   // gesture : vrai geste de l'utilisateur (le seul moment où un contexte bloqué peut être recréé).
   function ensureCtx(gesture) {
@@ -4936,25 +5005,7 @@
     var AC = audioCtor();
     if (!AC) return null;
     if (eng.ctx && gesture && (eng.stuck || eng.ctx.state === "closed")) renewCtx();
-    if (!eng.ctx) {
-      eng.ctx = newCtx(AC);
-      if (!eng.ctx) return null;
-      // M6 : coupure du contexte venue de l'extérieur (appel, Siri, verrouillage) notée ; au retour, les
-      // passages en retard et la position sont relus tout de suite.
-      var c0 = eng.ctx,
-        last = c0.state;
-      c0.onstatechange = function () {
-        var s = c0.state;
-        if (s === last || !sheet || sheet.hidden) return (last = s);
-        last = s;
-        if (!eng.ownSuspend) track("samples_lock", { cause: "ctx", ctx: s });
-        if (s === "running")
-          setTimeout(function () {
-            clockTick();
-            engTick();
-          }, 0);
-      };
-    }
+    if (!eng.ctx && !makeCtx(AC)) return null;
     if (eng.ctx.state !== "running") {
       resumeCtx(false);
       try {
@@ -6015,17 +6066,25 @@
 
   // Glisser vers le bas pour fermer, comme le grand lecteur (INFRA, 19/11). Seulement quand le panneau est
   // tout en haut, jamais depuis la barre de lecture ni les tris ; suit le doigt, ferme au-delà de 110 px
-  // ou sur un geste rapide.
+  // ou sur un geste rapide. Depuis le bord gauche, glisser vers la droite ferme aussi (retour, INFRA 19/12).
+  // Fermé, le panneau finit de sortir de l'écran pendant le fondu (avant : il sautait en place puis s'effaçait).
+  function reduceMotion() {
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
   function bindSwipeClose() {
     var panel = $(".sx-panel", sheet),
       y0 = null,
       x0 = 0,
       t0 = 0,
       dy = 0,
+      axis = "",
+      edge = false,
       live = false;
     var reset = function (anim) {
-      panel.style.transition = anim ? "transform .22s ease" : "";
+      panel.style.transition = anim && !reduceMotion() ? "transform .22s ease" : "";
       panel.style.transform = "";
+      sheet.style.transition = anim && !reduceMotion() ? "opacity .22s ease" : "";
+      sheet.style.opacity = "";
       y0 = null;
       dy = 0;
       live = false;
@@ -6033,13 +6092,16 @@
     panel.addEventListener(
       "touchstart",
       function (e) {
-        if (e.touches.length !== 1 || panel.scrollTop > 2) return (y0 = null);
+        if (e.touches.length !== 1) return (y0 = null);
+        edge = e.touches[0].clientX < 24;
+        if (panel.scrollTop > 2 && !edge) return (y0 = null);
         var t = e.target;
-        if (t.closest && t.closest("[data-smp-bar],.sx-ctr,input,a")) return (y0 = null);
+        if (!edge && t.closest && t.closest("[data-smp-bar],.sx-ctr,input,a")) return (y0 = null);
         y0 = e.touches[0].clientY;
         x0 = e.touches[0].clientX;
         t0 = Date.now();
         dy = 0;
+        axis = "";
         live = false;
       },
       { passive: true },
@@ -6050,28 +6112,48 @@
         if (y0 == null) return;
         if (e.touches.length !== 1) return reset(true);
         var d = e.touches[0].clientY - y0,
-          dx = Math.abs(e.touches[0].clientX - x0);
+          dx = e.touches[0].clientX - x0;
         if (!live) {
-          if (d < 8 || dx > d) {
-            if (d < -4 || dx > 12) y0 = null;
+          if (edge && dx > 8 && dx > Math.abs(d)) axis = "x";
+          else if (panel.scrollTop <= 2 && d >= 8 && Math.abs(dx) <= d) axis = "y";
+          else {
+            if (d < -4 || Math.abs(dx) > 12 || (edge && dx < -4)) y0 = null;
             return;
           }
           live = true;
+          t0 = Date.now();
+          x0 = e.touches[0].clientX; // le geste part d'ici : pas de saut de la zone morte
+          y0 = e.touches[0].clientY;
+          d = dx = 0;
         }
-        dy = Math.max(0, d);
+        dy = Math.max(0, axis === "x" ? dx : d);
         if (e.cancelable) e.preventDefault();
         panel.style.transition = "";
-        panel.style.transform = "translateY(" + dy.toFixed(1) + "px)";
+        panel.style.transform = axis === "x" ? "translate3d(" + dy.toFixed(1) + "px, 0, 0)" : "translate3d(0, " + dy.toFixed(1) + "px, 0)";
+        // le fond s'éclaircit avec le doigt : la page du dessous apparaît
+        sheet.style.transition = "none";
+        sheet.style.opacity = (1 - Math.min(0.45, dy / 600)).toFixed(3);
       },
       { passive: false },
     );
     var end = function () {
       if (y0 == null) return;
       var fast = live && dy > 40 && dy / Math.max(1, Date.now() - t0) > 0.6;
-      if (live && (dy > 110 || fast)) {
-        track("samples_swipe_close", {});
-        reset(false);
+      if (live && (dy > (axis === "x" ? window.innerWidth / 3 : 110) || fast)) {
+        track("samples_swipe_close", { axis: axis });
+        y0 = null;
+        live = false;
+        if (reduceMotion()) {
+          reset(false);
+          return close();
+        }
+        sheet.style.transition = sheet.style.opacity = ""; // le fondu de fermeture part d'ici
+        panel.style.transition = "transform .24s cubic-bezier(.2,.8,.2,1)";
+        panel.style.transform = axis === "x" ? "translate3d(100vw, 0, 0)" : "translate3d(0, 100vh, 0)";
         close();
+        setTimeout(function () {
+          panel.style.transition = panel.style.transform = "";
+        }, 320);
       } else reset(true);
     };
     panel.addEventListener("touchend", end);

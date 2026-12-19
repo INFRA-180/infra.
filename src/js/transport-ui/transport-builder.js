@@ -391,6 +391,7 @@ export function createTransportBuilder(R) {
         let swipeAxis = "";
         let swipeStartTs = 0;
         let swipeInput = "";
+        let swipeTarget = null;
         // Hauteur du panneau lue une fois au début du geste (14/12/2026) : la relire à chaque mouvement,
         // juste après avoir écrit transform, forçait un calcul de mise en page (et comptait l'échelle).
         let swipePanelHeight = 1;
@@ -399,8 +400,13 @@ export function createTransportBuilder(R) {
         const SWIPE_CLOSE_MIN_DELTA = 42;
         const SWIPE_CLOSE_VELOCITY = 0.28;
 
+        // Ordinateur = écran large ET souris (19/12/2026) : un iPhone en paysage (≥ 641 px) était pris pour un
+        // ordinateur et le glisser du haut vers le bas ne fermait plus le plein écran.
         function isDesktopOverlayLayout() {
-          return typeof window.matchMedia !== "function" || window.matchMedia("(min-width: 641px)").matches;
+          return (
+            typeof window.matchMedia !== "function" ||
+            window.matchMedia("(min-width: 641px) and (hover: hover) and (pointer: fine)").matches
+          );
         }
 
         function resetSwipeVisual() {
@@ -444,6 +450,7 @@ export function createTransportBuilder(R) {
           if (swipeActive) return;
           if (!shouldStartSwipe(target)) return false;
           swipePointerId = pointerId;
+          swipeTarget = target;
           swipeInput = inputType || "pointer";
           swipeStartX = clientX;
           swipeStartY = clientY;
@@ -506,6 +513,9 @@ export function createTransportBuilder(R) {
         }
 
         overlay.addEventListener("pointerdown", function (event) {
+          // Doigt (19/12/2026) : géré par touchstart / touchmove ci-dessous. Par le pointeur, le défilement du
+          // panneau envoyait pointercancel et le glisser vers le bas ne fermait que depuis la pochette.
+          if (event.pointerType === "touch") return;
           if (!beginSwipe(event.target, event.clientX, event.clientY, event.pointerId, "pointer")) return;
           event.preventDefault();
           if (typeof overlay.setPointerCapture === "function") {
@@ -586,8 +596,9 @@ export function createTransportBuilder(R) {
           function (event) {
             if (!event.changedTouches || !event.changedTouches.length) return;
             const touch = event.changedTouches[0];
-            if (!beginSwipe(event.target, touch.clientX, touch.clientY, null, "touch")) return;
-            event.preventDefault();
+            // Pas de preventDefault ici : un toucher (lien de l'album, pochette) reste un clic, et le panneau
+            // peut encore défiler ; on décide au premier mouvement.
+            beginSwipe(event.target, touch.clientX, touch.clientY, null, "touch");
           },
           { passive: false }
         );
@@ -598,6 +609,14 @@ export function createTransportBuilder(R) {
             if (swipeInput !== "touch" || !swipeActive) return;
             if (!event.changedTouches || !event.changedTouches.length) return;
             const touch = event.changedTouches[0];
+            // Vers le haut, ou panneau déjà défilé (hors pochette et titre) : c'est un défilement, on le laisse.
+            const firm = swipeTarget && swipeTarget.closest(
+              "[data-now-playing-swipe-zone], .now-playing-cover-wrap, .now-playing-title, .now-playing-album"
+            );
+            if (touch.clientY - swipeStartY < 0 || (!firm && overlayPanel.scrollTop > 2)) {
+              cancelSwipe();
+              return;
+            }
             if (moveSwipe(touch.clientX, touch.clientY)) event.preventDefault();
           },
           { passive: false }
@@ -607,7 +626,8 @@ export function createTransportBuilder(R) {
           "touchend",
           function (event) {
             if (swipeInput !== "touch") return;
-            if (event && typeof event.preventDefault === "function") event.preventDefault();
+            // seulement après un vrai glisser : un simple toucher garde son clic
+            if (swipeAxis && event && typeof event.preventDefault === "function") event.preventDefault();
             endSwipe(null);
           },
           { passive: false }
@@ -1907,7 +1927,11 @@ export function createTransportBuilder(R) {
       if (!audioState.overlayEscapeBound) {
         document.addEventListener("keydown", function (event) {
           if (event.key === "Escape" && audioState.nowPlayingOpen) {
-            if (audioState.nowPlayingQueueOpen) {
+            // Mac (≥ 981 px) : « À suivre » est dans le panneau (is-queue-inline), toujours « ouverte » ;
+            // un seul Échap ferme le plein écran (avant : il en fallait deux).
+            const overlayEl = audioState.transport && audioState.transport.overlay;
+            const queueInline = Boolean(overlayEl && overlayEl.classList.contains("is-queue-inline"));
+            if (audioState.nowPlayingQueueOpen && !queueInline) {
               setNowPlayingQueueOpen(false);
               return;
             }

@@ -8,6 +8,15 @@
 (function () {
   "use strict";
   if (window.InfraCreditsPage) return;
+  // Un onglet ouvert avant une mise à jour garde l'ancien styles.css, mais ce fichier arrive à jour (GitHub Pages ignore ?v=) :
+  // sans ces règles, les ▶ s'affichaient en boutons encadrés (vu par INFRA le 19/12). Jamais de cadre.
+  if (!document.getElementById("cn-sur")) {
+    var st = document.createElement("style"); st.id = "cn-sur";
+    st.textContent = ".cnf .tr2l{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:stretch;border-top:1px solid rgba(0,0,0,.09)}.cnf .tr2l .tr2{border-top:0}" +
+      ".cnf .tr2p,.cnf .ecouter{-webkit-appearance:none;appearance:none;border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer}" +
+      ".cnf .tr2p{display:grid;place-items:center start;font-size:14px}.cnf .bl p.lj{position:relative;padding-left:34px}.cnf .bl p.lj .tr2p{position:absolute;left:0;top:0;bottom:0;width:34px}";
+    document.head.appendChild(st);
+  }
 
   var MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
   var COUL = { FabFilter: "#f2a33a", "Universal Audio": "#8d8d8d", Soundtoys: "#e2474b", Arturia: "#3d7be0", "Analog Obsession": "#6aa36f",

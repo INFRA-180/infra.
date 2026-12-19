@@ -162,7 +162,7 @@
             '<img class="' + (a.ios ? "ios" : "") + '" src="' + esc(url("assets/apps/unis/" + a.id + "-" + ton + ".png" + (BUILD ? "?v=" + BUILD : ""))) + '" alt="" loading="lazy" width="256" height="256">' +
             "<b>" + esc(a.nom) + "</b><span>" + (a.bientot ? "<em>bientôt</em>" : esc(a.ligne)) + "</span></button></li>";
         }).join("") +
-        '</ul><p class="acc-promesse"><u>100 % local</u> · sans compte · rien ne part sur Internet</p>';
+        '</ul><p class="acc-promesse"><u>100 % local</u></p>';
     }, function () {});
   }
   function sombre() {

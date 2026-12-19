@@ -14,7 +14,10 @@
     var st = document.createElement("style"); st.id = "cn-sur";
     st.textContent = ".cnf .tr2l{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:stretch;border-top:1px solid rgba(0,0,0,.09)}.cnf .tr2l .tr2{border-top:0}" +
       ".cnf .tr2p,.cnf .ecouter{-webkit-appearance:none;appearance:none;border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer}" +
-      ".cnf .tr2p{display:grid;place-items:center start;font-size:14px}.cnf .bl p.lj{position:relative;padding-left:34px}.cnf .bl p.lj .tr2p{position:absolute;left:0;top:0;bottom:0;width:34px}" +
+      ".cnf .tr2p{display:flex;align-items:center;justify-content:flex-start;font-size:0}.cnf .tr2p::before{content:\"\";border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:2px}" +
+      ".cnf .ecouter{display:inline-flex;align-items:center;gap:12px;margin:16px 0 4px;font-size:19px;font-weight:800}.cnf .ecouter span{display:inline-block;width:0;height:0;font-size:0;background:none;border-left:16px solid currentColor;border-top:10px solid transparent;border-bottom:10px solid transparent}" +
+      ".cnp .c:focus-visible,.cnf .tr2p:focus-visible,.cnf .ecouter:focus-visible{outline:none}.cnf .bl p.lj{position:relative;padding-left:34px}.cnf .bl p.lj .tr2p{position:absolute;left:0;top:0;bottom:0;width:34px}" +
+      ".cnf .fh{align-items:end}.cnf .fh p{margin:8px 0 0;line-height:1}.cnf .fh>div{padding-bottom:1px}" +
       ".cn-pt{display:inline-block;width:.42em;height:.42em;border-radius:50%;background:#e0353b;margin-left:.12em;vertical-align:baseline}";
     document.head.appendChild(st);
   }

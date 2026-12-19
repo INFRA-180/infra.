@@ -7,12 +7,12 @@
 (function () {
   "use strict";
 
-  const VIEWS = [["pays", "Par pays"], ["date", "Par date"], ["genre", "Par genre"], ["voyage", "Comment ça marche"]];
+  const VIEWS = [["pays", "Par pays"], ["date", "Par date"], ["genre", "Par genre"], ["labels", "Par label"], ["voyage", "Comment ça marche"]];
   const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const jourFr = d => d ? +d.slice(8, 10) + " " + MOIS[+d.slice(5, 7) - 1] + " " + d.slice(0, 4) : "";
   const moisFr = d => d ? MOIS[+d.slice(5, 7) - 1] + " " + d.slice(0, 4) : "date à trouver";
-  const pl = (n, m) => n + " " + m + (n > 1 ? (/(eau|au)$/.test(m) ? "x" : "s") : "");
+  const pl = (n, m) => n + " " + m + (n > 1 && !/[sxz]$/.test(m) ? (/(eau|au)$/.test(m) ? "x" : "s") : "");
   // « vient de France », « du Japon », « des États-Unis », « d'Argentine »
   const de = p => /^(États-Unis|Pays-Bas|Philippines|Émirats)/.test(p) ? "des " + p : /e$/.test(p) && !/^(Mexique|Cambodge|Mozambique|Zimbabwe)$/.test(p) ? (/^[AEIOUÉÈÎÔ]/i.test(p) ? "d'" : "de ") + p : /^[AEIOUÉÈÎÔ]/i.test(p) ? "d'" + p : "du " + p;
   const reduit = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -20,7 +20,7 @@
   let ROOT = "";
   const ASSET = u => u ? ROOT + u : "";
   let D = null, K = null, pData = null, pCarte = null;
-  let SM, PAYS, RANG, SANS, PAYSV, RANGV, GR, GRL;
+  let SM, PAYS, RANG, SANS, PAYSV, RANGV, GR, GRL, VIL, LAB, LABL;
 
   function racine(r) { r = r == null ? "" : String(r); return r && !r.endsWith("/") ? r + "/" : r; }
   function charger() {
@@ -36,22 +36,41 @@
   function preparer() {
     SM = D.sm; const G = D.genres || {}, GK = Object.keys(G);
     SM.s.forEach((s, i) => { s.id = i; const g = G[s.a + "|" + s.t] || G[GK.find(k => { const [a, t] = k.split("|"); return a === s.a && t && s.t.startsWith(t); })];
-      if (g) { Object.assign(s, { g: g.genre, st: g.styles || [], lb: g.label, gk: g.confiance }); if (+g.annee && (!+s.an || +g.annee < +s.an)) { s.anSite = s.an; s.an = String(g.annee); } } });
+      if (g) { Object.assign(s, { g: g.genre, st: g.styles || [], lb: g.label, gk: g.confiance }); if (+g.annee && (!+s.an || +g.annee < +s.an) && !(s.cr && s.cr.k === "sûr")) { s.anSite = s.an; s.an = String(g.annee); } } });
     (SM.ac || []).forEach((v, i) => v.id = i);
     PAYS = {}; SM.s.forEach(s => { if (!s.iso) return; (PAYS[s.iso] = PAYS[s.iso] || { iso: s.iso, nom: s.p, l: [] }).l.push(s); });
     RANG = Object.values(PAYS).sort((a, b) => b.l.length - a.l.length);
     SANS = SM.s.filter(s => !s.iso);
     PAYSV = {}; (SM.ac || []).forEach(v => { if (v.iso) (PAYSV[v.iso] = PAYSV[v.iso] || { iso: v.iso, nom: v.p, l: [] }).l.push(v); });
     RANGV = Object.values(PAYSV).sort((a, b) => b.l.length - a.l.length);
+    // Les villes (INFRA 19/12 : « un point à Marseille, des points à Paris ») : par mode, une ville = ses artistes
+    VIL = { s: {}, v: {} };
+    [["s", SM.s], ["v", SM.ac || []]].forEach(([m, l]) => l.forEach(x => { const k = cleVille(x); if (!k) return;
+      const o = VIL[m][k] = VIL[m][k] || { k, iso: x.iso, nom: k.split("|")[1], l: [], a: new Set() }; o.l.push(x); o.a.add(x.a); }));
+    // Les labels (INFRA 19/12 : « une section label, mais que s'il y en a assez ») : crédits du disque, sinon le label du genre (Discogs)
+    LAB = {}; SM.s.concat(SM.ac || []).forEach(x => { const nom = (x.cr && x.cr.l) || x.lb, k = nom ? cleLabel(nom, x.iso) : ""; if (!k) return;
+      const o = LAB[k] = LAB[k] || { k, l: [], f: {} }, f = nomLabel(nom); o.f[f] = (o.f[f] || 0) + 1; o.l.push(x); x.lk = k; });
+    Object.values(LAB).forEach(o => { o.nom = LABEL_NOM[o.k] || Object.entries(o.f).sort((a, b) => b[1] - a[1] || /’/.test(b[0]) - /’/.test(a[0]) || a[0].length - b[0].length)[0][0];
+      const an = o.l.map(x => +x.an).filter(Boolean); o.a0 = an.length ? Math.min(...an) : 0; o.a1 = an.length ? Math.max(...an) : 0; });
+    LABL = Object.values(LAB).filter(o => o.l.length >= LABEL_MIN).sort((a, b) => b.l.length - a.l.length || a.nom.localeCompare(b.nom, "fr"));
     GR = {}; SM.s.forEach(s => (GR[s.g || "Genre à trouver"] = GR[s.g || "Genre à trouver"] || []).push(s));
     GRL = Object.entries(GR).sort((a, b) => (a[0] === "Genre à trouver") - (b[0] === "Genre à trouver") || b[1].length - a[1].length);
   }
+
+  // Labels : même maison = même nom sans casse, accents, apostrophes, « Records », « Corp »… ; ce qui suit « / » ou « ( » (distributeur) est ignoré
+  // MMS = Mangemort Squad, le label de Freeze Corleone ; Columbia : Nippon Columbia (Japon) et Columbia d'EMI (Angleterre) sont deux maisons différentes
+  const LABEL_MIN = 3, LABEL_ALIAS = { mangemortsquad: "mms", columbiastudio2stereo: "columbiaemi" }, LABEL_PAYS = { "columbia|JP": "nipponcolumbia", "columbia|GB": "columbiaemi" }, LABEL_NOM = { nipponcolumbia: "Nippon Columbia", columbiaemi: "Columbia (EMI)" };
+  const nomLabel = l => String(l).split(/\s*[/(]|,\s*série/)[0].trim();
+  const cleLabel = (l, iso) => { const k = nomLabel(l).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, "").replace(/\b(records?|recordings?|reccords|corp|music|entertainment|ent|productions?)\b\.?/gi, " ").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+    return LABEL_ALIAS[k] || LABEL_PAYS[k + "|" + iso] || k; };
+  const labelDe = x => x.lk && LAB[x.lk] && LAB[x.lk].l.length >= LABEL_MIN ? LAB[x.lk] : null;
 
   function equalEarth(lon, lat) {
     const A1 = 1.340264, A2 = -0.081106, A3 = 0.000893, A4 = 0.003796, M = Math.sqrt(3) / 2, S = K.S;
     const l = lon * Math.PI / 180, th = Math.asin(M * Math.sin(lat * Math.PI / 180)), t2 = th * th, t6 = t2 * t2 * t2;
     return [S * 2 * Math.sqrt(3) * l * Math.cos(th) / (3 * (9 * A4 * t6 * t2 + 7 * A3 * t6 + 3 * A2 * t2 + A1)), -S * th * (A4 * t6 * t2 + A3 * t6 + A2 * t2 + A1)];
   }
+  const ouVille = k => equalEarth(SM.villes[k][1], SM.villes[k][0]);
   const ou = s => s.iso && SM.coord[s.iso] ? equalEarth(SM.coord[s.iso][1], SM.coord[s.iso][0]) : null;
 
   // Le traitement, en mots simples (comme la section Samples du site)
@@ -66,11 +85,16 @@
   const conf = s => s.k === "sûr" ? "" : s.k === "probable" ? " (probable)" : "";
   const deca = s => +s.an ? Math.floor(+s.an / 10) * 10 : null;
   const ville = v => esc(v.split(/ \(|, /)[0]);
+  // clé d'une ville « ISO|Ville » si on a ses coordonnées (data : sm.villes, sm.villesAlias)
+  const cleVille = x => { if (!x.iso || !x.v || !SM.villes) return ""; let k = x.iso + "|" + String(x.v).split(/ \(|, | puis /)[0].trim(); k = (SM.villesAlias || {})[k] || k; return SM.villes[k] ? k : ""; };
+  // Un même couple (morceau d'INFRA, sample ou a cappella) n'existe qu'une fois ; ses autres versions sont dans « aussi »
+  const dans = (x, al, tr) => (x.al === al && x.tr === tr) || (x.aussi || []).some(o => o.al === al && o.tr === tr);
+  const autres = (x, voix) => (x.aussi || []).filter(o => !(voix && o.instru)).map(o => o.al === x.al ? "aussi en " + esc(o.tr) : o.instru ? "aussi en instrumental sur " + esc(o.al) : "aussi sur " + esc(o.al)).join(" · ");
   const Lk = (k, t) => '<button type="button" class="smo-ln" data-k="' + esc(k) + '">' + t + "</button>";
   const vignette = (u, cls) => u ? '<img src="' + esc(ASSET(u)) + '" alt="" loading="lazy">' : '<span class="smo-vi' + (cls ? " " + cls : "") + '"></span>';
   const ligneS = s => '<button type="button" class="smo-li" data-k="s:' + s.id + '">' + vignette(s.img) +
     '<span><b>« ' + esc(s.t) + " »</b><small>" + esc(s.a) + (s.an ? " · " + s.an : "") + (s.p ? " · " + esc(s.p) : "") + "</small></span><i>›</i></button>";
-  const ligneV = v => '<button type="button" class="smo-li" data-k="v:' + v.id + '"><span class="smo-vi smo-vv">' + esc((v.a || "?").slice(0, 1)) + '</span><span><b>« ' + esc(v.t) + " »</b><small>" + esc(v.a) + (v.alb ? " · " + esc(v.alb) : "") + (v.p ? " · " + esc(v.p) : "") + "</small></span><i>›</i></button>";
+  const ligneV = v => '<button type="button" class="smo-li" data-k="v:' + v.id + '">' + (v.img ? vignette(v.img) : '<span class="smo-vi smo-vv">' + esc((v.a || "?").slice(0, 1)) + '</span>') + '<span><b>« ' + esc(v.t) + " »</b><small>" + esc(v.a) + (v.alb ? " · " + esc(v.alb) : "") + (v.p ? " · " + esc(v.p) : "") + "</small></span><i>›</i></button>";
 
   // Expliquer en mots simples ce qu'INFRA a fait au sample
   function apprendre(s) {
@@ -97,60 +121,86 @@
   const arbre = (l, quoi) => { const t = l.slice().sort((a, b) => (a.d || "9") < (b.d || "9") ? -1 : 1), g = [];
     t.forEach(x => { const last = g[g.length - 1]; if (last && last.al === x.al) last.l.push(x); else g.push({ al: x.al, cov: x.cov, l: [x] }); });
     return '<h4 class="smo-h4">Son arbre chez INFRA</h4><ol class="smo-arbre">' + g.map(G => '<li><img src="' + esc(ASSET(G.cov)) + '" alt="" loading="lazy"><div><b>' + esc(G.al) + "</b>" +
-      G.l.map(x => '<button type="button" data-k="m:' + esc(x.al + "|" + x.tr) + '"><small>' + moisFr(x.d) + "</small>" + esc(x.tr) + "<em>" + quoi + " « " + esc(x.t) + " »</em></button>").join("") + "</div></li>").join("") + "</ol>"; };
+      G.l.map(x => '<button type="button" data-k="m:' + esc(x.al + "|" + x.tr) + '"><small>' + moisFr(x.d) + "</small>" + esc(x.tr) + "<em>" + quoi + " « " + esc(x.t) + " »" + (autres(x, quoi !== "sample") ? " · " + autres(x, quoi !== "sample") : "") + "</em></button>").join("") + "</div></li>").join("") + "</ol>"; };
+  // Les villes d'un pays (fiche pays) : chacune s'ouvre sur ses artistes
+  const villesDe = (iso, m) => { const l = Object.values(VIL[m]).filter(o => o.iso === iso).sort((a, b) => b.a.size - a.a.size);
+    return l.length ? '<h4 class="smo-h4">Les villes</h4><p class="smo-tx">' + l.map(o => Lk("c:" + m + ";" + o.k, esc(o.nom)) + " " + o.a.size).join(" · ") + "</p>" : ""; };
+  // Le disque d'origine (crédits : Wikipédia, Discogs, MusicBrainz…) : seulement les lignes connues
+  const liste = l => l.map(esc).join(", ");
+  function origine(x) {
+    const c = x.cr; if (!c) return "";
+    const L = labelDe(x), lb = c.l ? (L ? Lk("l:" + L.k, esc(nomLabel(c.l))) + esc(c.l.slice(nomLabel(c.l).length)) : esc(c.l)) : "";
+    const r = [["Album", c.al ? esc(c.al) + (x.an ? " (" + esc(x.an) + ")" : "") : ""], ["Label", lb + (lb && c.ca ? " · " + esc(c.ca) : "")],
+      ["Composition", liste(c.c || [])], ["Paroles", liste(c.w || [])], ["Production", liste(c.p || [])], ["Arrangements", liste(c.ar || [])], ["Musiciens", liste(c.m || [])]].filter(e => e[1]);
+    if (!r.length) return "";
+    return '<h4 class="smo-h4">Le disque d\'origine' + (c.k === "probable" ? ' <span class="smo-prob">probable</span>' : "") + '</h4><dl class="smo-or">' + r.map(([h, v]) => "<dt>" + h + "</dt><dd>" + v + "</dd>").join("") + "</dl>" +
+      (c.src && c.src.length ? '<p class="smo-src">Sources : ' + [...new Map(c.src.map(u => [hote(u), u])).entries()].filter(e => e[0]).map(([h, u]) => '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(h) + "</a>").join(" · ") + "</p>" : "");
+  }
   const etapes = l => '<ol class="smo-ch">' + l.map(([h, c]) => "<li><span>" + h + "</span><div>" + c + "</div></li>").join("") + "</ol>";
 
   // Le tiroir : tout mot souligné s'ouvre ; les fiches s'empilent (chemin, Retour, Échap) comme la page Crédits
   const VUES = {
     s(id) {
-      const s = SM.s[+id], an = annees(s), mm = SM.s.filter(x => x.a === s.a && x !== s), co = SM.s.filter(x => x.al === s.al && x.tr === s.tr && x !== s);
-      const voix = (SM.ac || []).filter(v => v.al === s.al && v.tr === s.tr);
+      const s = SM.s[+id], an = annees(s), mm = SM.s.filter(x => x.a === s.a && x !== s), co = SM.s.filter(x => dans(x, s.al, s.tr) && x !== s);
+      const voix = (SM.ac || []).filter(v => dans(v, s.al, s.tr));
       const ec = typeof API.ecouter === "function" ? '<button type="button" class="smo-ec" data-ecouter="' + s.id + '">▶ Écouter le sample</button>' : "";
       return { label: "« " + s.t + " »", html: '<div class="smo-fh">' + vignette(s.img) +
         '<div><p class="smo-tp">Sample</p><h3 class="smo-h3">« ' + esc(s.t) + " »</h3>" + ec + "</div></div>" +
         etapes([
           ["Le disque", Lk("a:" + s.a, esc(s.a)) + (s.an ? ", " + Lk("d:" + deca(s), s.an) : "") + (s.p ? ", " + Lk("p:" + s.iso, esc(s.p)) + (s.v ? " (" + ville(s.v) + ")" : "") + conf(s) : ", pays à trouver") +
-            (s.g ? "<br>" + Lk("g:" + s.g, esc(s.g)) + (s.st && s.st.length ? " · " + s.st.map(esc).join(", ") : "") : "") + (s.lb ? "<br>Label : " + Lk("l:" + s.lb, esc(s.lb)) : "")],
+            (s.g ? "<br>" + Lk("g:" + s.g, esc(s.g)) + (s.st && s.st.length ? " · " + s.st.map(esc).join(", ") : "") : "") + (s.lb && !(s.cr && s.cr.l) ? "<br>Label : " + (labelDe(s) ? Lk("l:" + s.lk, esc(s.lb)) : esc(s.lb)) : "")],
           ["Le voyage", (s.p ? esc(s.p) + ", puis Marseille" : "Jusqu'à Marseille") + (an !== null ? ", " + pl(an, "an") + " plus tard" : "")],
           ["Le studio", s.d ? "Samplé le " + jourFr(s.d) + ", à Marseille" : "À Marseille"],
           ["Ce qu'INFRA en fait", apprendre(s).map(x => "<p class='smo-ap'>" + x + "</p>").join("") || "Relu dans le projet Ableton (détail à relever)."],
-          ["Le morceau", Lk("m:" + s.al + "|" + s.tr, esc(s.tr)) + " · " + esc(s.al) + (voix.length ? "<br>Avec la voix de " + [...new Set(voix.map(v => v.a))].map(a => Lk("r:" + a, esc(a))).join(", ") : "")],
-        ]) +
+          ["Le morceau", Lk("m:" + s.al + "|" + s.tr, esc(s.tr)) + " · " + esc(s.al) + (autres(s) ? "<br>" + autres(s).replace(/^a/, "A") : "") + (voix.length ? "<br>Avec la voix de " + [...new Set(voix.map(v => v.a))].map(a => Lk("r:" + a, esc(a))).join(", ") : "")],
+        ]) + origine(s) +
         (co.length ? '<h4 class="smo-h4">Dans le même morceau</h4>' + co.map(ligneS).join("") : "") + (mm.length ? '<h4 class="smo-h4">Du même artiste</h4>' + mm.map(ligneS).join("") : "") };
     },
     a(a) { const l = SM.s.filter(s => s.a === a), s0 = l[0], B = (D.bios || {})[a];
       return { label: a, html: '<p class="smo-tp">Artiste</p><h3 class="smo-h3">' + esc(a) + "</h3>" + (B ? '<p class="smo-tx smo-bio">' + esc(B.qui) + (B.oeuvre ? " " + esc(B.oeuvre) : "") + "</p>" + (B.titres || []).filter(t => t.contexte || t.dit).map(t => '<p class="smo-tx"><b>« ' + esc(t.titre) + " »</b> : " + esc([t.contexte, t.dit].filter(Boolean).join(" ")) + "</p>").join("") +
           (B.sources && B.sources[0] ? '<p class="smo-tx"><a class="smo-ln" href="' + esc(B.sources[0]) + '" target="_blank" rel="noopener">En savoir plus (' + esc(hote(B.sources[0])) + ")</a></p>" : "") : '<p class="smo-tx smo-muet2">Mini-biographie à venir (recherche avec sources).</p>') +
-        '<p class="smo-tx">Un sample, c\'est d\'abord un artiste. ' + (s0.p ? "Il vient de " + Lk("p:" + s0.iso, esc(s0.p)) + (s0.v ? ", " + ville(s0.v) : "") + conf(s0) + "." : "Son pays reste à trouver.") +
+        '<p class="smo-tx">Un sample, c\'est d\'abord un artiste. ' + (s0.p ? "Il vient " + Lk("p:" + s0.iso, esc(de(s0.p))) + (s0.v ? ", " + ville(s0.v) : "") + conf(s0) + "." : "Son pays reste à trouver.") +
         " INFRA l'a samplé " + (l.length > 1 ? l.length + " fois" : "une fois") + ".</p>" + (l.some(x => x.al) ? arbre(l.filter(x => x.al), "sample") : "") + '<h4 class="smo-h4">Les disques</h4>' + l.map(ligneS).join("") }; },
     p(iso) { const P = PAYS[iso], l = P.l.slice().sort((a, b) => (+a.an || 9999) - (+b.an || 9999)), arts = new Set(l.map(s => s.a)).size, r = RANG.indexOf(P) + 1, noms = [...new Set(l.map(s => s.a))];
       return { label: P.nom, html: '<p class="smo-tp">Pays</p><h3 class="smo-h3">' + esc(P.nom) + '</h3><p class="smo-tx">' + pl(l.length, "sample") + ", " + pl(arts, "artiste") + ". " + (r === 1 ? "Le pays le plus samplé." : r + "<sup>e</sup> pays le plus samplé.") + "</p>" +
         '<div class="smo-grille">' + l.map(s => '<button type="button" class="smo-vg" data-k="s:' + s.id + '">' + (s.img ? '<img src="' + esc(ASSET(s.img)) + '" alt="" loading="lazy">' : '<span class="smo-vi">' + esc((s.an || "").slice(2) ? "’" + s.an.slice(2) : "") + "</span>") + "<b>" + esc(s.t) + "</b><small>" + esc(s.a) + (s.an ? " · " + s.an : "") + "</small></button>").join("") + "</div>" +
-        '<h4 class="smo-h4">Les artistes</h4><p class="smo-tx">' + noms.map(a => Lk("a:" + a, esc(a))).join(" · ") + "</p>" }; },
+        villesDe(iso, "s") + '<h4 class="smo-h4">Les artistes</h4><p class="smo-tx">' + noms.map(a => Lk("a:" + a, esc(a))).join(" · ") + "</p>" }; },
     d(d) { const l = SM.s.filter(s => deca(s) === +d).sort((a, b) => a.an - b.an), ps = {}; l.forEach(s => s.p && (ps[s.p] = (ps[s.p] || 0) + 1));
       return { label: "Années " + d, html: '<p class="smo-tp">Décennie</p><h3 class="smo-h3">Années ' + String(d).slice(2) + '</h3><p class="smo-tx">' + pl(l.length, "sample") + ". Surtout : " + Object.entries(ps).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([p, n]) => esc(p) + " " + n).join(", ") + ".</p>" + l.map(ligneS).join("") }; },
     g(g) { const l = GR[g] || [], st = {}; l.forEach(s => (s.st || []).forEach(x => st[x] = (st[x] || 0) + 1));
       return { label: g, html: '<p class="smo-tp">Genre</p><h3 class="smo-h3">' + esc(g) + '</h3><p class="smo-tx">' + pl(l.length, "sample") + (Object.keys(st).length ? ". Styles : " + Object.entries(st).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([x, n]) => esc(x) + " " + n).join(", ") : "") + ".</p>" + l.map(ligneS).join("") }; },
-    l(lb) { const l = SM.s.filter(s => s.lb === lb); return { label: lb, html: '<p class="smo-tp">Label</p><h3 class="smo-h3">' + esc(lb) + '</h3><p class="smo-tx">La maison de disques qui a sorti ' + (l.length > 1 ? "ces disques" : "ce disque") + ".</p>" + l.map(ligneS).join("") }; },
-    m(k) { const [al, tr] = k.split("|"), l = SM.s.filter(s => s.al === al && s.tr === tr), vx = (SM.ac || []).filter(v => v.al === al && v.tr === tr), d = (l[0] || vx[0] || {}).d;
+    l(k) { const L = LAB[k] || LAB[cleLabel(k)]; if (!L) return { label: k, html: '<p class="smo-tp">Label</p><h3 class="smo-h3">' + esc(k) + "</h3>" };
+      const s = L.l.filter(x => SM.s.includes(x)).sort((a, b) => (+a.an || 9999) - (+b.an || 9999)), v = L.l.filter(x => !SM.s.includes(x)), arts = new Set(L.l.map(x => x.a));
+      return { label: L.nom, html: '<p class="smo-tp">Label</p><h3 class="smo-h3">' + esc(L.nom) + '</h3><p class="smo-tx">La maison de disques derrière ' + (L.l.length > 1 ? "ces disques" : "ce disque") + " : " + pl(L.l.length, "morceau") + ", " + pl(arts.size, "artiste") + (L.a0 ? ", " + (L.a0 === L.a1 ? "en " + L.a0 : "de " + L.a0 + " à " + L.a1) : "") + ".</p>" +
+        (s.length ? '<h4 class="smo-h4">' + (v.length ? "Les samples" : "Les disques") + "</h4>" + s.map(ligneS).join("") : "") + (v.length ? '<h4 class="smo-h4">Les voix</h4>' + v.map(ligneV).join("") : "") }; },
+    m(k) { const [al, tr] = k.split("|"), l = SM.s.filter(s => dans(s, al, tr)), vx = (SM.ac || []).filter(v => dans(v, al, tr)), d = (l[0] || vx[0] || {}).d;
       return { label: tr, html: '<p class="smo-tp">Morceau d\'INFRA</p><h3 class="smo-h3">' + esc(tr) + '</h3><p class="smo-tx">' + esc(al) + (d ? " · commencé le " + jourFr(d) + " à Marseille" : "") + ".</p>" + motAl(al) + '<p class="smo-tx">Trois couches :</p>' +
         etapes([["Le sample", l.length ? pl(l.length, "disque") + " d'un autre artiste, la matière de départ." : "Pas de sample musical relevé."],
           ["INFRA", "Le support : les drums, le sample coupé, transformé, le mixage."],
           ["La voix", vx.length ? "Une voix a cappella posée dessus : " + [...new Set(vx.map(v => v.a))].map(a => Lk("r:" + a, esc(a))).join(", ") + "." : "Pas de voix a cappella."]]) +
         (l.length ? '<h4 class="smo-h4">Les samples</h4>' + l.map(ligneS).join("") : "") + (vx.length ? '<h4 class="smo-h4">Les voix</h4>' + vx.map(ligneV).join("") : "") }; },
     v(id) { const v = SM.ac[+id], aussi = SM.ac.filter(x => x.a === v.a && x !== v);
-      return { label: "« " + v.t + " »", html: '<p class="smo-tp">A cappella</p><h3 class="smo-h3">« ' + esc(v.t) + ' »</h3><p class="smo-tx">La voix seule, sans la musique d\'origine, posée par INFRA sur sa propre musique.</p>' + motAl(v.al) +
+      return { label: "« " + v.t + " »", html: '<div class="smo-fh">' + vignette(v.img) + '<div><p class="smo-tp">A cappella</p><h3 class="smo-h3">« ' + esc(v.t) + ' »</h3></div></div><p class="smo-tx">La voix seule, sans la musique d\'origine, posée par INFRA sur sa propre musique.</p>' + motAl(v.al) +
         etapes([["La voix", Lk("r:" + v.a, esc(v.a)) + (v.p ? ", " + Lk("pv:" + v.iso, esc(v.p)) + (v.v ? " (" + ville(v.v) + ")" : "") + conf(v) : "")],
           ["Le morceau d'origine", "« " + esc(v.t) + " »" + (v.alb ? ", sur " + esc(v.alb) : "") + (v.an ? " (" + esc(v.an) + ")" : "")],
           ["Le studio", v.d ? "Posé le " + jourFr(v.d) + ", à Marseille" : "À Marseille"],
-          ["Le morceau d'INFRA", Lk("m:" + v.al + "|" + v.tr, esc(v.tr)) + " · " + esc(v.al)]]) +
+          ["Le morceau d'INFRA", Lk("m:" + v.al + "|" + v.tr, esc(v.tr)) + " · " + esc(v.al) + (autres(v, 1) ? "<br>" + autres(v, 1).replace(/^a/, "A") : "")]]) + origine(v) +
         (aussi.length ? '<h4 class="smo-h4">Aussi de ' + esc(v.a) + "</h4>" + aussi.map(ligneV).join("") : "") }; },
     r(a) { const l = (SM.ac || []).filter(v => v.a === a), v0 = l[0] || {}, alb = [...new Set(l.map(v => v.alb).filter(Boolean))], B = (D.bios || {})[a];
       return { label: a, html: '<p class="smo-tp">Rappeur, rappeuse, chanteur</p><h3 class="smo-h3">' + esc(a) + "</h3>" + mot(a) + bio(B) + '<p class="smo-tx">' + (v0.p ? "Vient " + Lk("pv:" + v0.iso, esc(de(v0.p))) + (v0.v ? ", " + ville(v0.v) : "") + conf(v0) + ". " : "") +
         "Sa voix est dans " + pl(new Set(l.map(v => v.tr)).size, "morceau") + " d'INFRA" + (alb.length ? ", tirée de " + alb.slice(0, 4).map(esc).join(", ") : "") + ".</p>" + arbre(l, "sa voix") }; },
     pv(iso) { const P = PAYSV[iso], arts = new Set(P.l.map(v => v.a));
-      return { label: P.nom, html: '<p class="smo-tp">Pays · a cappella</p><h3 class="smo-h3">' + esc(P.nom) + '</h3><p class="smo-tx">' + pl(P.l.length, "voix") + ", " + pl(arts.size, "artiste") + ".</p>" +
+      return { label: P.nom, html: '<p class="smo-tp">Pays · a cappella</p><h3 class="smo-h3">' + esc(P.nom) + '</h3><p class="smo-tx">' + pl(P.l.length, "voix") + ", " + pl(arts.size, "artiste") + ".</p>" + villesDe(iso, "v") +
         [...arts].map(a => '<button type="button" class="smo-li" data-k="r:' + esc(a) + '"><span class="smo-vi smo-vv">' + esc(a.slice(0, 1)) + "</span><span><b>" + esc(a) + "</b><small>" + pl(P.l.filter(v => v.a === a).length, "voix") + "</small></span><i>›</i></button>").join("") }; },
+    c(arg) { const [m, ...ks] = arg.split(";"), L = ks.map(k => ({ k, nom: k.split("|")[1], s: VIL.s[k], v: VIL.v[k] })).filter(o => o.s || o.v);
+      const h = L.find(o => HUBS.includes(o.nom)) || L[0], titre = h.nom + (L.length > 1 ? " et alentours" : ""), arts = new Set(), nv = new Set();
+      L.forEach(o => [o.s, o.v].forEach(x => x && x.a.forEach(a => arts.add(a)))); L.forEach(o => o.v && o.v.a.forEach(a => nv.add(a)));
+      const voixDe = o => o.v ? [...o.v.a].map(a => { const n = o.v.l.filter(v => v.a === a).length; return '<button type="button" class="smo-li" data-k="r:' + esc(a) + '"><span class="smo-vi smo-vv">' + esc(a.slice(0, 1)) + "</span><span><b>" + esc(a) + "</b><small>" + pl(n, "voix") + "</small></span><i>›</i></button>"; }).join("") : "";
+      const samplesDe = o => o.s ? o.s.l.map(ligneS).join("") : "";
+      const bloc = o => (m === "v" ? voixDe(o) + samplesDe(o) : samplesDe(o) + voixDe(o));
+      const poids = o => (o.s ? o.s.a.size : 0) + (o.v ? o.v.a.size : 0);
+      return { label: titre, html: '<p class="smo-tp">Ville</p><h3 class="smo-h3">' + esc(titre) + '</h3><p class="smo-tx">' + pl(arts.size, "artiste") + (nv.size ? ", dont " + nv.size + " en voix" : "") + ".</p>" +
+        (L.length > 1 ? L.sort((a, b) => (b === h) - (a === h) || poids(b) - poids(a)).map(o => '<h4 class="smo-h4">' + esc(o.nom) + "</h4>" + bloc(o)).join("") : bloc(L[0])) }; },
     sans(m) { return { label: "Pays à trouver", html: '<p class="smo-tp">Pays à trouver</p><h3 class="smo-h3">Sans pays, pour l\'instant.</h3><p class="smo-tx">Rien de sûr trouvé : ils restent hors de la carte plutôt que d\'inventer.</p>' +
       (m === "v" ? SM.ac.filter(v => !v.iso).map(ligneV) : SANS.map(ligneS)).join("") }; },
   };
@@ -195,7 +245,8 @@
   const EU = ["FR", "IT", "GB", "DE", "BE", "NL", "CH", "ES", "IE", "DK", "NO", "SE", "FI", "CZ", "GR", "AT", "PT"];
   const POS = { JP: "e", US: "s", GB: "o", FR: "so", IT: "se", LB: "e", DZ: "so", BR: "e", ZA: "e", AU: "e", HT: "o", BE: "n", NL: "ne", DE: "n", CH: "s", DK: "n", NO: "n", SE: "ne", FI: "e", IE: "so", ES: "so", GR: "s", CZ: "se", TN: "e", LY: "s", RW: "e", CG: "o" };
   // Raccourcis par continent : [lon min, lat max, lon max, lat min]
-  const CONT = { monde: null, europe: [-14, 67, 36, 33], afrique: [-20, 38, 52, -36], ameriques: [-130, 62, -32, -45], asie: [25, 62, 150, -8], oceanie: [105, 5, 180, -48] };
+  const VILLE_K = 2.5, HUBS = ["Paris", "Londres", "New York", "Tokyo", "Los Angeles", "Osaka"];
+  const CONT = { monde: null, europe: [-14, 67, 36, 33], france: [-5.5, 51.4, 9.8, 41.6], afrique: [-20, 38, 52, -36], ameriques: [-130, 62, -32, -45], asie: [25, 62, 150, -8], oceanie: [105, 5, 180, -48] };
   let CARTE = null; // état de la carte affichée (une seule à la fois)
   addEventListener("pointermove", e => { const c = CARTE; if (!c || !c.tir || !c.el.isConnected) return; const svg = c.el.querySelector("svg"), s = c.VB[2] / svg.clientWidth, dx = e.clientX - c.tir.x, dy = e.clientY - c.tir.y;
     if (Math.hypot(dx, dy) > 4) { c.bouge = true; svg.classList.add("smo-tire"); } if (c.bouge) { c.VB = c.borne([c.tir.v[0] - dx * s, c.tir.v[1] - dy * s, c.VB[2], c.VB[3]]); c.dessus(false); } });
@@ -206,7 +257,7 @@
     root.innerHTML = tete("Par pays.", "D'où vient chaque sample.", "Touche un pays pour voir ses samples. Chaque sample s'ouvre : son artiste, son voyage, ce qu'INFRA en a fait.") +
       '<div class="smo-outils"><button type="button" class="smo-bt smo-on" data-m="s">Les samples</button><button type="button" class="smo-bt" data-m="v">Les a cappella</button></div>' +
       '<div class="smo-outils smo-o2"><button type="button" class="smo-bt" data-r="1">Les routes jusqu\'à Marseille</button></div>' +
-      '<div class="smo-outils smo-o2 smo-cont"><button type="button" class="smo-bt smo-on" data-c="monde">Le monde</button><button type="button" class="smo-bt" data-c="europe">Europe</button><button type="button" class="smo-bt" data-c="afrique">Afrique</button><button type="button" class="smo-bt" data-c="ameriques">Amériques</button><button type="button" class="smo-bt" data-c="asie">Asie</button><button type="button" class="smo-bt" data-c="oceanie">Océanie</button><span class="smo-aide">Mac : pincer ou ⌘ + molette pour zoomer, glisser pour se déplacer.</span></div>' +
+      '<div class="smo-outils smo-o2 smo-cont"><button type="button" class="smo-bt smo-on" data-c="monde">Le monde</button><button type="button" class="smo-bt" data-c="europe">Europe</button><button type="button" class="smo-bt" data-c="france">France</button><button type="button" class="smo-bt" data-c="afrique">Afrique</button><button type="button" class="smo-bt" data-c="ameriques">Amériques</button><button type="button" class="smo-bt" data-c="asie">Asie</button><button type="button" class="smo-bt" data-c="oceanie">Océanie</button><span class="smo-aide">Les villes apparaissent en Europe et en France. Mac : pincer ou ⌘ + molette pour zoomer, glisser pour se déplacer.</span></div>' +
       '<div class="smo-carte"></div><p class="smo-phrase"></p><div class="smo-rang"></div>' +
       '<p class="smo-muet">Carte : Natural Earth, projection Equal Earth, où chaque pays garde sa vraie surface. Pays des artistes : recherche web, « probable » quand une seule source.</p>';
     const C = root.querySelector(".smo-carte"), VB0 = K.vb.map(Number), RAP = VB0[3] / VB0[2];
@@ -229,15 +280,26 @@
       let r = "";
       if (c.r) R.forEach((P, n) => { const o = ou(P.l[0]); if (!o) return; const [x, y] = o, dx = MRS[0] - x, dy = MRS[1] - y, d = Math.hypot(dx, dy), cx = (x + MRS[0]) / 2 + dy * .25, cy = (y + MRS[1]) / 2 - Math.abs(dx) * .25;
         r += '<path d="M' + x.toFixed(1) + " " + y.toFixed(1) + "Q" + cx.toFixed(1) + " " + cy.toFixed(1) + " " + MRS[0].toFixed(1) + " " + MRS[1].toFixed(1) + '" style="--l:' + Math.ceil(d * 1.4 + 1) + ";--t:" + (n * 0.05).toFixed(2) + "s;stroke-width:" + ((0.6 + 4.8 * Math.sqrt(P.l.length / max)) * u).toFixed(3) + '"/>'; });
-      const pts = R.map(P => { const o = ou(P.l[0]); return o ? '<circle class="smo-pt" data-k="' + pre + P.iso + '" cx="' + o[0].toFixed(1) + '" cy="' + o[1].toFixed(1) + '" r="' + rr(P.l.length).toFixed(3) + '" style="stroke-width:' + u.toFixed(3) + '"><title>' + esc(P.nom) + " · " + P.l.length + "</title></circle>" : ""; }).join("");
+      // Les villes (k ≥ 2,5 : Europe, France…) : un point par ville, taille selon le nombre d'artistes ;
+      // les villes trop proches à l'écran se regroupent (« Paris et alentours ») et se séparent quand on zoome.
+      const VV = k >= VILLE_K ? Object.values(VIL[c.m]) : [], maxV = Math.max(1, ...Object.values(VIL[c.m]).map(o => o.a.size)), ec = Math.min(2.2, Math.max(1, 900 / (svg.clientWidth || 900))), uv = u * ec, rv = n => (2.5 + 6 * Math.sqrt(n / maxV)) * uv;
+      const grp = [];
+      VV.slice().sort((a, b) => b.a.size - a.a.size).forEach(o => { const [x, y] = ouVille(o.k);
+        const g = grp.find(g => Math.hypot(g.x - x, g.y - y) < rv(g.a.size) + rv(o.a.size) + 2 * uv);
+        if (g) { g.l.push(o); o.a.forEach(a => g.a.add(a)); } else grp.push({ x, y, l: [o], a: new Set(o.a) }); });
+      const isoV = new Set(grp.map(g => g.l[0].iso));
+      grp.forEach(g => { const h = g.l.find(o => HUBS.includes(o.nom)) || g.l[0]; g.nom = h.nom + (g.l.length > 1 ? " et alentours" : ""); if (h !== g.l[0]) [g.x, g.y] = ouVille(h.k); });
+      const villes = grp.map(g => '<circle class="smo-vpt" data-k="c:' + c.m + ";" + esc(g.l.map(o => o.k).join(";")) + '" cx="' + g.x.toFixed(2) + '" cy="' + g.y.toFixed(2) + '" r="' + rv(g.a.size).toFixed(3) + '" style="stroke-width:' + uv.toFixed(3) + '"><title>' + esc(g.nom) + " · " + pl(g.a.size, "artiste") + "</title></circle>").join("") +
+        grp.filter(g => g.a.size >= 2 || k >= 6).map(g => '<text class="smo-vn" style="font-size:' + (11 * uv).toFixed(3) + "px;stroke-width:" + (3 * uv).toFixed(3) + 'px" x="' + (g.x + rv(g.a.size) + 3 * uv).toFixed(2) + '" y="' + (g.y + 4 * uv).toFixed(2) + '">' + esc(g.nom) + ' <tspan class="smo-pc">' + g.a.size + "</tspan></text>").join("");
+      const pts = R.map(P => { const o = ou(P.l[0]); return o ? '<circle class="smo-pt' + (isoV.has(P.iso) ? " smo-pale" : "") + '" data-k="' + pre + P.iso + '" cx="' + o[0].toFixed(1) + '" cy="' + o[1].toFixed(1) + '" r="' + rr(P.l.length).toFixed(3) + '" style="stroke-width:' + u.toFixed(3) + '"><title>' + esc(P.nom) + " · " + P.l.length + "</title></circle>" : ""; }).join("");
       // noms : plus on zoome, plus on en montre ; en Europe, seulement quand on est assez près
-      const fs = 12 * u, voir = (P, n) => { if (c.r && k < 2 && EU.includes(P.iso)) return false; if (k >= 2.5) return true; if (EU.includes(P.iso) && k < 2.5) return P.l.length >= 9 && n < 6; return n < 3 || P.l.length >= 5; };
+      const fs = 12 * u, voir = (P, n) => { if (c.r && k < 2 && EU.includes(P.iso)) return false; if (isoV.has(P.iso)) return false; if (k >= 2.5) return true; if (EU.includes(P.iso) && k < 2.5) return P.l.length >= 9 && n < 6; return n < 3 || P.l.length >= 5; };
       const noms = R.filter(voir).map((P, n) => { const o = ou(P.l[0]); if (!o) return ""; let [x, y] = o; const Rr = rr(P.l.length), d = POS[P.iso] || "e", g = 4 * u;
         let a = "start"; if (d.includes("o")) { x -= Rr + g; a = "end"; } else if (d === "n" || d === "s") a = "middle"; else x += Rr + g;
         if (d.includes("n")) y -= Rr + g * .7; else if (d.includes("s")) y += Rr + fs; else y += fs / 3;
         return '<text class="' + (k < 1.5 && n > 2 ? "smo-pe" : "") + '" style="font-size:' + fs.toFixed(3) + "px;stroke-width:" + (3 * u).toFixed(3) + 'px" x="' + x.toFixed(2) + '" y="' + y.toFixed(2) + '" text-anchor="' + a + '"><tspan class="smo-pn">' + esc(P.nom) + '</tspan> <tspan class="smo-pc">' + P.l.length + "</tspan></text>"; }).join("");
-      const mrs = c.r || k >= 2.5 ? '<g class="smo-mrs"><circle cx="' + MRS[0] + '" cy="' + MRS[1] + '" r="' + (3.2 * u).toFixed(3) + '"/><text style="font-size:' + (11 * u).toFixed(3) + "px;stroke-width:" + (3 * u).toFixed(3) + 'px" x="' + (MRS[0] - 4 * u).toFixed(2) + '" y="' + (MRS[1] + 13 * u).toFixed(2) + '" text-anchor="end">Marseille</text></g>' : "";
-      svg.querySelector(".smo-over").innerHTML = '<g class="smo-routes' + (c.r && anim ? " smo-dessin" : "") + '">' + r + "</g>" + pts + noms + mrs;
+      const mrs = c.r || k >= 2.5 ? '<g class="smo-mrs"><circle cx="' + MRS[0] + '" cy="' + MRS[1] + '" r="' + (3.2 * u).toFixed(3) + '"/>' + (grp.some(g => g.l.some(o => o.k === "FR|Marseille")) ? "" : '<text style="font-size:' + (11 * u).toFixed(3) + "px;stroke-width:" + (3 * u).toFixed(3) + 'px" x="' + (MRS[0] - 4 * u).toFixed(2) + '" y="' + (MRS[1] + 13 * u).toFixed(2) + '" text-anchor="end">Marseille</text>') + "</g>" : "";
+      svg.querySelector(".smo-over").innerHTML = '<g class="smo-routes' + (c.r && anim ? " smo-dessin" : "") + '">' + r + "</g>" + pts + noms + villes + mrs;
     };
     function textes() {
       const R = c.m === "v" ? RANGV : RANG, tot = c.m === "v" ? SM.ac.length : SM.s.length, P0 = R[0], pre = c.m === "v" ? "pv:" : "p:";
@@ -274,14 +336,18 @@
     const avec = SM.s.filter(s => +s.an), vieux = avec.slice().sort((a, b) => a.an - b.an)[0];
     const ecarts = avec.filter(s => annees(s) !== null).map(annees).sort((a, b) => a - b), med = ecarts[Math.floor(ecarts.length / 2)];
     const DEC = {}; avec.forEach(s => (DEC[deca(s)] = DEC[deca(s)] || []).push(s));
+    // INFRA 19/12 : « les années 70, c'est plus haut ». Hauteur commune : celle de la 2e décennie la plus chargée sur 4 colonnes ;
+    // une décennie plus chargée s'élargit (plus de colonnes) au lieu de monter. Toutes les pochettes restent visibles, même taille.
+    const tailles = Object.values(DEC).map(l => l.length).sort((a, b) => b - a), rangs = Math.max(6, Math.ceil((tailles[1] || tailles[0]) / 4));
+    const COLS = Object.fromEntries(Object.entries(DEC).map(([d, l]) => [d, Math.max(4, Math.ceil(l.length / rangs))]));
     const reine = Object.entries(DEC).sort((a, b) => b[1].length - a[1].length)[0], poses = SM.s.filter(s => s.d).map(s => s.d).sort();
     root.innerHTML = tete("Par date.", "Soixante ans de disques.", "Chaque carré est un sample, rangé à l'année de son disque. Touche une décennie ou un carré. Tout finit à Marseille, dans un morceau d'INFRA.") +
       '<div class="smo-stats">' + [["Le plus vieux", vieux.an + " · " + esc(vieux.a), "s:" + vieux.id], ["La décennie reine", "Années " + String(reine[0]).slice(2) + " · " + reine[1].length, "d:" + reine[0]],
         ["Entre le disque et Marseille", "souvent " + med + " ans", ""]].map(([l, v, k]) => "<div>" + l + (k ? '<b><button type="button" class="smo-ln smo-fort" data-k="' + k + '">' + v + "</button></b>" : "<b>" + v + "</b>") + "</div>").join("") + "</div>" +
-      '<div class="smo-frise">' + Object.keys(DEC).sort().map(d => { const l = DEC[d].sort((a, b) => a.an - b.an);
-        return '<div class="smo-dec"><div class="smo-pile">' + l.map(s => '<button type="button" data-k="s:' + s.id + '" class="' + (s.img ? "" : "smo-sv") + '" title="' + esc(s.t + " · " + s.a + " · " + s.an) + '" aria-label="' + esc(s.t + " · " + s.a + " · " + s.an) + '"' + (s.img ? ' style="background-image:url(' + esc(ASSET(s.img)) + ')"' : "") + "></button>").join("") +
+      '<div class="smo-frise"><div class="smo-fg" style="grid-template-columns:' + Object.keys(DEC).sort().map(d => "minmax(calc(" + COLS[d] + " * var(--smo-cel)), " + COLS[d] + "fr)").join(" ") + ' minmax(calc(4 * var(--smo-cel)), 4fr)">' + Object.keys(DEC).sort().map(d => { const l = DEC[d].sort((a, b) => a.an - b.an);
+        return '<div class="smo-dec"><div class="smo-pile" style="--c:' + COLS[d] + '">' + l.map(s => '<button type="button" data-k="s:' + s.id + '" class="' + (s.img ? "" : "smo-sv") + '" title="' + esc(s.t + " · " + s.a + " · " + s.an) + '" aria-label="' + esc(s.t + " · " + s.a + " · " + s.an) + '"' + (s.img ? ' style="background-image:url(' + esc(ASSET(s.img)) + ')"' : "") + "></button>").join("") +
           '</div><h3 class="smo-dh" data-k="d:' + d + '">' + (d < 2000 ? "’" + String(d).slice(2) : d) + "<small>" + pl(l.length, "sample") + "</small></h3></div>"; }).join("") +
-      '<div class="smo-dec smo-mrsd"><p>' + poses.length + " samples posés en studio, de " + jourFr(poses[0]).replace(/^\d+ /, "") + " à aujourd'hui.</p><h3 class=\"smo-dh\">Marseille<small>chez INFRA</small></h3></div></div>" +
+      '<div class="smo-dec smo-mrsd"><p>' + poses.length + " samples posés en studio, de " + jourFr(poses[0]).replace(/^\d+ /, "") + " à aujourd'hui.</p><h3 class=\"smo-dh\">Marseille<small>chez INFRA</small></h3></div></div></div>" +
       '<p class="smo-muet">Carré rose : pas de pochette pour l\'instant. Années : données du site, corrigées par la recherche quand l\'année était celle de la mise en ligne.</p>';
     root.addEventListener("click", e => { const k = e.target.closest("[data-k]"); if (k) ouvrir(k.dataset.k); });
   }
@@ -293,6 +359,16 @@
       '<div class="smo-genres">' + GRL.map(([g, l]) => '<div class="smo-gr"><button type="button" class="smo-nom" data-k="g:' + esc(g) + '" style="font-size:' + Math.round(24 + 34 * Math.sqrt(l.length / max)) + 'px"><span>' + esc(g) + "</span><small>" + pl(l.length, "sample") + "</small></button>" +
         '<div class="smo-v">' + l.filter(s => s.img).slice(0, 14).map(s => '<button type="button" data-k="s:' + s.id + '" title="' + esc(s.t + " · " + s.a) + '" aria-label="' + esc(s.t + " · " + s.a) + '" style="background-image:url(' + esc(ASSET(s.img)) + ')"></button>').join("") + "</div></div>").join("") + "</div>" +
       '<p class="smo-muet">Genres : Discogs, MusicBrainz, Bandcamp ; « Library » = musique d\'illustration (KPM, Bruton, De Wolfe…). Une partie n\'est que probable.</p>';
+    root.addEventListener("click", e => { const k = e.target.closest("[data-k]"); if (k) ouvrir(k.dataset.k); });
+  }
+
+  // Par label (INFRA 19/12) : les maisons de disques qui reviennent (au moins 3 morceaux), de la plus présente à la moins présente
+  function vueLabels(root) {
+    root.innerHTML = tete("Par label.", "Les maisons de disques derrière les samples.", "Le label, c'est la maison qui a sorti le disque d'origine. Ici, celles qui reviennent au moins " + LABEL_MIN + " fois. Touche un label pour ses morceaux.") +
+      '<div class="smo-labels">' + LABL.map(L => { const vus = new Set(), im = L.l.filter(x => { const c = x.img || "a:" + x.a; return !vus.has(c) && vus.add(c); }).slice(0, 4);
+        return '<button type="button" class="smo-lab" data-k="l:' + esc(L.k) + '"><span class="smo-lab-t"><b>' + esc(L.nom) + "</b><small>" + pl(L.l.length, "morceau") + (L.a0 ? " · " + (L.a0 === L.a1 ? L.a0 : L.a0 + "–" + L.a1) : "") + "</small></span>" +
+          '<span class="smo-lab-p">' + im.map(x => x.img ? '<img src="' + esc(ASSET(x.img)) + '" alt="" loading="lazy">' : '<span class="smo-vi smo-vv">' + esc((x.a || "?").slice(0, 1)) + "</span>").join("") + "</span></button>"; }).join("") + "</div>" +
+      '<p class="smo-muet">Labels : crédits des disques (Wikipédia, Discogs, MusicBrainz), sinon le label trouvé avec le genre. Le distributeur est mis de côté. Une partie n\'est que probable.</p>';
     root.addEventListener("click", e => { const k = e.target.closest("[data-k]"); if (k) ouvrir(k.dataset.k); });
   }
 
@@ -334,7 +410,7 @@
     MCel.addEventListener("click", e => { const k = e.target.closest("[data-k]"); if (k) ouvrir(k.dataset.k); });
   }
 
-  const RENDUS = { pays: vuePays, date: vueDate, genre: vueGenre, voyage: vueVoyage };
+  const RENDUS = { pays: vuePays, date: vueDate, genre: vueGenre, labels: vueLabels, voyage: vueVoyage };
   let jeton = 0;
   function render(container, view, siteRoot) {
     if (!container) return Promise.reject(new Error("InfraSamplesMonde.render : conteneur manquant"));

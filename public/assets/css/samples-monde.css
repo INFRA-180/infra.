@@ -9,7 +9,7 @@
 .smo button:focus, .smo-tiroir button:focus, .smo-fiche:focus { outline: none; }
 
 /* En-tête de vue */
-.smo-titre { margin: 24px 0 0; font-size: clamp(32px, 3.6vw, 52px); line-height: .98; font-weight: 800; letter-spacing: -.035em; }
+.smo-titre { margin: 8px 0 0; font-size: clamp(32px, 3.6vw, 52px); line-height: .98; font-weight: 800; letter-spacing: -.035em; }
 .smo-titre em { font-style: normal; color: var(--smo-rouge); }
 .smo-sous { margin: 12px 0 0; font-size: 17px; color: #444; max-width: 60ch; }
 .smo-muet { font-size: 13px; color: #888; margin: 32px 0 0; }
@@ -52,9 +52,11 @@
 .smo-stats { display: flex; gap: 32px; flex-wrap: wrap; margin-top: 16px; font-size: 17px; color: #444; }
 .smo-stats b { display: block; font-size: 30px; color: var(--smo-ink); letter-spacing: -.02em; }
 /* contain: la frise défile dans sa largeur sans élargir la page (sinon iPhone dézoomé à 948 px, 19/12) */
-.smo-frise { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(118px, 1fr); gap: 12px; margin-top: 24px; overflow-x: auto; padding-bottom: 12px; align-items: end; overscroll-behavior-x: contain; contain: inline-size; }
+.smo-frise { --smo-cel: 29.5px; margin-top: 24px; overflow-x: auto; padding-bottom: 12px; overscroll-behavior-x: contain; contain: inline-size; }
+/* INFRA 19/12 (« les années 70, c'est plus haut ») : une colonne par décennie, de largeur proportionnelle à son nombre de colonnes de pochettes */
+.smo-fg { display: grid; gap: 12px; align-items: end; min-width: min-content; }
 .smo-dec { display: flex; flex-direction: column; justify-content: flex-end; }
-.smo-pile { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; align-content: end; padding-bottom: 4px; }
+.smo-pile { display: grid; grid-template-columns: repeat(var(--c, 4), 1fr); gap: 3px; align-content: end; padding-bottom: 4px; }
 .smo-pile button { all: unset; cursor: pointer; aspect-ratio: 1; border-radius: 3px; background: #e9e9e9 center / cover; position: relative; }
 .smo-pile button.smo-sv { background-color: #f0a9ab; }
 /* survol : un trait rouge sous la pochette (le souligné de la charte, pas de cadre) */
@@ -161,6 +163,7 @@
 .smo-arbre button:hover, .smo-arbre button:focus-visible { text-decoration: underline; text-decoration-color: var(--smo-rouge); text-underline-offset: 4px; }
 
 @media (max-width: 1100px) {
+  .smo-frise { --smo-cel: 23px; } /* la frise tient dans la largeur à 1024 */
   .smo-rang { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .smo-cc { grid-template-columns: 170px minmax(0, 1fr); } .smo-app { grid-column: 2; }
   .smo-lexique { grid-template-columns: 1fr 1fr; }
@@ -169,7 +172,7 @@
   .smo-titre { font-size: 32px; }
   .smo-carte text { font-size: 24px; stroke-width: 6px; } .smo-carte text.smo-pe { display: none; } .smo-carte .smo-mrs text { font-size: 22px; }
   .smo-rang { grid-template-columns: 1fr 1fr; gap: 0 16px; } .smo-rang button { font-size: 16px; } .smo-phrase { font-size: 18px; }
-  .smo-frise { grid-auto-columns: 104px; } .smo-stats b { font-size: 24px; }
+  .smo-frise { --smo-cel: 26px; } .smo-stats b { font-size: 24px; }
   .smo-gr { grid-template-columns: 1fr; gap: 8px; } .smo-v button { flex-basis: 44px; height: 44px; }
   .smo-cc { grid-template-columns: 1fr; gap: 8px; } .smo-app { grid-column: auto; }
   .smo-morceau { grid-template-columns: 84px minmax(0, 1fr); } .smo-morceau img { width: 84px; height: 84px; }
@@ -181,4 +184,33 @@
 @media (prefers-reduced-motion: reduce) {
   .smo-carte .smo-routes.smo-dessin path { animation: none; stroke-dashoffset: 0; }
   .smo-cc, .smo-voile, .smo-fiche, .smo-ouvert .smo-fiche { transition: none; }
+}
+
+/* Les villes (INFRA 19/12 : « un point à Marseille, des points à Paris ») : points sombres quand on zoome, pays en retrait */
+.smo-carte circle.smo-pt.smo-pale { fill-opacity: .28; }
+.smo-carte circle.smo-vpt { fill: var(--smo-ink); fill-opacity: .88; stroke: #fff; cursor: pointer; }
+.smo-carte circle.smo-vpt:hover { fill: var(--smo-rouge); }
+.smo-carte text.smo-vn { font-weight: 700; }
+
+/* Le disque d'origine (crédits) et Par label (INFRA 19/12) : des traits fins, jamais de cadre */
+.smo-prob { font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; color: #888; }
+.smo-or { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 0 12px; margin: 8px 0 0; font-size: 16px; line-height: 1.45; }
+.smo-or dt { padding: 8px 0; border-top: 1px solid var(--smo-trait); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #777; }
+.smo-or dd { margin: 0; padding: 8px 0; border-top: 1px solid var(--smo-trait); color: #333; overflow-wrap: anywhere; }
+.smo-src { margin: 8px 0 0; font-size: 13px; color: #888; }
+.smo-src a { color: #555; text-decoration: underline; text-decoration-color: #c4c4c4; text-underline-offset: 3px; }
+.smo-src a:hover, .smo-src a:focus-visible { color: var(--smo-ink); text-decoration-color: var(--smo-rouge); outline: none; }
+.smo-labels { margin-top: 24px; }
+.smo-lab { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; width: 100%; padding: 12px 0; border-top: 1px solid var(--smo-trait); }
+.smo-lab-t b { display: block; font-size: 24px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; overflow-wrap: anywhere; }
+.smo-lab-t small { display: block; margin-top: 4px; font-size: 15px; color: #555; }
+.smo-lab:hover b, .smo-lab:focus-visible b { text-decoration: underline; text-decoration-color: var(--smo-rouge); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.smo-lab-p { display: flex; gap: 4px; }
+.smo-lab-p img, .smo-lab-p .smo-vi { width: 52px; height: 52px; border-radius: 4px; object-fit: cover; background: #e9e9e9; display: block; }
+.smo-lab-p .smo-vv { font-size: 18px; }
+@media (max-width: 700px) {
+  .smo-or { grid-template-columns: 96px minmax(0, 1fr); font-size: 15px; }
+  .smo-lab { gap: 12px; } .smo-lab-t b { font-size: 20px; }
+  .smo-lab-p img, .smo-lab-p .smo-vi { width: 40px; height: 40px; }
+  .smo-lab-p > :nth-child(n+3) { display: none; }
 }

@@ -39,8 +39,10 @@
     var kMorceau = (al, n) => AL[al] && AL[al].t[n - 1] ? "morceau:" + AL[al].i + ":" + (n - 1) : "";
     var kTitre = (al, mot) => { var a = AL[al]; if (!a) return ""; var j = a.t.findIndex(t => sansAccent(t.title) === sansAccent(mot)); return j < 0 ? "" : "morceau:" + a.i + ":" + j; };
     var titreDe = (al, n) => AL[al] && AL[al].t[n - 1] ? AL[al].t[n - 1].title : "";
-    var S = d.s.map(([t, a, an, iso, v, c, al, n, site]) => ({ t, a, an, iso, v, c, al, n, site, tr: titreDe(al, n), km: kMorceau(al, n) }));
-    var V = d.v.map(([t, a, iso, v, c, al, n]) => ({ t, a, iso, v, c, al, n, noms: String(a).split(/\s+&\s+/).map(x => x.trim()).filter(Boolean), tr: titreDe(al, n), km: kMorceau(al, n) }));
+    // aussi : les autres versions du même morceau d'INFRA (autre album, V2, instrumental) ; le couple n'est compté qu'une fois
+    var autres = l => (l || []).map(([al, n, instru]) => ({ al, n, instru, tr: titreDe(al, n), km: kMorceau(al, n) }));
+    var S = d.s.map(([t, a, an, iso, v, c, al, n, site, au]) => ({ t, a, an, iso, v, c, al, n, site, tr: titreDe(al, n), km: kMorceau(al, n), aussi: autres(au) }));
+    var V = d.v.map(([t, a, iso, v, c, al, n, au]) => ({ t, a, iso, v, c, al, n, aussi: autres(au).filter(o => !o.instru), noms: String(a).split(/\s+&\s+/).map(x => x.trim()).filter(Boolean), tr: titreDe(al, n), km: kMorceau(al, n) }));
     var P = {}, pays = iso => (P[iso] = P[iso] || { iso, nom: d.noms[iso] || iso, s: [], v: {} });
     var sans = { s: [], v: {} };
     S.forEach(x => (x.iso ? pays(x.iso).s : sans.s).push(x));
@@ -49,7 +51,7 @@
     var parS = L.filter(p => p.s.length).sort((a, b) => b.s.length - a.s.length);
     var parV = L.filter(p => nv(p)).sort((a, b) => nv(b) - nv(a) || b.s.length - a.s.length);
     // Origine des samples, album par album (ordre du site)
-    var parAlbum = {}; S.forEach(x => (parAlbum[x.al] = parAlbum[x.al] || []).push(x));
+    var parAlbum = {}; S.forEach(x => [x.al].concat(x.aussi.map(o => o.al)).forEach(al => { if (!(parAlbum[al] = parAlbum[al] || []).includes(x)) parAlbum[al].push(x); }));
     var ordre = Object.keys(AL).length ? Object.keys(AL).sort((a, b) => AL[a].i - AL[b].i) : Object.keys(parAlbum);
     var origines = ordre.filter(al => parAlbum[al]).map(al => {
       var c = {}, inc = 0, l = parAlbum[al];
@@ -187,7 +189,9 @@
     var row = (g, d) => '<div class="cmo-row"><div>' + g + '</div><div class="d">' + (d || "") + "</div></div>";
     var rows = (l, n) => { n = n || 40; return '<div class="cmo-rows">' + l.slice(0, n).join("") + "</div>" + (l.length > n ? '<button type="button" class="cmo-ln cmo-plus" data-plus>Tout voir (' + l.length + ")</button>" : ""); };
     var tete = (tp, ti, big) => '<div class="haut"><p class="tp">' + tp + '</p><button type="button" class="fermer" data-fermer>Fermer</button></div><h3 class="ti">' + ti + "</h3>" + (big ? '<p class="big">' + big + "</p>" : "");
-    var dans = x => x.km ? "dans " + ln('data-k="' + esc(x.km) + '"', esc(x.tr || x.al)) : "dans " + esc(x.tr || x.al);
+    var dans1 = x => x.km ? ln('data-k="' + esc(x.km) + '"', esc(x.tr || x.al)) : esc(x.tr || x.al);
+    var lienDe = (o, txt) => o.km ? ln('data-k="' + esc(o.km) + '"', esc(txt)) : esc(txt);
+    var dans = x => "dans " + dans1(x) + ((x.aussi || []).length ? " (" + x.aussi.map(o => o.al === x.al ? "aussi en " + lienDe(o, o.tr) : (o.instru ? "aussi en instrumental sur " : "aussi sur ") + lienDe(o, o.al)).join(", ") + ")" : "");
     var suite = [];
     function ouvrirPan(html, apres) {
       pan.hidden = false; pan.innerHTML = html; suite = apres || [];

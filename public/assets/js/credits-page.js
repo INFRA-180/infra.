@@ -14,10 +14,13 @@
     var st = document.createElement("style"); st.id = "cn-sur";
     st.textContent = ".cnf .tr2l{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:stretch;border-top:1px solid rgba(0,0,0,.09)}.cnf .tr2l .tr2{border-top:0}" +
       ".cnf .tr2p,.cnf .ecouter{-webkit-appearance:none;appearance:none;border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer}" +
-      ".cnf .tr2p{display:grid;place-items:center start;font-size:14px}.cnf .bl p.lj{position:relative;padding-left:34px}.cnf .bl p.lj .tr2p{position:absolute;left:0;top:0;bottom:0;width:34px}";
+      ".cnf .tr2p{display:grid;place-items:center start;font-size:14px}.cnf .bl p.lj{position:relative;padding-left:34px}.cnf .bl p.lj .tr2p{position:absolute;left:0;top:0;bottom:0;width:34px}" +
+      ".cn-pt{display:inline-block;width:.42em;height:.42em;border-radius:50%;background:#e0353b;margin-left:.12em;vertical-align:baseline}";
     document.head.appendChild(st);
   }
 
+  // « INFRA » signé d'un point rouge, comme dans les crédits des applications (INFRA, 19/12 : « c'est beau, comme pour les logiciels »).
+  var MOI = 'INFRA<i class="cn-pt" aria-hidden="true"></i>';
   var MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
   var COUL = { FabFilter: "#f2a33a", "Universal Audio": "#8d8d8d", Soundtoys: "#e2474b", Arturia: "#3d7be0", "Analog Obsession": "#6aa36f",
     "Plugin Alliance": "#c9a227", Ableton: "#5a5a5a", Sonnox: "#5aa6d8", Cableguys: "#9a62d6", "SIR Audio Tools": "#5fbfb0", Korg: "#d9772b", "": "#cfcfcf" };
@@ -174,7 +177,7 @@
       [mille(D.instances), "plugins.", "Record : <b>" + esc(S.record.titre) + "</b>, " + S.record.instances + ".", "materiel"]
     ];
     el.innerHTML = '<div class="cnp"><h1 class="cn-h1">Crédits</h1>' +
-      '<div class="bloc4">' + CR.map(([l, v, s, t]) => '<button type="button" class="c" data-t="' + t + '"><span class="l">' + l + '</span><span class="v">' + esc(v) + '</span><span class="s">' + esc(s) + "</span></button>").join("") + "</div>" +
+      '<div class="bloc4">' + CR.map(([l, v, s, t]) => '<button type="button" class="c" data-t="' + t + '"><span class="l">' + l + '</span><span class="v">' + (v === "INFRA" ? MOI : esc(v)) + '</span><span class="s">' + esc(s) + "</span></button>").join("") + "</div>" +
       '<div class="bloc4">' + FA.map(([a, b, s, t]) => '<button type="button" class="c" data-t="' + esc(t) + '"><span class="tt"><h2>' + a + "<br><em>" + b + '</em></h2></span><span class="s2">' + s + "</span></button>").join("") + "</div>" +
       '<div class="bas"><span>Touche une case, puis n\'importe quel mot : tout mène quelque part.</span><span class="bts"><button type="button" data-cn="jeu">Le chemin</button><button type="button" data-cn="hasard">Au hasard</button></span></div></div>';
 
@@ -239,7 +242,7 @@
           label: a.titre,
           html: '<div class="fh"><img src="' + esc(a.pochette) + '" alt=""><div><h3>' + esc(a.titre) + "</h3><p>" + [L("annee-album:" + a.annee, a.annee), pluriel(T.length, "titre"), duree(a.minutes)].join(" · ") + "</p></div></div>" +
             (T.some(t => aSon(t.ai, t.j)) ? bouton("album:" + i, "Écouter l'album") : "") +
-            '<dl class="fc">' + [["Production · Arrangement", "INFRA"], ["Ingénieur du son", "INFRA"], ["Mastering", L("liste:chaine", "INFRA")], ["Studio", L("liste:studio", esc(STUDIO + ", " + D.lieu))],
+            '<dl class="fc">' + [["Production · Arrangement", MOI], ["Ingénieur du son", MOI], ["Mastering", L("liste:chaine", MOI)], ["Studio", L("liste:studio", esc(STUDIO + ", " + D.lieu))],
               ["En studio", a.debut ? "du " + jourL(a.debut) + " au " + jourL(a.fin || a.debut) : ""], ["Samples", smp ? pluriel(smp, "sample") : "aucun"]]
               .filter(r => r[1]).map(r => "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>").join("") + "</dl><h4 class='h4'>Les titres</h4>",
           rows: T.map(t => ["<b>" + t.n + ". " + esc(t.titre) + "</b>", [t.bpm ? Math.round(t.bpm) + " bpm" : "", t.duree].filter(Boolean).join(" · "), t.titre, t.cle]),

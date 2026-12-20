@@ -167,6 +167,14 @@ for (const [h, byArtist] of coverArtists) {
     errors.push(`pochette ${h.slice(0, 8)} partagée par des artistes différents : ${[...byArtist].map(([a, y]) => `${a || "?"} (${y})`).join(", ")}`);
   }
 }
+// Les pochettes de disques sans lien YouTube (Par date, Par pays…) sont citées par samples-monde.json (20/12/2026).
+{
+  const monde = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "public", "data", "samples-monde.json"), "utf8"));
+  for (const k of ["s", "ac"]) for (const x of (monde.sm && monde.sm[k]) || []) {
+    const m = /^assets\/samples\/([^/]+\.webp)$/.exec(x.img || "");
+    if (m) { if (!covers.has(m[1])) errors.push(`pochette absente : ${x.img}`); usedCovers.add(m[1]); }
+  }
+}
 const orphans = [...covers].filter((f) => f.endsWith(".webp") && !usedCovers.has(f));
 if (orphans.length) errors.push(`${orphans.length} pochette(s) orpheline(s) dans assets/samples : ${orphans.slice(0, 5).join(", ")}`);
 

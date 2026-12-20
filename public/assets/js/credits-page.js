@@ -19,7 +19,7 @@
       ".cnp .c:focus-visible,.cnf .tr2p:focus-visible,.cnf .ecouter:focus-visible{outline:none}.cnf .bl p.lj{position:relative;padding-left:32px}.cnf .bl p.lj .tr2p{position:absolute;left:0;top:0;bottom:0;width:32px}" +
       ".cnf .fh{align-items:end}.cnf .fh p{margin:8px 0 0;line-height:1}.cnf .fh>div{padding-bottom:1px}" +
       ".cnf .fc{row-gap:0}.cnf .fc>div{display:grid;grid-row:span 2;grid-template-rows:subgrid;align-content:start;padding-bottom:12px}.cnf .fc+.h4{margin-top:20px}.cnf .barre+*{margin-top:0!important}.cnf .tr2 .g b,.cnf .tr2 .g small{white-space:normal;overflow:visible;overflow-wrap:anywhere}" +
-      ".cn-pt{display:inline-block;width:.42em;height:.42em;border-radius:50%;background:#e0353b;margin-left:.12em;vertical-align:baseline}";
+      ".cn-pt{display:inline-block;width:.68em;height:.68em;border-radius:50%;background:#e0353b;margin-left:.1em;vertical-align:-.02em}";
     document.head.appendChild(st);
   }
 
@@ -127,6 +127,14 @@
   // Les samples du site (samples.json par samples.js) : quel sample a un son, et son rang dans le morceau.
   var SMP = { idx: {}, pret: null, data: null };
   var memeNom = (x, y) => String(x || "").normalize("NFC").trim().toLocaleUpperCase("fr") === String(y || "").normalize("NFC").trim().toLocaleUpperCase("fr");
+  // Crédit des pochettes (maquette « pochettes », 20/12/2026) : data/pochettes.json, chargé à la demande.
+  var POCH = { pret: null, data: null };
+  function chargerPochettes(root) {
+    if (POCH.pret) return POCH.pret;
+    POCH.pret = fetch(root + "data/pochettes.json?v=" + (window.INFRA_BUILD_TAG || "")).then(r => r.ok ? r.json() : null)
+      .then(d => { POCH.data = d && d.albums ? d : null; return POCH.data; }).catch(() => { POCH.pret = null; return null; });
+    return POCH.pret;
+  }
   function chargerSamples(root) {
     if (SMP.pret) return SMP.pret;
     var js = () => window.InfraSamples ? Promise.resolve(window.InfraSamples) : new Promise((ok, ko) => {
@@ -155,6 +163,7 @@
     if (!CACHE || CACHE.data !== data || CACHE.root !== root) { var D0 = preparer(data, root); CACHE = { data, root, D: D0, S: statistiques(D0) }; }
     var D = CACHE.D, S = CACHE.S, marqueDe = {}, aSample = aSampleDe(D);
     // Les samples se chargent pendant qu'on lit la page ; une fiche ouverte avant se refait avec ses ▶.
+    if (!POCH.data) chargerPochettes(root).then(d => { if (d && document.body.classList.contains("cn-ouvert") && PILE.length) rendre(); });
     if (!SMP.data) chargerSamples(root).then(d => { if (d && document.body.classList.contains("cn-ouvert") && PILE.length) rendre(); });
     D.plugins.forEach(p => marqueDe[p.nom] = p.marque);
     var STUDIO = "Chez INFRA";
@@ -183,7 +192,7 @@
     el.innerHTML = '<div class="cnp"><h1 class="cn-h1">Crédits</h1>' +
       '<div class="bloc4">' + CR.map(([l, v, s, t]) => '<button type="button" class="c" data-t="' + t + '"><span class="l">' + l + '</span><span class="v">' + (v === "INFRA" ? MOI : esc(v)) + '</span><span class="s">' + esc(s) + "</span></button>").join("") + "</div>" +
       '<div class="bloc4">' + FA.map(([a, b, s, t]) => '<button type="button" class="c" data-t="' + esc(t) + '"><span class="tt"><h2>' + a + "<br><em>" + b + '</em></h2></span><span class="s2">' + s + "</span></button>").join("") + "</div>" +
-      '<div class="bas"><span>Touche une case, puis n\'importe quel mot : tout mène quelque part.</span><span class="bts"><button type="button" data-cn="jeu">Le chemin</button><button type="button" data-cn="hasard">Au hasard</button></span></div></div>';
+      '<div class="bas"><span>Touche une case, puis n\'importe quel mot : tout mène quelque part.</span><span class="bts"><button type="button" data-cn="jeu">Le chemin</button><button type="button" data-cn="hasard">Au hasard</button><button type="button" data-cn="pochettes">Les pochettes</button></span></div></div>';
 
     // Le tiroir : un seul pour la page, posé sur <body>.
     var voile = document.getElementById("cn-voile"), fiche = document.getElementById("cn-fiche");
@@ -240,7 +249,25 @@
     };
     var jouer = (son, quoi) => aSample(son) || /^\d+:\d+$/.test(son) ? '<button type="button" class="tr2p" data-ecoute="' + esc(son) + '" aria-label="' + esc(quoi || "Écouter") + '">▶</button>' : "";
 
+    // ---------- Pochettes : une image, d'où elle vient, à qui elle est ----------
+    var PO = s => POCH.data && POCH.data.albums[s];
+    var trouvee = p => p && p.titre && p.confiance !== "non trouvé";
+    var pochetteCourte = s => { var p = PO(s); if (!p) return ""; return trouvee(p) ? L("pochette:" + s, esc(p.titre)) + (p.credit ? " · " + esc(p.credit) : "") : L("pochette:" + s, "source à retrouver"); };
     var VUES = {
+      pochette(s) {
+        var i = D.albums.findIndex(a => a.slug === s), a = D.albums[i], p = PO(s) || {}, ok = trouvee(p);
+        var memes = ok && p.groupe ? D.albums.map((x, k) => [x, k]).filter(([x]) => x.slug !== s && (PO(x.slug) || {}).groupe === p.groupe) : [];
+        return {
+          label: "Pochette",
+          html: '<div class="fh"><img src="' + esc(a ? a.pochette : "") + '" alt=""><div><p class="tp">Pochette de ' + (a ? L("album:" + i, esc(a.titre)) : "") + '</p><h3>' + (ok ? esc(p.titre) : "Source à retrouver") + "</h3></div></div>" +
+            '<dl class="fc">' + [["Auteur", ok ? esc(p.credit) : ""], ["Date", ok ? esc(p.annee || "") : ""], ["Droits", ok ? esc(p.licence || "") : ""],
+              ["D'où", p.source ? '<a class="ln" href="' + esc(p.source) + '" target="_blank" rel="noopener">' + esc(p.site || "la page d'origine") + "</a>" : "pas encore retrouvée"],
+              ["Sûr ?", p.confiance === "sûr" ? "oui, même image" : p.confiance === "probable" ? "probable, à confirmer" : "non"]]
+              .filter(r => r[1]).map(r => "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>").join("") + "</dl>" + (p.note ? '<p class="tp">' + esc(p.note) + "</p>" : ""),
+          rebonds: pres(memes.slice(0, 3).map(([x]) => rebond("Aussi " + esc(p.groupe) + " : " + esc(PO(x.slug).titre) + ", " + esc(x.titre), "pochette:" + x.slug))
+            .concat([rebond("Toutes les pochettes", "liste:pochettes")]))
+        };
+      },
       album(i) {
         var a = D.albums[+i], T = NAV.TR.filter(t => t.ai === +i), smp = T.reduce((s, t) => s + t.samples.length, 0);
         var ord = D.albums.map((x, k) => [x, k]).filter(([x]) => x.debut).sort((x, y) => x[0].debut.localeCompare(y[0].debut)), p = ord.findIndex(([, k]) => k === +i);
@@ -250,7 +277,7 @@
           html: '<div class="fh"><img src="' + esc(a.pochette) + '" alt=""><div><h3>' + esc(a.titre) + "</h3><p>" + [L("annee-album:" + a.annee, a.annee), pluriel(T.length, "titre"), duree(a.minutes)].join(" · ") + "</p></div></div>" +
             (T.some(t => aSon(t.ai, t.j)) ? bouton("album:" + i, "Écouter l'album") : "") +
             '<dl class="fc">' + [["Production · Arrangement", MOI], ["Ingénieur du son", MOI], ["Mastering", L("liste:chaine", MOI)], ["Studio", L("liste:studio", esc(STUDIO + ", " + D.lieu))],
-              ["En studio", a.debut ? "du " + jourL(a.debut) + " au " + jourL(a.fin || a.debut) : ""], ["Samples", smp ? pluriel(smp, "sample") : "aucun"]]
+              ["En studio", a.debut ? "du " + jourL(a.debut) + " au " + jourL(a.fin || a.debut) : ""], ["Samples", smp ? pluriel(smp, "sample") : "aucun"], ["Pochette", pochetteCourte(a.slug)]]
               .filter(r => r[1]).map(r => "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>").join("") + "</dl><h4 class='h4'>Les titres</h4>",
           rows: T.map(t => ["<b>" + t.n + ". " + esc(t.titre) + "</b>", [t.bpm ? Math.round(t.bpm) + " bpm" : "", t.duree].filter(Boolean).join(" · "), t.titre, t.cle]),
           rebonds: pres([p > 0 && rebond("L'album d'avant : " + esc(ord[p - 1][0].titre), "album:" + ord[p - 1][1]),
@@ -366,6 +393,10 @@
           rows: A.map(([a, i]) => ["<b>" + esc(a.titre) + "</b>", pluriel(a.titres.length, "titre"), a.titre, "album:" + i]), rebonds: [] };
       },
       liste(n) {
+        if (n === "pochettes") { var P = D.albums.map(a => [a, 0, PO(a.slug) || {}]), nOk = P.filter(x => trouvee(x[2])).length;
+          return { label: "Pochettes", html: '<h3 class="ti">Les pochettes.</h3><p class="tp">' + D.albums.length + " albums, " + nOk + " images retrouvées. Touche une pochette pour voir d'où elle vient.</p>",
+            rows: P.map(([a, , p]) => ["<b>" + esc(a.titre) + "</b><small>" + (trouvee(p) ? esc(p.titre) + " · " + esc(p.credit || "") : "source à retrouver") + "</small>", trouvee(p) ? esc(p.annee || "") : "", [a.titre, p.titre, p.credit, p.groupe].join(" "), "pochette:" + a.slug]),
+            aide: "NASA, Hubble, un album…" }; }
         if (n === "albums") return { label: "Albums", html: '<h3 class="ti">Les albums.</h3><p class="tp">' + D.albums.length + " albums, " + D.morceaux + " morceaux.</p>",
           rows: D.albums.map((a, i) => ["<b>" + esc(a.titre) + "</b><small>" + pluriel(a.titres.length, "titre") + "</small>", a.debut ? moisAn(a.debut) : String(a.annee), a.titre + " " + a.annee, "album:" + i]), aide: "Un album, une année…" };
         if (n === "annees") return { label: "Années", html: '<h3 class="ti">Les années.</h3><p class="tp">Du premier jour en studio, ' + S.premier + ", au dernier, " + S.dernier + ".</p>",
@@ -515,7 +546,7 @@
     el.querySelector(".cnp").addEventListener("click", e => {
       var c = e.target.closest(".c"); if (c) { track("credits_case", { t: c.dataset.t.split(":")[0] }); return ouvrir(c.dataset.t); }
       var b = e.target.closest("[data-cn]"); if (!b) return;
-      if (b.dataset.cn === "jeu") nouveauChemin(); else auHasard();
+      if (b.dataset.cn === "jeu") nouveauChemin(); else if (b.dataset.cn === "pochettes") ouvrir("liste:pochettes"); else auHasard();
     });
     fiche.onclick = e => {
       var b = e.target.closest("[data-k],[data-niv],[data-jeu],[data-ecoute],.retour,.fermer"); if (!b) return;
@@ -537,7 +568,7 @@
     // « Le monde » et « Le lexique » (maquettes 15 et 16, INFRA 19/12/2026 : « envoie tout… tu le connectes ») :
     // credits-monde.js, chargé à la demande, ajouté sous les faits. Une clé inconnue de la page n'ouvre rien.
     var cnp = el.querySelector(".cnp"), ouvrirSur = k => { try { vue(k); } catch (_e) { return; } ouvrir(k); };
-    var monde = () => window.InfraCreditsMonde && cnp && cnp.isConnected && window.InfraCreditsMonde.render(cnp, root, ouvrirSur);
+    var monde = () => window.InfraCreditsMonde && cnp && cnp.isConnected && Promise.resolve(window.InfraCreditsMonde.render(cnp, root, ouvrirSur)).then(() => window.InfraSections && window.InfraSections.credits(el, root));
     if (window.InfraCreditsMonde) monde();
     else if (cnp) {
       var sm = document.createElement("script");

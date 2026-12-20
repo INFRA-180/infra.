@@ -1,0 +1,451 @@
+{
+ "_lisez-moi": [
+  "Un bloc par album (clé = identifiant de l’album). Tout est facultatif : ce qui manque prend la valeur par défaut.",
+  "motif : le dessin en filets fins. Au choix : helium, vagues, disque-or, atome, comete, rayonnages, cuneiforme, trame, lever, horizon, constellation, anneaux, cratere, cadran, toile, grille, rues, perspective, branches, cellules, cerises, fruits, portulan, soleil, aurore, volcan, vitesse.",
+  "reglage : un nombre ou deux qui changent le motif (atome : nombre d’électrons ; anneaux : nombre d anneaux, puis aplatissement ; grille : taille des cases).",
+  "sous_titre : la phrase sous le titre. Vide = celle du lexique.",
+  "accent : la couleur des numéros et du motif (ex. #ffc860). Vide = tirée de la pochette.",
+  "voile : l’ombre derrière le texte, de 0 (aucune) à 1 (noir).",
+  "image : l original de la pochette (fichier, largeur W, hauteur H, et où la pochette y est coupée : x, y, côté c, en pixels). Sans image : l’image file depuis le bord gauche de la pochette (ni titre ni logo).",
+  "Dans la page, « Modifier le dos » (sous la pochette retournée) change ces réglages en direct, puis « Copier les réglages » donne le bloc à coller ici.",
+  "credit_image : facultatif. Vide = la ligne « Image : … » vient de data/pochettes.json (le fichier des crédits des pochettes, la seule source)."
+ ],
+ "alexandria": {
+  "motif": "rayonnages",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/alexandria.webp",
+   "W": 2400,
+   "H": 1317,
+   "x": 745,
+   "y": 190,
+   "c": 938
+  }
+ },
+ "d-2-0141": {
+  "motif": "atome",
+  "reglage": [
+   1
+  ],
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/d-2-0141.webp",
+   "W": 400,
+   "H": 400,
+   "x": 29,
+   "y": 22,
+   "c": 342
+  }
+ },
+ "v-23pi56": {
+  "motif": "comete",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/v-23pi56.webp",
+   "W": 1536,
+   "H": 864,
+   "x": 570,
+   "y": 20,
+   "c": 740
+  }
+ },
+ "he-4-0026": {
+  "motif": "helium",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/he-4-0026.webp",
+   "W": 2400,
+   "H": 1602,
+   "x": 415,
+   "y": 11,
+   "c": 1593
+  }
+ },
+ "h-1-008": {
+  "motif": "atome",
+  "reglage": [
+   1
+  ],
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/h-1-008.webp",
+   "W": 2400,
+   "H": 1600,
+   "x": 462,
+   "y": 252,
+   "c": 994
+  }
+ },
+ "kali": {
+  "motif": "cadran",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/kali.webp",
+   "W": 4000,
+   "H": 2666,
+   "x": 900,
+   "y": 828,
+   "c": 1008
+  }
+ },
+ "asase-yaa": {
+  "motif": "grille",
+  "reglage": [
+   40
+  ],
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/asase-yaa.webp",
+   "W": 2400,
+   "H": 1590,
+   "x": 216,
+   "y": 0,
+   "c": 1590
+  }
+ },
+ "anunnaki": {
+  "motif": "cuneiforme",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/anunnaki.webp",
+   "W": 2400,
+   "H": 2086,
+   "x": 0,
+   "y": 0,
+   "c": 2086
+  }
+ },
+ "anunnaki-instru": {
+  "motif": "cuneiforme",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/anunnaki-instru.webp",
+   "W": 2400,
+   "H": 1920,
+   "x": 385,
+   "y": 7,
+   "c": 1897
+  }
+ },
+ "impression": {
+  "motif": "trame",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/impression.webp",
+   "W": 2400,
+   "H": 1800,
+   "x": 119,
+   "y": 140,
+   "c": 1655
+  }
+ },
+ "nahda": {
+  "motif": "lever",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/nahda.webp",
+   "W": 2400,
+   "H": 2007,
+   "x": 176,
+   "y": 0,
+   "c": 2007
+  }
+ },
+ "etoiles": {
+  "motif": "constellation",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/etoiles.webp",
+   "W": 2400,
+   "H": 1920,
+   "x": 378,
+   "y": 238,
+   "c": 1593
+  }
+ },
+ "salam": {
+  "motif": "horizon",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/salam.webp",
+   "W": 1080,
+   "H": 1332,
+   "x": 221,
+   "y": 231,
+   "c": 795
+  }
+ },
+ "fond-diffus": {
+  "motif": "anneaux",
+  "reglage": [
+   12
+  ],
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/fond-diffus.webp",
+   "W": 2400,
+   "H": 1200,
+   "x": 1010,
+   "y": 290,
+   "c": 755
+  }
+ },
+ "ballades": {
+  "motif": "branches",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/ballades.webp",
+   "W": 1039,
+   "H": 1029,
+   "x": 28,
+   "y": 0,
+   "c": 1001
+  }
+ },
+ "trou-noir": {
+  "motif": "anneaux",
+  "reglage": [
+   9,
+   0.32
+  ],
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/trou-noir.webp",
+   "W": 2400,
+   "H": 1399,
+   "x": 565,
+   "y": 60,
+   "c": 1297
+  }
+ },
+ "voyager": {
+  "motif": "disque-or",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/voyager.webp",
+   "W": 453,
+   "H": 614,
+   "x": 0,
+   "y": 132,
+   "c": 453
+  }
+ },
+ "sanguin": {
+  "motif": "cellules",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8
+ },
+ "naviguer": {
+  "motif": "portulan",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/naviguer.webp",
+   "W": 2400,
+   "H": 1600,
+   "x": 438,
+   "y": 60,
+   "c": 1540
+  }
+ },
+ "pbb": {
+  "motif": "toile",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/pbb.webp",
+   "W": 944,
+   "H": 944,
+   "x": 9,
+   "y": 26,
+   "c": 918
+  }
+ },
+ "rue-de-paris": {
+  "motif": "rues",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8
+ },
+ "black-stallion": {
+  "motif": "vitesse",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8
+ },
+ "osiris": {
+  "motif": "cratere",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/osiris.webp",
+   "W": 2400,
+   "H": 1939,
+   "x": 294,
+   "y": 56,
+   "c": 1600
+  }
+ },
+ "cyberpunk": {
+  "motif": "perspective",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8
+ },
+ "aspasie": {
+  "motif": "branches",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/aspasie.webp",
+   "W": 1350,
+   "H": 900,
+   "x": 307,
+   "y": 18,
+   "c": 878
+  }
+ },
+ "cerises": {
+  "motif": "cerises",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/cerises.webp",
+   "W": 2400,
+   "H": 1598,
+   "x": 306,
+   "y": 108,
+   "c": 1342
+  }
+ },
+ "ldc13": {
+  "motif": "toile",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/ldc13.webp",
+   "W": 800,
+   "H": 800,
+   "x": 0,
+   "y": 0,
+   "c": 800
+  }
+ },
+ "moremi-ajasoro": {
+  "motif": "soleil",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8
+ },
+ "gaia": {
+  "motif": "toile",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/gaia.webp",
+   "W": 1024,
+   "H": 768,
+   "x": 74,
+   "y": 14,
+   "c": 754
+  }
+ },
+ "mami-wata": {
+  "motif": "vagues",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/mami-wata.webp",
+   "W": 2000,
+   "H": 1920,
+   "x": 960,
+   "y": 672,
+   "c": 756
+  }
+ },
+ "adc-13": {
+  "motif": "toile",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/adc-13.webp",
+   "W": 2400,
+   "H": 2400,
+   "x": 153,
+   "y": 36,
+   "c": 2193
+  }
+ },
+ "abricot": {
+  "motif": "fruits",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/abricot.webp",
+   "W": 1900,
+   "H": 1341,
+   "x": 242,
+   "y": 155,
+   "c": 1028
+  }
+ },
+ "peches": {
+  "motif": "fruits",
+  "sous_titre": "",
+  "accent": "",
+  "voile": 0.8,
+  "image": {
+   "fichier": "assets/music/dos/peches.webp",
+   "W": 1000,
+   "H": 823,
+   "x": 109,
+   "y": 100,
+   "c": 655
+  }
+ }
+}

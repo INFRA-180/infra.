@@ -434,6 +434,40 @@
       });
       return samplesScript;
     }
+    // Crédit de la pochette (maquette « pochettes », 20/12/2026) : une ligne sous les titres,
+    // « Pochette · Twin Jet Nebula · ESA/Hubble & NASA, 2015 », le nom de l'image souligné vers sa page d'origine.
+    // Données : data/pochettes.json (DOCS/maquettes/pochettes/recherches/). Rien si la source n'est pas retrouvée.
+    function setupCoverCredit(section) {
+      const page = section && section.closest("main.page");
+      if (!page || page.querySelector("[data-pochette]")) return;
+      const m = /\/music\/([a-z0-9-]+)-infra(?:\.html)?$/.exec(window.location.pathname);
+      if (!m) return;
+      const url = new URL("data/pochettes.json", samplesSiteRoot());
+      if (window.INFRA_BUILD_TAG) url.searchParams.set("v", window.INFRA_BUILD_TAG);
+      fetch(url, { credentials: "same-origin" })
+        .then(function (r) {
+          return r.ok ? r.json() : null;
+        })
+        .then(function (j) {
+          const p = j && j.albums && j.albums[m[1]];
+          if (!p || !p.titre || !section.isConnected || page.querySelector("[data-pochette]")) return;
+          const esc = function (s) {
+            return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+              return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+            });
+          };
+          const line = document.createElement("p");
+          line.className = "alb-pochette";
+          line.setAttribute("data-pochette", "");
+          const nom = p.source
+            ? '<a href="' + esc(p.source) + '" target="_blank" rel="noopener">' + esc(p.titre) + "</a>"
+            : esc(p.titre);
+          line.innerHTML =
+            "<span>Pochette</span> " + nom + (p.credit ? " · " + esc(p.credit) : "") + (p.annee ? ", " + esc(p.annee) : "");
+          section.insertAdjacentElement("afterend", line);
+        })
+        .catch(function () {});
+    }
     const ALBUM_MODE_KEY = "infra.album.mode";
     function setupAlbumSamples(section, rows, albumTitle) {
       if (!section || !albumTitle || section.querySelector("[data-alb-seg]")) return;
@@ -564,6 +598,7 @@
       ensureAlbumFavoriteSelectionToolbar(section);
       if (!document.body.classList.contains("playlist-screen") && !section.closest("main.page")?.querySelector(".playlist-hero-art")) {
         setupAlbumSamples(section, rows, getCurrentAlbumTitle());
+        setupCoverCredit(section);
       }
 
       const pageHref = toAbsoluteUrl(window.location.pathname);

@@ -7025,3 +7025,9 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
   .now-playing-side > .now-playing-controls, .now-playing-panel > .now-playing-up-next { grid-column: 2; width: 100%; max-width: none; }
   .now-playing-main-controls { column-gap: 0; } /* iPhone SE en paysage : les 5 boutons tiennent dans la colonne */
 }
+
+/* Crédit de la pochette (maquette « pochettes », 20/12/2026) : une ligne sous les titres, jamais de cadre, le nom de l'image souligné. */
+.alb-pochette { margin: 20px 0 0; font-size: 14px; line-height: 1.45; color: #6b6b6b; }
+.alb-pochette span { margin-right: .35em; font-weight: 700; color: var(--ink, #111); }
+.alb-pochette a { color: var(--ink, #111); font-weight: 700; text-decoration: underline; text-decoration-color: #c4c4c4; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.alb-pochette a:hover, .alb-pochette a:focus-visible { text-decoration-color: var(--rouge, #e0353b); }

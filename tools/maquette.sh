@@ -44,7 +44,12 @@ case "$action" in
     [[ -d "$dossier/public" ]] || { echo "Pas de copie : $dossier"; exit 1; }
     port="$(port_de "$nom")"
     echo "Maquette $nom : http://127.0.0.1:$port/"
-    exec python3 -m http.server "$port" --bind 127.0.0.1 --directory "$dossier/public"
+    # Sans cache (INFRA 20/12/2026) : sinon le navigateur garde l'ancienne version et un patch ne se voit pas.
+    exec python3 -I -c 'import sys, http.server, functools
+class H(http.server.SimpleHTTPRequestHandler):
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-store, max-age=0"); super().end_headers()
+http.server.ThreadingHTTPServer(("127.0.0.1", int(sys.argv[1])), functools.partial(H, directory=sys.argv[2])).serve_forever()' "$port" "$dossier/public"
     ;;
   liste)
     git -C "$SITE" worktree list | grep "maquette-" | while read -r chemin _ branche; do

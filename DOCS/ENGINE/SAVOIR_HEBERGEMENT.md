@@ -22,6 +22,13 @@ Niveaux : **mémoire · résumé · lu · essayé**.
 - App Swift qui affiche le site dans un WKWebView : pas de service worker avec un schéma maison ou `file://` (bogue WebKit 206741 ouvert depuis 2020, toujours « NEW » en août 2026, **lu**). L'app doit gérer elle-même le hors-ligne et la lecture (AVFoundation), avec prise en charge des requêtes de plage pour l'avance rapide.
 - Aucun outil existant ne fait tout (lecteur local + maître + publication GitHub et Cloudflare) ; Publii (sites) et Navidrome (serveur musical) en font chacun une part.
 
+## Mise à jour 20/12/2026 (Claude, lot `LOT_RESILIENCE_20261220.md`)
+- Les fichiers d'écoute ne restent pas en local : `sync-itunes-r2-catalog.js` les efface après envoi (`cleanupStageAudio`) (**lu**). Extraits samples : tous en local (**lu**).
+- Miroirs audio gratuits : Internet Archive renvoie 206 + CORS ouvert + type audio (**essayé**, curl) ; GitHub Releases : 206 mais pas de CORS (**essayé**) → inutilisable pour `fetch`/service worker. Backblaze B2 : 10 Go gratuits, sortie gratuite jusqu'à 3× le stockage (**résumé**).
+- Worker de secours : Deno Deploy (**résumé**). À éviter : Vercel Hobby (non commercial), Netlify (site mis en pause au-delà des crédits), Oracle (comptes coupés) (**résumé**).
+- R2 : audio et vidéo autorisés s'ils sont hébergés sur R2 (blog Cloudflare 2023, **résumé**) ; nouvelles conditions au 15/01/2027, non lues.
+- Domaine : un domaine enregistré chez Cloudflare Registrar ne peut pas changer de DNS sans transfert → registrar séparé (**résumé**). Le site n'a pas de domaine aujourd'hui.
+
 ## Ce qu'on ne sait pas
 - Le poids d'embarquer Node et wrangler dans une app, comparé à un envoi R2 écrit en Swift (API S3).
 - Le comportement de l'app installée sur iPhone en cas de redirection vers une nouvelle adresse.

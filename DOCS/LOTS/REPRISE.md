@@ -8,6 +8,9 @@ type: REPRISE
 
 État courant et tâches en attente.
 
+## 20/12 (Claude, session « Résilience ») — registre `LOT_RESILIENCE_20261220.md`
+- Réflexion seulement, rien codé : secours si Cloudflare ou GitHub tombe, Git (miroir local en retard, maquettes hors Git), maquette de référence = vrai site en local + bac à sable. Attend le « go » d'INFRA.
+
 ## 18/12 (Claude, session « Crédits navigation ») — registre `LOT_CREDITS_NAVIGATION_20261218.md`
 - **En ligne v545** (`2625e516`, déploiement vert, relu en ligne) : onglet Crédits = maquette 14 « Le chemin » (`credits-page.js`), Freeze Corleone en tête (36 voix), studio « Chez INFRA », H2o sans 2022. Reste : 4e album avec Freeze à demander ; écoute à vérifier par INFRA.
 

@@ -15,6 +15,7 @@ Brainstorming seulement : 3 sous-agents (web, dépendances, maquettes), points c
 3. Site sous forme d'application, lourd à cause de la musique — **étudié**, proposition C.
 4. Organisation, arborescence, Git, code mort — **étudié**, propositions D1-D5.
 5. Maquette résiliente unique, que les agents reprennent — **étudié**, propositions E1-E4.
+6. « La maquette = une copie du site » (INFRA, 20/12 : « on part là-dessus ») — **fait** : `tools/maquette.sh` (nouvelle, lancer, liste, jeter) + règle dans `SITE/AGENTS.md`. Essai : copie `essai` servie sur `127.0.0.1:8859`, site complet affiché, aucune erreur, pas de service worker, aucun envoi vers Cloudflare au chargement. Aucun changement du site nécessaire.
 
 ## Constats (prouvés en lecture)
 - Pages (35 Mo) : GitHub Pages seul, adresse `infra-180.github.io`, **pas de nom de domaine à soi**.

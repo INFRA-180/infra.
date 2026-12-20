@@ -1,4 +1,4 @@
-const VERSION = "infra-shell-20261220-audio555";
+const VERSION = "infra-shell-20261220-audio556";
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 const LIVE_CATALOG_CACHE = `${VERSION}-catalog`;
@@ -47,15 +47,15 @@ const HTML_NETWORK_INFLIGHT = new Map();
 const SHELL_ASSETS = [
   "./",
   "./index.html",
-  "./assets/css/styles.css?v=audiofix555-20261220",
-  "./assets/js/bibliotheque.js?v=bibliotheque-v140-20261220",
-  "./assets/js/app.js?v=audiofix555-20261220",
-  "./assets/js/reglages.js?v=audiofix555-20261220",
+  "./assets/css/styles.css?v=audiofix556-20261220",
+  "./assets/js/bibliotheque.js?v=bibliotheque-v141-20261220",
+  "./assets/js/app.js?v=audiofix556-20261220",
+  "./assets/js/reglages.js?v=audiofix556-20261220",
   "./assets/fonts/bricolage-grotesque-latin.woff2",
   "./manifest.webmanifest",
-  "./data/catalog.json?v=audiofix555-20261220",
-  "./data/track-durations.json?v=audiofix555-20261220",
-  "./data/tracks.json?v=audiofix555-20261220",
+  "./data/catalog.json?v=audiofix556-20261220",
+  "./data/track-durations.json?v=audiofix556-20261220",
+  "./data/tracks.json?v=audiofix556-20261220",
   "./data/playlists.json?v=playlist-collage-20260802",
   "./assets/css/playlists.css?v=playlist-collage-20260802",
   "./assets/branding/infra-logo-white-photoroom-title.png",
@@ -75,16 +75,16 @@ const SHELL_ASSETS = [
 // audio. A missing admin/QR/Sphragis file must therefore never invalidate the
 // complete shell installation.
 const OPTIONAL_SHELL_ASSETS = [
-  "./assets/js/scripts.admin.js?v=audiofix555-20261220",
+  "./assets/js/scripts.admin.js?v=audiofix556-20261220",
   // Onglet Samples hors ligne (finition 19/11) : mêmes adresses que celles demandées par la page
-  "./assets/js/samples.js?v=audiofix555-20261220",
-  "./assets/js/samples-mix-core.js?v=audiofix555-20261220",
-  "./assets/js/samples-mix-ui.js?v=audiofix555-20261220",
-  "./assets/css/samples-mix.css?v=audiofix555-20261220",
-  "./data/samples.json?v=audiofix555-20261220",
+  "./assets/js/samples.js?v=audiofix556-20261220",
+  "./assets/js/samples-mix-core.js?v=audiofix556-20261220",
+  "./assets/js/samples-mix-ui.js?v=audiofix556-20261220",
+  "./assets/css/samples-mix.css?v=audiofix556-20261220",
+  "./data/samples.json?v=audiofix556-20261220",
   // la Bibliothèque demande playlists.json avec l'étiquette de version du site (les pages de playlists,
   // avec playlist-collage) : les deux adresses sont gardées pour le hors ligne
-  "./data/playlists.json?v=audiofix555-20261220",
+  "./data/playlists.json?v=audiofix556-20261220",
   "./assets/vendor/qr-creator.min.js?v=1.0.0",
   "./sphragis/",
   "./sphragis/index.html",

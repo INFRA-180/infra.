@@ -59,7 +59,7 @@
     SEGPRE = 4, // la partie suivante se prépare, muette, dans un 2e lecteur caché, SEGPRE s avant
     SORTS = ["bpm", "bpmdown", "shuffle", "album"],
     ticker = 0;
-  var pref = { sec: "samples", voix: false, sort: {}, mixo: null };
+  var pref = { sec: "mix", voix: false, sort: {}, mixo: null }; // INFRA 20/12 : Samples s'ouvre en Mix par défaut (site et maquette)
   try {
     var saved = JSON.parse(localStorage.getItem("infra-samples") || "null");
     if (saved && typeof saved === "object") {

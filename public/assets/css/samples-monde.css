@@ -28,10 +28,19 @@
 .smo-o2 .smo-bt { font-size: 15px; }
 .smo-aide { font-size: 13px; color: #888; }
 .smo-carte { margin-top: 12px; }
+/* Par pays en une ligne (INFRA 20/12/2026) : Samples · A cappella, un trait, les régions ; défile du doigt sur iPhone */
+.smo-ligne { width: 0; min-width: 100%; flex-wrap: nowrap; align-items: baseline; gap: 22px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; padding-bottom: 8px; }
+.smo-ligne::-webkit-scrollbar { display: none; }
+.smo-grp { display: flex; gap: 18px; align-items: baseline; flex: none; }
+.smo-cont .smo-bt { font-size: 15px; }
+.smo-sep { flex: none; width: 1px; height: 14px; background: #ccc; align-self: center; }
+.smo-carte-z { position: relative; }
+.smo-surcarte { position: absolute; bottom: 4px; right: 0; margin: 0; z-index: 1; }
+.smo-surcarte .smo-bt { font-size: 14px; text-decoration: underline; text-decoration-color: #ccc; text-underline-offset: 5px; background: rgba(255,255,255,.85); padding: 2px 4px; }
 .smo-carte svg { display: block; width: 100%; height: auto; overflow: hidden; touch-action: none; cursor: grab; }
 .smo-carte svg.smo-tire { cursor: grabbing; }
 .smo-carte .smo-fond path { fill: #ededed; stroke: #fff; stroke-width: .5; stroke-linejoin: round; }
-.smo-carte .smo-fond path.smo-t1 { fill: #f7d3d4; } .smo-carte .smo-fond path.smo-t2 { fill: #f0a9ab; } .smo-carte .smo-fond path.smo-t3 { fill: #e98a8d; }
+/* INFRA 20/12 (règles des cartes à symboles) : le pays reste gris, seul le point porte le nombre */ .smo-carte .smo-fond path.smo-t1, .smo-carte .smo-fond path.smo-t2, .smo-carte .smo-fond path.smo-t3 { fill: #dcdcdc; }
 .smo-carte .smo-fond path[data-k] { cursor: pointer; } .smo-carte .smo-fond path[data-k]:hover { fill: #d9d9d9; }
 .smo-carte circle.smo-pt { fill: var(--smo-rouge); fill-opacity: .9; stroke: #fff; stroke-width: 1; cursor: pointer; }
 .smo-carte circle.smo-pt:hover { fill: var(--smo-ink); }
@@ -88,6 +97,8 @@
 .smo-couches { margin-top: 32px; }
 .smo-cc { display: grid; grid-template-columns: 210px minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; padding: 20px 0; border-top: 1px solid var(--smo-trait); align-items: start; opacity: .25; transition: opacity .4s; }
 .smo-cc.smo-vue { opacity: 1; }
+.smo-cc:not(.smo-vue) { cursor: pointer; }
+.smo-cc:not(.smo-vue) * { pointer-events: none; }
 .smo-n { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #777; }
 .smo-n b { display: block; margin-top: 8px; font-size: 26px; letter-spacing: -.02em; text-transform: none; color: var(--smo-ink); }
 .smo-infra .smo-n b { color: var(--smo-rouge); }
@@ -214,3 +225,32 @@
   .smo-lab-p img, .smo-lab-p .smo-vi { width: 40px; height: 40px; }
   .smo-lab-p > :nth-child(n+3) { display: none; }
 }
+@media (max-width: 600px) { .smo-surcarte .smo-bt { font-size: 12px; } }
+
+/* Carte du monde, INFRA 20/12/2026 : pays coloriés (un seul codage), noms posés sans chevauchement, encart Europe, bulle au survol */
+.smo-carte .smo-fond path[data-k]:hover { filter: brightness(.82); }
+.smo-carte text[data-k] { pointer-events: auto; cursor: pointer; }
+.smo-carte .smo-encart rect { fill: #fff; fill-opacity: .92; cursor: zoom-in; }
+.smo-carte .smo-encart text.smo-et { font-size: 11px; font-weight: 700; fill: #555; stroke: none; pointer-events: auto; cursor: zoom-in; }
+.smo-carte .smo-encart svg { overflow: hidden; }
+.smo-bulle { position: absolute; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .12s; background: #111; color: #fff; font-size: 13px; font-weight: 600; padding: 4px 8px; border-radius: 4px; white-space: nowrap; }
+.smo-bulle.on { opacity: 1; }
+
+/* Carte vivante (INFRA 20/12 : « la carte est très statique ») : les points éclosent un par un, du plus gros au plus petit, puis les noms ;
+   au survol, le point grossit. Rien si le système demande moins d'animations. */
+.smo-carte circle.smo-pt { transform-box: fill-box; transform-origin: center; transition: transform .18s ease, fill .18s; }
+.smo-carte circle.smo-pt:hover { transform: scale(1.35); }
+.smo-carte circle.smo-pt.smo-pop { animation: smo-eclot .55s cubic-bezier(.2,1.4,.4,1) both; }
+.smo-carte text.smo-nm.smo-pop { animation: smo-nom .5s ease-out both; }
+@keyframes smo-eclot { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes smo-nom { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .smo-carte circle.smo-pt.smo-pop, .smo-carte text.smo-nm.smo-pop { animation: none; } .smo-carte circle.smo-pt { transition: none; } }
+.smo-carte text.smo-nm .smo-pn { font-weight: 600; } .smo-carte text.smo-nm .smo-pc { fill: #888; }
+
+/* Frise Par date (INFRA 20/12) : au survol la pochette passe au-dessus de ses voisines ; au clic elle monte et se retourne */
+.smo-pile button, .smo-v button { transition: transform .18s ease, box-shadow .18s ease; }
+.smo-pile button:hover, .smo-v button:hover { transform: translateY(-3px) scale(1.18); z-index: 2; box-shadow: 0 6px 14px rgba(0,0,0,.28); }
+.smo-pile button.smo-tourne, .smo-v button.smo-tourne { z-index: 3; animation: smo-tourne .43s cubic-bezier(.3,.7,.3,1) both; }
+@keyframes smo-tourne { 0% { transform: perspective(500px) translateY(-3px) scale(1.18); } 55% { transform: perspective(500px) translateY(-10px) scale(1.7) rotateY(180deg); box-shadow: 0 14px 28px rgba(0,0,0,.35); } 100% { transform: perspective(500px) translateY(-6px) scale(1.5) rotateY(360deg); box-shadow: 0 10px 22px rgba(0,0,0,.3); } }
+@media (prefers-reduced-motion: reduce) { .smo-pile button, .smo-v button { transition: none; } .smo-pile button:hover, .smo-v button:hover { transform: none; } }
+.smo-carte .smo-leg circle { fill: var(--smo-rouge, #d33); fill-opacity: .75; stroke: #fff; } .smo-carte .smo-leg line { stroke: #bbb; } .smo-carte .smo-leg text { fill: #777; stroke: none; font-weight: 500; pointer-events: none; } .smo-carte .smo-leg text.smo-leg-t { fill: #555; font-weight: 700; }

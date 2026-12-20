@@ -254,10 +254,11 @@
   function vuePays(root) {
     const MRS = equalEarth(SM.marseille[1], SM.marseille[0]);
     root.innerHTML = tete("Par pays.", "D'où vient chaque sample.", "Touche un pays pour voir ses samples. Chaque sample s'ouvre : son artiste, son voyage, ce qu'INFRA en a fait.") +
-      '<div class="smo-outils"><button type="button" class="smo-bt smo-on" data-m="s">Les samples</button><button type="button" class="smo-bt" data-m="v">Les a cappella</button></div>' +
-      '<div class="smo-outils smo-o2"><button type="button" class="smo-bt" data-r="1">Les routes jusqu\'à Marseille</button></div>' +
-      '<div class="smo-outils smo-o2 smo-cont"><button type="button" class="smo-bt smo-on" data-c="monde">Le monde</button><button type="button" class="smo-bt" data-c="europe">Europe</button><button type="button" class="smo-bt" data-c="france">France</button><button type="button" class="smo-bt" data-c="afrique">Afrique</button><button type="button" class="smo-bt" data-c="ameriques">Amériques</button><button type="button" class="smo-bt" data-c="asie">Asie</button><button type="button" class="smo-bt" data-c="oceanie">Océanie</button><span class="smo-aide">Les villes apparaissent en Europe et en France. Mac : pincer ou ⌘ + molette pour zoomer, glisser pour se déplacer.</span></div>' +
-      '<div class="smo-carte"></div><p class="smo-phrase"></p><div class="smo-rang"></div>' +
+      // INFRA 20/12 : une seule ligne (samples ou a cappella, puis la région) ; les routes posées sur la carte.
+      '<div class="smo-outils smo-ligne"><span class="smo-grp"><button type="button" class="smo-bt smo-on" data-m="s">Samples</button><button type="button" class="smo-bt" data-m="v">A cappella</button></span><span class="smo-sep" aria-hidden="true"></span>' +
+      '<span class="smo-grp smo-cont"><button type="button" class="smo-bt smo-on" data-c="monde">Monde</button><button type="button" class="smo-bt" data-c="europe">Europe</button><button type="button" class="smo-bt" data-c="france">France</button><button type="button" class="smo-bt" data-c="afrique">Afrique</button><button type="button" class="smo-bt" data-c="ameriques">Amériques</button><button type="button" class="smo-bt" data-c="asie">Asie</button><button type="button" class="smo-bt" data-c="oceanie">Océanie</button></span></div>' +
+      '<div class="smo-carte-z"><div class="smo-outils smo-surcarte"><button type="button" class="smo-bt" data-r="1">Les routes jusqu\'à Marseille</button></div>' +
+      '<div class="smo-carte" title="Pincer ou ⌘ + molette pour zoomer, glisser pour se déplacer"></div></div><p class="smo-phrase"></p><div class="smo-rang"></div>' +
       '<p class="smo-muet">Carte : Natural Earth, projection Equal Earth, où chaque pays garde sa vraie surface. Pays des artistes : recherche web, « probable » quand une seule source.</p>';
     const C = root.querySelector(".smo-carte"), VB0 = K.vb.map(Number), RAP = VB0[3] / VB0[2];
     const c = CARTE = { el: C, VB: VB0.slice(), tir: null, bouge: false, m: "s", r: false };
@@ -274,7 +275,7 @@
     // ronds, routes, noms : même taille à l'écran quel que soit le zoom
     c.dessus = anim => {
       const svg = C.querySelector("svg"); if (!svg) return; svg.setAttribute("viewBox", c.VB.map(v => v.toFixed(2)).join(" "));
-      const k = VB0[2] / c.VB[2], u = 1 / k, R = c.m === "v" ? RANGV : RANG, max = R[0].l.length, rr = n => (3 + 18 * Math.sqrt(n / max)) * (k > 1.5 ? 0.75 : 1) * u, pre = c.m === "v" ? "pv:" : "p:";
+      const k = VB0[2] / c.VB[2], u = 1 / k, R = c.m === "v" ? RANGV : RANG, max = R[0].l.length, rr = n => (k < 1.05 ? 2.2 + 10 * Math.sqrt(n / max) : (3 + 18 * Math.sqrt(n / max)) * (k > 1.5 ? 0.75 : 1)) * u, pre = c.m === "v" ? "pv:" : "p:"; // INFRA 20/12 : des points moins gros sur le monde
       svg.querySelector(".smo-fond").style.strokeWidth = (0.5 * u).toFixed(3);
       let r = "";
       if (c.r) R.forEach((P, n) => { const o = ou(P.l[0]); if (!o) return; const [x, y] = o, dx = MRS[0] - x, dy = MRS[1] - y, d = Math.hypot(dx, dy), cx = (x + MRS[0]) / 2 + dy * .25, cy = (y + MRS[1]) / 2 - Math.abs(dx) * .25;
@@ -290,15 +291,31 @@
       grp.forEach(g => { const h = g.l.find(o => HUBS.includes(o.nom)) || g.l[0]; g.nom = h.nom + (g.l.length > 1 ? " et alentours" : ""); if (h !== g.l[0]) [g.x, g.y] = ouVille(h.k); });
       const villes = grp.map(g => '<circle class="smo-vpt" data-k="c:' + c.m + ";" + esc(g.l.map(o => o.k).join(";")) + '" cx="' + g.x.toFixed(2) + '" cy="' + g.y.toFixed(2) + '" r="' + rv(g.a.size).toFixed(3) + '" style="stroke-width:' + uv.toFixed(3) + '"><title>' + esc(g.nom) + " · " + pl(g.a.size, "artiste") + "</title></circle>").join("") +
         grp.filter(g => g.a.size >= 2 || k >= 6).map(g => '<text class="smo-vn" style="font-size:' + (11 * uv).toFixed(3) + "px;stroke-width:" + (3 * uv).toFixed(3) + 'px" x="' + (g.x + rv(g.a.size) + 3 * uv).toFixed(2) + '" y="' + (g.y + 4 * uv).toFixed(2) + '">' + esc(g.nom) + ' <tspan class="smo-pc">' + g.a.size + "</tspan></text>").join("");
-      const pts = R.map(P => { const o = ou(P.l[0]); return o ? '<circle class="smo-pt' + (isoV.has(P.iso) ? " smo-pale" : "") + '" data-k="' + pre + P.iso + '" cx="' + o[0].toFixed(1) + '" cy="' + o[1].toFixed(1) + '" r="' + rr(P.l.length).toFixed(3) + '" style="stroke-width:' + u.toFixed(3) + '"><title>' + esc(P.nom) + " · " + P.l.length + "</title></circle>" : ""; }).join("");
+      const monde = k < 1.05 && !c.r; // ec : déjà calculé plus haut (villes)
+      // place les noms un par un (du plus grand pays au plus petit) ; un nom qui chevaucherait est essayé à droite, à gauche, au-dessus, au-dessous, sinon laissé
+      const poser = (liste, fz, uu, boites, lim) => liste.map((P, n) => { const o = ou(P.l[0]); if (!o) return ""; const w = (P.nom.length + String(P.l.length).length + 1) * fz * .58, h = fz * 1.15, [x, y] = o, q = rr(P.l.length), g = q + 3 * uu;
+        const lo = g + 14 * uu; // repli : un peu plus loin, en diagonale (l'Europe est serrée)
+        for (const [bx, by] of [[x + g * .7, y - h - g * .3], [x + g * .7, y + g * .3], [x - w - g * .7, y - h - g * .3], [x - w - g * .7, y + g * .3], [x + g, y - h / 2], [x - w - g, y - h / 2], [x - w - lo, y - h / 2], [x + lo, y - h / 2], [x - w - lo, y - h - lo * .5], [x - w - lo, y + lo * .5]]) {
+          if (lim && (bx < lim[0] || by < lim[1] || bx + w > lim[0] + lim[2] || by + h > lim[1] + lim[3])) continue; // le nom reste dans le cadre
+          if (boites.some(b => bx < b[0] + b[2] && bx + w > b[0] && by < b[1] + b[3] && by + h > b[1])) continue; boites.push([bx, by, w, h]);
+          return '<text class="smo-nm' + (anim ? " smo-pop" : "") + '" data-k="' + pre + P.iso + '" style="animation-delay:' + (anim ? .35 + n * .025 : 0).toFixed(2) + "s;font-size:" + fz.toFixed(3) + "px;stroke-width:" + (3.2 * uu).toFixed(3) + 'px" x="' + bx.toFixed(2) + '" y="' + (by + h * .8).toFixed(2) + '"><tspan class="smo-pn">' + esc(P.nom) + '</tspan> <tspan class="smo-pc">' + P.l.length + "</tspan></text>"; }
+        return ""; }).join("");
+      // légende (règle des cartes à symboles) : cercles emboîtés posés sur une même ligne, avec leur valeur
+      let encart = "";
+      if (monde) { const vals = [1, 10, max], fz = 9 * u * ec, R0 = rr(max), bx = VB0[0] + 14 * u, by = VB0[1] + VB0[3] - 12 * u - fz; let x = bx; // en ligne : le cercle, sa valeur dessous
+        encart = '<g class="smo-leg"><text class="smo-leg-t" x="' + bx.toFixed(2) + '" y="' + (by - 2 * R0 - 6 * u).toFixed(2) + '" style="font-size:' + fz.toFixed(3) + 'px">' + (c.m === "v" ? "voix" : "samples") + " par pays</text>" +
+          vals.map(v => { const q = rr(v), cx = x + Math.max(q, fz); x = cx + Math.max(q, fz) + 10 * u;
+            return '<circle cx="' + cx.toFixed(2) + '" cy="' + (by - q).toFixed(2) + '" r="' + q.toFixed(3) + '" style="stroke-width:' + (.8 * u).toFixed(3) + '"/><text text-anchor="middle" x="' + cx.toFixed(2) + '" y="' + (by + fz * 1.1).toFixed(2) + '" style="font-size:' + fz.toFixed(3) + 'px">' + v + "</text>"; }).join("") + "</g>"; }
+      const ptsB = monde ? R.map(P => { const o = ou(P.l[0]), q = o && rr(P.l.length); return o ? [o[0] - q, o[1] - q, 2 * q, 2 * q] : [0, 0, 0, 0]; }) : []; // les points : des obstacles pour les noms
+      const pts = R.map((P, n) => { const o = ou(P.l[0]); return o ? '<circle class="smo-pt' + (anim ? " smo-pop" : "") + (isoV.has(P.iso) ? " smo-pale" : "") + '" data-k="' + pre + P.iso + '" cx="' + o[0].toFixed(1) + '" cy="' + o[1].toFixed(1) + '" r="' + rr(P.l.length).toFixed(3) + '" style="animation-delay:' + (n * .03).toFixed(2) + 's;stroke-width:' + u.toFixed(3) + '"><title>' + esc(P.nom) + " · " + P.l.length + "</title></circle>" : ""; }).join("");
       // noms : plus on zoome, plus on en montre ; en Europe, seulement quand on est assez près
       const fs = 12 * u, voir = (P, n) => { if (c.r && k < 2 && EU.includes(P.iso)) return false; if (isoV.has(P.iso)) return false; if (k >= 2.5) return true; if (EU.includes(P.iso) && k < 2.5) return P.l.length >= 9 && n < 6; return n < 3 || P.l.length >= 5; };
-      const noms = R.filter(voir).map((P, n) => { const o = ou(P.l[0]); if (!o) return ""; let [x, y] = o; const Rr = rr(P.l.length), d = POS[P.iso] || "e", g = 4 * u;
+      const noms = monde ? poser(R.slice(0, 12), 8.5 * u * ec, u, ptsB, c.VB) /* INFRA 20/12 : 12 noms, petits ; les autres au survol */ : R.filter(voir).map((P, n) => { const o = ou(P.l[0]); if (!o) return ""; let [x, y] = o; const Rr = rr(P.l.length), d = POS[P.iso] || "e", g = 4 * u;
         let a = "start"; if (d.includes("o")) { x -= Rr + g; a = "end"; } else if (d === "n" || d === "s") a = "middle"; else x += Rr + g;
         if (d.includes("n")) y -= Rr + g * .7; else if (d.includes("s")) y += Rr + fs; else y += fs / 3;
         return '<text class="' + (k < 1.5 && n > 2 ? "smo-pe" : "") + '" style="font-size:' + fs.toFixed(3) + "px;stroke-width:" + (3 * u).toFixed(3) + 'px" x="' + x.toFixed(2) + '" y="' + y.toFixed(2) + '" text-anchor="' + a + '"><tspan class="smo-pn">' + esc(P.nom) + '</tspan> <tspan class="smo-pc">' + P.l.length + "</tspan></text>"; }).join("");
       const mrs = c.r || k >= 2.5 ? '<g class="smo-mrs"><circle cx="' + MRS[0] + '" cy="' + MRS[1] + '" r="' + (3.2 * u).toFixed(3) + '"/>' + (grp.some(g => g.l.some(o => o.k === "FR|Marseille")) ? "" : '<text style="font-size:' + (11 * u).toFixed(3) + "px;stroke-width:" + (3 * u).toFixed(3) + 'px" x="' + (MRS[0] - 4 * u).toFixed(2) + '" y="' + (MRS[1] + 13 * u).toFixed(2) + '" text-anchor="end">Marseille</text>') + "</g>" : "";
-      svg.querySelector(".smo-over").innerHTML = '<g class="smo-routes' + (c.r && anim ? " smo-dessin" : "") + '">' + r + "</g>" + pts + noms + villes + mrs;
+      svg.querySelector(".smo-over").innerHTML = '<g class="smo-routes' + (c.r && anim ? " smo-dessin" : "") + '">' + r + "</g>" + pts + noms + villes + mrs + encart;
     };
     function textes() {
       const R = c.m === "v" ? RANGV : RANG, tot = c.m === "v" ? SM.ac.length : SM.s.length, P0 = R[0], pre = c.m === "v" ? "pv:" : "p:";
@@ -324,9 +341,14 @@
       root.querySelectorAll(".smo-cont .smo-bt").forEach(x => x.classList.toggle("smo-on", x.dataset.c === "monde" && c.VB[2] >= VB0[2] - 1)); }, { passive: false });
     C.addEventListener("pointerdown", e => { if (c.VB[2] >= VB0[2] - 1) return; c.tir = { x: e.clientX, y: e.clientY, v: c.VB.slice() }; c.bouge = false; });
     const versFiche = e => { if (c.bouge) return; const k = e.target.closest("[data-k]"); if (!k) return; const iso = k.dataset.k.split(":")[1];
-      if (k.closest(".smo-carte") && EU.includes(iso) && c.VB[2] > VB0[2] / 2.5) { contOn("europe"); return allerVers(boite(CONT.europe)); }
+      if (k.closest(".smo-carte") && !k.closest(".smo-encart") && EU.includes(iso) && c.VB[2] > VB0[2] / 2.5) { contOn("europe"); return allerVers(boite(CONT.europe)); }
       ouvrir(k.dataset.k); };
-    C.addEventListener("click", versFiche);
+    C.addEventListener("click", e => { if (!c.bouge && e.target.closest("[data-europe]")) { contOn("europe"); return allerVers(boite(CONT.europe)); } versFiche(e); });
+    // au survol (Mac) : une bulle avec le nom et le nombre
+    const bulle = document.createElement("div"); bulle.className = "smo-bulle"; root.querySelector(".smo-carte-z").appendChild(bulle);
+    C.addEventListener("pointermove", e => { const t = e.target.closest("[data-k]"), z = root.querySelector(".smo-carte-z").getBoundingClientRect(); const m = t && /^p(v)?:(\w+)$/.exec(t.dataset.k), P = m && (m[1] ? PAYSV : PAYS)[m[2]];
+      if (!P || e.pointerType === "touch") { bulle.classList.remove("on"); return; } bulle.textContent = P.nom + " · " + pl(P.l.length, c.m === "v" ? "voix" : "sample"); const bx = e.clientX - z.left; bulle.style.left = (bx > z.width - 220 ? bx - 14 - bulle.offsetWidth : bx + 14) + "px"; bulle.style.top = (e.clientY - z.top + 14) + "px"; bulle.classList.add("on"); });
+    C.addEventListener("pointerleave", () => bulle.classList.remove("on"));
     root.querySelector(".smo-rang").addEventListener("click", versFiche);
   }
 
@@ -348,7 +370,12 @@
           '</div><h3 class="smo-dh" data-k="d:' + d + '">' + (d < 2000 ? "’" + String(d).slice(2) : d) + "<small>" + pl(l.length, "sample") + "</small></h3></div>"; }).join("") +
       '<div class="smo-dec smo-mrsd"><p>' + poses.length + " samples posés en studio, de " + jourFr(poses[0]).replace(/^\d+ /, "") + " à aujourd'hui.</p><h3 class=\"smo-dh\">Marseille<small>chez INFRA</small></h3></div></div></div>" +
       '<p class="smo-muet">Carré rose : pas de pochette pour l\'instant. Années : données du site, corrigées par la recherche quand l\'année était celle de la mise en ligne.</p>';
-    root.addEventListener("click", e => { const k = e.target.closest("[data-k]"); if (k) ouvrir(k.dataset.k); });
+    // INFRA 20/12 : au clic, la pochette monte et se retourne (comme un disque qu'on sort du bac), puis sa fiche s'ouvre
+    root.addEventListener("click", e => { const k = e.target.closest("[data-k]"); if (!k) return;
+      if (!reduit() && k.matches(".smo-pile button, .smo-v button") && !k.classList.contains("smo-tourne")) { k.classList.add("smo-tourne"); setTimeout(() => { k.classList.remove("smo-tourne"); ouvrir(k.dataset.k); }, 430); return; }
+      ouvrir(k.dataset.k); });
+    // INFRA 20/12 : « l'histoire autour, sous la frise » : la chronologie des styles (sections/samples_monde/17_date.html)
+    if (window.InfraSections) window.InfraSections.apresDate(root, ROOT);
   }
 
   // 18 · Par genre : les genres en gros, du plus samplé au moins samplé, avec leurs pochettes
@@ -363,6 +390,8 @@
 
   // Par label (INFRA 19/12) : les maisons de disques qui reviennent (au moins 3 morceaux), de la plus présente à la moins présente
   function vueLabels(root) {
+    // INFRA 20/12 : la section Par label validée (logos, carte), sections/labels/22_labels.html
+    if (window.InfraSections) return window.InfraSections.labels(root, ROOT);
     root.innerHTML = tete("Par label.", "Les maisons de disques derrière les samples.", "Le label, c'est la maison qui a sorti le disque d'origine. Ici, celles qui reviennent au moins " + LABEL_MIN + " fois. Touche un label pour ses morceaux.") +
       '<div class="smo-labels">' + LABL.map(L => { const vus = new Set(), im = L.l.filter(x => { const c = x.img || "a:" + x.a; return !vus.has(c) && vus.add(c); }).slice(0, 4);
         return '<button type="button" class="smo-lab" data-k="l:' + esc(L.k) + '"><span class="smo-lab-t"><b>' + esc(L.nom) + "</b><small>" + pl(L.l.length, "morceau") + (L.a0 ? " · " + (L.a0 === L.a1 ? L.a0 : L.a0 + "–" + L.a1) : "") + "</small></span>" +
@@ -400,13 +429,19 @@
         '</div><div class="smo-suite"><button type="button" class="smo-ln smo-av">Couche suivante</button><button type="button" class="smo-ln smo-tout">Tout voir</button></div>';
       let c = 0; const voir = () => MCel.querySelectorAll(".smo-cc").forEach(x => x.classList.toggle("smo-vue", +x.dataset.c <= c));
       voir();
-      MCel.querySelector(".smo-av").onclick = () => { c = Math.min(2, c + 1); voir(); };
+      const suivante = () => { c = Math.min(2, c + 1); voir(); };
+      MCel.querySelector(".smo-av").onclick = suivante;
+      MCel._suivante = suivante; // une couche grisée se touche directement : couche suivante (INFRA, 20/12/2026)
       MCel.querySelector(".smo-tout").onclick = () => { c = 2; voir(); };
     }
     sel.onchange = () => montrer(+sel.value);
     root.querySelector(".smo-hasard").onclick = () => { sel.value = Math.floor(Math.random() * L.length); montrer(+sel.value); };
     montrer(0);
-    MCel.addEventListener("click", e => { const k = e.target.closest("[data-k]"); if (k) ouvrir(k.dataset.k); });
+    MCel.addEventListener("click", e => {
+      const cc = e.target.closest(".smo-cc");
+      if (cc && !cc.classList.contains("smo-vue")) { e.preventDefault(); if (MCel._suivante) MCel._suivante(); return; }
+      const k = e.target.closest("[data-k]"); if (k) ouvrir(k.dataset.k);
+    });
   }
 
   const RENDUS = { pays: vuePays, date: vueDate, genre: vueGenre, labels: vueLabels, voyage: vueVoyage };

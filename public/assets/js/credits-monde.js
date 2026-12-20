@@ -160,6 +160,10 @@
     }
     var POS = { JP: "e", US: "s", GB: "o", FR: "so", BE: "n", NL: "ne", DE: "e", CH: "s", IT: "so", DK: "n", NO: "n", SE: "ne", FI: "e", IE: "o", ES: "so", GR: "s", DO: "e", HT: "o", JM: "so", BB: "e", LB: "e", TN: "n", DZ: "so", LY: "s", BR: "e", ZA: "e", AU: "e" };
     var EU = ["GB", "FR", "BE", "NL", "DE", "CH", "IT", "DK", "NO", "SE", "FI", "IE", "ES", "GR", "CZ"];
+    // légende des cartes à symboles : trois points de référence, la valeur dessous (INFRA 20/12)
+    function legende(vb, rr, max, fz, titre) { var x = vb[0] + 14, by = vb[1] + vb[3] - 12 - fz, R0 = rr(max);
+      return '<g class="leg"><text class="t" style="font-size:' + fz + 'px" x="' + x + '" y="' + (by - 2 * R0 - 6) + '">' + titre + "</text>" + [1, 10, max].filter((v, i, a) => a.indexOf(v) === i).map(v => { var q = rr(v), cx = x + Math.max(q, fz); x = cx + Math.max(q, fz) + 10;
+        return '<circle cx="' + cx.toFixed(1) + '" cy="' + (by - q).toFixed(1) + '" r="' + q.toFixed(1) + '"/><text style="font-size:' + fz + 'px" text-anchor="middle" x="' + cx.toFixed(1) + '" y="' + (by + fz * 1.1).toFixed(1) + '">' + v + "</text>"; }).join("") + "</g>"; }
     function dessiner(m) {
       mode = m;
       var K = D.d.carte, C = D.d.coord, vb = K.vb, fs = petit() ? 26 : 12;
@@ -169,7 +173,7 @@
       var fond = K.pays.map(([iso, dd]) => '<path d="' + dd + '"' + (compte[iso] ? ' class="' + teinte(compte[iso]) + '" data-p="' + iso + '"' : "") + "/>").join("");
       var ronds = liste.map(([p, n]) => { var c = C[p.iso]; if (!c) return ""; var [x, y] = equalEarth(c[1], c[0]), r = rr(n);
         return '<a class="pt' + (p.iso === choisi ? " sel" : "") + '" data-p="' + p.iso + '" tabindex="0" role="button" aria-label="' + esc(p.nom) + ", " + n + '"><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(1) + '"><title>' + esc(p.nom) + " · " + n + "</title></circle></a>"; }).join("");
-      var noms = liste.filter(([p, n], k) => k < 3 || n >= (EU.includes(p.iso) ? 9 : 3)).map(([p, n], k) => {
+      var noms = liste.filter(([p, n], k) => k < 12 && (k < 3 || n >= (EU.includes(p.iso) ? 9 : 3))).map(([p, n], k) => {
         var c = C[p.iso]; if (!c) return ""; var [x0, y] = equalEarth(c[1], c[0]), x = x0, r = rr(n), dd = POS[p.iso] || "e", a = "start";
         if (dd.includes("o")) { x -= r + 4; a = "end"; } else if (dd === "n" || dd === "s") a = "middle"; else x += r + 4;
         if (dd.includes("n")) y -= r + 3; else if (dd.includes("s")) y += r + 11; else y += 4;
@@ -177,7 +181,7 @@
         if (a === "start" && x + (p.nom.length + 1 + String(n).length) * fs * .6 > vb[0] + vb[2]) { x = x0 - r - 4; a = "end"; }
         return '<text class="' + (k > 2 ? "pe" : "") + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + a + '" data-p="' + p.iso + '"><tspan class="pn">' + esc(p.nom) + '</tspan> <tspan class="pc">' + n + "</tspan></text>";
       }).join("");
-      carte.innerHTML = '<svg viewBox="' + vb.join(" ") + '" role="img" aria-label="Carte du monde, projection Equal Earth"><g class="fond">' + fond + "</g>" + ronds + noms + "</svg>";
+      carte.innerHTML = '<svg viewBox="' + vb.join(" ") + '" role="img" aria-label="Carte du monde, projection Equal Earth"><g class="fond">' + fond + "</g>" + ronds + noms + legende(vb, rr, max, fs * .8, mode === "voix" ? "voix par pays" : "samples par pays") + "</svg>";
       rang.innerHTML = liste.map(([p, n]) => ln('data-p="' + p.iso + '"', esc(p.nom)) + " " + n).join("<i> · </i>") +
         (mode === "voix" ? (Object.keys(D.sans.v).length ? '<i> · </i><span class="cmo-sp">' + ln('data-l="sans-pays"', "sans pays trouvé") + " " + Object.keys(D.sans.v).length + "</span>" : "")
           : '<i> · </i><span class="cmo-sp">' + ln('data-l="sans-pays"', "sans pays trouvé") + " " + D.sans.s.length + "</span>");

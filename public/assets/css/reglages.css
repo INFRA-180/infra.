@@ -425,9 +425,9 @@ html[data-rg-theme] .smo-mot span, html[data-rg-theme] .smo-mrsd .smo-dh { color
 html[data-rg-theme] .smo-carte .smo-fond path, html[data-rg-theme] .cmo-carte .fond path {
   fill: color-mix(in srgb, var(--rg-ink) 14%, var(--rg-panneau)); stroke: var(--rg-panneau);
 }
-html[data-rg-theme] .smo-carte .smo-fond path.smo-t1, html[data-rg-theme] .cmo-carte .fond path.t1 { fill: color-mix(in srgb, var(--infra-accent) 30%, var(--rg-panneau)); }
-html[data-rg-theme] .smo-carte .smo-fond path.smo-t2, html[data-rg-theme] .cmo-carte .fond path.t2 { fill: color-mix(in srgb, var(--infra-accent) 50%, var(--rg-panneau)); }
-html[data-rg-theme] .smo-carte .smo-fond path.smo-t3, html[data-rg-theme] .cmo-carte .fond path.t3 { fill: color-mix(in srgb, var(--infra-accent) 70%, var(--rg-panneau)); }
+html[data-rg-theme] .smo-carte .smo-fond path.smo-t1, html[data-rg-theme] .cmo-carte .fond path.t1 { fill: color-mix(in srgb, var(--rg-ligne) 75%, var(--rg-texte, #888)); }
+html[data-rg-theme] .smo-carte .smo-fond path.smo-t2, html[data-rg-theme] .cmo-carte .fond path.t2 { fill: color-mix(in srgb, var(--rg-ligne) 75%, var(--rg-texte, #888)); }
+html[data-rg-theme] .smo-carte .smo-fond path.smo-t3, html[data-rg-theme] .cmo-carte .fond path.t3 { fill: color-mix(in srgb, var(--rg-ligne) 75%, var(--rg-texte, #888)); }
 html[data-rg-theme] .smo-carte .smo-fond path[data-k]:hover, html[data-rg-theme] .cmo-carte .fond path[data-p]:hover { fill: color-mix(in srgb, var(--rg-ink) 32%, var(--rg-panneau)); }
 html[data-rg-theme] .smo-carte circle.smo-pt, html[data-rg-theme] .cmo-carte circle { stroke: var(--rg-panneau); }
 html[data-rg-theme] .smo-carte text, html[data-rg-theme] .cmo-carte text { stroke: var(--rg-panneau); }
@@ -435,3 +435,5 @@ html[data-rg-theme] .smo-pile button.smo-sv, html[data-rg-theme] .smo-sample .sm
 html[data-rg-theme] .cmo-lx .l.pont { stroke: color-mix(in srgb, var(--infra-accent) 50%, var(--rg-panneau)); }
 html[data-rg-theme] .smo-ln { text-decoration-color: var(--rg-ligne); }
 html[data-rg-theme] .smo-ln:hover, html[data-rg-theme] .smo-ln:focus-visible { text-decoration-color: var(--infra-accent); }
+html[data-rg-theme] .alb-pochette { color: var(--rg-gris); }
+html[data-rg-theme] .alb-pochette span, html[data-rg-theme] .alb-pochette a { color: var(--rg-ink); }

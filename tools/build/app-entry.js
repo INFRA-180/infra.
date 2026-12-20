@@ -23,4 +23,7 @@ import "../../src/js/audio-core.js";
 import "../../src/js/pwa-install.js";
 import "../../src/js/share-qr.js";
 import "../../src/js/track-actions.js"; // menu discret d'un morceau (19/11/2026)
+import "../../src/js/sections-cadre.js"; // sections Samples et Crédits (maquette monde-outils, 20/12/2026)
+import "../../src/js/album-verso.js"; // la pochette qu'on retourne et son dos (20/12/2026)
+import "../../src/js/descente.js"; // la page descend sous le logo quand on entre dans une section (20/12/2026)
 import "../../src/js/scripts.js";

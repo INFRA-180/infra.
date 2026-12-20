@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crédits — 20 · Mes outils</title>
+<link rel="stylesheet" href="../samples_monde/commun.css?v=7">
+<style>
+/* 20 · Mes outils : d'où viennent les logiciels, les plugins et le matériel d'INFRA. Même carte que Samples monde, jamais de cadre. */
+.outils { display: flex; gap: 26px; margin-top: 18px; flex-wrap: wrap; align-items: baseline; }
+.o2 { margin-top: 8px; }
+#carte { margin-top: 14px; }
+#carte svg { display: block; width: 100%; height: auto; overflow: hidden; }
+#carte svg .z { transition: transform .6s cubic-bezier(.3,.7,.2,1); }
+#carte .fond path.on { fill: #dcdcdc; } /* INFRA 20/12 : pays gris, le point porte le nombre */
+#carte .leg circle { fill: var(--rouge); fill-opacity: .75; stroke: #fff; } #carte .leg text { fill: #777; stroke: none; } #carte .leg text.t { fill: #555; font-weight: 700; }
+#carte circle.pt { fill: var(--rouge); fill-opacity: .9; stroke: #fff; cursor: pointer; transition: r .4s cubic-bezier(.3,.7,.2,1); }
+#carte circle.pt:hover { fill: var(--ink); }
+#carte circle.et { fill: var(--ink); stroke: #fff; cursor: pointer; }
+#carte .mrs circle { fill: var(--ink); }
+#carte text { fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-linejoin: round; pointer-events: none; }
+#carte text .pc { fill: #555; font-weight: 400; } #carte text .pn { font-weight: 800; }
+#carte .routes path { fill: none; stroke: var(--rouge); stroke-opacity: .55; stroke-linecap: round; }
+#carte .routes.noir path { stroke: var(--ink); stroke-opacity: .8; }
+#carte .routes.dessin path { stroke-dasharray: var(--l); stroke-dashoffset: var(--l); animation: trace 1.4s cubic-bezier(.3,.7,.2,1) forwards; animation-delay: var(--t); }
+@keyframes trace { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { #carte .routes.dessin path { animation: none; stroke-dashoffset: 0; } }
+.phrase { margin: 14px 0 0; font-size: 20px; font-weight: 800; letter-spacing: -.01em; min-height: 1.4em; }
+.phrase .ln { font-weight: 800; }
+/* L'établi : les outils rangés par famille */
+.etabli { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 40px; margin-top: 40px; }
+.etabli h2 { margin: 0; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #555; padding: 0 0 6px; }
+.etabli section { margin-bottom: 26px; }
+.etabli button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 8px 0; border-top: 1px solid var(--trait); font-size: 16px; }
+.etabli button b { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.etabli button small { font-size: 14px; color: #777; margin-left: 6px; font-weight: 400; }
+.etabli button span { color: #555; flex: none; }
+.etabli button:hover b { text-decoration: underline; text-decoration-color: var(--rouge); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.etabli .plus { color: #777; font-size: 15px; border-top: 1px solid var(--trait); }
+.titre2 { margin: 48px 0 0; font-size: 28px; font-weight: 800; letter-spacing: -.02em; }
+/* Zoom (INFRA 20/12 : « on peut pas zoomer ») : pincer, molette avec ctrl, + et −, glisser pour se déplacer */
+.zoom { margin-left: auto; display: flex; gap: 18px; } .zoom .bt { font-size: 22px; line-height: 1; }
+#carte svg { touch-action: pan-y; cursor: grab; } #carte svg.tire { cursor: grabbing; }
+.ou { margin: 6px 0 0; font-size: 14px; color: #777; }
+.logo-m { display: block; max-width: 220px; max-height: 64px; margin: 6px 0 2px; object-fit: contain; }
+.logo-m.inv { filter: invert(1); }
+.quoi { margin: 10px 0 0; font-size: 18px; color: var(--ink); } .quoi b { font-weight: 800; }
+.objets[hidden] { display: none; }
+/* fiche */
+.fiche .gros { margin: 18px 0 0; font-size: 44px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+.fiche .gros small { display: block; font-size: 16px; font-weight: 400; color: #555; letter-spacing: 0; margin-top: 6px; }
+.jauge { height: 4px; background: #eee; margin-top: 12px; border-radius: 2px; overflow: hidden; }
+.jauge i { display: block; height: 100%; background: var(--rouge); transform-origin: left; animation: pousse .7s cubic-bezier(.3,.7,.2,1) both; }
+@keyframes pousse { from { transform: scaleX(0); } }
+.mini { margin-top: 14px; }
+.mini svg { display: block; width: 100%; height: auto; }
+.src { font-size: 14px; color: #777; word-break: break-all; } .src a { color: #555; }
+.k { font-size: 13px; color: var(--rouge); margin-left: 6px; font-weight: 400; }
+/* Mon matériel (INFRA 20/12) : les objets en photo au-dessus de la carte, un clic redessine le trajet sans rien ouvrir */
+.objets { display: flex; gap: 26px; margin-top: 18px; overflow-x: auto; padding-bottom: 8px; align-items: flex-end; }
+.objets button { all: unset; cursor: pointer; flex: none; display: flex; flex-direction: column; align-items: center; }
+.objets .ph { width: 120px; height: 80px; background: transparent center bottom / contain no-repeat; margin-bottom: 8px; transition: transform .3s cubic-bezier(.3,.7,.2,1); }
+.objets b { font-size: 17px; line-height: 1.2; font-weight: 400; color: #555; white-space: nowrap; }
+.objets button.on b { color: var(--ink); font-weight: 800; text-decoration: underline; text-decoration-color: var(--rouge); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.objets button:hover .ph { transform: translateY(-3px); }
+.etapes { margin: 14px 0 0; font-size: 17px; color: #333; line-height: 1.6; } .etapes b { font-weight: 800; } .etapes i { font-style: normal; color: #aaa; margin: 0 6px; }
+/* Le point choisi clignote, avec sa route jusqu'au studio */
+#carte .choix circle { fill: none; stroke: var(--rouge); animation: pouls 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+#carte .choix path { fill: none; stroke: var(--ink); stroke-opacity: .75; stroke-linecap: round; stroke-dasharray: var(--l); stroke-dashoffset: var(--l); animation: trace 1.2s cubic-bezier(.3,.7,.2,1) forwards; }
+@keyframes pouls { from { transform: scale(.6); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #carte .choix circle { animation: none; } #carte .choix path { animation: none; stroke-dashoffset: 0; } }
+/* La fiche à côté de la carte (Mac) : la page se range à gauche, rien n'est grisé ; sur iPhone, la fiche monte à moitié et la carte reste au-dessus */
+@media (min-width: 860px) { :root { --fw: min(560px, 42vw); } .fiche { width: var(--fw); } body.ouvert .page { padding-right: calc(var(--fw) + var(--pad)); transition: padding .3s cubic-bezier(.2,.8,.2,1); } body.ouvert .voile { opacity: 0; pointer-events: none; } }
+@media (max-width: 700px) { .fiche { height: 56vh; } body.ouvert .voile { opacity: 0; pointer-events: none; } body.ouvert .page { padding-bottom: 58vh; } }
+.vst { width: 100%; max-height: 260px; object-fit: contain; display: block; margin-top: 14px; border-radius: 6px; }
+.li img.vg2 { object-fit: contain; background: #f4f4f4; }
+@media (max-width: 1100px) { .etabli { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { #carte { margin: 12px -10px 0; } .etabli { grid-template-columns: minmax(0, 1fr); } .phrase { font-size: 18px; } }
+</style>
+<script src="../dans.js"></script>
+</head>
+<body>
+<div class="page">
+  <header class="tete"><img src="../../assets/branding/infra-logo-white-photoroom-title.png" alt="INFRA."></header>
+  <nav class="onglets"><span>Accueil</span><span>Albums</span><span>Playlists</span><span>Samples</span><span>Titres</span><span>Favoris</span><span class="on">Crédits</span><span>Applications</span><span>Réglages</span></nav>
+  <nav class="vues"><span class="off">Mes morceaux</span><span class="off">Le monde</span><a class="on" href="20_outils.html">Mes outils</a><a href="21_temps.html">Le temps</a></nav>
+  <h1>Mes outils.<br><em>D'où vient ce que j'utilise.</em></h1>
+  <p class="sous">Chaque point est une marque, plus gros quand elle sert dans plus de morceaux. Touche un point ou un outil pour sa fiche.</p>
+  <div class="outils">
+    <button class="bt on" data-m="marques">Les marques</button>
+    <button class="bt" data-m="emules">Les machines qu'ils imitent</button>
+    <button class="bt" data-m="materiel">Mon matériel</button>
+  </div>
+  <div class="objets" id="objets" hidden></div>
+  <div class="outils o2"><button class="bt" id="routes">Les routes jusqu'au studio</button></div>
+  <div class="outils o2 cont"><button class="bt on" data-c="monde">Le monde</button><button class="bt" data-c="europe">Europe</button><button class="bt" data-c="ameriques">Amériques</button><button class="bt" data-c="asie">Asie</button><span class="zoom"><button class="bt" data-z="1.7" aria-label="Zoomer">+</button><button class="bt" data-z="0.59" aria-label="Dézoomer">−</button></span></div>
+  <div id="carte"></div>
+  <p class="phrase" id="phrase"></p>
+  <p class="titre2">L'établi.</p>
+  <p class="sous">Tous les outils, rangés par famille, du plus utilisé au moins utilisé.</p>
+  <div class="etabli" id="etabli"></div>
+  <p class="muet">Maquette muette. Usage : projets Ableton (credits.json), nombre de morceaux où l'outil sert au moins une fois. Origine des marques : recherche web, « probable » quand une seule source.</p>
+<p class="muet" style="margin-top:10px">Les maquettes : <a href="../outils_monde/20_outils.html">Mes outils</a> · <a href="../outils_monde/21_temps.html">Le temps</a> · <a href="../labels/22_labels.html">Par label</a></p>
+</div>
+<div class="voile" id="voile"></div>
+<aside class="fiche" id="fiche" aria-hidden="true"></aside>
+<script src="../credits/monde-carte.js"></script>
+<script src="outils.js"></script>
+<script src="vst.js"></script>
+<script src="temps.js"></script>
+<script src="fiches_plugins.js"></script>
+<script>
+const K = window.CARTE, O = window.OUTILS, VST = (window.VST || {}).plugins || {}, MATI = (window.VST || {}).materiel || {};
+// l'image d'un outil (capture du VST, téléchargée en local) ou sa lettre
+const FP = window.FICHES_PLUGINS || {}, LM = window.LOGOS_MARQUES || {}, LOGO = n => LM[n] && LM[n].f ? LM[n] : null;
+const vignette = n => VST[n] ? '<img class="vg2" src="' + esc(VST[n].f) + '" alt="">' : '<span class="vi vv">' + esc(n[0]) + "</span>";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pl = (n, m) => n + " " + m + (n > 1 && !/s$/.test(m) ? "s" : "");
+function equalEarth(lon, lat) {
+  const A1 = 1.340264, A2 = -0.081106, A3 = 0.000893, A4 = 0.003796, M = Math.sqrt(3) / 2, S = K.S;
+  const l = lon * Math.PI / 180, th = Math.asin(M * Math.sin(lat * Math.PI / 180)), t2 = th * th, t6 = t2 * t2 * t2;
+  return [S * 2 * Math.sqrt(3) * l * Math.cos(th) / (3 * (9 * A4 * t6 * t2 + 7 * A3 * t6 + 3 * A2 * t2 + A1)), -S * th * (A4 * t6 * t2 + A3 * t6 + A2 * t2 + A1)];
+}
+const MRS = equalEarth(O.marseille[1], O.marseille[0]);
+const km = (a, b, c, d) => { const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2; return Math.round(12742 * Math.asin(Math.sqrt(x))); };
+const mille = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+// Tous les morceaux qui ont un projet Ableton lu
+const TOUS = new Set(); O.plugins.forEach(p => p.ou.forEach(o => TOUS.add(o[0] + "|" + o[1])));
+// Par marque : ses outils, et les morceaux où au moins un sert
+const MQ = {};
+O.plugins.forEach(p => { const m = p.marque || "Marque à trouver"; const q = MQ[m] = MQ[m] || { nom: m, outils: [], mor: new Set(), o: O.marques[m] || null }; q.outils.push(p); p.ou.forEach(o => q.mor.add(o[0] + "|" + o[1])); });
+Object.values(MQ).forEach(q => { q.n = q.mor.size; q.outils.sort((a, b) => b.ou.length - a.ou.length); });
+const MARQ = Object.values(MQ).filter(q => q.o && q.o.lat != null).sort((a, b) => b.n - a.n);
+// Machines d'origine imitées
+const EM = {};
+// la machine imitée : sa marque d'origine (Pultec, Neve…), ou la marque du plugin elle-même quand elle imite ses propres machines (Korg, Universal Audio)
+const parts = e => e.toLowerCase().replace(/\(.*?\)/g, m => " " + m.slice(1, -1) + " ").split(/ \/ |  /).map(x => x.trim()).filter(Boolean);
+function emuleDe(modele) { const t = modele.toLowerCase(); let m = Object.keys(O.emules).find(e => parts(e).some(x => t.includes(x)) || t.includes(e.toLowerCase())); if (m) return [m, O.emules[m]];
+  m = Object.keys(O.marques).find(e => t.includes(e.toLowerCase())); return m ? [m, O.marques[m]] : null; }
+O.plugins.forEach(p => { if (!p.modele) return; const r = emuleDe(p.modele); if (!r) return; const m = r[0];
+  const q = EM[m] = EM[m] || { nom: m, outils: [], mor: new Set(), o: r[1] }; q.outils.push(p); p.ou.forEach(o => q.mor.add(o[0] + "|" + o[1])); });
+Object.values(EM).forEach(q => q.n = q.mor.size);
+const EMUL = Object.values(EM).filter(q => q.o && q.o.lat != null).sort((a, b) => b.n - a.n);
+// Carte
+const ETAT = { m: "marques", r: false, mat: Object.keys(O.materiel)[0] || null, sel: null };
+const CONT = { monde: null, europe: [-14, 64, 36, 34], ameriques: [-130, 55, -60, 15], asie: [70, 50, 150, 0] };
+const VB0 = K.vb.map(Number), RAP = VB0[3] / VB0[2]; let VB = VB0.slice();
+function boite(c) { if (!c) return VB0.slice(); const [a, b] = equalEarth(c[0], c[1]), [d, e] = equalEarth(c[2], c[3]), [f] = equalEarth(c[0], c[3]), [g] = equalEarth(c[2], c[1]);
+  const x0 = Math.min(a, f), x1 = Math.max(d, g); let w = x1 - x0, h = e - b; if (h / w > RAP) w = h / RAP; else h = w * RAP; return [(x0 + x1) / 2 - w / 2, (b + e) / 2 - h / 2, w, h]; }
+// Le cadre bouge en douceur d'une vue à l'autre ; les routes se redessinent à l'arrivée
+let animC = 0;
+function vers(nv, routes) { const de = VB.slice(), t0 = performance.now(), id = ++animC, d = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 520;
+  const pas = t => { if (id !== animC) return; const k = d ? Math.min(1, (t - t0) / d) : 1, e = 1 - Math.pow(1 - k, 3); VB = de.map((v, i) => v + (nv[i] - v) * e); dessus(k === 1 && routes); if (k < 1) requestAnimationFrame(pas); };
+  requestAnimationFrame(pas); }
+// un cadre qui contient ces points (x, y de la carte), avec de la marge
+function cadre(P, marge) { const xs = P.map(p => p[0]), ys = P.map(p => p[1]); let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  let w = Math.max(x1 - x0, 60) * (1 + marge), h = Math.max(y1 - y0, 30) * (1 + marge); if (h / w > RAP) w = h / RAP; else h = w * RAP; w = Math.min(w, VB0[2]); h = w * RAP;
+  return borne([(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - h / 2, w, h]); }
+function borne(v) { let [x, y, w, h] = v; w = Math.min(Math.max(w, VB0[2] / 14), VB0[2]); h = w * RAP; x = Math.min(Math.max(x, VB0[0]), VB0[0] + VB0[2] - w); y = Math.min(Math.max(y, VB0[1]), VB0[1] + VB0[3] - h); return [x, y, w, h]; }
+const dedans = p => p[0] > VB[0] && p[0] < VB[0] + VB[2] && p[1] > VB[1] && p[1] < VB[1] + VB[3];
+function zoomer(f, cx, cy) { const w = VB[2] / f, h = w * RAP; cx = cx ?? VB[0] + VB[2] / 2; cy = cy ?? VB[1] + VB[3] / 2;
+  const nv = borne([cx - (cx - VB[0]) / f, cy - (cy - VB[1]) / f, w, h]); document.querySelectorAll("[data-c]").forEach(x => x.classList.remove("on")); vers(nv, false); }
+function liste() { return ETAT.m === "emules" ? EMUL : MARQ; }
+function dessin() {
+  const L = ETAT.m === "materiel" ? [] : liste(), isos = new Set(L.map(q => q.o.iso).filter(Boolean));
+  if (ETAT.m === "materiel" && O.materiel[ETAT.mat]) O.materiel[ETAT.mat].etapes.forEach(e => e.iso && isos.add(e.iso));
+  document.getElementById("carte").innerHTML = '<svg viewBox="' + VB.join(" ") + '" role="img" aria-label="Carte du monde"><g class="fond">' +
+    K.pays.map(([iso, d]) => '<path d="' + d + '"' + (isos.has(iso) ? ' class="on"' : "") + "/>").join("") + '</g><g id="over"></g></svg>';
+  dessus(true);
+}
+function dessus(anim) {
+  const svg = document.querySelector("#carte svg"); svg.setAttribute("viewBox", VB.map(v => v.toFixed(2)).join(" "));
+  const k = VB0[2] / VB[2], u = 1 / k; svg.querySelector(".fond").style.strokeWidth = (0.5 * u).toFixed(3);
+  let h = "";
+  if (ETAT.m === "materiel") {
+    const M = O.materiel[ETAT.mat]; if (!M) { svg.querySelector("#over").innerHTML = ""; return; }
+    const vus = new Set(), E = M.etapes.filter(e => e.lat != null && !vus.has(e.ville) && vus.add(e.ville)).concat([{ quoi: "au studio", ville: "Marseille", lat: O.marseille[0], lon: O.marseille[1] }]), P = E.map(e => equalEarth(e.lon, e.lat));
+    let r = ""; for (let i = 1; i < P.length; i++) r += arc(P[i - 1], P[i], i, 2.2 * u);
+    h += '<g class="routes noir' + (anim ? " dessin" : "") + '">' + r + "</g>";
+    h += E.map((e, i) => '<circle class="et" data-e="' + i + '" cx="' + P[i][0].toFixed(2) + '" cy="' + P[i][1].toFixed(2) + '" r="' + (5 * u).toFixed(3) + '" style="stroke-width:' + u.toFixed(3) + '"><title>' + esc(e.quoi + " · " + e.ville) + "</title></circle>" +
+      "").join("");
+    const pris = [], fs = 12 * u;
+    E.forEach((e, i) => { const nom = (i + 1) + ". " + e.quoi, v = e.ville.split(" (")[0], w = (nom.length + v.length + 1) * fs * .56, [x, y] = P[i];
+      for (const c of ["e", "o"]) { const b = c === "o" ? [x - 9 * u - w, y - fs, x, y + fs * .4] : [x, y - fs, x + 9 * u + w, y + fs * .4];
+        if (b[0] < VB[0] || b[2] > VB[0] + VB[2] || pris.some(a => b[0] < a[2] && b[2] > a[0] && b[1] < a[3] && b[3] > a[1])) continue; pris.push(b); h += etiquette(P[i], 5 * u, u, nom, v, c); break; } });
+  } else {
+    const L = liste(), max = L.length ? L[0].n : 1, rr = n => (3 + 16 * Math.sqrt(n / max)) * (k > 1.5 ? .8 : 1) * u;
+    if (ETAT.r) h += '<g class="routes' + (anim ? " dessin" : "") + '">' + L.map((q, i) => arc(equalEarth(q.o.lon, q.o.lat), MRS, i * 0.4, (0.6 + 4 * Math.sqrt(q.n / max)) * u)).join("") + "</g>";
+    // les marques d'une même ville se rangent en un seul point
+    const V = {}; L.forEach(q => { const c = q.o.ville + "|" + q.o.pays; (V[c] = V[c] || { l: [], o: q.o }).l.push(q); });
+    const G = Object.values(V).map(v => ({ ...v, n: v.l.reduce((s, q) => s + q.n, 0) })).sort((a, b) => b.n - a.n);
+    h += G.map(g => { const [x, y] = equalEarth(g.o.lon, g.o.lat); return '<circle class="pt" data-q="' + esc(g.l.map(q => q.nom).join(";")) + '" cx="' + x.toFixed(2) + '" cy="' + y.toFixed(2) + '" r="' + rr(Math.min(max, g.n)).toFixed(3) + '" style="stroke-width:' + u.toFixed(3) + '"><title>' + esc(g.l.map(q => q.nom).join(", ") + " · " + g.o.ville) + "</title></circle>"; }).join("");
+    // noms sans chevauchement : le plus gros d'abord, à droite sinon à gauche, sinon caché (on zoome pour le voir)
+    const pris = [], fs = 10 * u, /* INFRA 20/12 : noms plus petits */ bx = (x, y, w, c) => c === "o" ? [x - w, y - fs, x, y + fs * .4] : [x, y - fs, x + w, y + fs * .4], croise = a => a[0] < VB[0] || a[2] > VB[0] + VB[2] || pris.some(b => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]);
+    if (ETAT.r || k >= 2) pris.push(bx(MRS[0] - 7 * u, MRS[1], 110 * u, "o"));
+    G.forEach(g => { const [x, y] = equalEarth(g.o.lon, g.o.lat), r = rr(Math.min(max, g.n)), nom = g.l.map(q => q.nom).join(", "), w = (nom.length + g.o.ville.length + 1) * fs * .56;
+      for (const c of ["e", "o"]) { const b = bx(c === "o" ? x - r - 4 * u : x + r + 4 * u, y, w, c); if (!croise(b)) { pris.push(b); h += etiquette([x, y], r, u, nom, g.o.ville, c); break; } } });
+    if (ETAT.r || k >= 2) h += '<g class="mrs"><circle cx="' + MRS[0] + '" cy="' + MRS[1] + '" r="' + (3.2 * u).toFixed(3) + '"/>' + etiquette(MRS, 3.2 * u, u, "Le studio", "Marseille", "o") + "</g>";
+  }
+  if (k < 1.05 && !ETAT.r) { const L = liste(), max = L.length ? L[0].n : 1, rr = n => (3 + 16 * Math.sqrt(n / max)) * u, fz = 10 * u, by = VB0[1] + VB0[3] - 12 * u - fz, R0 = rr(max); let x = VB0[0] + 14 * u; // légende
+    h += '<g class="leg"><text class="t" style="font-size:' + fz + 'px" x="' + x + '" y="' + (by - 2 * R0 - 6 * u) + '">morceaux par marque</text>' + [10, 100, max].filter((v, i, a) => v <= max && a.indexOf(v) === i).map(v => { const q = rr(v), cx = x + Math.max(q, fz); x = cx + Math.max(q, fz) + 10 * u;
+      return '<circle cx="' + cx.toFixed(2) + '" cy="' + (by - q).toFixed(2) + '" r="' + q.toFixed(3) + '" style="stroke-width:' + u.toFixed(3) + '"/><text style="font-size:' + fz + 'px" text-anchor="middle" x="' + cx.toFixed(2) + '" y="' + (by + fz * 1.1).toFixed(2) + '">' + v + "</text>"; }).join("") + "</g>"; }
+  if (ETAT.sel && ETAT.sel.lat != null) { const P = equalEarth(ETAT.sel.lon, ETAT.sel.lat);
+    h += '<g class="choix">' + (Math.hypot(P[0] - MRS[0], P[1] - MRS[1]) > 1 ? arc(P, MRS, 0, 1.6 * u) : "") + '<circle cx="' + P[0].toFixed(2) + '" cy="' + P[1].toFixed(2) + '" r="' + (9 * u).toFixed(3) + '" style="stroke-width:' + (2 * u).toFixed(3) + '"/></g>'; }
+  svg.querySelector("#over").innerHTML = h;
+}
+// la fiche ouverte montre son lieu sur la grande carte (point qui clignote, route jusqu'au studio) ; on remonte à la carte si elle n'est plus à l'écran
+function montrer(o) { ETAT.sel = o && o.lat != null ? o : null;
+  if (ETAT.sel) { const P = equalEarth(ETAT.sel.lon, ETAT.sel.lat); if (!dedans(P) || !dedans(MRS)) { document.querySelectorAll("[data-c]").forEach(x => x.classList.remove("on")); vers(cadre([P, MRS], .5), false); } else dessus(false); } else dessus(false); const c = document.getElementById("carte"), r = c.getBoundingClientRect();
+  if (ETAT.sel && (r.top < 0 || r.top > innerHeight * .6)) c.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
+function arc(a, b, i, w) { const [x, y] = a, dx = b[0] - x, dy = b[1] - y, d = Math.hypot(dx, dy), cx = (x + b[0]) / 2 + dy * .25, cy = (y + b[1]) / 2 - Math.abs(dx) * .25;
+  return '<path d="M' + x.toFixed(1) + " " + y.toFixed(1) + "Q" + cx.toFixed(1) + " " + cy.toFixed(1) + " " + b[0].toFixed(1) + " " + b[1].toFixed(1) + '" style="--l:' + Math.ceil(d * 1.4 + 1) + ";--t:" + (i * 0.05).toFixed(2) + "s;stroke-width:" + w.toFixed(3) + '"/>'; }
+function etiquette([x, y], r, u, nom, sous, cote) { const fs = 10 * u, g = 4 * u, a = cote === "o" ? "end" : "start"; x += cote === "o" ? -(r + g) : r + g;
+  return '<text style="font-size:' + fs.toFixed(3) + "px;stroke-width:" + (3 * u).toFixed(3) + 'px" x="' + x.toFixed(2) + '" y="' + (y + fs / 3).toFixed(2) + '" text-anchor="' + a + '"><tspan class="pn">' + esc(nom) + '</tspan> <tspan class="pc">' + esc(sous) + "</tspan></text>"; }
+function phrase() {
+  const p = document.getElementById("phrase");
+  if (ETAT.m === "materiel") { const M = O.materiel[ETAT.mat]; if (!M) { p.innerHTML = ""; return; } const vus = new Set();
+    p.innerHTML = '<span class="etapes" style="display:block;margin:0;font-weight:400">' + M.etapes.filter(e => !vus.has(e.quoi + e.ville) && vus.add(e.quoi + e.ville)).concat([{ quoi: "au studio", ville: "Marseille" }]).map((e, i) => "<b>" + (i + 1) + ". " + esc(e.quoi) + "</b> " + esc(e.ville.split(" (")[0])).join("<i>·</i>") +
+      '</span><button class="ln" data-fm="1" style="font-size:16px;margin-top:8px">Voir la fiche et les sources</button>'; return; }
+  const L = liste(); if (!L.length) { p.textContent = "Origines en cours de recherche."; return; }
+  const pays = new Set(L.map(q => q.pays || q.o.pays)), loin = L.map(q => ({ q, d: km(O.marseille[0], O.marseille[1], q.o.lat, q.o.lon) })).sort((a, b) => b.d - a.d)[0];
+  p.innerHTML = ETAT.m === "emules"
+    ? pl(L.length, "machine") + " d'origine, de " + pl(pays.size, "pays") + ". La plus imitée : " + '<button class="ln" data-q="e:' + esc(L[0].nom) + '">' + esc(L[0].nom) + "</button>."
+    : pl(L.length, "marque") + ", " + pl(pays.size, "pays") + ". La plus loin : " + '<button class="ln" data-q="' + esc(loin.q.nom) + '">' + esc(loin.q.nom) + "</button>, à " + mille(loin.d) + " km du studio.";
+}
+function voyage() { const M = O.materiel[ETAT.mat]; if (!M) return; const P = M.etapes.filter(e => e.lat != null).map(e => equalEarth(e.lon, e.lat)).concat([MRS]); vers(cadre(P, .35), true); }
+function objets() { const d = document.getElementById("objets"); d.hidden = ETAT.m !== "materiel"; document.querySelector(".cont").style.display = ETAT.m === "materiel" ? "none" : ""; document.getElementById("routes").parentNode.style.display = ETAT.m === "materiel" ? "none" : "";
+  // la photo seulement si on l'a (sinon un carré vide) ; le nom court, sur une ligne, souligné comme les autres choix
+  const court = n => n.replace(/\s*\(.*?\)/g, "").replace(/^Volkswagen /, "");
+  d.innerHTML = Object.keys(O.materiel).map(n => '<button data-mat="' + esc(n) + '" title="' + esc(n) + '"' + (n === ETAT.mat ? ' class="on"' : "") + ">" + (MATI[n] ? '<div class="ph" style="background-image:url(' + esc(MATI[n].f) + ')"></div>' : "") + "<b>" + esc(court(n)) + "</b></button>").join(""); }
+function etabli() {
+  const F = {}; O.plugins.forEach(p => (F[p.famille] = F[p.famille] || []).push(p));
+  const ordre = Object.entries(F).sort((a, b) => b[1].reduce((s, p) => s + p.ou.length, 0) - a[1].reduce((s, p) => s + p.ou.length, 0));
+  document.getElementById("etabli").innerHTML = ordre.map(([f, l]) => { l.sort((a, b) => b.ou.length - a.ou.length);
+    return "<section><h2>" + esc(f) + "</h2>" + l.slice(0, 8).map(p => '<button data-p="' + esc(p.nom) + '"><b>' + esc(p.nom) + (p.marque ? "<small>" + esc(p.marque) + "</small>" : "") + "</b><span>" + p.ou.length + "</span></button>").join("") +
+      (l.length > 8 ? '<button class="plus" data-f="' + esc(f) + '">et ' + (l.length - 8) + " autres</button>" : "") + "</section>"; }).join("");
+}
+// Fiches
+const fiche = document.getElementById("fiche"), HIST = [];
+function ouvrir(html, garder) { if (!garder) HIST.length = 0; HIST.push(html); fiche.innerHTML = '<div class="barre' + (HIST.length > 1 ? '' : ' seul') + '"><button class="ret">' + (HIST.length > 1 ? "‹ Retour" : "") + '</button><button class="fermer" aria-label="Fermer">×</button></div>' + html; fiche.scrollTop = 0; document.body.classList.add("ouvert"); fiche.setAttribute("aria-hidden", "false"); }
+function fermer() { document.body.classList.remove("ouvert"); fiche.setAttribute("aria-hidden", "true"); if (ETAT.sel) { ETAT.sel = null; dessus(false); } }
+function lieu(o) { return o ? esc([o.ville, o.pays].filter(Boolean).join(", ")) + (o.sur === "probable" ? '<span class="k">probable</span>' : "") : "lieu à trouver"; }
+function sources(o) { return o && o.sources && o.sources.length ? "<h4>Sources</h4>" + o.sources.map(s => '<p class="src"><a href="' + esc(s) + '" target="_blank" rel="noopener">' + esc(s.replace(/^https?:\/\/(www\.)?/, "")) + "</a></p>").join("") : ""; }
+function carteMini(o) { if (!o || o.lat == null) return ""; const [x, y] = equalEarth(o.lon, o.lat), w = 120, h = w * RAP;
+  const vb = [x - w / 2, y - h / 2, w, h].map(v => v.toFixed(1)).join(" ");
+  return '<div class="mini"><svg viewBox="' + vb + '"><g class="fond" style="stroke-width:.3">' + K.pays.map(([iso, d]) => '<path d="' + d + '"' + (iso === o.iso ? ' style="fill:#f0a9ab"' : "") + "/>").join("") +
+    '</g><circle cx="' + x.toFixed(2) + '" cy="' + y.toFixed(2) + '" r="1.6" fill="#e52c31" stroke="#fff" stroke-width=".4"/>' + (Math.abs(x - MRS[0]) < w / 2 && Math.abs(y - MRS[1]) < h / 2 ? '<circle cx="' + MRS[0] + '" cy="' + MRS[1] + '" r="1.2" fill="#111"/>' : "") + "</svg></div>"; }
+function ficheMarque(nom, garder) {
+  const q = MQ[nom] || EM[nom]; if (!q) return; const o = q.o, emu = !MQ[nom]; montrer(o);
+  ouvrir('<p class="tp">' + (emu ? "Machine d'origine" : "Marque") + "</p>" + (LOGO(nom) ? '<img class="logo-m' + (LOGO(nom).blanc ? " inv" : "") + '" src="' + esc(LOGO(nom).f) + '" alt="' + esc(nom) + '">' : "") + "<h3>" + esc(nom) + '</h3><p class="tx">' + lieu(o) + (o && o.fondee ? " · depuis " + esc(o.fondee) : "") + (o && o.fondateurs && o.fondateurs.length ? " · fondée par " + esc(o.fondateurs.join(", ")) : "") + "</p>" +
+    carteMini(o) + (o && o.histoire ? '<p class="tx">' + esc(o.histoire) + "</p>" : "") +
+    '<p class="gros">' + q.n + "<small>" + (q.n > 1 ? "morceaux sur " : "morceau sur ") + TOUS.size + " ont au moins un de " + (emu ? "ces outils" : "ses outils") + (o && o.lat != null ? ", venu de " + mille(km(O.marseille[0], O.marseille[1], o.lat, o.lon)) + " km" : "") + '.</small></p><div class="jauge"><i style="width:' + (100 * q.n / TOUS.size).toFixed(1) + '%"></i></div>' +
+    "<h4>" + (emu ? "Les plugins qui l'imitent" : "Ce que j'utilise") + "</h4>" + q.outils.map(p => '<button class="li" data-p="' + esc(p.nom) + '">' + vignette(p.nom) + "<span><b>" + esc(p.nom) + "</b><small>" + esc(p.famille) + (emu ? " · " + esc(p.marque) : "") + "</small></span><i>" + p.ou.length + "</i></button>").join("") +
+    (o && o.site ? '<h4>Site</h4><p class="src"><a href="' + esc(o.site) + '" target="_blank" rel="noopener">' + esc(o.site.replace(/^https?:\/\/(www\.)?/, "")) + "</a></p>" : "") + sources(o), garder);
+}
+// La vraie machine qu'imite ce plugin, si elle est dans « Le temps » : on y va (maquette complète).
+function machineDe(nom) {
+  const m = ((window.TEMPS || {}).machines || []).find(x => (x.plugins || []).includes(nom)); if (!m) return "";
+  return "<h4>La vraie machine</h4>" + '<button class="li" data-aller="credits/temps|ficheMachine|' + esc(m.nom) + '">' + (m.photo ? '<img src="' + esc(m.photo) + '" alt="" style="object-fit:contain;background:#f4f4f4">' : '<span class="vi"></span>') +
+    "<span><b>" + esc(m.nom) + "</b><small>sortie en " + esc(m.annee_txt || m.annee) + " · voir son époque dans Le temps</small></span><i></i></button>";
+}
+function ficheOutil(nom, garder) {
+  const p = O.plugins.find(x => x.nom === nom); if (!p) return; const q = MQ[p.marque || "Marque à trouver"], o = q && q.o;
+  const meme = O.plugins.filter(x => x.famille === p.famille && x.nom !== p.nom).sort((a, b) => b.ou.length - a.ou.length).slice(0, 4);
+  const alb = {}; p.ou.forEach(x => (alb[x[0]] = alb[x[0]] || { c: x[2], l: [] }).l.push(x[1]));
+  const em = p.modele ? (emuleDe(p.modele) || [null])[0] : null; montrer(o);
+  ouvrir('<p class="tp">' + esc(p.famille) + "</p><h3>" + esc(p.nom) + '</h3><p class="tx">' + (p.marque ? 'de <button class="ln" data-q="' + esc(p.marque) + '">' + esc(p.marque) + "</button> · " + lieu(o) : "marque à trouver") + "</p>" +
+    (FP[p.nom] && FP[p.nom].quoi ? '<p class="quoi"><b>C\'est ' + esc(FP[p.nom].quoi) + ".</b> " + esc(FP[p.nom].explique || "") + "</p>" : "") +
+    (VST[p.nom] ? '<img class="vst" src="' + esc(VST[p.nom].f) + '" alt="' + esc(p.nom) + '">' : "") +
+    (FP[p.nom] && FP[p.nom].histoire ? "<h4>Son histoire</h4><p class=\"tx\">" + esc(FP[p.nom].histoire) + "</p>" : "") + carteMini(o) +
+    (p.modele ? '<p class="tx">Imite ' + (em ? '<button class="ln" data-q="e:' + esc(em) + '">' + esc(p.modele.split(",")[0]) + "</button>" : esc(p.modele.split(",")[0])) + ".</p>" : "") +
+    machineDe(p.nom) +
+    '<p class="gros">' + p.ou.length + "<small>" + (p.ou.length > 1 ? "morceaux sur " : "morceau sur ") + TOUS.size + '.</small></p><div class="jauge"><i style="width:' + (100 * p.ou.length / TOUS.size).toFixed(1) + '%"></i></div>' +
+    "<h4>Où je l'utilise</h4>" + Object.entries(alb).sort((a, b) => b[1].l.length - a[1].l.length).map(([a, v]) => '<div class="li" style="cursor:default">' + (v.c ? '<img src="../../' + esc(v.c) + '" alt="">' : '<span class="vi"></span>') + "<span><b>" + esc(a) + "</b><small>" + esc(v.l.join(" · ")) + "</small></span><i>" + v.l.length + "</i></div>").join("") +
+    (meme.length ? "<h4>De la même famille</h4>" + meme.map(m => '<button class="li" data-p="' + esc(m.nom) + '">' + vignette(m.nom) + "<span><b>" + esc(m.nom) + "</b><small>" + esc(m.marque || "") + "</small></span><i>" + m.ou.length + "</i></button>").join("") : ""), garder);
+}
+// Plusieurs marques au même endroit (INFRA : « Royaume-Uni, j'ai cliqué dessus, j'ai pas trop compris ») : on les montre toutes
+function ficheLieu(l) { const Q = l.map(n => MQ[n] || EM[n]).filter(Boolean), o = Q[0] && Q[0].o; montrer(o);
+  ouvrir('<p class="tp">Un même endroit</p><h3>' + esc(o ? o.ville || o.pays : "") + '</h3><p class="tx">' + pl(Q.length, "marque") + " " + (ETAT.m === "emules" ? "de machines d'origine" : "dont j'utilise les outils") + ", " + lieu(o) + ". Touche une marque pour son histoire.</p>" + carteMini(o) +
+    Q.map(q => '<button class="li" data-q="' + esc((EM[q.nom] && !MQ[q.nom] ? "e:" : "") + q.nom) + '">' + (LOGO(q.nom) ? '<img src="' + esc(LOGO(q.nom).f) + '" alt="" style="object-fit:contain;background:#fff' + (LOGO(q.nom).blanc ? ';filter:invert(1)' : "") + '">' : '<span class="vi">' + esc(q.nom[0]) + "</span>") + "<span><b>" + esc(q.nom) + "</b><small>" + pl(q.outils.length, "outil") + " · " + esc(q.o.ville || "") + "</small></span><i>" + q.n + "</i></button>").join("")); }
+function ficheFamille(f) { const l = O.plugins.filter(p => p.famille === f).sort((a, b) => b.ou.length - a.ou.length);
+  ouvrir('<p class="tp">Famille</p><h3>' + esc(f) + '</h3><p class="tx">' + pl(l.length, "outil") + ".</p>" + l.map(m => '<button class="li" data-p="' + esc(m.nom) + '">' + vignette(m.nom) + "<span><b>" + esc(m.nom) + "</b><small>" + esc(m.marque || "") + "</small></span><i>" + m.ou.length + "</i></button>").join("")); }
+function ficheMateriel(n) { const M = O.materiel[n]; if (!M) return;
+  ouvrir('<p class="tp">Mon matériel</p><h3>' + esc(n) + "</h3>" + (MATI[n] ? '<img class="vst" src="' + esc(MATI[n].f) + '" alt="">' : "") + '<p class="tx">Son voyage jusqu\'au studio.</p><ol class="ch">' + M.etapes.concat([{ quoi: "au studio", ville: "Marseille", pays: "France" }]).map(e => "<li><span>" + esc(e.quoi) + "</span><div>" + lieu(e) + "</div></li>").join("") + "</ol>" + sources({ sources: [...new Set(M.etapes.flatMap(e => e.sources || []))] })); }
+// Gestes
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-m],[data-c],[data-q],[data-p],[data-f],[data-mat],[data-e],[data-fm],#routes,.fermer,.ret,#voile"); if (!b) return;
+  if (b.id === "voile" || b.classList.contains("fermer")) return fermer();
+  if (b.classList.contains("ret")) { HIST.pop(); const h = HIST.pop(); if (h) ouvrir(h, true); else fermer(); return; }
+  if (b.id === "routes") { ETAT.r = !ETAT.r; b.classList.toggle("on", ETAT.r); return dessus(true); }
+  if (b.dataset.m) { ETAT.m = b.dataset.m; document.querySelectorAll("[data-m]").forEach(x => x.classList.toggle("on", x === b)); objets(); if (ETAT.m === "materiel") { dessin(); voyage(); } else { VB = VB0.slice(); document.querySelectorAll("[data-c]").forEach(x => x.classList.toggle("on", x.dataset.c === "monde")); dessin(); } return phrase(); }
+  if (b.dataset.c) { document.querySelectorAll("[data-c]").forEach(x => x.classList.toggle("on", x === b)); return vers(boite(CONT[b.dataset.c]), ETAT.r); }
+  if (b.dataset.mat) { ETAT.mat = b.dataset.mat; objets(); dessin(); voyage(); return phrase(); }
+  if (b.dataset.z) return zoomer(+b.dataset.z);
+  if (b.dataset.fm || b.dataset.e != null) return ficheMateriel(ETAT.mat);
+  const garder = !!b.closest(".fiche");
+  if (b.dataset.q) { const l = b.dataset.q.split(";"); if (l.length > 1) return ficheLieu(l); const n = l[0].replace(/^e:/, ""); return ficheMarque(n, garder); }
+  if (b.dataset.p) return ficheOutil(b.dataset.p, garder);
+  if (b.dataset.f) return ficheFamille(b.dataset.f);
+});
+addEventListener("keydown", e => { if (e.key === "Escape") fermer(); });
+// point de la carte sous le doigt
+function ptCarte(svg, x, y) { const r = svg.getBoundingClientRect(); return [VB[0] + (x - r.left) / r.width * VB[2], VB[1] + (y - r.top) / r.height * VB[3]]; }
+const carteEl = document.getElementById("carte");
+carteEl.addEventListener("wheel", e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); const svg = carteEl.querySelector("svg"), [cx, cy] = ptCarte(svg, e.clientX, e.clientY), f = Math.exp(-e.deltaY * 0.012);
+  const w = VB[2] / f; VB = borne([cx - (cx - VB[0]) / f, cy - (cy - VB[1]) / f, w, w * RAP]); document.querySelectorAll("[data-c]").forEach(x => x.classList.remove("on")); dessus(false); }, { passive: false });
+const doigts = new Map(); let pince = null, tire = null, bouge = 0;
+carteEl.addEventListener("pointerdown", e => { const svg = carteEl.querySelector("svg"); if (!svg) return; doigts.set(e.pointerId, [e.clientX, e.clientY]); bouge = 0;
+  if (doigts.size === 2) { const [a, b] = [...doigts.values()]; pince = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), vb: VB.slice(), c: ptCarte(svg, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2) }; tire = null; }
+  else if (VB[2] < VB0[2] - 1) tire = { x: e.clientX, y: e.clientY, vb: VB.slice() }; });
+carteEl.addEventListener("pointermove", e => { if (!doigts.has(e.pointerId)) return; doigts.set(e.pointerId, [e.clientX, e.clientY]); const svg = carteEl.querySelector("svg"), r = svg.getBoundingClientRect();
+  if (pince && doigts.size === 2) { const [a, b] = [...doigts.values()], f = Math.hypot(a[0] - b[0], a[1] - b[1]) / pince.d, w = pince.vb[2] / f, c = pince.c; VB = borne([c[0] - (c[0] - pince.vb[0]) / f, c[1] - (c[1] - pince.vb[1]) / f, w, w * RAP]); bouge = 9; dessus(false); e.preventDefault(); return; }
+  if (tire) { const dx = e.clientX - tire.x, dy = e.clientY - tire.y; if (Math.hypot(dx, dy) < 4 && !bouge) return; bouge = 9; svg.classList.add("tire"); VB = borne([tire.vb[0] - dx / r.width * VB[2], tire.vb[1] - dy / r.height * VB[3], VB[2], VB[3]]); dessus(false); } });
+const lache = e => { doigts.delete(e.pointerId); if (doigts.size < 2) pince = null; if (!doigts.size) { tire = null; carteEl.querySelector("svg")?.classList.remove("tire"); } };
+["pointerup", "pointercancel", "pointerleave"].forEach(t => carteEl.addEventListener(t, lache));
+carteEl.addEventListener("click", e => { if (bouge) { e.stopPropagation(); e.preventDefault(); bouge = 0; } }, true);
+carteEl.addEventListener("dblclick", e => { const [cx, cy] = ptCarte(carteEl.querySelector("svg"), e.clientX, e.clientY); zoomer(1.8, cx, cy); });
+objets(); dessin(); phrase(); etabli();
+</script>
+</body>
+</html>

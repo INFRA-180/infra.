@@ -1,0 +1,35 @@
+/* Base commune aux 3 maquettes Crédits (17/12/2026) : police actuelle du site (celle du système), charte du site.
+   Jamais de cadre : des traits fins et des soulignés. */
+:root {
+  --ink: #111; --gris: #6b6b6b; --gris2: #9a9a9a; --trait: rgba(0, 0, 0, 0.09); --rouge: #e52c31;
+  --pad: 40px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: #fff; color: var(--ink);
+  font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
+}
+a { color: inherit; text-decoration: none; }
+.page { max-width: 1440px; margin: 0 auto; padding: 0 var(--pad) 120px; }
+
+/* En-tête du site (repris pour situer la page) */
+.tete { text-align: center; padding-top: 12px; }
+.tete img { height: clamp(3.2rem, 9.4vw, 6rem); }
+.onglets { display: flex; gap: 22px; padding: 10px 0 0; color: var(--gris); font-size: 16px; overflow-x: auto; }
+.onglets span { white-space: nowrap; position: relative; padding-bottom: 12px; }
+.onglets .on { color: var(--ink); font-weight: 700; }
+.onglets .on::after { content: ""; position: absolute; left: 50%; bottom: 2px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--rouge); }
+
+/* Rubriques */
+.rub { font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gris); margin: 0 0 18px; }
+.sep { height: 1px; background: var(--trait); border: 0; margin: 0; }
+.lien { border-bottom: 1px solid var(--trait); }
+.lien:hover { border-color: var(--ink); }
+.rouge { color: var(--rouge); }
+
+@media (max-width: 700px) {
+  :root { --pad: 16px; }
+  body { font-size: 17px; }
+  .onglets { gap: 18px; font-size: 17px; }
+}

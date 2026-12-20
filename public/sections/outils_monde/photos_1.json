@@ -1,0 +1,138 @@
+{
+ "Roland Dimension D": {
+  "fichier": "roland-sdd-320-dimension-d.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Roland_SDD-320_Dimension_D.jpg",
+  "auteur": "Justin De La Ornellas (recadrage : Clusternote)",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "annee": "1979",
+  "fabricant": "Roland",
+  "ville": "Osaka",
+  "pays": "Japon",
+  "fait": "Le chorus de studio à quatre boutons qui élargit un son en stéréo sans le faire onduler.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Roland_Dimension_D",
+   "https://en.wikipedia.org/wiki/Roland_Corporation"
+  ],
+  "qualite": "moyenne",
+  "note": "Recadrage d'une photo de rack (Avex Honolulu Studios) : machine entière de face, image un peu douce et chaude."
+ },
+ "compresseur de bus SSL": null,
+ "API 560": null,
+ "Neve 1073": null,
+ "API 2500": null,
+ "SSL 4000 E (tranche)": null,
+ "égaliseurs du studio Hitsville (Motown)": null,
+ "Distressor EL8": {
+  "fichier": "distressor-el8.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:EL8-X_Distressors.jpg",
+  "auteur": "The Midnite Wolf",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "annee": "1995",
+  "fabricant": "Empirical Labs",
+  "ville": "",
+  "pays": "États-Unis",
+  "fait": "Le compresseur numérique-analogique de Dave Derr, devenu un standard des studios dès la fin des années 90.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Empirical_Labs"
+  ],
+  "qualite": "moyenne",
+  "note": "Ce sont deux EL8-X (version de l'EL8 avec le mode « British ») : même façade que l'EL8. Photo en rack, de face, un bout d'autre machine en bas."
+ },
+ "Roland SDD-320 Dimension D": {
+  "fichier": "roland-sdd-320-dimension-d.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Roland_SDD-320_Dimension_D.jpg",
+  "auteur": "Justin De La Ornellas (recadrage : Clusternote)",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "annee": "1979",
+  "fabricant": "Roland",
+  "ville": "Osaka",
+  "pays": "Japon",
+  "fait": "Le chorus de studio à quatre boutons qui élargit un son en stéréo sans le faire onduler.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Roland_Dimension_D",
+   "https://en.wikipedia.org/wiki/Roland_Corporation"
+  ],
+  "qualite": "moyenne",
+  "note": "Recadrage d'une photo de rack (Avex Honolulu Studios) : machine entière de face, image un peu douce et chaude."
+ },
+ "Korg Mono/Poly": {
+  "fichier": "korg-mono-poly.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:KORG_Mono-Poly.jpg",
+  "auteur": "David J (Alingsås, Suède)",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "annee": "1981",
+  "fabricant": "Korg",
+  "ville": "Tokyo",
+  "pays": "Japon",
+  "fait": "Un synthé analogique à quatre oscillateurs qu'on peut jouer en monophonique épais ou en petite polyphonie.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Korg_Mono/Poly"
+  ],
+  "qualite": "moyenne",
+  "note": "Machine entière vue de dessus, posée sur un parquet, flash."
+ },
+ "Korg Polysix": {
+  "fichier": "korg-polysix.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:KORG_Polysix.jpg",
+  "auteur": "Svuntutheysari",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "annee": "1981",
+  "fabricant": "Korg",
+  "ville": "Tokyo",
+  "pays": "Japon",
+  "fait": "Un des premiers synthés polyphoniques à mémoires vendus à prix abordable.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Korg_Polysix"
+  ],
+  "qualite": "bonne"
+ },
+ "Maag EQ4": null,
+ "Weiss DS1-MK3": null,
+ "Universal Audio 610": null,
+ "Korg Prophecy": null,
+ "Korg MS-20": {
+  "fichier": "korg-ms-20.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Korg_Synthesizer_MS-20.jpg",
+  "auteur": "Wilfredo Rodríguez (Wilfredor)",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "annee": "1978",
+  "fabricant": "Korg",
+  "ville": "Tokyo",
+  "pays": "Japon",
+  "fait": "Le petit synthé semi-modulaire à câbles, célèbre pour son filtre qui crie.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Korg_MS-20"
+  ],
+  "qualite": "bonne",
+  "note": "Photo en noir et blanc sur fond noir."
+ },
+ "Pultec MEQ-5": null,
+ "filtre du Minimoog": {
+  "fichier": "filtre-du-minimoog.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Minimoog_model_D_(early_1970s),_MIM_PHX.jpg",
+  "auteur": "Andrew Russeth",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "annee": "1970",
+  "fabricant": "R.A. Moog",
+  "ville": "Trumansburg",
+  "pays": "États-Unis",
+  "fait": "Le filtre « en échelle » breveté par Bob Moog, le cœur du son du Minimoog.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Minimoog",
+   "https://en.wikipedia.org/wiki/Ladder_filter"
+  ],
+  "qualite": "moyenne",
+  "note": "Photo du Minimoog Model D entier (le filtre est dans la section Modifiers), au Musical Instrument Museum de Phoenix, posé sur une caisse de transport."
+ },
+ "Universal Audio 176": null,
+ "Trident A-Range": null,
+ "Avalon VT-747SP": null,
+ "Fairchild 660": null
+}

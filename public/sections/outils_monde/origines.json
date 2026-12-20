@@ -1,0 +1,1673 @@
+{
+ "plugins": {
+  "Pro-Q 3": {
+   "marque": "FabFilter",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Pro-MB": {
+   "marque": "FabFilter",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "StandardCLIP": {
+   "marque": "SIR Audio Tools",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Pro-L 2": {
+   "marque": "FabFilter",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Pro-C 2": {
+   "marque": "FabFilter",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Phaser-Flanger": {
+   "marque": "Ableton",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Decapitator": {
+   "marque": "Soundtoys",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Auto Filter": {
+   "marque": "Ableton",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Pro-G": {
+   "marque": "FabFilter",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Pro-DS": {
+   "marque": "FabFilter",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Pro-Q 4": {
+   "marque": "FabFilter",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Saturn 2": {
+   "marque": "FabFilter",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Chorus DIMENSION-D": {
+   "marque": "Arturia",
+   "modele_de": "Roland Dimension D, Roland, Japon",
+   "sur": "sûr"
+  },
+  "ValhallaVintageVerb": {
+   "marque": "Valhalla DSP",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Filter Delay": {
+   "marque": "Ableton",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Delay TAPE-201": {
+   "marque": "Arturia",
+   "modele_de": "Roland RE-201 Space Echo, Roland, Japon",
+   "sur": "sûr"
+  },
+  "ShaperBox 3": {
+   "marque": "Cableguys",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Drum Buss": {
+   "marque": "Ableton",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Glue Compressor": {
+   "marque": "Ableton",
+   "modele_de": "compresseur de bus SSL, Solid State Logic, Royaume-Uni",
+   "sur": "probable"
+  },
+  "Overdrive": {
+   "marque": "Ableton",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "LOVEND": {
+   "marque": "Analog Obsession",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "EQ Eight": {
+   "marque": "Ableton",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Delay": {
+   "marque": "Ableton",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Tuner": {
+   "marque": "Ableton",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Samplex3": {
+   "marque": "Beatskillz",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Chorus JUN-6": {
+   "marque": "Arturia",
+   "modele_de": "chorus du Roland Juno-6, Roland, Japon",
+   "sur": "probable"
+  },
+  "API-560 Stereo": {
+   "marque": "Waves",
+   "modele_de": "API 560, API, États-Unis",
+   "sur": "sûr"
+  },
+  "Minimonsta2": {
+   "marque": "GForce Software",
+   "modele_de": "Minimoog Model D, Moog, États-Unis",
+   "sur": "sûr"
+  },
+  "Saturn": {
+   "marque": "FabFilter",
+   "modele_de": "",
+   "sur": "probable"
+  },
+  "Saturator": {
+   "marque": "Ableton",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Oxford Inflator": {
+   "marque": "Sonnox",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Pre 1973": {
+   "marque": "Arturia",
+   "modele_de": "Neve 1073, Neve, Royaume-Uni",
+   "sur": "sûr"
+  },
+  "EQ SITRAL-295": {
+   "marque": "Arturia",
+   "modele_de": "Siemens Sitral W295b, Siemens, Allemagne",
+   "sur": "sûr"
+  },
+  "UADx API 2500 Bus Compressor": {
+   "marque": "Universal Audio",
+   "modele_de": "API 2500, API, États-Unis",
+   "sur": "sûr"
+  },
+  "UADx Ampex ATR-102 Master Tape": {
+   "marque": "Universal Audio",
+   "modele_de": "Ampex ATR-102, Ampex, États-Unis",
+   "sur": "sûr"
+  },
+  "UADx SSL E Channel Strip": {
+   "marque": "Universal Audio",
+   "modele_de": "SSL 4000 E (tranche), Solid State Logic, Royaume-Uni",
+   "sur": "probable"
+  },
+  "UADx Century Tube Channel Strip": {
+   "marque": "Universal Audio",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "UADx Pultec EQP-1A EQ": {
+   "marque": "Universal Audio",
+   "modele_de": "Pultec EQP-1A, Pultec, États-Unis, 1951",
+   "sur": "sûr"
+  },
+  "UADx Hitsville EQ": {
+   "marque": "Universal Audio",
+   "modele_de": "égaliseurs du studio Hitsville (Motown), Detroit, États-Unis",
+   "sur": "probable"
+  },
+  "UADx Studer A800 Tape Recorder": {
+   "marque": "Universal Audio",
+   "modele_de": "Studer A800, Studer, Suisse",
+   "sur": "sûr"
+  },
+  "UADx Empirical Labs Distressor": {
+   "marque": "Universal Audio",
+   "modele_de": "Distressor EL8, Empirical Labs, États-Unis",
+   "sur": "sûr"
+  },
+  "Auto Pan": {
+   "marque": "Ableton",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "UADx Lexicon 224 Digital Reverb": {
+   "marque": "Universal Audio",
+   "modele_de": "Lexicon 224, Lexicon, États-Unis, 1978",
+   "sur": "sûr"
+  },
+  "UADx Studio D Chorus": {
+   "marque": "Universal Audio",
+   "modele_de": "Roland SDD-320 Dimension D, Roland, Japon",
+   "sur": "sûr"
+  },
+  "UADx Pure Plate Reverb": {
+   "marque": "Universal Audio",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "UADx API Vision Channel Strip": {
+   "marque": "Universal Audio",
+   "modele_de": "console API Vision, API, États-Unis",
+   "sur": "probable"
+  },
+  "SketchCassette II": {
+   "marque": "Aberrant DSP",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "MonoPoly": {
+   "marque": "Korg",
+   "modele_de": "Korg Mono/Poly, Korg, Japon",
+   "sur": "sûr"
+  },
+  "BritPre": {
+   "marque": "Analog Obsession",
+   "modele_de": "Neve 1073, Neve, Royaume-Uni",
+   "sur": "sûr"
+  },
+  "UADx 175-B Compressor": {
+   "marque": "Universal Audio",
+   "modele_de": "Universal Audio 175-B, Universal Audio, États-Unis",
+   "sur": "sûr"
+  },
+  "Radiator": {
+   "marque": "Soundtoys",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "CITE": {
+   "marque": "Analog Obsession",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Polysix": {
+   "marque": "Korg",
+   "modele_de": "Korg Polysix, Korg, Japon",
+   "sur": "sûr"
+  },
+  "MidBoss": {
+   "marque": "Analog Obsession",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Trackspacer 2.5": {
+   "marque": "Wavesfactory",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "SPL Vitalizer MK3-T": {
+   "marque": "Plugin Alliance",
+   "modele_de": "SPL Vitalizer MK3-T, SPL, Allemagne",
+   "sur": "sûr"
+  },
+  "Filterverse": {
+   "marque": "Polyverse Music",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Maag EQ4": {
+   "marque": "Plugin Alliance",
+   "modele_de": "Maag EQ4, Maag Audio, États-Unis",
+   "sur": "sûr"
+  },
+  "Maag MAGNUM-K": {
+   "marque": "Plugin Alliance",
+   "modele_de": "Maag Magnum-K, Maag Audio, États-Unis",
+   "sur": "sûr"
+  },
+  "Weiss Deess": {
+   "marque": "Softube",
+   "modele_de": "Weiss DS1-MK3, Weiss Engineering, Suisse",
+   "sur": "sûr"
+  },
+  "Fresh Air": {
+   "marque": "Slate Digital",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "soothe2": {
+   "marque": "oeksound",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "REVERBE CALCULATOR": {
+   "marque": "INFRA",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Delay ETERNITY": {
+   "marque": "Arturia",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Pro-C 3": {
+   "marque": "FabFilter",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Clear": {
+   "marque": "Supertone",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "kHs Transient Shaper": {
+   "marque": "Kilohearts",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "FabFilter Saturn 2": {
+   "marque": "FabFilter",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Youlean Loudness Meter 2": {
+   "marque": "Youlean",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Trackspacer": {
+   "marque": "Wavesfactory",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Simpler": {
+   "marque": "Ableton",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "UADx LA-2A Tube Compressor": {
+   "marque": "Universal Audio",
+   "modele_de": "Teletronix LA-2A, Teletronix, États-Unis",
+   "sur": "sûr"
+  },
+  "MoMa": {
+   "marque": "Analog Obsession",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "UADx Vibe Analog Machines Essentials": {
+   "marque": "Universal Audio",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "UADx 610-A Preamp and EQ": {
+   "marque": "Universal Audio",
+   "modele_de": "Universal Audio 610, Universal Audio, États-Unis",
+   "sur": "sûr"
+  },
+  "Echo": {
+   "marque": "Ableton",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "UADx 1176 FET Compressor": {
+   "marque": "Universal Audio",
+   "modele_de": "UREI 1176, Universal Audio / UREI, États-Unis",
+   "sur": "sûr"
+  },
+  "kHs Gate": {
+   "marque": "Kilohearts",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "MicroShift": {
+   "marque": "Soundtoys",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "RC-20 Retro Color": {
+   "marque": "XLN Audio",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Timeless 3": {
+   "marque": "FabFilter",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Maag EQ4 MS": {
+   "marque": "Plugin Alliance",
+   "modele_de": "Maag EQ4, Maag Audio, États-Unis",
+   "sur": "sûr"
+  },
+  "Tremolator": {
+   "marque": "Soundtoys",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Limiter": {
+   "marque": "Ableton",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Gate": {
+   "marque": "Ableton",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "DS-10 Drum Shaper": {
+   "marque": "XLN Audio",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Prophecy": {
+   "marque": "Korg",
+   "modele_de": "Korg Prophecy, Korg, Japon",
+   "sur": "sûr"
+  },
+  "Comeback Kid": {
+   "marque": "BABY Audio",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Compressor": {
+   "marque": "Ableton",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "The God Particle": {
+   "marque": "Cradle",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Channel EQ": {
+   "marque": "Ableton",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Redux": {
+   "marque": "Ableton",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Reverb": {
+   "marque": "Ableton",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "UADx Fairchild 670 Compressor": {
+   "marque": "Universal Audio",
+   "modele_de": "Fairchild 670, Fairchild, États-Unis",
+   "sur": "sûr"
+  },
+  "MS-20": {
+   "marque": "Korg",
+   "modele_de": "Korg MS-20, Korg, Japon",
+   "sur": "sûr"
+  },
+  "Hybrid Reverb": {
+   "marque": "Ableton",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "EchoBoy": {
+   "marque": "Soundtoys",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "UADx Pultec HLF-3C EQ": {
+   "marque": "Universal Audio",
+   "modele_de": "Pultec HLF-3C, Pultec, États-Unis",
+   "sur": "sûr"
+  },
+  "UADx Pultec MEQ-5 EQ": {
+   "marque": "Universal Audio",
+   "modele_de": "Pultec MEQ-5, Pultec, États-Unis",
+   "sur": "sûr"
+  },
+  "PanMan": {
+   "marque": "Soundtoys",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Chorus-Ensemble": {
+   "marque": "Ableton",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "UADx Hitsville EQ Mastering": {
+   "marque": "Universal Audio",
+   "modele_de": "égaliseurs du studio Hitsville (Motown), Detroit, États-Unis",
+   "sur": "probable"
+  },
+  "CZ V": {
+   "marque": "Arturia",
+   "modele_de": "Casio CZ-101, Casio, Japon",
+   "sur": "probable"
+  },
+  "Orion": {
+   "marque": "Cradle",
+   "modele_de": "",
+   "sur": "probable"
+  },
+  "Filter MINI": {
+   "marque": "Arturia",
+   "modele_de": "filtre du Minimoog, Moog, États-Unis",
+   "sur": "sûr"
+  },
+  "Operator": {
+   "marque": "Ableton",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Erosion": {
+   "marque": "Ableton",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "UADx A-Type Multiband Enhancer": {
+   "marque": "Universal Audio",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Sampler": {
+   "marque": "Ableton",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Prophet-VS V": {
+   "marque": "Arturia",
+   "modele_de": "Sequential Prophet-VS, Sequential, États-Unis",
+   "sur": "sûr"
+  },
+  "C1 comp-gate Stereo": {
+   "marque": "Waves",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Little Radiator": {
+   "marque": "Soundtoys",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "C1 gate Stereo": {
+   "marque": "Waves",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "UADx 176 Compressor": {
+   "marque": "Universal Audio",
+   "modele_de": "Universal Audio 176, Universal Audio, États-Unis",
+   "sur": "sûr"
+  },
+  "Rev INTENSITY": {
+   "marque": "Arturia",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "UADx Oxide Tape Recorder": {
+   "marque": "Universal Audio",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "S1 Imager Stereo": {
+   "marque": "Waves",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "UADx Helios Type 69 Preamp and EQ": {
+   "marque": "Universal Audio",
+   "modele_de": "Helios Type 69, Helios, Royaume-Uni",
+   "sur": "sûr"
+  },
+  "TAIP": {
+   "marque": "BABY Audio",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "MythPre": {
+   "marque": "Analog Obsession",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "SLP 538 EQ": {
+   "marque": "Purafied Audio",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Sie-Q": {
+   "marque": "Soundtoys",
+   "modele_de": "Siemens Sitral W295b, Siemens, Allemagne",
+   "sur": "probable"
+  },
+  "Room041": {
+   "marque": "Analog Obsession",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Comp FET-76": {
+   "marque": "Arturia",
+   "modele_de": "UREI 1176, Universal Audio / UREI, États-Unis",
+   "sur": "sûr"
+  },
+  "Ozone 10 Imager": {
+   "marque": "iZotope",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Distox": {
+   "marque": "Analog Obsession",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "PuigTec EQP1A Stereo": {
+   "marque": "Waves",
+   "modele_de": "Pultec EQP-1A, Pultec, États-Unis",
+   "sur": "sûr"
+  },
+  "Harqules": {
+   "marque": "",
+   "modele_de": "",
+   "sur": "probable"
+  },
+  "TREQ": {
+   "marque": "Analog Obsession",
+   "modele_de": "Trident A-Range, Trident, Royaume-Uni",
+   "sur": "probable"
+  },
+  "Rare": {
+   "marque": "Analog Obsession",
+   "modele_de": "Pultec EQP-1A, Pultec, États-Unis",
+   "sur": "probable"
+  },
+  "STEQ": {
+   "marque": "Analog Obsession",
+   "modele_de": "égaliseur de console Studer (169), Studer, Suisse",
+   "sur": "probable"
+  },
+  "BUSTERse": {
+   "marque": "Analog Obsession",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Pro-R 2": {
+   "marque": "FabFilter",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "Avalon VT-747SP": {
+   "marque": "Kazrog",
+   "modele_de": "Avalon VT-747SP, Avalon Design, États-Unis",
+   "sur": "sûr"
+  },
+  "Comp TUBE-STA": {
+   "marque": "Arturia",
+   "modele_de": "",
+   "sur": "sûr"
+  },
+  "VPRE-73": {
+   "marque": "Black Rooster Audio",
+   "modele_de": "Neve 1073, Neve, Royaume-Uni",
+   "sur": "sûr"
+  },
+  "Britpressor": {
+   "marque": "Analog Obsession",
+   "modele_de": "Neve 33609, Neve, Royaume-Uni",
+   "sur": "sûr"
+  },
+  "UADx Fairchild 660 Compressor": {
+   "marque": "Universal Audio",
+   "modele_de": "Fairchild 660, Fairchild, États-Unis",
+   "sur": "sûr"
+  },
+  "VariMoon": {
+   "marque": "Analog Obsession",
+   "modele_de": "Fairchild 660, Fairchild, États-Unis",
+   "sur": "sûr"
+  },
+  "LALA": {
+   "marque": "Analog Obsession",
+   "modele_de": "Teletronix LA-2A, Teletronix, États-Unis",
+   "sur": "sûr"
+  }
+ },
+ "marques": {
+  "FabFilter": {
+   "ville": "Amsterdam",
+   "pays": "Pays-Bas",
+   "iso": "NL",
+   "lat": 52.37,
+   "lon": 4.9,
+   "fondee": "2002",
+   "fondateurs": [
+    "Frederik Slijkerman",
+    "Floris Klinkert"
+   ],
+   "histoire": "Deux amis néerlandais créent la société à Amsterdam. Leur premier produit est le synthé FabFilter One, sorti en 2004.",
+   "site": "https://www.fabfilter.com",
+   "sources": [
+    "https://www.fabfilter.com/about",
+    "https://en.wikipedia.org/wiki/FabFilter"
+   ],
+   "sur": "sûr"
+  },
+  "Ableton": {
+   "ville": "Berlin",
+   "pays": "Allemagne",
+   "iso": "DE",
+   "lat": 52.52,
+   "lon": 13.405,
+   "fondee": "1999",
+   "fondateurs": [
+    "Gerhard Behles",
+    "Robert Henke",
+    "Bernd Roggendorf"
+   ],
+   "histoire": "Société berlinoise créée par des musiciens du groupe Monolake. Elle édite le logiciel Live depuis 2001.",
+   "site": "https://www.ableton.com",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ableton"
+   ],
+   "sur": "sûr"
+  },
+  "SIR Audio Tools": {
+   "ville": "Bielefeld",
+   "pays": "Allemagne",
+   "iso": "DE",
+   "lat": 52.02,
+   "lon": 8.53,
+   "fondee": "",
+   "fondateurs": [
+    "Christian Knufinke"
+   ],
+   "histoire": "Petite marque tenue par Christian Knufinke, partie d'une réverb gratuite nommée SIR. StandardCLIP est sorti en 2015.",
+   "site": "https://www.siraudiotools.com",
+   "sources": [
+    "https://equipboard.com/brands/sir-audio-tools",
+    "https://www.kvraudio.com/product/standardclip-by-sir-audio-tools"
+   ],
+   "sur": "probable"
+  },
+  "Soundtoys": {
+   "ville": "Burlington",
+   "pays": "États-Unis",
+   "iso": "US",
+   "lat": 44.476,
+   "lon": -73.212,
+   "fondee": "1997",
+   "fondateurs": [
+    "Ken Bogdanowicz"
+   ],
+   "histoire": "Fondée par d'anciens ingénieurs d'Eventide sous le nom Wave Mechanics, renommée Soundtoys en 2003. Installée dans le Vermont.",
+   "site": "https://www.soundtoys.com",
+   "sources": [
+    "https://www.sevendaysvt.com/music/burlingtons-soundtoys-corners-the-creative-audio-market-9192004/",
+    "https://sonicscoop.com/?p=64557"
+   ],
+   "sur": "probable"
+  },
+  "Arturia": {
+   "ville": "Grenoble",
+   "pays": "France",
+   "iso": "FR",
+   "lat": 45.188,
+   "lon": 5.724,
+   "fondee": "1999",
+   "fondateurs": [
+    "Frédéric Brun",
+    "Gilles Pommereuil"
+   ],
+   "histoire": "Créée par deux ingénieurs sortis de l'INP Grenoble. Connue pour ses copies logicielles de synthés anciens.",
+   "site": "https://www.arturia.com",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Arturia"
+   ],
+   "sur": "sûr"
+  },
+  "Valhalla DSP": {
+   "ville": "Seattle",
+   "pays": "États-Unis",
+   "iso": "US",
+   "lat": 47.606,
+   "lon": -122.332,
+   "fondee": "2009",
+   "fondateurs": [
+    "Sean Costello",
+    "Kristin Costello"
+   ],
+   "histoire": "Petite entreprise d'un couple : Sean écrit le code, Kristin s'occupe des images et de la vente. Spécialisée en réverbes et délais.",
+   "site": "https://valhalladsp.com",
+   "sources": [
+    "https://en.wikipedia.org/wiki/ValhallaDSP"
+   ],
+   "sur": "sûr"
+  },
+  "Cableguys": {
+   "ville": "Hambourg",
+   "pays": "Allemagne",
+   "iso": "DE",
+   "lat": 53.551,
+   "lon": 9.993,
+   "fondee": "2007",
+   "fondateurs": [
+    "Jakob Rang"
+   ],
+   "histoire": "Petite équipe de Hambourg. Son premier produit, VolumeShaper, est sorti en 2007 et vit aujourd'hui dans ShaperBox.",
+   "site": "https://www.cableguys.com",
+   "sources": [
+    "https://www.cableguys.com/about",
+    "https://musicradar.com/news/tech/meet-the-programmers-cableguys-569723"
+   ],
+   "sur": "sûr"
+  },
+  "Analog Obsession": {
+   "ville": "",
+   "pays": "Turquie",
+   "iso": "TR",
+   "lat": 39,
+   "lon": 35,
+   "fondee": "",
+   "fondateurs": [],
+   "histoire": "Développeur indépendant turc qui offre ses plugins contre un don, avec un soutien par Patreon. Ses outils imitent souvent du matériel ancien.",
+   "site": "https://www.analogobsession.com",
+   "sources": [
+    "https://equipboard.com/brands/analog-obsession",
+    "https://www.kvraudio.com/developer/analog-obsession"
+   ],
+   "sur": "probable",
+   "note": "ville inconnue : point au centre du pays ; nom du fondateur contradictoire selon les sources (Tunca Okan / Rıdvan Küçük)"
+  },
+  "Sonnox": {
+   "ville": "Finstock",
+   "pays": "Royaume-Uni",
+   "iso": "GB",
+   "lat": 51.86,
+   "lon": -1.47,
+   "fondee": "2007",
+   "fondateurs": [
+    "Rod Densham"
+   ],
+   "histoire": "Issue en 2007 de la branche plugins de Sony Oxford, rachetée par son équipe. Fait partie du groupe Focusrite depuis 2022.",
+   "site": "https://sonnox.com",
+   "sources": [
+    "https://sonnox.com/about/company",
+    "https://www.soundonsound.com/news/focusrite-group-acquire-sonnox"
+   ],
+   "sur": "sûr"
+  },
+  "Universal Audio": {
+   "ville": "Scotts Valley",
+   "pays": "États-Unis",
+   "iso": "US",
+   "lat": 37.051,
+   "lon": -122.015,
+   "fondee": "1958",
+   "fondateurs": [
+    "Bill Putnam"
+   ],
+   "histoire": "Fondée par Bill Putnam, qui a conçu le 1176 et le 610. Ses fils l'ont relancée en 1999 et elle modélise ce matériel en logiciel.",
+   "site": "https://www.uaudio.com",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Universal_Audio_(company)"
+   ],
+   "sur": "sûr"
+  },
+  "Aberrant DSP": {
+   "ville": "Brooklyn (New York)",
+   "pays": "États-Unis",
+   "iso": "US",
+   "lat": 40.678,
+   "lon": -73.944,
+   "fondee": "2020",
+   "fondateurs": [
+    "Daniel Fine",
+    "Ben Schmitz"
+   ],
+   "histoire": "Deux anciens étudiants de l'université de Rochester lancent la marque vers 2020. SketchCassette imite l'enregistreur 4 pistes à cassette.",
+   "site": "https://aberrantdsp.com",
+   "sources": [
+    "https://www.rochester.edu/newscenter/?p=662232"
+   ],
+   "sur": "probable"
+  },
+  "Korg": {
+   "ville": "Inagi (Tokyo)",
+   "pays": "Japon",
+   "iso": "JP",
+   "lat": 35.638,
+   "lon": 139.505,
+   "fondee": "1962",
+   "fondateurs": [
+    "Tsutomu Katoh",
+    "Tadashi Osanai"
+   ],
+   "histoire": "Fabricant japonais de synthés né à Tokyo. Ses plugins reprennent ses propres appareils comme le MS-20 ou le Polysix.",
+   "site": "https://www.korg.com",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Korg"
+   ],
+   "sur": "sûr"
+  },
+  "Plugin Alliance": {
+   "ville": "Wilmington (Delaware)",
+   "pays": "États-Unis",
+   "iso": "US",
+   "lat": 39.739,
+   "lon": -75.539,
+   "fondee": "2011",
+   "fondateurs": [
+    "Dirk Ulrich"
+   ],
+   "histoire": "Boutique de plugins créée par le fondateur de Brainworx, société allemande de Leverkusen. Dirk Ulrich l'a rachetée en 2026.",
+   "site": "https://www.plugin-alliance.com",
+   "sources": [
+    "https://styleguide.plugin-alliance.com/patterns/05-pages-about/05-pages-about.html",
+    "https://www.soundonsound.com/news/dirk-ulrich-reacquires-plugin-alliance-brainworx"
+   ],
+   "sur": "probable",
+   "note": "siège légal ; équipe technique Brainworx à Leverkusen"
+  },
+  "Slate Digital": {
+   "ville": "Los Angeles",
+   "pays": "États-Unis",
+   "iso": "US",
+   "lat": 34.052,
+   "lon": -118.244,
+   "fondee": "2008",
+   "fondateurs": [
+    "Steven Slate",
+    "Fabrice Gabriel"
+   ],
+   "histoire": "Marque de Los Angeles connue pour ses imitations de matériel analogique. Rachetée par le groupe Audiotonix en 2022.",
+   "site": "https://slatedigital.com",
+   "sources": [
+    "https://www.cbinsights.com/company/slate-digital"
+   ],
+   "sur": "probable"
+  },
+  "Kilohearts": {
+   "ville": "Linköping",
+   "pays": "Suède",
+   "iso": "SE",
+   "lat": 58.411,
+   "lon": 15.621,
+   "fondee": "2012",
+   "fondateurs": [],
+   "histoire": "Petit éditeur suédois connu pour ses petits effets « Snapins » et le synthé Phase Plant.",
+   "site": "https://kilohearts.com",
+   "sources": [
+    "https://www.mynewsdesk.com/kilohearts/pressreleases/swedish-micro-developer-kilohearts-enters-the-software-synthesizer-market-662390"
+   ],
+   "sur": "probable"
+  },
+  "Wavesfactory": {
+   "ville": "",
+   "pays": "Espagne",
+   "iso": "ES",
+   "lat": 40.2,
+   "lon": -3.7,
+   "fondee": "",
+   "fondateurs": [
+    "Jesús Ginard"
+   ],
+   "histoire": "Éditeur espagnol qui faisait d'abord des banques de sons. Trackspacer a été son premier plugin.",
+   "site": "https://www.wavesfactory.com",
+   "sources": [
+    "https://www.synthtopia.com/content/2013/06/22/wavesfactory-releases-trackspacer-2-0/",
+    "https://www.pluginboutique.com/articles/2042-Manufacturer-Focus-Wavesfactory-Q-A-"
+   ],
+   "sur": "probable",
+   "note": "ville inconnue : point au centre du pays"
+  },
+  "Beatskillz": {
+   "ville": "",
+   "pays": "États-Unis",
+   "iso": "US",
+   "lat": 39.8,
+   "lon": -98.6,
+   "fondee": "2015",
+   "fondateurs": [
+    "Gaurav Dayal"
+   ],
+   "histoire": "Marque américaine dirigée par le compositeur Gaurav Dayal. Samplex imite les vieux échantillonneurs.",
+   "site": "https://beatskillz.com",
+   "sources": [
+    "https://mixdownmag.com.au/?p=61172",
+    "https://village.ai/company/beatskillz-plugins-llc"
+   ],
+   "sur": "probable",
+   "note": "ville inconnue : point au centre du pays"
+  },
+  "Waves": {
+   "ville": "Tel Aviv",
+   "pays": "Israël",
+   "iso": "IL",
+   "lat": 32.085,
+   "lon": 34.781,
+   "fondee": "1992",
+   "fondateurs": [
+    "Gilad Keren",
+    "Meir Sha'ashua"
+   ],
+   "histoire": "Société israélienne parmi les premières à vendre des plugins audio. Ses C1, S1 et PuigTec datent des années 1990-2000.",
+   "site": "https://www.waves.com",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Waves_Audio"
+   ],
+   "sur": "sûr"
+  },
+  "GForce Software": {
+   "ville": "Reading",
+   "pays": "Royaume-Uni",
+   "iso": "GB",
+   "lat": 51.454,
+   "lon": -0.978,
+   "fondee": "2003",
+   "fondateurs": [
+    "Dave Spiers"
+   ],
+   "histoire": "Éditeur anglais de synthés virtuels. Minimonsta imite le Minimoog depuis 2005.",
+   "site": "https://www.gforcesoftware.com",
+   "sources": [
+    "https://find-and-update.company-information.service.gov.uk/company/04660835",
+    "https://musicradar.com/news/gforce-minimonsta2-plugin"
+   ],
+   "sur": "probable"
+  },
+  "Polyverse Music": {
+   "ville": "",
+   "pays": "Israël",
+   "iso": "IL",
+   "lat": 31.4,
+   "lon": 35,
+   "fondee": "2015",
+   "fondateurs": [
+    "Aviram Souhami"
+   ],
+   "histoire": "Marque née dans la scène électronique israélienne, liée au groupe Infected Mushroom. Filterverse est son filtre phare.",
+   "site": "https://polyversemusic.com",
+   "sources": [
+    "https://polyversemusic.com/about/",
+    "https://equipboard.com/brands/polyverse"
+   ],
+   "sur": "probable",
+   "note": "ville inconnue : point au centre du pays ; autres fondateurs non vérifiés"
+  },
+  "Softube": {
+   "ville": "Linköping",
+   "pays": "Suède",
+   "iso": "SE",
+   "lat": 58.411,
+   "lon": 15.621,
+   "fondee": "2003",
+   "fondateurs": [
+    "Oscar Öberg"
+   ],
+   "histoire": "Éditeur suédois qui modélise du matériel sous licence. Le Weiss Deess vient de l'appareil suisse Weiss DS1.",
+   "site": "https://www.softube.com",
+   "sources": [
+    "https://www.linkoping.se/en/business-linkoping/news-and-stories/ground-breaking-software-companies"
+   ],
+   "sur": "sûr"
+  },
+  "oeksound": {
+   "ville": "Helsinki",
+   "pays": "Finlande",
+   "iso": "FI",
+   "lat": 60.17,
+   "lon": 24.938,
+   "fondee": "2016",
+   "fondateurs": [
+    "Olli Keskinen"
+   ],
+   "histoire": "Petite société finlandaise. soothe adoucit automatiquement les fréquences dures.",
+   "site": "https://oeksound.com",
+   "sources": [
+    "https://oeksound.com/about/"
+   ],
+   "sur": "sûr"
+  },
+  "Supertone": {
+   "ville": "Séoul",
+   "pays": "Corée du Sud",
+   "iso": "KR",
+   "lat": 37.566,
+   "lon": 126.978,
+   "fondee": "2020",
+   "fondateurs": [
+    "Kyogu Lee"
+   ],
+   "histoire": "Société coréenne d'audio par IA, rachetée par HYBE. La presse annonce sa liquidation en 2026, Clear cherchant un repreneur.",
+   "site": "https://supertone.ai",
+   "sources": [
+    "https://www.musicbusinessworldwide.com/meet-kyogu-lee-president-of-supertone-the-voice-cloning-ai-company-acquired-by-hybe-for-32m",
+    "https://www.digitalmusicnews.com/2026/07/28/hybe-liquidates-supertone-after-acquisition/"
+   ],
+   "sur": "sûr"
+  },
+  "Youlean": {
+   "ville": "Belgrade",
+   "pays": "Serbie",
+   "iso": "RS",
+   "lat": 44.787,
+   "lon": 20.457,
+   "fondee": "2016",
+   "fondateurs": [
+    "Julijan Nikolic"
+   ],
+   "histoire": "Marque d'un seul développeur serbe. Son loudness meter a gagné le concours KVR en 2016.",
+   "site": "https://youlean.co",
+   "sources": [
+    "https://www.kvraudio.com/news/winning-the-kvr-developer-challenge-an-interview-with-julijan-nikolic-youlean-42066"
+   ],
+   "sur": "sûr"
+  },
+  "XLN Audio": {
+   "ville": "Stockholm",
+   "pays": "Suède",
+   "iso": "SE",
+   "lat": 59.329,
+   "lon": 18.069,
+   "fondee": "2005",
+   "fondateurs": [
+    "Max Martin"
+   ],
+   "histoire": "Société suédoise créée par deux entrepreneurs avec le producteur Max Martin. Connue pour Addictive Drums et RC-20.",
+   "site": "https://www.xlnaudio.com",
+   "sources": [
+    "https://www.xlnaudio.com/about"
+   ],
+   "sur": "sûr",
+   "note": "les deux autres fondateurs ne sont pas nommés"
+  },
+  "BABY Audio": {
+   "ville": "Malibu",
+   "pays": "États-Unis",
+   "iso": "US",
+   "lat": 34.026,
+   "lon": -118.78,
+   "fondee": "2019",
+   "fondateurs": [
+    "Caspar Bock Soerensen"
+   ],
+   "histoire": "Petite marque de plugins créatifs fondée en 2019. Comeback Kid et TAIP sont deux de ses effets.",
+   "site": "https://babyaud.io",
+   "sources": [
+    "https://babyaud.io/about"
+   ],
+   "sur": "sûr"
+  },
+  "Cradle": {
+   "ville": "",
+   "pays": "États-Unis",
+   "iso": "US",
+   "lat": 39.8,
+   "lon": -98.6,
+   "fondee": "",
+   "fondateurs": [],
+   "histoire": "Société CradleApps, LLC. Fait des plugins avec des ingénieurs connus, comme The God Particle avec Jaycen Joshua.",
+   "site": "https://cradle.app",
+   "sources": [
+    "https://cradle.app/pages/about",
+    "https://www.musictech.com/news/gear/the-cradle-jaycen-joshua-the-god-particle/"
+   ],
+   "sur": "probable",
+   "note": "ville et date inconnues"
+  },
+  "iZotope": {
+   "ville": "Cambridge (Massachusetts)",
+   "pays": "États-Unis",
+   "iso": "US",
+   "lat": 42.373,
+   "lon": -71.11,
+   "fondee": "2001",
+   "fondateurs": [],
+   "histoire": "Société américaine née près du MIT, connue pour Ozone et RX. Fait partie de Native Instruments.",
+   "site": "https://www.izotope.com",
+   "sources": [
+    "https://en.wikipedia.org/wiki/IZotope"
+   ],
+   "sur": "probable"
+  },
+  "Purafied Audio": {
+   "ville": "",
+   "pays": "États-Unis",
+   "iso": "US",
+   "lat": 39.8,
+   "lon": -98.6,
+   "fondee": "",
+   "fondateurs": [
+    "Sam Pura"
+   ],
+   "histoire": "Marque créée par l'ingénieur du son Sam Pura, longtemps au studio The Panda Studios.",
+   "site": "https://purafied.com",
+   "sources": [
+    "https://purafied.com/pages/about",
+    "https://www.kvraudio.com/product/slp-538-eq-by-purafied-audio"
+   ],
+   "sur": "probable",
+   "note": "ville et date inconnues"
+  },
+  "Kazrog": {
+   "ville": "",
+   "pays": "États-Unis",
+   "iso": "US",
+   "lat": 39.8,
+   "lon": -98.6,
+   "fondee": "",
+   "fondateurs": [
+    "Shane McFee"
+   ],
+   "histoire": "Éditeur américain dirigé par Shane McFee. Le VT-747SP est fait avec Avalon Design, sous licence.",
+   "site": "https://kazrog.com",
+   "sources": [
+    "https://www.kvraudio.com/product/avalon-vt-747sp-by-kazrog",
+    "https://www.soundonsound.com/news/kazrog-launch-avalon-vt-747sp-plug"
+   ],
+   "sur": "probable",
+   "note": "ville inconnue"
+  },
+  "Black Rooster Audio": {
+   "ville": "Erfurt",
+   "pays": "Allemagne",
+   "iso": "DE",
+   "lat": 50.978,
+   "lon": 11.029,
+   "fondee": "2016",
+   "fondateurs": [
+    "André Kirchner",
+    "Reimund Dratwa"
+   ],
+   "histoire": "Marque de Thuringe spécialisée dans les copies de matériel ancien. Le VPRE-73 imite le Neve 1073.",
+   "site": "https://blackroosteraudio.com",
+   "sources": [
+    "https://blackroosteraudio.com/en/products/vpre-73"
+   ],
+   "sur": "sûr"
+  },
+  "INFRA": {
+   "ville": "",
+   "pays": "",
+   "iso": "",
+   "lat": 0,
+   "lon": 0,
+   "fondee": "",
+   "fondateurs": [],
+   "histoire": "Outil maison.",
+   "site": "",
+   "sources": [],
+   "sur": "sûr",
+   "note": "app maison, rien cherché"
+  }
+ },
+ "materiel": {
+  "Mac M1 Max (MacBook Pro 2021)": {
+   "etapes": [
+    {
+     "quoi": "conçu",
+     "ville": "Cupertino",
+     "pays": "États-Unis",
+     "iso": "US",
+     "lat": 37.323,
+     "lon": -122.032,
+     "sources": [
+      "https://www.apple.com/newsroom/2021/10/introducing-m1-pro-and-m1-max-the-most-powerful-chips-apple-has-ever-built/"
+     ],
+     "sur": "sûr"
+    },
+    {
+     "quoi": "puce fabriquée",
+     "ville": "Tainan (TSMC, gravure 5 nm)",
+     "pays": "Taïwan",
+     "iso": "TW",
+     "lat": 22.999,
+     "lon": 120.227,
+     "sources": [
+      "https://www.tweaktown.com/news/82409/heres-what-apples-new-macbook-pro-looks-like-in-the-nude-m1-max-soc/"
+     ],
+     "sur": "probable"
+    },
+    {
+     "quoi": "assemblé",
+     "ville": "Shanghai (Quanta)",
+     "pays": "Chine",
+     "iso": "CN",
+     "lat": 31.23,
+     "lon": 121.474,
+     "sources": [
+      "https://www.macrumors.com/2022/05/18/quanta-considers-relocating-macbook-pro-production/"
+     ],
+     "sur": "probable"
+    },
+    {
+     "quoi": "siège de la marque",
+     "ville": "Cupertino",
+     "pays": "États-Unis",
+     "iso": "US",
+     "lat": 37.323,
+     "lon": -122.032,
+     "sources": [
+      "https://en.wikipedia.org/wiki/Apple_Inc."
+     ],
+     "sur": "sûr"
+    }
+   ]
+  },
+  "Ableton Live 11": {
+   "etapes": [
+    {
+     "quoi": "siège de la marque",
+     "ville": "Berlin",
+     "pays": "Allemagne",
+     "iso": "DE",
+     "lat": 52.52,
+     "lon": 13.405,
+     "sources": [
+      "https://en.wikipedia.org/wiki/Ableton"
+     ],
+     "sur": "sûr"
+    }
+   ]
+  },
+  "Casque Beyerdynamic": {
+   "etapes": [
+    {
+     "quoi": "siège de la marque",
+     "ville": "Heilbronn",
+     "pays": "Allemagne",
+     "iso": "DE",
+     "lat": 49.142,
+     "lon": 9.219,
+     "sources": [
+      "https://en.wikipedia.org/wiki/Beyerdynamic"
+     ],
+     "sur": "sûr"
+    },
+    {
+     "quoi": "assemblé",
+     "ville": "Heilbronn",
+     "pays": "Allemagne",
+     "iso": "DE",
+     "lat": 49.142,
+     "lon": 9.219,
+     "sources": [
+      "https://blog-en.beyerdynamic.com/time-travel-100-years-beyerdynamic/"
+     ],
+     "sur": "probable"
+    }
+   ]
+  },
+  "Volkswagen Golf 4 GTI": {
+   "etapes": [
+    {
+     "quoi": "moteur 1.8 T (AUM) fabriqué",
+     "ville": "Győr (Audi Hungaria)",
+     "pays": "Hongrie",
+     "iso": "HU",
+     "lat": 47.687,
+     "lon": 17.65,
+     "sources": [],
+     "sur": "sûr",
+     "note": "dit par INFRA (moteur AUM fait en Hongrie)"
+    },
+    {
+     "quoi": "assemblée",
+     "ville": "Mosel (Zwickau)",
+     "pays": "Allemagne",
+     "iso": "DE",
+     "lat": 50.781,
+     "lon": 12.497,
+     "sources": [],
+     "sur": "sûr",
+     "note": "dit par INFRA, lu sur le numéro de série"
+    }
+   ]
+  }
+ },
+ "emules": {
+  "Pultec": {
+   "ville": "Teaneck (New Jersey)",
+   "pays": "États-Unis",
+   "iso": "US",
+   "lat": 40.891,
+   "lon": -74.016,
+   "fondee": "1951",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Pultec"
+   ],
+   "sur": "probable"
+  },
+  "Teletronix": {
+   "ville": "Pasadena (Californie)",
+   "pays": "États-Unis",
+   "iso": "US",
+   "lat": 34.148,
+   "lon": -118.144,
+   "fondee": "",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Teletronix_LA-2A_Leveling_Amplifier"
+   ],
+   "sur": "probable"
+  },
+  "Universal Audio / UREI": {
+   "ville": "Hollywood (Los Angeles)",
+   "pays": "États-Unis",
+   "iso": "US",
+   "lat": 34.098,
+   "lon": -118.327,
+   "fondee": "1958",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Universal_Audio_(company)"
+   ],
+   "sur": "probable"
+  },
+  "Fairchild": {
+   "ville": "Long Island City (New York)",
+   "pays": "États-Unis",
+   "iso": "US",
+   "lat": 40.744,
+   "lon": -73.949,
+   "fondee": "",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Fairchild_670"
+   ],
+   "sur": "probable"
+  },
+  "Solid State Logic": {
+   "ville": "Begbroke (Oxfordshire)",
+   "pays": "Royaume-Uni",
+   "iso": "GB",
+   "lat": 51.82,
+   "lon": -1.31,
+   "fondee": "1969",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Solid_State_Logic"
+   ],
+   "sur": "sûr"
+  },
+  "API": {
+   "ville": "Jessup (Maryland)",
+   "pays": "États-Unis",
+   "iso": "US",
+   "lat": 39.149,
+   "lon": -76.775,
+   "fondee": "1968",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Automated_Processes,_Inc."
+   ],
+   "sur": "probable"
+  },
+  "Studer": {
+   "ville": "Regensdorf",
+   "pays": "Suisse",
+   "iso": "CH",
+   "lat": 47.434,
+   "lon": 8.469,
+   "fondee": "1948",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Studer"
+   ],
+   "sur": "sûr"
+  },
+  "Ampex": {
+   "ville": "Redwood City (Californie)",
+   "pays": "États-Unis",
+   "iso": "US",
+   "lat": 37.485,
+   "lon": -122.236,
+   "fondee": "1944",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ampex"
+   ],
+   "sur": "probable"
+  },
+  "Lexicon": {
+   "ville": "Bedford (Massachusetts)",
+   "pays": "États-Unis",
+   "iso": "US",
+   "lat": 42.491,
+   "lon": -71.276,
+   "fondee": "1971",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Lexicon_(company)"
+   ],
+   "sur": "probable"
+  },
+  "Helios": {
+   "ville": "Londres",
+   "pays": "Royaume-Uni",
+   "iso": "GB",
+   "lat": 51.507,
+   "lon": -0.128,
+   "fondee": "",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Helios_Electronics"
+   ],
+   "sur": "probable"
+  },
+  "Neve": {
+   "ville": "Burnley",
+   "pays": "Royaume-Uni",
+   "iso": "GB",
+   "lat": 53.789,
+   "lon": -2.248,
+   "fondee": "1961",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Neve_Electronics"
+   ],
+   "sur": "probable"
+  },
+  "Empirical Labs": {
+   "ville": "Lake Hiawatha (New Jersey)",
+   "pays": "États-Unis",
+   "iso": "US",
+   "lat": 40.882,
+   "lon": -74.383,
+   "fondee": "",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Empirical_Labs"
+   ],
+   "sur": "probable"
+  },
+  "Motown (studio Hitsville U.S.A.)": {
+   "ville": "Detroit",
+   "pays": "États-Unis",
+   "iso": "US",
+   "lat": 42.331,
+   "lon": -83.046,
+   "fondee": "1959",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Hitsville_U.S.A."
+   ],
+   "sur": "sûr"
+  },
+  "Roland": {
+   "ville": "Hamamatsu",
+   "pays": "Japon",
+   "iso": "JP",
+   "lat": 34.711,
+   "lon": 137.726,
+   "fondee": "1972",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Roland_Corporation"
+   ],
+   "sur": "sûr"
+  },
+  "Siemens": {
+   "ville": "Munich",
+   "pays": "Allemagne",
+   "iso": "DE",
+   "lat": 48.137,
+   "lon": 11.575,
+   "fondee": "1847",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Siemens"
+   ],
+   "sur": "sûr"
+  },
+  "Moog": {
+   "ville": "Asheville (Caroline du Nord)",
+   "pays": "États-Unis",
+   "iso": "US",
+   "lat": 35.595,
+   "lon": -82.551,
+   "fondee": "1953",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Moog_Music"
+   ],
+   "sur": "sûr"
+  },
+  "Sequential": {
+   "ville": "San Francisco",
+   "pays": "États-Unis",
+   "iso": "US",
+   "lat": 37.775,
+   "lon": -122.419,
+   "fondee": "1974",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sequential_(company)"
+   ],
+   "sur": "sûr"
+  },
+  "Casio": {
+   "ville": "Tokyo",
+   "pays": "Japon",
+   "iso": "JP",
+   "lat": 35.69,
+   "lon": 139.692,
+   "fondee": "1946",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Casio"
+   ],
+   "sur": "sûr"
+  },
+  "Trident": {
+   "ville": "Londres",
+   "pays": "Royaume-Uni",
+   "iso": "GB",
+   "lat": 51.507,
+   "lon": -0.128,
+   "fondee": "",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Trident_Studios"
+   ],
+   "sur": "probable"
+  },
+  "SPL": {
+   "ville": "Niederkrüchten",
+   "pays": "Allemagne",
+   "iso": "DE",
+   "lat": 51.2,
+   "lon": 6.22,
+   "fondee": "1983",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sound_Performance_Lab"
+   ],
+   "sur": "probable"
+  },
+  "Maag Audio": {
+   "ville": "",
+   "pays": "États-Unis",
+   "iso": "US",
+   "lat": 39.8,
+   "lon": -98.6,
+   "fondee": "",
+   "sources": [],
+   "sur": "probable"
+  },
+  "Weiss Engineering": {
+   "ville": "Uster",
+   "pays": "Suisse",
+   "iso": "CH",
+   "lat": 47.348,
+   "lon": 8.718,
+   "fondee": "1985",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Weiss_Engineering"
+   ],
+   "sur": "probable"
+  },
+  "Avalon Design": {
+   "ville": "San Clemente (Californie)",
+   "pays": "États-Unis",
+   "iso": "US",
+   "lat": 33.427,
+   "lon": -117.612,
+   "fondee": "",
+   "sources": [
+    "https://www.avalondesign.com/vt-747-plugin"
+   ],
+   "sur": "probable"
+  }
+ }
+}

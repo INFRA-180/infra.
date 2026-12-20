@@ -1,0 +1,44 @@
+{
+ "Roland RE-201 Space Echo": {
+  "fichier": "roland-re-201-space-echo.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Roland_Space_Echo_RE-201_at_SMEM_Schaulager.jpg",
+  "auteur": "1904.CC",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "annee": "1974",
+  "fabricant": "Roland",
+  "ville": "Osaka",
+  "pays": "Japon",
+  "fait": "L'écho à bande japonais des années 70, adoré en dub et en reggae pour ses répétitions qui partent en boucle.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Roland_RE-201"
+  ],
+  "qualite": "bonne",
+  "note": "Recadrée (sips) sur la seule façade du RE-201 dans une photo plus large d'étagère de musée (SMEM, Fribourg), autorisé par CC BY ; 1800 px de large. Remplace la photo rejetée."
+ },
+ "API 560": null,
+ "API 2500": null,
+ "égaliseurs du studio Hitsville (Motown)": null,
+ "console API Vision": null,
+ "SPL Vitalizer MK3-T": null,
+ "Weiss DS1-MK3": null,
+ "Korg Prophecy": {
+  "fichier": "korg-prophecy.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Korg_prophecy.jpg",
+  "auteur": "Athousandchickens",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "annee": "1995",
+  "fabricant": "Korg",
+  "ville": "Tokyo",
+  "pays": "Japon",
+  "fait": "Le synthé monophonique de Korg qui imitait par calcul les instruments acoustiques et analogiques, avec son ruban et sa molette en façade.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Korg_Prophecy"
+  ],
+  "qualite": "moyenne",
+  "note": "Synthé entier, net, de trois quarts ; mais fond de salon (lampe, affiche) : pas un fond uni. À écarter si INFRA veut un fond sobre."
+ },
+ "Universal Audio 176": null,
+ "égaliseur de console Studer (169)": null
+}

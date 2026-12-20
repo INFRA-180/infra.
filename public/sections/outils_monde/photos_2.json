@@ -1,0 +1,181 @@
+{
+ "Roland RE-201 Space Echo": {
+  "fichier": "roland-re-201-space-echo.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:RE201_Face.JPG",
+  "auteur": "Bdjames",
+  "licence": "Public domain",
+  "licence_url": "",
+  "annee": "1974",
+  "fabricant": "Roland",
+  "ville": "Osaka",
+  "pays": "Japon",
+  "fait": "L'écho à bande de Roland, entendu partout dans le dub et le reggae des années 70.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Roland_Space_Echo"
+  ],
+  "qualite": "bonne"
+ },
+ "chorus du Roland Juno-6": null,
+ "Minimoog Model D": {
+  "fichier": "minimoog-model-d.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Minimoog_Ville_Hyv%C3%B6nen_2017.jpg",
+  "auteur": "Ville Hyvönen",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "annee": "1970",
+  "fabricant": "Moog (R.A. Moog Inc.)",
+  "ville": "Trumansburg",
+  "pays": "États-Unis",
+  "fait": "Le premier synthétiseur vendu en magasin, la basse et les solos du funk et du rock progressif.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Minimoog"
+  ],
+  "qualite": "bonne"
+ },
+ "Siemens Sitral W295b": null,
+ "Ampex ATR-102": null,
+ "Pultec EQP-1A": {
+  "fichier": "pultec-eqp-1a.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Equalizers_-_Pultec_EQP-1A,_EQP-1A3_%26_Summit_Audio_EQF-100,_Avex_Honolulu_Studios_(edit1).jpg",
+  "auteur": "Justin De La Ornellas (photo d'origine), Clusternote (retouche)",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "annee": "1961",
+  "fabricant": "Pulse Techniques (Pultec)",
+  "ville": "Teaneck",
+  "pays": "États-Unis",
+  "fait": "L'égaliseur à lampes des grands studios, qui fait gonfler les basses sans les salir.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pultec_EQP-1"
+  ],
+  "qualite": "bonne",
+  "note": "Recadrage de l'EQP-1A seul dans une photo de rack (Avex Honolulu Studios). Année 1961 = EQP-1A (l'EQP-1 d'origine date de 1956)."
+ },
+ "Studer A800": {
+  "fichier": "studer-a800.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Studer_A800_MK_III_(Bullet_Sound_Studios)_(cropped_to_cut_out_cables_on_left).jpg",
+  "auteur": "Hens Zimmerman from Zeist, The Netherlands",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "annee": "1978",
+  "fabricant": "Studer",
+  "ville": "Regensdorf",
+  "pays": "Suisse",
+  "fait": "Le magnétophone 24 pistes à bande des studios des années 80.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Studer"
+  ],
+  "qualite": "moyenne",
+  "note": "Modèle A800 MK III, de trois quarts ; lumière chaude et câbles sur le bord gauche. Année de sortie : non confirmée par la source citée."
+ },
+ "Lexicon 224": null,
+ "console API Vision": null,
+ "Universal Audio 175-B": null,
+ "SPL Vitalizer MK3-T": null,
+ "Maag Magnum-K": null,
+ "Teletronix LA-2A": {
+  "fichier": "teletronix-la-2a.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Teletronix_LA-2A_Leveling_Amplifier_-_PatchWerk_Recording_Studios,_2007_(edit_%26_clip).jpg",
+  "auteur": "Jon Gos (photo d'origine), Clusternote (retouche)",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "annee": "1962",
+  "fabricant": "Teletronix",
+  "ville": "Pasadena",
+  "pays": "États-Unis",
+  "fait": "Le compresseur à cellule optique, doux et lent, la référence pour les voix.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/LA-2A_Leveling_Amplifier"
+  ],
+  "qualite": "bonne",
+  "note": "Deux LA-2A empilés ; ce sont des rééditions Universal Audio (logo UA), même façade que l'original."
+ },
+ "UREI 1176": null,
+ "Fairchild 670": {
+  "fichier": "fairchild-670.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Fairchild_670_Compressor_at_Audio_Mix_House_(2014-07-28_by_Audio_Mix_House).jpg",
+  "auteur": "Audio Mix House from United States",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "annee": "1959",
+  "fabricant": "Fairchild Recording Equipment Corp.",
+  "ville": "Long Island City (New York)",
+  "pays": "États-Unis",
+  "fait": "Le compresseur à lampes stéréo, « Graal » des studios, utilisé à Abbey Road.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Fairchild_660"
+  ],
+  "qualite": "moyenne",
+  "note": "Façade seule de trois quarts, un peu sombre. Année : celle du 660 (1959), le 670 est sorti peu après."
+ },
+ "Pultec HLF-3C": null,
+ "Casio CZ-101": {
+  "fichier": "casio-cz-101.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Casio_CZ-101.jpg",
+  "auteur": "Neilvance",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "annee": "1984",
+  "fabricant": "Casio",
+  "ville": "Tokyo",
+  "pays": "Japon",
+  "fait": "Le petit synthé numérique bon marché à « distorsion de phase » des années 80.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Casio_CZ_synthesizers"
+  ],
+  "qualite": "bonne"
+ },
+ "Sequential Prophet-VS": {
+  "fichier": "sequential-prophet-vs.png",
+  "commons": "https://commons.wikimedia.org/wiki/File:Sequential_Circuits_Prophet_VS.png",
+  "auteur": "Shalebridger",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "annee": "1986",
+  "fabricant": "Sequential Circuits",
+  "ville": "San José (Californie)",
+  "pays": "États-Unis",
+  "fait": "Le premier synthé à synthèse vectorielle, avec son joystick pour mélanger quatre ondes.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Prophet_VS"
+  ],
+  "qualite": "bonne",
+  "note": "Détouré sur fond transparent (PNG)."
+ },
+ "Helios Type 69": null,
+ "égaliseur de console Studer (169)": null,
+ "Neve 33609": {
+  "fichier": "neve-33609.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Avalon_Design_AD2055_Equalizer,_AD2044_Opto-Compressor,_Neve_33609J_Stereo_Limiter_Compressor,_Avex_Honolulu_Studios.jpg",
+  "auteur": "Justin De La Ornellas from China Town, Hawaii",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "annee": "",
+  "fabricant": "Neve",
+  "ville": "",
+  "pays": "Royaume-Uni",
+  "fait": "Le compresseur-limiteur stéréo Neve des studios de mixage.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Neve_Electronics"
+  ],
+  "qualite": "moyenne",
+  "note": "Recadrage d'un 33609/J dans un rack (même façade que le 33609). Année et ville non vérifiées."
+ },
+ "Ableton Live (logiciel, capture d écran non nécessaire : logo ou photo d un ordinateur avec Live si libre)": {
+  "fichier": "ableton-live.png",
+  "commons": "https://commons.wikimedia.org/wiki/File:Ableton_Live_Logo.svg",
+  "auteur": "Ableton AG",
+  "licence": "Public domain",
+  "licence_url": "",
+  "annee": "2001",
+  "fabricant": "Ableton",
+  "ville": "Berlin",
+  "pays": "Allemagne",
+  "fait": "Le logiciel berlinois pensé comme un instrument de scène autant que de studio.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ableton_Live"
+  ],
+  "qualite": "bonne",
+  "note": "Logo (texte, domaine public), noir sur transparent : à inverser sur fond noir."
+ }
+}

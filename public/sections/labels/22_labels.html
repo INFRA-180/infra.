@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samples — 22 · Par label</title>
+<link rel="stylesheet" href="../samples_monde/commun.css?v=7">
+<style>
+/* 22 · Par label, avec les logos (INFRA 20/12) : le logo de chaque maison, celui de l'époque du disque samplé quand on le connaît. Jamais de cadre. */
+.modes { display: flex; gap: 24px; margin-top: 18px; }
+.lab { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 160px minmax(0, 1fr) auto; gap: 28px; align-items: center; width: 100%; padding: 16px 0; border-top: 1px solid var(--trait); }
+.logo { width: 160px; height: 58px; display: flex; align-items: center; justify-content: center; }
+.logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.logo img.noir { filter: grayscale(1); }
+.logo .txt { font-size: 17px; font-weight: 800; letter-spacing: -.01em; color: #c4c4c4; text-align: center; line-height: 1.1; }
+img.inv { filter: invert(1) grayscale(1); }
+.lab-t b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+.lab-t small { display: block; margin-top: 4px; font-size: 15px; color: #555; }
+.lab:hover b { text-decoration: underline; text-decoration-color: var(--rouge); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.lab-p { display: flex; gap: 4px; }
+.lab-p img, .lab-p .vi { width: 52px; height: 52px; border-radius: 4px; object-fit: cover; background: #e9e9e9; display: block; }
+/* carte des labels */
+.carte { margin-top: 20px; } .carte svg { display: block; width: 100%; height: auto; }
+.carte .pt { fill: var(--rouge); stroke: #fff; cursor: pointer; } .carte .pt:hover { fill: var(--ink); }
+.carte text { fill: #333; font-weight: 700; pointer-events: none; paint-order: stroke; stroke: #fff; }
+.carte .leg circle { fill: var(--rouge); fill-opacity: .75; stroke: #fff; } .carte .leg text { fill: #777; font-weight: 500; stroke: none; } .carte .leg text.t { fill: #555; font-weight: 700; }
+/* fiche */
+.fiche .grandlogo { height: 90px; display: flex; align-items: center; margin-top: 16px; }
+.fiche .grandlogo img { max-height: 90px; max-width: 100%; object-fit: contain; }
+.fiche .grandlogo img.noir { filter: grayscale(1); }
+.epoques { display: flex; gap: 26px; flex-wrap: wrap; align-items: flex-end; margin-top: 10px; }
+.epoques div { font-size: 13px; color: #777; } .epoques img { display: block; height: 34px; max-width: 140px; object-fit: contain; margin-bottom: 6px; } .epoques img.noir { filter: grayscale(1); }
+.li .lg { height: 22px; width: 64px; object-fit: contain; opacity: .85; filter: grayscale(1); } .li .lg.noir { filter: grayscale(1); }
+.mini { margin-top: 14px; } .mini svg { display: block; width: 100%; height: auto; }
+@media (max-width: 700px) { .lab { grid-template-columns: 110px minmax(0, 1fr); gap: 14px; } .lab-p { display: none; } .logo { width: 100px; height: 42px; } .lab-t b { font-size: 19px; } }
+</style>
+<script src="../dans.js"></script>
+</head>
+<body>
+<div class="page">
+  <header class="tete"><img src="../../assets/branding/infra-logo-white-photoroom-title.png" alt="INFRA."></header>
+  <nav class="onglets"><span>Accueil</span><span>Albums</span><span>Playlists</span><span class="on">Samples</span><span>Titres</span><span>Favoris</span><span>Crédits</span><span>Applications</span><span>Réglages</span></nav>
+  <nav class="vues"><span class="off">Par album</span><span class="off">Par pays</span><span class="off">Par date</span><span class="off">Par genre</span><a class="on" href="22_labels.html">Par label</a><span class="off">Comment ça marche</span></nav>
+  <h1>Par label.<br><em>Les maisons de disques derrière les samples.</em></h1>
+  <p class="sous">Le label, c'est la maison qui a sorti le disque d'origine. Ici, celles qui reviennent au moins trois fois, avec leur logo. Touche un label pour son histoire et ses disques.</p>
+  <div class="modes"><button class="bt on" data-mode="liste">La liste</button><button class="bt" data-mode="carte">Sur la carte</button></div>
+  <div id="vue"></div>
+  <p class="muet">Maquette muette. Logos : Wikimedia Commons, Wikipédia ou site du label, source sur chaque fiche. Histoires : recherche web sourcée.</p>
+<p class="muet" style="margin-top:10px">Les maquettes : <a href="../outils_monde/20_outils.html">Mes outils</a> · <a href="../outils_monde/21_temps.html">Le temps</a> · <a href="../labels/22_labels.html">Par label</a></p>
+</div>
+<div class="voile" id="voile"></div>
+<aside class="fiche" id="fiche" aria-hidden="true"></aside>
+<script src="../credits/monde-carte.js"></script>
+<script src="labels.js"></script>
+<script>
+const K = window.CARTE, LB = window.LABELS;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pl = (n, m) => n + " " + m + (n > 1 && !/[sx]$/.test(m) ? (/eau$/.test(m) ? "x" : "s") : "");
+const ASSET = u => "../../" + u, RAP = K.vb[3] / K.vb[2];
+function equalEarth(lon, lat) {
+  const A1 = 1.340264, A2 = -0.081106, A3 = 0.000893, A4 = 0.003796, M = Math.sqrt(3) / 2, S = K.S;
+  const l = lon * Math.PI / 180, th = Math.asin(M * Math.sin(lat * Math.PI / 180)), t2 = th * th, t6 = t2 * t2 * t2;
+  return [S * 2 * Math.sqrt(3) * l * Math.cos(th) / (3 * (9 * A4 * t6 * t2 + 7 * A3 * t6 + 3 * A2 * t2 + A1)), -S * th * (A4 * t6 * t2 + A3 * t6 + A2 * t2 + A1)];
+}
+// le logo de l'époque : celui dont la période couvre l'année, sinon le plus proche ; sans année, le plus récent
+function logoDe(L, an) { const g = L.logos || []; if (!g.length) return null; if (!an) return g[g.length - 1];
+  return g.find(o => (!o.de || o.de <= an) && (!o.a || an <= o.a)) || g.slice().sort((x, y) => Math.abs((x.de || x.a) - an) - Math.abs((y.de || y.a) - an))[0]; }
+const imgLogo = (o, cls, alt) => o ? '<img class="' + cls + (o.inv ? " inv" : o.noir ? " noir" : "") + '" src="' + esc(o.f) + '" alt="' + esc(alt || "") + '">' : "";
+const an0 = L => { const a = L.l.map(x => x.an).filter(Boolean); return a.length ? Math.round(a.reduce((s, x) => s + x, 0) / a.length) : 0; };
+function liste() {
+  return LB.map(L => { const vus = new Set(), im = L.l.filter(x => { const c = x.img || "a:" + x.a; return !vus.has(c) && vus.add(c); }).slice(0, 4), lo = logoDe(L, an0(L));
+    return '<button class="lab" data-l="' + esc(L.k) + '"><span class="logo">' + (lo ? imgLogo(lo, "", L.nom) : '<span class="txt">' + esc(L.nom) + "</span>") + '</span><span class="lab-t"><b>' + esc(L.nom) + "</b><small>" +
+      esc([pl(L.n, "morceau"), L.a0 ? (L.a0 === L.a1 ? L.a0 : L.a0 + "–" + L.a1) : "", [L.ville, L.pays].filter(Boolean).join(", "), L.fonde ? "depuis " + L.fonde : ""].filter(Boolean).join(" · ")) + "</small></span>" +
+      '<span class="lab-p">' + im.map(x => x.img ? '<img src="' + esc(ASSET(x.img)) + '" alt="" loading="lazy">' : '<span class="vi"></span>').join("") + "</span></button>"; }).join("");
+}
+const ZONES = [["Le monde", null], ["Europe", [-12, 36, 22, 60]], ["Amériques", [-125, -35, -30, 50]], ["Japon", [128, 30, 146, 40]]]; let ZONE = 0;
+function boite(c) { if (!c) return [-403, -200, 805, 358]; const [a, b] = equalEarth(c[0], c[1]), [d, e] = equalEarth(c[2], c[3]), [f] = equalEarth(c[0], c[3]), [g] = equalEarth(c[2], c[1]);
+  let x0 = Math.min(a, f), x1 = Math.max(d, g), y0 = e, y1 = b, w = x1 - x0, h = y1 - y0; if (h / w > RAP) { const nw = h / RAP; x0 -= (nw - w) / 2; w = nw; } else { const nh = w * RAP; y0 -= (nh - h) / 2; h = nh; } return [x0, y0, w, h]; }
+function carte() {
+  const P = LB.filter(L => L.lat != null && (L.lat || L.lon)), G = {};
+  P.forEach(L => { const k = L.ville || L.pays; (G[k] = G[k] || { ville: k, lat: L.lat, lon: L.lon, l: [] }).l.push(L); });
+  const VB = boite(ZONES[ZONE][1]), u = VB[2] / 805, fs = 6.2 * Math.sqrt(u) * (ZONE ? 1.05 : 1), boxes = [];
+  const pts = Object.values(G).map(g => { const [x, y] = equalEarth(g.lon, g.lat), n = g.l.reduce((s, L) => s + L.n, 0); return { g, x, y, n, r: (1.6 + Math.sqrt(n) * .7) * Math.sqrt(u) * (ZONE ? 1.1 : 1) }; }).sort((a, b) => b.n - a.n);
+  let txt = "";
+  pts.forEach(p => { const nom = p.g.l.length > 2 ? p.g.ville + " · " + p.g.l.length + " labels" : p.g.l.map(L => L.nom).join(", "), w = nom.length * fs * .56, bx = [p.x + p.r + fs * .3, p.y - fs * .6, w, fs * 1.2];
+    if (bx[0] + w > VB[0] + VB[2] || boxes.some(b => bx[0] < b[0] + b[2] && b[0] < bx[0] + bx[2] && bx[1] < b[1] + b[3] && b[1] < bx[1] + bx[3])) return; boxes.push(bx);
+    txt += '<text x="' + bx[0].toFixed(2) + '" y="' + (p.y + fs * .35).toFixed(2) + '" style="font-size:' + fs.toFixed(2) + 'px;stroke-width:' + (fs * .27).toFixed(2) + 'px">' + esc(nom) + "</text>"; });
+  return '<div class="modes" style="margin-top:14px">' + ZONES.map((z, i) => '<button class="bt' + (i === ZONE ? " on" : "") + '" data-zone="' + i + '">' + z[0] + "</button>").join("") + "</div>" +
+    '<div class="carte"><svg viewBox="' + VB.map(v => v.toFixed(1)).join(" ") + '"><g class="fond" style="stroke-width:' + (.5 * u).toFixed(3) + '">' + K.pays.map(([, d]) => '<path d="' + d + '"/>').join("") + "</g>" +
+    (() => { const rr = n => (1.6 + Math.sqrt(n) * .7) * Math.sqrt(u) * (ZONE ? 1.1 : 1), mx = pts.length ? pts[0].n : 1, fz = fs, by = VB[1] + VB[3] - fz * 2.2; let x = VB[0] + fz * 1.5;
+      return '<g class="leg"><text class="t" style="font-size:' + fz.toFixed(2) + 'px" x="' + x.toFixed(2) + '" y="' + (by - 2 * rr(mx) - fz * .6).toFixed(2) + '">morceaux par ville</text>' + [1, 10, mx].filter((v, i, a) => v <= mx && a.indexOf(v) === i).map(v => { const q = rr(v), cx = x + Math.max(q, fz); x = cx + Math.max(q, fz) + fz;
+        return '<circle cx="' + cx.toFixed(2) + '" cy="' + (by - q).toFixed(2) + '" r="' + q.toFixed(2) + '"/><text style="font-size:' + fz.toFixed(2) + 'px" text-anchor="middle" x="' + cx.toFixed(2) + '" y="' + (by + fz * 1.1).toFixed(2) + '">' + v + "</text>"; }).join("") + "</g>"; })() + pts.map(p => '<circle class="pt" ' + (p.g.l.length > 1 ? 'data-v="' + esc(p.g.ville) + '"' : 'data-l="' + esc(p.g.l[0].k) + '"') + ' cx="' + p.x.toFixed(2) + '" cy="' + p.y.toFixed(2) + '" r="' + p.r.toFixed(2) + '" stroke-width="' + (.4 * Math.sqrt(u)).toFixed(3) + '"><title>' + esc(p.g.l.map(L => L.nom).join(", ") + " · " + p.g.ville) + "</title></circle>").join("") + txt +
+    "</svg></div>" + (LB.length - P.length ? '<p class="muet">' + pl(LB.length - P.length, "label") + " sans ville connue ne sont pas sur la carte. Touche un point pour la fiche.</p>" : "");
+}
+let MODE = "liste";
+function rendre() { document.getElementById("vue").innerHTML = MODE === "liste" ? '<div style="margin-top:14px">' + liste() + "</div>" : carte(); document.querySelectorAll("[data-mode]").forEach(b => b.classList.toggle("on", b.dataset.mode === MODE)); }
+rendre();
+const fiche = document.getElementById("fiche");
+function fermer() { document.body.classList.remove("ouvert"); }
+function carteMini(L) { if (L.lat == null || !(L.lat || L.lon)) return ""; const [x, y] = equalEarth(L.lon, L.lat), w = 120, h = w * RAP, vb = [x - w / 2, y - h / 2, w, h].map(v => v.toFixed(1)).join(" ");
+  return '<div class="mini"><svg viewBox="' + vb + '"><g class="fond" style="stroke-width:.3">' + K.pays.map(([iso, d]) => '<path d="' + d + '"' + (iso === L.iso ? ' style="fill:#f0a9ab"' : "") + "/>").join("") + '</g><circle cx="' + x.toFixed(2) + '" cy="' + y.toFixed(2) + '" r="1.6" fill="#e52c31" stroke="#fff" stroke-width=".4"/></svg></div>'; }
+// une ville à plusieurs labels (Londres, Tokyo…) : la liste, puis la fiche de chacun
+function ficheVille(v) { const l = LB.filter(L => (L.ville || L.pays) === v);
+  fiche.innerHTML = '<div class="barre"><span></span><button class="fermer" aria-label="Fermer">×</button></div><p class="tp">Ville</p><h3>' + esc(v) + '</h3><p class="tx">' + pl(l.length, "label") + " d'où viennent mes samples.</p>" + carteMini(l[0]) +
+    l.map(L => { const lo = logoDe(L, an0(L)); return '<button class="li" data-l="' + esc(L.k) + '">' + (lo ? '<span style="display:flex;align-items:center;justify-content:center;width:48px;height:48px">' + imgLogo(lo, "lg", "").replace('class="lg', 'style="max-width:48px;max-height:40px;object-fit:contain" class="') + "</span>" : '<span class="vi"></span>') + "<span><b>" + esc(L.nom) + "</b><small>" + pl(L.n, "morceau") + (L.fonde ? " · depuis " + esc(L.fonde) : "") + "</small></span><i>›</i></button>"; }).join("");
+  fiche.scrollTop = 0; document.body.classList.add("ouvert"); }
+function ficheLabel(k) { const L = LB.find(x => x.k === k); if (!L) return; const lo = logoDe(L, an0(L)), dis = L.l.slice().sort((a, b) => (a.an || 9999) - (b.an || 9999));
+  fiche.innerHTML = '<div class="barre"><span></span><button class="fermer" aria-label="Fermer">×</button></div><p class="tp">Label' + (L.fonde ? " · depuis " + esc(L.fonde) : "") + "</p><h3>" + esc(L.nom) + "</h3>" +
+    '<p class="tx">' + esc([L.ville, L.pays].filter(Boolean).join(", ")) + "</p>" + (lo ? '<div class="grandlogo">' + imgLogo(lo, "", L.nom) + "</div>" + (lo.artiste ? '<p class="cr">Pas de logo trouvé pour ce label : ' + esc(lo.licence) + ".</p>" : "") : "") +
+    (L.histoire ? '<p class="tx">' + esc(L.histoire) + "</p>" : "") +
+    ((L.logos || []).length > 1 ? "<h4>Ses logos au fil du temps</h4><div class=\"epoques\">" + L.logos.map(o => "<div>" + imgLogo(o, "", "") + esc(o.de ? o.de + (o.a ? "–" + o.a : " à aujourd'hui") : o.a ? "jusqu'en " + o.a : "") + "</div>").join("") + "</div>" : "") +
+    carteMini(L) +
+    "<h4>Les disques que je sample</h4>" + dis.map(x => { const lx = (L.logos || []).length > 1 ? logoDe(L, x.an) : null;
+      return '<div class="li" style="cursor:default">' + (x.img ? '<img src="' + esc(ASSET(x.img)) + '" alt="">' : '<span class="vi"></span>') + "<span><b>" + esc(x.t) + "</b><small>" + esc([x.a, x.an || "", x.v ? "a cappella" : "", x.tr ? "dans " + x.tr : ""].filter(Boolean).join(" · ")) + "</small></span>" + (lx ? imgLogo(lx, "lg", "") : "<i></i>") + "</div>"; }).join("") +
+    (L.sources && L.sources.length ? "<h4>Sources</h4>" + L.sources.concat((L.logos || []).map(o => o.page).filter(Boolean)).filter((v, i, a) => a.indexOf(v) === i).map(s => '<p class="cr"><a href="' + esc(s) + '" target="_blank" rel="noopener">' + esc(s.replace(/^https?:\/\/(www\.)?/, "")) + "</a></p>").join("") : "");
+  fiche.scrollTop = 0; document.body.classList.add("ouvert"); }
+document.addEventListener("click", e => { const b = e.target.closest("[data-l],[data-v],[data-mode],[data-zone],.fermer,#voile"); if (!b) return;
+  if (b.id === "voile" || b.classList.contains("fermer")) return fermer();
+  if (b.dataset.mode) { MODE = b.dataset.mode; return rendre(); }
+  if (b.dataset.zone) { ZONE = +b.dataset.zone; return rendre(); }
+  if (b.dataset.v) return ficheVille(b.dataset.v);
+  if (b.dataset.l) ficheLabel(b.dataset.l); });
+addEventListener("keydown", e => { if (e.key === "Escape") fermer(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+ "compresseur de bus SSL": null,
+ "Neve 1073": null,
+ "Ampex ATR-102": null,
+ "Studer A800": {
+  "fichier": "studer-a800.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Studer_A800_MK_III_front_(Bullet_Sound_Studios).jpg",
+  "auteur": "Hens Zimmerman",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "annee": "",
+  "fabricant": "Studer",
+  "ville": "Regensdorf",
+  "pays": "Suisse",
+  "fait": "Le magnétophone 24 pistes suisse des grands studios des années 80, gardé pour le son de la bande.",
+  "sources": ["https://en.wikipedia.org/wiki/Studer"],
+  "qualite": "moyenne",
+  "note": "Même machine et même studio que la photo rejetée, mais prise de face : fond noir uni, sans câbles ni rideau. Teinte sépia et reflet clair au-dessus de la platine. Version A800 MK III."
+ },
+ "Korg Mono/Poly": null,
+ "Maag EQ4": null,
+ "Universal Audio 610": null,
+ "Pultec HLF-3C": null,
+ "Helios Type 69": null,
+ "Avalon VT-747SP": null
+}

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crédits — 16 · Le lexique</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* 16 · Le lexique d'INFRA : une carte des mots des titres (morceaux et albums), reliés par famille.
+   INFRA (19/12) : « des fois ça part dans l'univers, des fois dans l'atomique, des fois dans la déesse… ».
+   Les mots à deux familles font les ponts (en rouge). Jamais de cadre. */
+h1 { margin: 34px 0 0; font-size: clamp(40px, 5vw, 72px); line-height: .95; letter-spacing: -.04em; }
+h1 em { font-style: normal; color: var(--rouge); }
+.sous { max-width: 640px; margin: 14px 0 0; font-size: 18px; color: #444; }
+.fam { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; font-size: 17px; }
+.fam button { all: unset; cursor: pointer; color: #555; padding-bottom: 3px; border-bottom: 2px solid transparent; }
+.fam button b { color: var(--ink); }
+.fam button.on { color: var(--ink); border-color: var(--rouge); }
+.zone { margin-top: 18px; }
+svg#carte { width: 100%; height: auto; display: block; touch-action: pan-y; cursor: grab; }
+svg#carte.tire { cursor: grabbing; }
+/* INFRA 20/12 : « presque neuronal, plus de mouvement, zoomer, quand tu cliques il faut qu'il se passe quelque chose » */
+svg .l { fill: none; stroke: #d9d9d9; stroke-width: 1; transition: stroke .4s, stroke-width .4s, opacity .3s; }
+svg .l.pont { stroke: #f0a9ab; }
+svg .l.actif { stroke: var(--rouge); stroke-width: 2.4; opacity: 1; }
+svg .flux { fill: var(--rouge); pointer-events: none; }
+svg .m { animation: flotte 7s ease-in-out infinite alternate; transform-box: fill-box; }
+@keyframes flotte { from { transform: translate(0, 0); } to { transform: translate(var(--dx), var(--dy)); } }
+svg .hub circle { animation: respire 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes respire { 50% { transform: scale(1.7); } }
+/* INFRA 20/12 : pas de cadre autour du mot choisi, juste souligné ; au zoom, une vraie nouvelle vue (texte à taille lisible, détails qui apparaissent) */
+svg .m:focus, svg .m:focus-visible { outline: none; }
+svg .m.sel text { font-weight: 800; text-decoration: underline; text-decoration-color: var(--rouge); text-decoration-thickness: 2px; }
+svg .m text { font-size: calc(15px * var(--zt, 1)); }
+svg .hub text { font-size: calc(28px * var(--zh, 1)) !important; stroke-width: calc(6px * var(--zh, 1)) !important; }
+svg .m circle { r: calc(3.5px * var(--zr, 1)); } svg .m.al circle { r: calc(5px * var(--zr, 1)); }
+svg .m text.d { display: none; font-size: calc(10.5px * var(--zt, 1)); fill: #888; font-weight: 400; }
+svg.proche .m text.d { display: inline; }
+svg .m.sel text.d, svg .m:hover text.d { text-decoration: none; font-weight: 400; fill: #888; }
+.outz { display: flex; gap: 18px; align-items: baseline; margin-top: 14px; font-size: 15px; color: #777; }
+.outz button { all: unset; cursor: pointer; font-size: 22px; line-height: 1; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { svg .m, svg .hub circle, }
+svg .hub text { font-weight: 800; font-size: 28px; paint-order: stroke; stroke: #fff; stroke-width: 6px; letter-spacing: -.02em; fill: var(--ink); text-anchor: middle; }
+svg .hub circle { fill: var(--ink); }
+svg .m { cursor: pointer; }
+svg .m circle { fill: #bdbdbd; }
+svg .m.pont circle { fill: var(--rouge); }
+svg .m.al text { font-weight: 800; }
+svg .m text { fill: #333; }
+svg .m:hover text, svg .m.sel text { fill: var(--ink); text-decoration: underline; }
+svg .m.sel circle { fill: var(--ink); r: 6; }
+svg .eteint { opacity: .1; }
+svg g, svg line { transition: opacity .3s; }
+.panneau { max-width: 760px; margin-top: 10px; padding-top: 18px; border-top: 2px solid var(--ink); }
+.panneau .tp { margin: 0; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gris); }
+.panneau h2 { margin: 6px 0 0; font-size: 34px; line-height: 1; letter-spacing: -.03em; word-break: break-word; }
+.panneau p { font-size: 17px; line-height: 1.5; margin: 12px 0 0; }
+.panneau .qui { font-size: 14px; color: var(--gris); }
+.panneau .liens { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 16px; }
+.panneau button.ln { all: unset; cursor: pointer; border-bottom: 1px solid var(--trait); }
+.panneau button.ln:hover { border-color: var(--ink); }
+.muet { margin-top: 30px; font-size: 14px; color: var(--gris); max-width: 760px; }
+
+@media (max-width: 700px) { svg .m text { font-size: calc(19px * var(--zt, 1)); } svg .m text.d { font-size: calc(13px * var(--zt, 1)); } }
+</style>
+<script src="../dans.js"></script>
+</head>
+<body>
+<div class="page">
+  <h1>Le lexique.<br><em>Tout se connecte.</em></h1>
+  <p class="sous">Les mots des titres d'INFRA : morceaux et albums. Certains partent dans l'univers, d'autres dans l'atome, d'autres chez les déesses. Les points rouges sont des ponts : un même mot dans deux mondes.</p>
+  <div class="fam" id="fam"></div>
+  <div class="outz"><button data-z="1.8" aria-label="Zoomer">+</button><button data-z="0.55" aria-label="Dézoomer">−</button><button data-z="0" style="font-size:15px;color:#555">Tout voir</button><span>Pince, ou ctrl et molette, pour zoomer ; glisse pour te déplacer.</span></div>
+  <div class="zone">
+    <svg id="carte" viewBox="0 0 1400 940" role="img" aria-label="Carte des mots"></svg>
+    <div class="panneau" id="pan"></div>
+  </div>
+  <p class="muet">Maquette. Sens : ceux d'INFRA quand il les a dits (marqués « INFRA »), sinon proposés par Claude et à valider. Les mots dont le sens n'est pas sûr n'ont pas d'explication.</p>
+</div>
+<script src="lexique-data.js"></script>
+<script>
+const LX = window.LEXIQUE, F = LX.familles, FK = Object.keys(F);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const W = 1400, H = 940, CX = W / 2, CY = H / 2;
+// les familles en anneau (atome et univers côte à côte, les déesses en face)
+// les déesses au centre (elles touchent presque tout), les autres familles autour
+const ORDRE = ["divin", "cosmos", "atome", "science", "doux", "terre", "marseille", "arabe", "japon"];
+const HUB = { divin: { x: CX, y: CY + 10 } }; ORDRE.slice(1).forEach((f, i) => { const a = -Math.PI / 2 + (i + .5) * 2 * Math.PI / 8; HUB[f] = { x: CX + 520 * Math.cos(a), y: CY + 330 * Math.sin(a) }; });
+// les mots : départ au centre de leurs familles, puis un petit calcul pour qu'ils ne se chevauchent pas (toujours le même résultat)
+let graine = 7; const hasard = () => (graine = (graine * 16807) % 2147483647) / 2147483647;
+const M = LX.mots.map(([mot, al, fam, sens, i], k) => {
+  const c = fam.reduce((p, f) => ({ x: p.x + HUB[f].x / fam.length, y: p.y + HUB[f].y / fam.length }), { x: 0, y: 0 });
+  return { k, mot, al, fam, sens, i, album: al === "album", x: c.x + (hasard() - .5) * 120, y: c.y + (hasard() - .5) * 120, ox: c.x, oy: c.y };
+});
+// chaque mot prend la place de son étiquette (rectangle), on écarte les rectangles qui se touchent
+M.forEach(m => { m.w = m.mot.length * (m.album ? 9.4 : 8.2) + 16; m.h = 21; });
+for (let it = 0; it < 400; it++) {
+  const k = it < 300 ? .03 : .005;
+  for (const a of M) { a.x += (a.ox - a.x) * k; a.y += (a.oy - a.y) * k; }
+  for (let i = 0; i < M.length; i++) for (let j = i + 1; j < M.length; j++) {
+    const a = M[i], b = M[j], ax = a.x + a.w / 2, bx = b.x + b.w / 2, dx = bx - ax, dy = b.y - a.y;
+    const px = (a.w + b.w) / 2 - Math.abs(dx), py = (a.h + b.h) / 2 - Math.abs(dy);
+    if (px > 0 && py > 0) { if (px < py * 2.2) { const s = (dx < 0 ? -1 : 1) * px / 2; a.x -= s; b.x += s; } else { const s = (dy < 0 ? -1 : 1) * py / 2; a.y -= s; b.y += s; } }
+  }
+  for (const a of M) for (const f of FK) { const h = HUB[f], hw = 130, hh = 34;
+    if (a.x + a.w > h.x - hw / 2 && a.x < h.x + hw / 2 && a.y > h.y - hh - 6 && a.y < h.y + 16) a.y += a.y > h.y - hh / 2 ? 4 : -4; }
+  for (const a of M) { a.x = Math.max(6, Math.min(W - a.w, a.x)); a.y = Math.max(16, Math.min(H - 10, a.y)); }
+}
+const svg = document.getElementById("carte");
+svg.innerHTML =
+  M.map(m => m.fam.map(f => { const x1 = m.x, y1 = m.y, x2 = HUB[f].x, y2 = HUB[f].y, cx = (x1 + x2) / 2 + (y2 - y1) * .18, cy = (y1 + y2) / 2 - (x2 - x1) * .18;
+    return '<path class="l' + (m.fam.length > 1 ? " pont" : "") + '" data-f="' + m.fam.join(" ") + '" data-lk="' + m.k + '" data-h="' + f + '" d="M' + x1.toFixed(1) + " " + y1.toFixed(1) + "Q" + cx.toFixed(1) + " " + cy.toFixed(1) + " " + x2.toFixed(1) + " " + y2.toFixed(1) + '"/>'; }).join("")).join("") +
+  ORDRE.map(f => '<g class="hub" data-f="' + f + '"><circle cx="' + HUB[f].x + '" cy="' + HUB[f].y + '" r="5"/><text x="' + HUB[f].x + '" y="' + (HUB[f].y - 14) + '">' + esc((t => t[0].toUpperCase() + t.slice(1))(F[f][0].replace(/^(L'|Les |Le |La )/, ""))) + "</text></g>").join("") +
+  '<g id="flux"></g>' +
+  M.map(m => '<g class="m' + (m.fam.length > 1 ? " pont" : "") + (m.album ? " al" : "") + '" data-k="' + m.k + '" data-f="' + m.fam.join(" ") + '" tabindex="0" style="--dx:' + ((hasard() - .5) * 5).toFixed(1) + "px;--dy:" + ((hasard() - .5) * 5).toFixed(1) + "px;animation-delay:-" + (hasard() * 7).toFixed(1) + 's"><circle cx="' + m.x.toFixed(1) + '" cy="' + m.y.toFixed(1) + '" r="' + (m.album ? 5 : 3.5) + '"/><text x="' + (m.x + 7).toFixed(1) + '" y="' + (m.y + 4).toFixed(1) + '">' + esc(m.mot) + '</text><text class="d" x="' + (m.x + 7).toFixed(1) + '" y="' + (m.y + 14).toFixed(1) + '">' + esc(m.album ? "album" : m.al) + "</text></g>").join("");
+// La caméra : un cadre qui glisse en douceur (zoom, déplacement), jamais plus loin que la carte
+const VB0 = [0, 0, W, H]; let VB = VB0.slice(), animC = 0;
+const doux = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+function borne([x, y, w]) { w = Math.min(Math.max(w, W / 7), W); const h = w * H / W; return [Math.min(Math.max(x, 0), W - w), Math.min(Math.max(y, 0), H - h), w, h]; }
+// plus on zoome, plus le texte reste à taille lisible (il ne grossit qu'un peu) et l'album de chaque mot apparaît
+function poser() { svg.setAttribute("viewBox", VB.map(v => v.toFixed(1)).join(" ")); const z = W / VB[2];
+  svg.style.setProperty("--zt", Math.pow(z, -.55).toFixed(3)); svg.style.setProperty("--zh", Math.pow(z, -.7).toFixed(3)); svg.style.setProperty("--zr", Math.pow(z, -.6).toFixed(3)); svg.classList.toggle("proche", z > 1.9); }
+function vers(nv) { nv = borne(nv); const de = VB.slice(), t0 = performance.now(), id = ++animC, d = doux ? 650 : 0;
+  const pas = t => { if (id !== animC) return; const k = d ? Math.min(1, (t - t0) / d) : 1, e = 1 - Math.pow(1 - k, 3); VB = de.map((v, i) => v + (nv[i] - v) * e); poser(); if (k < 1) requestAnimationFrame(pas); }; requestAnimationFrame(pas); }
+function autour(P, marge) { const xs = P.map(p => p[0]), ys = P.map(p => p[1]); let x0 = Math.min(...xs) - 60, x1 = Math.max(...xs) + 140, y0 = Math.min(...ys) - 50, y1 = Math.max(...ys) + 40;
+  let w = (x1 - x0) * (1 + marge), h = (y1 - y0) * (1 + marge); if (h / w > H / W) w = h * W / H; return [(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - w * H / W / 2, w]; }
+function zoomer(f, cx, cy) { if (!f) return vers(VB0); cx = cx ?? VB[0] + VB[2] / 2; cy = cy ?? VB[1] + VB[3] / 2; vers([cx - (cx - VB[0]) / f, cy - (cy - VB[1]) / f, VB[2] / f]); }
+// Une impulsion qui court le long d'un lien (comme un neurone qui s'allume)
+const flux = svg.querySelector("#flux"), LIENS = [...svg.querySelectorAll(".l")];
+function impulsion(path, retour, rouge) { if (!doux || !path) return; const L = path.getTotalLength(), c = document.createElementNS("http://www.w3.org/2000/svg", "circle"); c.setAttribute("class", "flux"); c.setAttribute("r", rouge ? 4 : 2.6); if (!rouge) c.style.opacity = .55; flux.appendChild(c);
+  const t0 = performance.now(), d = 900 + L * 1.2; const pas = t => { const k = Math.min(1, (t - t0) / d), p = path.getPointAtLength((retour ? 1 - k : k) * L); c.setAttribute("cx", p.x); c.setAttribute("cy", p.y); if (k < 1) requestAnimationFrame(pas); else c.remove(); }; requestAnimationFrame(pas); }
+// au repos, de temps en temps, un lien s'allume au hasard
+setInterval(() => { if (document.hidden) return; const vis = LIENS.filter(l => !l.classList.contains("eteint")); impulsion(vis[Math.floor(Math.random() * vis.length)], Math.random() < .5); }, 700);
+let filtre = null;
+function filtrer(f) {
+  filtre = filtre === f ? null : f;
+  svg.querySelectorAll("[data-f]").forEach(e => e.classList.toggle("eteint", !!filtre && !e.dataset.f.split(" ").includes(filtre)));
+  document.querySelectorAll(".fam button").forEach(b => b.classList.toggle("on", b.dataset.f === filtre));
+  if (filtre) { famille(filtre); const P = M.filter(m => m.fam.includes(filtre)).map(m => [m.x, m.y]).concat([[HUB[filtre].x, HUB[filtre].y]]); vers(autour(P, .1)); } else { accueil(); vers(VB0); }
+}
+const pan = document.getElementById("pan");
+const voir = () => { const r = pan.getBoundingClientRect(); if (r.top > innerHeight - 120) pan.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); };
+const nb = f => M.filter(m => m.fam.includes(f)).length;
+function accueil() {
+  const ponts = M.filter(m => m.fam.length > 1);
+  pan.innerHTML = '<p class="tp">Le lexique</p><h2>' + M.length + " mots</h2><p>" + FK.length + " familles et " + ponts.length + " ponts. Le plus grand pont : l'univers et les déesses. Vénus, Vesta, Cérès, Éris, Rhéa : des planètes qui portent des noms de déesses.</p><p>Touche un mot ou une famille.</p>";
+}
+function famille(f) {
+  voir();
+  const l = M.filter(m => m.fam.includes(f));
+  pan.innerHTML = '<p class="tp">Famille</p><h2>' + esc(F[f][0]) + "</h2><p>" + esc(F[f][1]) + " " + l.length + " mots.</p>" +
+    '<div class="liens">' + l.map(m => '<button class="ln" data-k="' + m.k + '">' + esc(m.mot) + "</button>").join("") + "</div>";
+}
+function mot(k) {
+  const m = M[k]; voir();
+  svg.querySelectorAll(".m").forEach(e => e.classList.toggle("sel", +e.dataset.k === k));
+  const proches = new Set([k]); M.forEach(o => { if (o !== m && o.fam.some(f => m.fam.includes(f)) && (m.fam.length > 1 || o.fam.length > 1)) proches.add(o.k); });
+  svg.querySelectorAll(".l").forEach(l => { const a = +l.dataset.lk === k; l.classList.toggle("actif", a); l.classList.toggle("eteint", !a && !(proches.has(+l.dataset.lk) && m.fam.includes(l.dataset.h))); });
+  svg.querySelectorAll(".m").forEach(e => e.classList.toggle("eteint", !proches.has(+e.dataset.k)));
+  svg.querySelectorAll(".hub").forEach(e => e.classList.toggle("eteint", !m.fam.includes(e.dataset.f)));
+  // l'influx part du mot vers ses familles, puis revient par les mots reliés
+  const miens = svg.querySelectorAll('.l[data-lk="' + k + '"]'); miens.forEach(l => impulsion(l, false, true));
+  setTimeout(() => [...svg.querySelectorAll(".l")].filter(l => +l.dataset.lk !== k && proches.has(+l.dataset.lk) && m.fam.includes(l.dataset.h)).slice(0, 16).forEach((l, i) => setTimeout(() => impulsion(l, true, false), i * 60)), 700);
+  vers(autour([[m.x, m.y]].concat(m.fam.map(f => [HUB[f].x, HUB[f].y])), .25));
+  const voisins = M.filter(o => o !== m && o.fam.some(f => m.fam.includes(f)) && (m.fam.length > 1 || o.fam.length > 1)).map(o => [o, o.fam.filter(f => m.fam.includes(f)).length]).sort((a, b) => b[1] - a[1]).map(x => x[0]).slice(0, 8);
+  pan.innerHTML = '<p class="tp">' + (m.album ? "Album" : "Morceau de " + esc(m.al)) + "</p><h2>" + esc(m.mot) + "</h2>" +
+    (m.sens ? "<p>" + esc(m.sens) + '</p><p class="qui">' + (m.i ? "Les mots d'INFRA." : "Proposé par Claude, à valider par INFRA.") + "</p>" : '<p class="qui">Le sens : à dire par INFRA.</p>') +
+    '<p>Famille' + (m.fam.length > 1 ? "s" : "") + " : " + m.fam.map(f => '<button class="ln" data-f="' + f + '">' + esc(F[f][0]) + "</button>").join(" et ") + ".</p>" +
+    (voisins.length ? '<p class="qui">Reliés :</p><div class="liens">' + voisins.map(o => '<button class="ln" data-k="' + o.k + '">' + esc(o.mot) + "</button>").join("") + "</div>" : "");
+}
+document.getElementById("fam").innerHTML = ORDRE.map(f => '<button data-f="' + f + '"><b>' + esc(F[f][0]) + "</b> " + nb(f) + "</button>").join("");
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-k]"); if (g) return mot(+g.dataset.k);
+  const f = e.target.closest(".fam button, .panneau [data-f], .hub"); if (f) return filtrer(f.dataset.f);
+});
+document.querySelector(".outz").addEventListener("click", e => { const b = e.target.closest("[data-z]"); if (b) zoomer(+b.dataset.z); });
+function ptSvg(x, y) { const r = svg.getBoundingClientRect(); return [VB[0] + (x - r.left) / r.width * VB[2], VB[1] + (y - r.top) / r.height * VB[3]]; }
+svg.addEventListener("wheel", e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); animC++; const [cx, cy] = ptSvg(e.clientX, e.clientY), f = Math.exp(-e.deltaY * .012); VB = borne([cx - (cx - VB[0]) / f, cy - (cy - VB[1]) / f, VB[2] / f]); poser(); }, { passive: false });
+const doigts = new Map(); let pince = null, tire = null, bouge = 0;
+svg.addEventListener("pointerdown", e => { doigts.set(e.pointerId, [e.clientX, e.clientY]); bouge = 0; animC++;
+  if (doigts.size === 2) { const [a, b] = [...doigts.values()]; pince = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), vb: VB.slice(), c: ptSvg((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) }; tire = null; }
+  else if (VB[2] < W - 1) tire = { x: e.clientX, y: e.clientY, vb: VB.slice() }; });
+svg.addEventListener("pointermove", e => { if (!doigts.has(e.pointerId)) return; doigts.set(e.pointerId, [e.clientX, e.clientY]); const r = svg.getBoundingClientRect();
+  if (pince && doigts.size === 2) { const [a, b] = [...doigts.values()], f = Math.hypot(a[0] - b[0], a[1] - b[1]) / pince.d, c = pince.c; VB = borne([c[0] - (c[0] - pince.vb[0]) / f, c[1] - (c[1] - pince.vb[1]) / f, pince.vb[2] / f]); bouge = 9; poser(); e.preventDefault(); return; }
+  if (tire) { const dx = e.clientX - tire.x, dy = e.clientY - tire.y; if (Math.hypot(dx, dy) < 4 && !bouge) return; bouge = 9; svg.classList.add("tire"); VB = borne([tire.vb[0] - dx / r.width * VB[2], tire.vb[1] - dy / r.height * VB[3], VB[2]]); poser(); } });
+const lache = e => { doigts.delete(e.pointerId); if (doigts.size < 2) pince = null; if (!doigts.size) { tire = null; svg.classList.remove("tire"); } };
+["pointerup", "pointercancel", "pointerleave"].forEach(t => svg.addEventListener(t, lache));
+svg.addEventListener("click", e => { if (bouge) { e.stopPropagation(); e.preventDefault(); bouge = 0; } }, true);
+svg.addEventListener("dblclick", e => { if (e.target.closest("[data-k]")) return; const [cx, cy] = ptSvg(e.clientX, e.clientY); zoomer(1.8, cx, cy); });
+accueil();
+</script>
+</body>
+</html>

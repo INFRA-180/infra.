@@ -1,6 +1,6 @@
 // Le lexique d'INFRA (19/12/2026, Claude) : les mots des titres, rangés par famille.
 // INFRA : « des fois ça part dans l'univers, des fois dans l'atomique, des fois dans la déesse… il y a des choses qui se ressemblent ».
-// Sens : ceux d'INFRA quand il les a dits (i: 1), sinon proposés par Claude (connaissance générale), à valider. Mots incertains : pas d'explication.
+// Sens : ceux d'INFRA quand il les a dits (i: 1), sinon proposés par Claude (connaissance générale), à valider. Chaque mot a un sens (INFRA 21/12 : « une définition de chaque mot »).
 // [mot, album, familles, sens, i]
 window.LEXIQUE = {
   familles: {
@@ -33,7 +33,7 @@ window.LEXIQUE = {
     ["PLASMA", "نهضة", ["atome", "cosmos"], "Le quatrième état de la matière, celui des étoiles."],
     ["TOKAMAK", "ETOILES", ["atome", "cosmos"], "Une machine qui reproduit la fusion du Soleil."],
     ["TELLER ULAM", "نهضة", ["atome", "science"], "Le principe de la bombe H, du nom de ses deux inventeurs."],
-    ["MgFeSiO-T>Tliq", "V-23π56", ["atome", "terre"], null],
+    ["MgFeSiO-T>Tliq", "V-23π56", ["atome", "terre"], "La roche des volcans : magnésium, fer, silicium et oxygène, chauffés au-delà du point où elle devient liquide."],
     ["V-23π56", "album", ["cosmos"], "L'adresse de la comète Laverna, simplifiée.", 1],
     ["LAVERNA", "V-23π56", ["cosmos", "divin"], "Une comète, et la déesse romaine des voleurs."],
     ["VENUS", "V-23π56", ["cosmos", "divin"], "La planète, et la déesse romaine de l'amour."],
@@ -49,15 +49,15 @@ window.LEXIQUE = {
     ["CENTAURUS A", "ETOILES", ["cosmos"], "Une galaxie avec un trou noir géant."],
     ["ANTARES", "ETOILES", ["cosmos"], "Une étoile géante rouge, le cœur du Scorpion."],
     ["SUPERNOVA", "نهضة", ["cosmos"], "L'explosion d'une étoile."],
-    ["COMETE", "نهضة", ["cosmos"], null],
+    ["COMETE", "نهضة", ["cosmos"], "Un bloc de glace et de poussière qui traverse le système solaire en traînant une longue queue."],
     ["VOSTOK 1", "نهضة", ["cosmos"], "Le vol de Gagarine, premier homme dans l'espace (1961)."],
     ["MICROGRAVITE", "نهضة", ["cosmos", "science"], "L'impression de ne plus rien peser, en orbite."],
-    ["ETOILES", "album", ["cosmos"], null],
+    ["ETOILES", "album", ["cosmos"], "Des boules de gaz qui brillent en changeant l'hydrogène en hélium."],
     ["FOND DIFFUS", "album", ["cosmos"], "La plus vieille lumière de l'univers, juste après le Big Bang."],
-    ["TROU NOIR", "album", ["cosmos"], null],
+    ["TROU NOIR", "album", ["cosmos"], "Un endroit de l'espace où la gravité est si forte que même la lumière ne peut pas en sortir."],
     ["VOYAGER", "album", ["cosmos"], "Les deux sondes parties en 1977, les objets humains les plus lointains."],
     ["LUNE DE SANG", "He 4.0026", ["cosmos"], "La Lune rouge d'une éclipse totale."],
-    ["UFO", "BALLADES", ["cosmos"], null],
+    ["UFO", "BALLADES", ["cosmos"], "Un ovni : objet volant non identifié (en anglais, Unidentified Flying Object)."],
     ["NYQUIST", "He 4.0026", ["science"], "La fréquence de Nyquist : la règle qui permet d'échantillonner un son, donc de sampler."],
     ["F = mω²r", "He 4.0026", ["science"], "La force qui retient ce qui tourne."],
     ["PHI", "He 4.0026", ["science"], "Le nombre d'or."],
@@ -106,9 +106,9 @@ window.LEXIQUE = {
     ["AMIATA", "V-23π56", ["terre"], "Un ancien volcan de Toscane."],
     ["MAGGIORE", "V-23π56", ["terre"], "Le lac Majeur, en Italie."],
     ["LIMONE", "V-23π56", ["terre", "doux"], "Le citron en italien, et un village du lac de Garde."],
-    ["AIRE", "V-23π56", ["terre"], null],
-    ["NEIGE", "BALLADES", ["terre"], null],
-    ["VENT", "CERISES", ["terre"], null],
+    ["AIRE", "V-23π56", ["terre"], "Une surface, un espace ouvert."],
+    ["NEIGE", "BALLADES", ["terre"], "L'eau du ciel qui tombe en flocons de glace."],
+    ["VENT", "CERISES", ["terre"], "L'air qui se déplace ; à Marseille, le mistral."],
     ["CHIAPAS", "FOND DIFFUS", ["terre"], "Une région du sud du Mexique."],
     ["SANTA ANA", "IMPRESSION", ["terre"], "Le vent chaud de Californie."],
     ["ΜΑΣΣΑΛΙΑ", "He 4.0026", ["marseille"], "Massalia, Marseille en grec, quand des Grecs la fondent il y a 2 600 ans."],
@@ -117,8 +117,8 @@ window.LEXIQUE = {
     ["GABIAN", "H 1.008", ["marseille"], "Le goéland, en marseillais."],
     ["FRIOUL", "H 1.008", ["marseille", "terre"], "Les îles au large de Marseille."],
     ["DEGUN", "ALEXANDRIA", ["marseille"], "Personne, en marseillais."],
-    ["CATALAN", "NAVIGUER", ["marseille"], null],
-    ["NAVIGUER", "album", ["marseille"], null],
+    ["CATALAN", "NAVIGUER", ["marseille"], "Les Catalans : la plage et le quartier de Marseille, tout près du Vieux-Port."],
+    ["NAVIGUER", "album", ["marseille"], "Aller sur la mer en bateau : Marseille vit de la mer depuis sa fondation par les Grecs, il y a 2 600 ans."],
     ["AKIRA", "ALEXANDRIA", ["japon"], "Le manga et le film de Katsuhiro Ōtomo."],
     ["YOSHIMITSU", "H 1.008", ["japon"], "Le ninja de la série de jeux Tekken."],
     ["KENGAN ASHURA", "H 1.008", ["japon"], "Un manga de combats."],
@@ -134,8 +134,8 @@ window.LEXIQUE = {
     ["ALEXANDRIA", "album", ["arabe"], "Alexandrie, en Égypte, et sa grande bibliothèque."],
     ["TANGER", "PBB", ["arabe"], "La ville du Maroc, face à l'Espagne."],
     ["baklava", "CERISES", ["arabe", "doux"], "La pâtisserie au miel et aux noix."],
-    ["ABRICOTS", "album", ["doux"], null], ["CERISES", "album", ["doux"], null], ["PECHES", "album", ["doux"], null],
-    ["LITCHI", "BALLADES", ["doux"], null], ["LIME", "ALEXANDRIA", ["doux"], null], ["MIEL", "FOND DIFFUS", ["doux"], null],
-    ["ORANGE", "IMPRESSION", ["doux"], null], ["COCO", "KALI", ["doux"], null], ["PATISSERIE", "CYBERPUNK", ["doux"], null],
+    ["ABRICOTS", "album", ["doux"], "Le fruit orange de l'été, doux et velouté."], ["CERISES", "album", ["doux"], "Les petits fruits rouges du printemps, au bout de leur longue queue."], ["PECHES", "album", ["doux"], "Le fruit d'été à la peau douce, juteux et sucré."],
+    ["LITCHI", "BALLADES", ["doux"], "Le fruit d'Asie à la coque rose et à la chair blanche parfumée."], ["LIME", "ALEXANDRIA", ["doux"], "Le citron vert, acide et parfumé."], ["MIEL", "FOND DIFFUS", ["doux"], "Le sucre que les abeilles fabriquent avec le nectar des fleurs."],
+    ["ORANGE", "IMPRESSION", ["doux"], "Le fruit rond et juteux, et sa couleur."], ["COCO", "KALI", ["doux"], "La noix de coco : sa chair blanche et son lait."], ["PATISSERIE", "CYBERPUNK", ["doux"], "Les gâteaux et les douceurs du pâtissier."],
   ],
 };

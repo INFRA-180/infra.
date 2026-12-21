@@ -35,7 +35,7 @@ svg .m text { font-size: calc(15px * var(--zt, 1)); }
 svg .hub text { font-size: calc(28px * var(--zh, 1)) !important; stroke-width: calc(6px * var(--zh, 1)) !important; }
 svg .m circle { r: calc(3.5px * var(--zr, 1)); } svg .m.al circle { r: calc(5px * var(--zr, 1)); }
 svg .m text.d { display: none; font-size: calc(10.5px * var(--zt, 1)); fill: #888; font-weight: 400; }
-svg.proche .m text.d { display: inline; }
+svg.proche .m text.d { display: inline; } svg.proche .m.eteint text.d { display: none; } svg .m.al text.d { font-weight: 400; } svg .m text.d { paint-order: stroke; stroke: #fff; stroke-width: calc(3px * var(--zt, 1)); stroke-linejoin: round; } svg .m text { paint-order: stroke; stroke: #fff; stroke-width: calc(3.5px * var(--zt, 1)); stroke-linejoin: round; } svg .m.sel text.d { fill: var(--ink); }
 svg .m.sel text.d, svg .m:hover text.d { text-decoration: none; font-weight: 400; fill: #888; }
 .outz { display: flex; gap: 18px; align-items: baseline; margin-top: 14px; font-size: 15px; color: #777; }
 .outz button { all: unset; cursor: pointer; font-size: 22px; line-height: 1; color: var(--ink); }
@@ -59,8 +59,28 @@ svg g, svg line { transition: opacity .3s; }
 .panneau .liens { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 16px; }
 .panneau button.ln { all: unset; cursor: pointer; border-bottom: 1px solid var(--trait); }
 .panneau button.ln:hover { border-color: var(--ink); }
+/* INFRA 21/12 : « une définition de chaque mot, mieux travailler le zoom et la sélection » */
+.zone { position: relative; }
+svg .m rect.hit { fill: transparent; }
+.bulle { position: absolute; z-index: 3; max-width: 300px; pointer-events: none; opacity: 0; transition: opacity .12s; background: var(--ink); color: #fff; font-size: 14px; line-height: 1.4; padding: 7px 10px; border-radius: 4px; }
+.bulle b { display: block; font-size: 15px; }
+.bulle.on { opacity: 1; }
+.panneau .def { font-size: 21px; line-height: 1.4; margin-top: 14px; }
+.panneau .nav { display: flex; gap: 22px; margin-top: 18px; font-size: 15px; color: var(--gris); }
+.panneau .nav button { all: unset; cursor: pointer; border-bottom: 1px solid var(--trait); color: var(--ink); }
+/* INFRA 21/12 : « la définition avec une photo sur le côté » ; jamais de cadre */
+.panneau.photo { max-width: 980px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 0 36px; align-items: start; }
+.panneau .ph { margin: 6px 0 0; grid-column: 2; grid-row: 1 / span 20; }
+.panneau .ph img { display: block; width: 100%; height: auto; max-height: 340px; object-fit: cover; border-radius: 3px; animation: phv .45s ease-out both; }
+.panneau .ph figcaption { margin-top: 6px; font-size: 12px; color: var(--gris); }
+.panneau .ph figcaption a { color: inherit; }
+@keyframes phv { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .panneau .ph img { animation: none; } }
+@media (max-width: 700px) { .panneau.photo { grid-template-columns: minmax(0, 1fr) 118px; gap: 0 16px; } .panneau .ph img { max-height: 160px; } }
 .muet { margin-top: 30px; font-size: 14px; color: var(--gris); max-width: 760px; }
 
+.panneau .nav button { white-space: nowrap; }
+@media (max-width: 700px) { .panneau .nav span { display: none; } }
 @media (max-width: 700px) { svg .m text { font-size: calc(19px * var(--zt, 1)); } svg .m text.d { font-size: calc(13px * var(--zt, 1)); } }
 </style>
 <script src="../dans.js"></script>
@@ -70,14 +90,15 @@ svg g, svg line { transition: opacity .3s; }
   <h1>Le lexique.<br><em>Tout se connecte.</em></h1>
   <p class="sous">Les mots des titres d'INFRA : morceaux et albums. Certains partent dans l'univers, d'autres dans l'atome, d'autres chez les déesses. Les points rouges sont des ponts : un même mot dans deux mondes.</p>
   <div class="fam" id="fam"></div>
-  <div class="outz"><button data-z="1.8" aria-label="Zoomer">+</button><button data-z="0.55" aria-label="Dézoomer">−</button><button data-z="0" style="font-size:15px;color:#555">Tout voir</button><span>Pince, ou ctrl et molette, pour zoomer ; glisse pour te déplacer.</span></div>
+  <div class="outz"><button data-z="1.8" aria-label="Zoomer">+</button><button data-z="0.55" aria-label="Dézoomer">−</button><button data-z="0" style="font-size:15px;color:#555">Tout voir</button><span>Touche un mot pour son sens. Pince, ou ctrl et molette, pour zoomer : les définitions apparaissent.</span></div>
   <div class="zone">
     <svg id="carte" viewBox="0 0 1400 940" role="img" aria-label="Carte des mots"></svg>
     <div class="panneau" id="pan"></div>
   </div>
-  <p class="muet">Maquette. Sens : ceux d'INFRA quand il les a dits (marqués « INFRA »), sinon proposés par Claude et à valider. Les mots dont le sens n'est pas sûr n'ont pas d'explication.</p>
+  <p class="muet">Maquette. Sens : ceux d'INFRA quand il les a dits (marqués « Les mots d'INFRA »), sinon proposés et à valider.</p>
 </div>
 <script src="lexique-data.js"></script>
+<script src="lexique-images.js"></script>
 <script>
 const LX = window.LEXIQUE, F = LX.familles, FK = Object.keys(F);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -106,20 +127,22 @@ for (let it = 0; it < 400; it++) {
     if (a.x + a.w > h.x - hw / 2 && a.x < h.x + hw / 2 && a.y > h.y - hh - 6 && a.y < h.y + 16) a.y += a.y > h.y - hh / 2 ? 4 : -4; }
   for (const a of M) { a.x = Math.max(6, Math.min(W - a.w, a.x)); a.y = Math.max(16, Math.min(H - 10, a.y)); }
 }
+// la définition courte (au zoom) : la première idée de la phrase, sinon l'album
+const court = m => { if (!m.sens) return m.album ? "album" : m.al; const c = m.sens.split(/[.;:]| : /)[0].trim(); return c.length > 38 ? c.slice(0, 36).replace(/\s+\S*$/, "") + "…" : c; };
 const svg = document.getElementById("carte");
 svg.innerHTML =
   M.map(m => m.fam.map(f => { const x1 = m.x, y1 = m.y, x2 = HUB[f].x, y2 = HUB[f].y, cx = (x1 + x2) / 2 + (y2 - y1) * .18, cy = (y1 + y2) / 2 - (x2 - x1) * .18;
     return '<path class="l' + (m.fam.length > 1 ? " pont" : "") + '" data-f="' + m.fam.join(" ") + '" data-lk="' + m.k + '" data-h="' + f + '" d="M' + x1.toFixed(1) + " " + y1.toFixed(1) + "Q" + cx.toFixed(1) + " " + cy.toFixed(1) + " " + x2.toFixed(1) + " " + y2.toFixed(1) + '"/>'; }).join("")).join("") +
   ORDRE.map(f => '<g class="hub" data-f="' + f + '"><circle cx="' + HUB[f].x + '" cy="' + HUB[f].y + '" r="5"/><text x="' + HUB[f].x + '" y="' + (HUB[f].y - 14) + '">' + esc((t => t[0].toUpperCase() + t.slice(1))(F[f][0].replace(/^(L'|Les |Le |La )/, ""))) + "</text></g>").join("") +
   '<g id="flux"></g>' +
-  M.map(m => '<g class="m' + (m.fam.length > 1 ? " pont" : "") + (m.album ? " al" : "") + '" data-k="' + m.k + '" data-f="' + m.fam.join(" ") + '" tabindex="0" style="--dx:' + ((hasard() - .5) * 5).toFixed(1) + "px;--dy:" + ((hasard() - .5) * 5).toFixed(1) + "px;animation-delay:-" + (hasard() * 7).toFixed(1) + 's"><circle cx="' + m.x.toFixed(1) + '" cy="' + m.y.toFixed(1) + '" r="' + (m.album ? 5 : 3.5) + '"/><text x="' + (m.x + 7).toFixed(1) + '" y="' + (m.y + 4).toFixed(1) + '">' + esc(m.mot) + '</text><text class="d" x="' + (m.x + 7).toFixed(1) + '" y="' + (m.y + 14).toFixed(1) + '">' + esc(m.album ? "album" : m.al) + "</text></g>").join("");
+  M.map(m => '<g class="m' + (m.fam.length > 1 ? " pont" : "") + (m.album ? " al" : "") + '" data-k="' + m.k + '" data-f="' + m.fam.join(" ") + '" tabindex="0" style="--dx:' + ((hasard() - .5) * 5).toFixed(1) + "px;--dy:" + ((hasard() - .5) * 5).toFixed(1) + "px;animation-delay:-" + (hasard() * 7).toFixed(1) + 's"><circle cx="' + m.x.toFixed(1) + '" cy="' + m.y.toFixed(1) + '" r="' + (m.album ? 5 : 3.5) + '"/><text x="' + (m.x + 7).toFixed(1) + '" y="' + (m.y + 4).toFixed(1) + '">' + esc(m.mot) + '</text><text class="d" x="' + (m.x + 7).toFixed(1) + '" y="' + (m.y + 14).toFixed(1) + '">' + esc(court(m)) + '</text><rect class="hit" x="' + (m.x - 6).toFixed(1) + '" y="' + (m.y - 12).toFixed(1) + '" width="' + (m.w + 6).toFixed(1) + '" height="30"/></g>').join("");
 // La caméra : un cadre qui glisse en douceur (zoom, déplacement), jamais plus loin que la carte
 const VB0 = [0, 0, W, H]; let VB = VB0.slice(), animC = 0;
 const doux = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 function borne([x, y, w]) { w = Math.min(Math.max(w, W / 7), W); const h = w * H / W; return [Math.min(Math.max(x, 0), W - w), Math.min(Math.max(y, 0), H - h), w, h]; }
 // plus on zoome, plus le texte reste à taille lisible (il ne grossit qu'un peu) et l'album de chaque mot apparaît
 function poser() { svg.setAttribute("viewBox", VB.map(v => v.toFixed(1)).join(" ")); const z = W / VB[2];
-  svg.style.setProperty("--zt", Math.pow(z, -.55).toFixed(3)); svg.style.setProperty("--zh", Math.pow(z, -.7).toFixed(3)); svg.style.setProperty("--zr", Math.pow(z, -.6).toFixed(3)); svg.classList.toggle("proche", z > 1.9); }
+  svg.style.setProperty("--zt", Math.pow(z, -.55).toFixed(3)); svg.style.setProperty("--zh", Math.pow(z, -.7).toFixed(3)); svg.style.setProperty("--zr", Math.pow(z, -.6).toFixed(3)); svg.classList.toggle("proche", z > 2.4); }
 function vers(nv) { nv = borne(nv); const de = VB.slice(), t0 = performance.now(), id = ++animC, d = doux ? 650 : 0;
   const pas = t => { if (id !== animC) return; const k = d ? Math.min(1, (t - t0) / d) : 1, e = 1 - Math.pow(1 - k, 3); VB = de.map((v, i) => v + (nv[i] - v) * e); poser(); if (k < 1) requestAnimationFrame(pas); }; requestAnimationFrame(pas); }
 function autour(P, marge) { const xs = P.map(p => p[0]), ys = P.map(p => p[1]); let x0 = Math.min(...xs) - 60, x1 = Math.max(...xs) + 140, y0 = Math.min(...ys) - 50, y1 = Math.max(...ys) + 40;
@@ -142,11 +165,12 @@ const pan = document.getElementById("pan");
 const voir = () => { const r = pan.getBoundingClientRect(); if (r.top > innerHeight - 120) pan.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); };
 const nb = f => M.filter(m => m.fam.includes(f)).length;
 function accueil() {
+  pan.classList.remove("photo");
   const ponts = M.filter(m => m.fam.length > 1);
   pan.innerHTML = '<p class="tp">Le lexique</p><h2>' + M.length + " mots</h2><p>" + FK.length + " familles et " + ponts.length + " ponts. Le plus grand pont : l'univers et les déesses. Vénus, Vesta, Cérès, Éris, Rhéa : des planètes qui portent des noms de déesses.</p><p>Touche un mot ou une famille.</p>";
 }
 function famille(f) {
-  voir();
+  voir(); pan.classList.remove("photo");
   const l = M.filter(m => m.fam.includes(f));
   pan.innerHTML = '<p class="tp">Famille</p><h2>' + esc(F[f][0]) + "</h2><p>" + esc(F[f][1]) + " " + l.length + " mots.</p>" +
     '<div class="liens">' + l.map(m => '<button class="ln" data-k="' + m.k + '">' + esc(m.mot) + "</button>").join("") + "</div>";
@@ -161,13 +185,28 @@ function mot(k) {
   // l'influx part du mot vers ses familles, puis revient par les mots reliés
   const miens = svg.querySelectorAll('.l[data-lk="' + k + '"]'); miens.forEach(l => impulsion(l, false, true));
   setTimeout(() => [...svg.querySelectorAll(".l")].filter(l => +l.dataset.lk !== k && proches.has(+l.dataset.lk) && m.fam.includes(l.dataset.h)).slice(0, 16).forEach((l, i) => setTimeout(() => impulsion(l, true, false), i * 60)), 700);
-  vers(autour([[m.x, m.y]].concat(m.fam.map(f => [HUB[f].x, HUB[f].y])), .25));
+  const lw = W / 3; vers([m.x - lw * .42, m.y - lw * H / W / 2, lw]); // assez près pour lire les définitions des voisins
+  courant = k;
   const voisins = M.filter(o => o !== m && o.fam.some(f => m.fam.includes(f)) && (m.fam.length > 1 || o.fam.length > 1)).map(o => [o, o.fam.filter(f => m.fam.includes(f)).length]).sort((a, b) => b[1] - a[1]).map(x => x[0]).slice(0, 8);
-  pan.innerHTML = '<p class="tp">' + (m.album ? "Album" : "Morceau de " + esc(m.al)) + "</p><h2>" + esc(m.mot) + "</h2>" +
-    (m.sens ? "<p>" + esc(m.sens) + '</p><p class="qui">' + (m.i ? "Les mots d'INFRA." : "Proposé par Claude, à valider par INFRA.") + "</p>" : '<p class="qui">Le sens : à dire par INFRA.</p>') +
+  const im = (window.LEXIMG || {})[m.mot]; pan.classList.toggle("photo", !!im);
+  pan.innerHTML = (im ? '<figure class="ph"><img src="' + esc(im.f) + '" alt="' + esc(m.mot) + '" loading="lazy"><figcaption>' + (im.u ? '<a href="' + esc(im.u) + '" target="_blank" rel="noopener">' + esc(im.c) + "</a>" : esc(im.c)) + "</figcaption></figure>" : "") +
+    '<p class="tp">' + (m.album ? "Album" : "Morceau de " + esc(m.al)) + "</p><h2>" + esc(m.mot) + "</h2>" +
+    (m.sens ? '<p class="def">' + esc(m.sens) + '</p><p class="qui">' + (m.i ? "Les mots d'INFRA." : "Sens proposé, à valider par INFRA.") + "</p>" : '<p class="qui">Le sens : à dire par INFRA.</p>') +
     '<p>Famille' + (m.fam.length > 1 ? "s" : "") + " : " + m.fam.map(f => '<button class="ln" data-f="' + f + '">' + esc(F[f][0]) + "</button>").join(" et ") + ".</p>" +
-    (voisins.length ? '<p class="qui">Reliés :</p><div class="liens">' + voisins.map(o => '<button class="ln" data-k="' + o.k + '">' + esc(o.mot) + "</button>").join("") + "</div>" : "");
+    (voisins.length ? '<p class="qui">Reliés :</p><div class="liens">' + voisins.map(o => '<button class="ln" data-k="' + o.k + '">' + esc(o.mot) + "</button>").join("") + "</div>" : "") +
+    '<div class="nav"><button data-k="' + voisin(k, -1) + '">‹ ' + esc(M[voisin(k, -1)].mot) + '</button><button data-k="' + voisin(k, 1) + '">' + esc(M[voisin(k, 1)].mot) + ' ›</button><span>ou les flèches du clavier</span></div>';
 }
+// le mot d'avant / d'après dans la même famille (de gauche à droite sur la carte)
+let courant = null;
+function voisin(k, sens) { const f = M[k].fam[0], l = M.filter(o => o.fam[0] === f).sort((a, b) => a.x - b.x || a.y - b.y), i = l.indexOf(M[k]); return l[(i + sens + l.length) % l.length].k; }
+document.addEventListener("keydown", e => { if (courant == null || (e.key !== "ArrowRight" && e.key !== "ArrowLeft") || e.target.closest("input,textarea")) return; e.preventDefault(); mot(voisin(courant, e.key === "ArrowRight" ? 1 : -1)); });
+// au survol (Mac) : une bulle avec le mot et sa définition
+const bulle = document.createElement("div"); bulle.className = "bulle"; document.querySelector(".zone").appendChild(bulle);
+svg.addEventListener("pointermove", e => { const g = e.target.closest("[data-k]"), z = document.querySelector(".zone").getBoundingClientRect();
+  if (!g || e.pointerType === "touch" || doigts.size) { bulle.classList.remove("on"); return; } const m = M[+g.dataset.k];
+  bulle.innerHTML = "<b>" + esc(m.mot) + "</b>" + esc(m.sens || (m.album ? "Album" : "Morceau de " + m.al)); const x = e.clientX - z.left, y = e.clientY - z.top;
+  bulle.style.left = Math.min(x + 14, z.width - 310) + "px"; bulle.style.top = (y + 18) + "px"; bulle.classList.add("on"); });
+svg.addEventListener("pointerleave", () => bulle.classList.remove("on"));
 document.getElementById("fam").innerHTML = ORDRE.map(f => '<button data-f="' + f + '"><b>' + esc(F[f][0]) + "</b> " + nb(f) + "</button>").join("");
 document.addEventListener("click", e => {
   const g = e.target.closest("[data-k]"); if (g) return mot(+g.dataset.k);

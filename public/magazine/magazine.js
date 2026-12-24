@@ -3,7 +3,7 @@
    L'écoute en grand suit le support : un album joue sur son CD, un sample dans sa cassette, les disques d'Inspirations, d'Histoire et de Merci sur un vinyle. */
 const PLEIN = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {});
 if (!document.fullscreenEnabled) qa("[data-plein]").forEach(b => b.remove());
-let CATA = null; const catalogue = () => CATA ||= fetch("../data/tracks.json?v=audiofix563-20261224").then(r => r.json());
+let CATA = null; const catalogue = () => CATA ||= fetch("../data/tracks.json?v=audiofix564-20261224").then(r => r.json());
 const SONU = (() => { let p = null; return () => p ||= site().then(() => dw().InfraSelekta || new Promise((ok, non) => { const s = dd().createElement("script"); s.src = new URL("../assets/js/selekta.js?v=4", location.href).href; s.onload = () => ok(dw().InfraSelekta); s.onerror = () => { p = null; non(); }; dd().head.appendChild(s); })).then(S => { dd().addEventListener("infra:selekta", marquerSons); return S; }); })();
 setTimeout(() => { catalogue().then(c => CAT = c); SONU().catch(() => {}); }, 3200); let CAT = null;
 
@@ -26,7 +26,7 @@ function marquerSons() { const l = lecture(); qa(".son[data-cle],.son[data-son]"
 // un pays sans extrait à écouter (l'Algérie) : on ouvre l'album qui porte ses samples
 async function versPays(p) {
   if ((await K7.donnees()).some(k => k.pays == p)) return K7.vers("pays", p);
-  const [m, c] = await Promise.all([fetch("../data/samples-monde.json?v=audiofix563-20261224").then(r => r.json()), catalogue()]), s = m.sm.s.find(x => x.p == p), al = s && c.albums.find(a => a.title == s.al), A = al && ALBUMS.find(a => a.s == al.slug); if (A) ALBUM.ouvrir(A.u, PP[2 * cur] || PP[1]);
+  const [m, c] = await Promise.all([fetch("../data/samples-monde.json?v=audiofix564-20261224").then(r => r.json()), catalogue()]), s = m.sm.s.find(x => x.p == p), al = s && c.albums.find(a => a.title == s.al), A = al && ALBUMS.find(a => a.s == al.slug); if (A) ALBUM.ouvrir(A.u, PP[2 * cur] || PP[1]);
 }
 // tout ce qu'un bouton de page peut demander ; renvoie true si c'est fait
 function GESTES(e, b, D) {

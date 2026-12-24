@@ -410,6 +410,7 @@
             (e[0] === "accueil" ? MAISON : "") + '<span data-t="' + e[1] + '">' + e[1] + "</span></button>"
           );
         }).join("") +
+        '<button class="bib-tab" type="button" data-vers-magazine><span data-t="Magazine">Magazine</span></button>' +
         '</div><button class="bib-ico nav-partout-loupe" type="button" data-nav-tab="recherche" aria-label="Rechercher" title="Rechercher">' +
         LOUPE + "</button>";
       partout.addEventListener("click", function (e) {
@@ -433,6 +434,14 @@
     if (rg) rg.classList.toggle("at-end", rg.scrollLeft + rg.clientWidth >= rg.scrollWidth - 2);
     navWhere(cur, "fiche");
   }
+  // Deux versions du site (INFRA, 24/12/2026 : « qu'on ait les deux, Legacy et Magazine ») : on quitte l'ancien, le choix est oublié.
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest("[data-vers-magazine]")) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    try { localStorage.removeItem("infra:version"); } catch (_e) {}
+    var m = document.querySelector('link[rel="manifest"]');
+    location.href = new URL("magazine/", m ? m.href : location.href).href;
+  }, true);
   function selectView(view, opts) {
     if (VIEWS.indexOf(view) < 0) view = "accueil";
     var options = opts || {};

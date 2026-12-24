@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <script>/* Le magazine est la porte du site (24/12/2026) ; l'ancien site reste le moteur audio (?site) et se revoit avec ?ancien */if(top===self&&!/[?&](site|ancien|edit)\b/.test(location.search))location.replace("../magazine/?album=voyager-infra");</script>
-  <script>(function(){var now=Date.now(),key="infra:launch-watchdog:v1",id=now.toString(36)+"-"+Math.random().toString(36).slice(2,10),path=location.pathname,p={head_ms:(window.performance&&typeof performance.now==="function"?performance.now():0),service_worker_activity_count:0,launch_id:id,started_at_epoch_ms:now};p.route_kind=path.indexOf("/music/")>=0?"album":path.indexOf("/playlists/")>=0?"playlist":path.indexOf("/apps/")>=0?"app":"home";try{var previous=JSON.parse(localStorage.getItem(key)||"null"),age=now-Number(previous&&previous.started_at_ms);if(previous&&previous.state==="pending"&&age>=0&&age<=259200000){p.previous_incomplete_launch=true;p.previous_incomplete_launch_age_ms=age;p.previous_launch_build=String(previous.build||"");p.previous_launch_route_kind=String(previous.route_kind||"");}localStorage.setItem(key,JSON.stringify({id:id,state:"pending",started_at_ms:now,build:"audiofix563-20261224",route_kind:p.route_kind}));}catch(_err){}p.complete=function(){try{var current=JSON.parse(localStorage.getItem(key)||"null");if(current&&current.id===id)localStorage.removeItem(key);}catch(_err){}};window.__infraLaunchProbe=p;if(navigator.serviceWorker){navigator.serviceWorker.addEventListener("controllerchange",function(){p.service_worker_activity_count+=1;});}})();</script>
+  <script>/* Deux versions (24/12/2026) : le magazine par défaut, ou l'ancien site, choisi par ?legacy et gardé en mémoire ; ?magazine y revient. ?site : moteur audio caché du magazine */(function(){var s=location.search,k="infra:version",l=/[?&](legacy|ancien)\b/.test(s);try{if(l)localStorage.setItem(k,"legacy");else if(/[?&]magazine\b/.test(s))localStorage.removeItem(k);else l=localStorage.getItem(k)==="legacy"}catch(e){}if(top===self&&!l&&!/[?&](site|edit)\b/.test(s))location.replace("../magazine/?album=voyager-infra")})();</script>
+  <script>(function(){var now=Date.now(),key="infra:launch-watchdog:v1",id=now.toString(36)+"-"+Math.random().toString(36).slice(2,10),path=location.pathname,p={head_ms:(window.performance&&typeof performance.now==="function"?performance.now():0),service_worker_activity_count:0,launch_id:id,started_at_epoch_ms:now};p.route_kind=path.indexOf("/music/")>=0?"album":path.indexOf("/playlists/")>=0?"playlist":path.indexOf("/apps/")>=0?"app":"home";try{var previous=JSON.parse(localStorage.getItem(key)||"null"),age=now-Number(previous&&previous.started_at_ms);if(previous&&previous.state==="pending"&&age>=0&&age<=259200000){p.previous_incomplete_launch=true;p.previous_incomplete_launch_age_ms=age;p.previous_launch_build=String(previous.build||"");p.previous_launch_route_kind=String(previous.route_kind||"");}localStorage.setItem(key,JSON.stringify({id:id,state:"pending",started_at_ms:now,build:"audiofix564-20261224",route_kind:p.route_kind}));}catch(_err){}p.complete=function(){try{var current=JSON.parse(localStorage.getItem(key)||"null");if(current&&current.id===id)localStorage.removeItem(key);}catch(_err){}};window.__infraLaunchProbe=p;if(navigator.serviceWorker){navigator.serviceWorker.addEventListener("controllerchange",function(){p.service_worker_activity_count+=1;});}})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#f6f6f6" />
@@ -226,7 +226,7 @@
   <link rel="apple-touch-icon-precomposed" sizes="180x180" href="../assets/pwa/apple-touch-icon-180-logo-white.png" />
   <link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../assets/music/responsive/voyager-cover-1200.webp" as="image" type="image/webp" fetchpriority="high" />
-  <link rel="stylesheet" href="../assets/css/styles.css?v=audiofix563-20261224" />
+  <link rel="stylesheet" href="../assets/css/styles.css?v=audiofix564-20261224" />
 </head>
 <body class="album-screen">
   <div id="infraSpaRouteHost" class="spa-route-host">
@@ -255,6 +255,6 @@
   </main>
     </div>
   </div>
-  <script src="../assets/js/app.js?v=audiofix563-20261224" defer></script>
+  <script src="../assets/js/app.js?v=audiofix564-20261224" defer></script>
 </body>
 </html>

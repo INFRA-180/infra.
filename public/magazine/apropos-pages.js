@@ -65,7 +65,7 @@ const APROPOS = (() => {
   // ---- les crédits : un album, puis un morceau
   const credits = duo({
     titre: "Crédits", grille: 1,
-    charger: () => Promise.all([json("../data/credits.json?v=audiofix563-20261224"), json("../data/tracks.json?v=audiofix563-20261224"), json("../data/samples.json?v=audiofix563-20261224"), json("../data/pochettes.json?v=audiofix563-20261224")]).then(([C, T, S, P]) => ({ C, T, S, P })),
+    charger: () => Promise.all([json("../data/credits.json?v=audiofix564-20261224"), json("../data/tracks.json?v=audiofix564-20261224"), json("../data/samples.json?v=audiofix564-20261224"), json("../data/pochettes.json?v=audiofix564-20261224")]).then(([C, T, S, P]) => ({ C, T, S, P })),
     groupes: D => [{ nom: "Albums", items: D.T.albums.map(a => ({ nom: a.title, a, img: `<img src="covers/${e((albumDe(a.title) || { s: a.slug }).s)}.webp" alt="" draggable="false">` })) }],
     fiche(D, { a }, n) {
       const K = D.C.albums[a.slug] || {}, X = albumDe(a.title), nom = id => D.C.plugins[id] && e(D.C.plugins[id][0]), net = s => String(s).normalize("NFC").trim().toLocaleUpperCase("fr");
@@ -91,7 +91,7 @@ const APROPOS = (() => {
   // ---- le lexique : 128 mots, neuf familles
   const lexique = duo({
     titre: "128 mots",
-    charger: () => Promise.all([script(LX + "lexique-data.js"), script(LX + "lexique-images.js"), script("apropos-donnees.js?v=audiofix563-20261224")]).then(() => ({ L: window.LEXIQUE, M: window.LEXIMG, R: window.APROPOS_D.recits })),
+    charger: () => Promise.all([script(LX + "lexique-data.js"), script(LX + "lexique-images.js"), script("apropos-donnees.js?v=audiofix564-20261224")]).then(() => ({ L: window.LEXIQUE, M: window.LEXIMG, R: window.APROPOS_D.recits })),
     groupes: D => ["cosmos", "divin", "atome", "science", "terre", "marseille", "arabe", "japon", "doux"].map(f => ({ nom: D.L.familles[f][0], items: D.L.mots.filter(m => m[2][0] == f).map(m => ({ nom: m[0], m })) })),
     fiche(D, { m }) {
       const im = D.M[m[0]], X = albumDe(m[1] == "album" ? m[0] : m[1]), r = D.R[m[0]];
@@ -102,7 +102,7 @@ const APROPOS = (() => {
   // ---- les outils : les machines imitées, les logiciels, le matériel
   const outils = duo({
     titre: "Tous mes outils",
-    charger: () => Promise.all(["outils.js", "fiches_plugins.js", "vst.js", "temps.js"].map(f => script(E + f)).concat(script("apropos-donnees.js?v=audiofix563-20261224"))).then(() => ({ O: window.OUTILS, F: window.FICHES_PLUGINS, V: window.VST, T: window.TEMPS, M: window.APROPOS_D.machines, K: window.APROPOS_D.cadres })),
+    charger: () => Promise.all(["outils.js", "fiches_plugins.js", "vst.js", "temps.js"].map(f => script(E + f)).concat(script("apropos-donnees.js?v=audiofix564-20261224"))).then(() => ({ O: window.OUTILS, F: window.FICHES_PLUGINS, V: window.VST, T: window.TEMPS, M: window.APROPOS_D.machines, K: window.APROPOS_D.cadres })),
     groupes(D) {
       const n = o => new Set(o.map(x => x[0] + "|" + x[1])).size, maj = s => s[0].toUpperCase() + s.slice(1), F = {}; D.O.plugins.forEach(x => (F[x.famille] ||= []).push({ nom: x.nom, x, n: n(x.ou) }));
       const mac = D.T.machines.map(x => ({ nom: maj(x.nom), mac: x, n: n(D.O.plugins.filter(y => x.plugins.includes(y.nom)).flatMap(y => y.ou)) }));
@@ -121,7 +121,7 @@ const APROPOS = (() => {
   // ---- les applications, avec leurs téléchargements
   const applis = duo({
     titre: "Mes applications",
-    charger: () => Promise.all([json("../data/apps.json?v=audiofix563-20261224"), script("apropos-donnees.js?v=audiofix563-20261224")]).then(([J]) => ({ J: J.apps, A: window.APROPOS_D })),
+    charger: () => Promise.all([json("../data/apps.json?v=audiofix564-20261224"), script("apropos-donnees.js?v=audiofix564-20261224")]).then(([J]) => ({ J: J.apps, A: window.APROPOS_D })),
     groupes: D => [{ nom: "Applications", items: ["vizu", "seek", "ytb", "extract", "semilog", "sync", "bala", "photo", "obd"].map(id => D.A.APPS.find(a => a.id == id)).map(a => ({ nom: a.nom, a, img: `<img class="i-${a.id}" src="${IC + a.id}-blanc.png" alt="" draggable="false">` })) }],
     fiche(D, { a }) {
       const j = D.J[a.id] || {}, s = j.url ? j : D.J[j.dans || a.dans] || {}, c = D.A.CREDITS[a.id], et = l => `<ol>${l.map(x => `<li>${e(x)}</li>`).join("")}</ol>`;
@@ -158,7 +158,10 @@ const APROPOS = (() => {
     ...applis.pages,
     // 10 · mode d'emploi
     texte("Au clavier", "", `<dl class="tou">${[["→ ←", "D’une section à l’autre"], ["Entrée", "Entrer dans la section"], ["puis →", "Tourner ses pages"], ["↓ ↑", "Choisir sur la page"], ["Échap", "Revenir"], ["Espace", "Lecture ou pause"], ["F", "Plein écran"], ["A à Z", "Taper une lettre cherche"]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`),
-    texte("Au doigt", `<p class="gr">Fais glisser la page, comme dans un livre.</p><p>Touche une pochette pour ouvrir l’album. Touche un pays pour écouter ses samples.</p><p>La musique continue pendant que tu lis.</p>`, `<div class="ou"><button class="ln" data-cherche>Chercher un morceau</button><button class="ln" data-plein>Plein écran</button><button class="ln" data-u="@samples">Écouter les samples</button></div>`)
+    texte("Au doigt", `<p class="gr">Fais glisser la page, comme dans un livre.</p><p>Touche une pochette pour ouvrir l’album. Touche un pays pour écouter ses samples.</p><p>La musique continue pendant que tu lis.</p>`, `<div class="ou"><button class="ln" data-cherche>Chercher un morceau</button><button class="ln" data-plein>Plein écran</button><button class="ln" data-u="@samples">Écouter les samples</button></div>`),
+    // 11 · Legacy : l'ancien site, gardé entier (INFRA, 24/12/2026)
+    texte("Legacy", `<p class="gr">Le site comme il était avant le magazine.</p><p>Je suis sur macOS depuis 2013. Avant, j’étais sur Windows. Cette version, c’est un hommage à toutes ces heures passées sur l’ordinateur.</p>`, `<p class="act"><button class="ln" data-legacy>Ouvrir Legacy</button></p>`),
+    `<img class="pl lgc" data-legacy src="${I}legacy.webp" alt="L’accueil de Legacy : le logo, les onglets et les pochettes" draggable="false" style="object-position:50% 0;cursor:pointer">`
   ];
   // pour la recherche : chaque mot, album, outil, application, avec sa page (plus) et choisir() qui l'affiche
   const index = async () => (await Promise.all([["Lexique", lexique, D.lexique], ["Crédits", credits, D.credits], ["Outils", outils, D.outils], ["Applications", applis, D.applis]].map(async ([g, d, plus]) => (await d.tout()).map(x => ({ g, t: x.nom, s: x.groupe, plus, choisir: x.choisir }))))).flat();

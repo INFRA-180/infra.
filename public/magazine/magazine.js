@@ -3,7 +3,7 @@
    L'écoute en grand suit le support : un album joue sur son CD, un sample dans sa cassette, les disques d'Inspirations, d'Histoire et de Merci sur un vinyle. */
 const PLEIN = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {});
 if (!document.fullscreenEnabled) qa("[data-plein]").forEach(b => b.remove());
-let CATA = null; const catalogue = () => CATA ||= fetch("../data/tracks.json?v=audiofix562-20261224").then(r => r.json());
+let CATA = null; const catalogue = () => CATA ||= fetch("../data/tracks.json?v=audiofix563-20261224").then(r => r.json());
 const SONU = (() => { let p = null; return () => p ||= site().then(() => dw().InfraSelekta || new Promise((ok, non) => { const s = dd().createElement("script"); s.src = new URL("../assets/js/selekta.js?v=4", location.href).href; s.onload = () => ok(dw().InfraSelekta); s.onerror = () => { p = null; non(); }; dd().head.appendChild(s); })).then(S => { dd().addEventListener("infra:selekta", marquerSons); return S; }); })();
 setTimeout(() => { catalogue().then(c => CAT = c); SONU().catch(() => {}); }, 3200); let CAT = null;
 
@@ -26,7 +26,7 @@ function marquerSons() { const l = lecture(); qa(".son[data-cle],.son[data-son]"
 // un pays sans extrait à écouter (l'Algérie) : on ouvre l'album qui porte ses samples
 async function versPays(p) {
   if ((await K7.donnees()).some(k => k.pays == p)) return K7.vers("pays", p);
-  const [m, c] = await Promise.all([fetch("../data/samples-monde.json?v=audiofix562-20261224").then(r => r.json()), catalogue()]), s = m.sm.s.find(x => x.p == p), al = s && c.albums.find(a => a.title == s.al), A = al && ALBUMS.find(a => a.s == al.slug); if (A) ALBUM.ouvrir(A.u, PP[2 * cur] || PP[1]);
+  const [m, c] = await Promise.all([fetch("../data/samples-monde.json?v=audiofix563-20261224").then(r => r.json()), catalogue()]), s = m.sm.s.find(x => x.p == p), al = s && c.albums.find(a => a.title == s.al), A = al && ALBUMS.find(a => a.s == al.slug); if (A) ALBUM.ouvrir(A.u, PP[2 * cur] || PP[1]);
 }
 // tout ce qu'un bouton de page peut demander ; renvoie true si c'est fait
 function GESTES(e, b, D) {
@@ -51,11 +51,11 @@ const ECOUTE = (() => {
   document.body.appendChild(b); const Q = s => b.querySelector(s), OB = window.INFRA_OBJET; let ouvert = false, vu = "", dernier = 0, ang = [0, 0], vit = 0, t0 = 0, veille = null;
   async function support(l) {
     const S = Q(".sup"), cle = l.support == "cd" ? "cd" + l.slug : l.support == "k7" ? "k7" + l.id : "vinyle"; if (vu == cle) return; vu = cle; const neuf = document.createElement("div"); neuf.className = "un " + l.support;
-    if (l.support == "k7") { const k = K7.fiche(l.id); neuf.innerHTML = `<div class="k7c"><span class="cote a">${K7.dessinCote(k, "a")}</span><span class="cote b">${K7.dessinCote(k, "b")}</span></div>`; b.style.setProperty("--fd", "#0a0000"); b.style.setProperty("--en", "#fff"); b.style.setProperty("--po", ""); }
-    else if (l.support == "vinyle") { neuf.innerHTML = VIN; b.style.setProperty("--fd", "#0a0000"); b.style.setProperty("--en", "#fff"); b.style.setProperty("--po", ""); }
+    if (l.support == "k7") { const k = K7.fiche(l.id); neuf.innerHTML = `<div class="k7c"><span class="cote a">${K7.dessinCote(k, "a")}</span><span class="cote b">${K7.dessinCote(k, "b")}</span></div>`; b.style.setProperty("--fd", "#0a0000"); b.style.setProperty("--en", "#fff"); b.style.setProperty("--tx", "#fff"); b.style.setProperty("--po", ""); }
+    else if (l.support == "vinyle") { neuf.innerHTML = VIN; b.style.setProperty("--fd", "#0a0000"); b.style.setProperty("--en", "#fff"); b.style.setProperty("--tx", "#fff"); b.style.setProperty("--po", ""); }
     else {
       const X = await OB.faces({ slug: l.slug, cover: `grandes/${l.slug}.webp`, phrase: "" }); if (vu != cle) return; neuf.innerHTML = LECT(X.dessin ? "../assets/music/livrets/cd-lumiere-plein.webp" : "cd-lumiere-plein.webp", "Lecture ou pause");
-      b.style.setProperty("--fd", X.E[0]); b.style.setProperty("--en", X.E[2]); b.style.setProperty("--po", X.X.police.replace(/"/g, "'"));
+      b.style.setProperty("--fd", X.E[0]); { const c = (/^#\w{6}/.test(X.E[0]) ? X.E[0] : "#0a0000").match(/\w\w/g).map(h => parseInt(h, 16)); b.style.setProperty("--tx", c[0] * .3 + c[1] * .59 + c[2] * .11 > 140 ? "#0a0000" : "#fff"); } b.style.setProperty("--en", X.E[2]); b.style.setProperty("--po", X.X.police.replace(/"/g, "'"));
       graver(neuf.querySelector(".lect"), X.dessin ? X.cd : `<svg><image href="grandes/${l.slug}.webp" width="1000" height="1000" preserveAspectRatio="xMidYMid slice"/></svg>`, X.centre ? .127 : .19).then(z => z.slug = l.slug).catch(() => {});
     }
     const av = S.querySelector(".un:not(.part)"); if (av) { av.classList.add("part"); setTimeout(() => av.remove(), DOUX ? 600 : 0); } S.appendChild(neuf); requestAnimationFrame(() => requestAnimationFrame(() => neuf.classList.add("la")));

@@ -28,3 +28,5 @@
 .apr.duo .vx i{width:.62em;height:.74em;background:var(--r);clip-path:polygon(0 0,100% 50%,0 100%)}.apr.duo .vx.joue i{clip-path:polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%)}.apr.duo .vx:is(:hover,.la) b{color:var(--r)}
 .apr.duo .deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;grid-auto-rows:max-content;gap:0 3cqw}.apr.duo .deux .vx{grid-template-columns:1.2em max-content minmax(0,1fr);gap:0 .5em;min-height:0;padding:.5cqw 0 .9cqw}.apr.duo .deux .vx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vt .apr.duo .vx{min-height:44px;padding:0;align-items:center}
+.apr.duo .vx :is(b,i){flex:none}.apr.duo .vx small{flex:0 1 auto;min-width:0}
+.apr.duo .vx b{max-width:calc(100% - 1.6em)}

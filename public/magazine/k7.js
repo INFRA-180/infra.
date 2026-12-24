@@ -14,7 +14,7 @@ const K7 = (() => {
   try { tri = localStorage.getItem("infra-k7-tri") || tri; } catch (_e) { /* mode privé */ }
   const net = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, " ").toLowerCase(), mn = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 
-  const donnees = () => prep ||= Promise.all(["samples", "tracks", "samples-monde"].map(f => fetch(`../data/${f}.json?v=audiofix561-20261224`).then(r => r.json()))).then(([s, t, m]) => {
+  const donnees = () => prep ||= Promise.all(["samples", "tracks", "samples-monde"].map(f => fetch(`../data/${f}.json?v=audiofix562-20261224`).then(r => r.json()))).then(([s, t, m]) => {
     const M = new Map, Y = new Map; m.sm.s.forEach(x => { M.set(x.al + "|" + x.tr + "|" + x.y, x); if (x.p && !Y.has(x.y)) Y.set(x.y, x); });
     T = []; t.albums.forEach(a => a.tracks.forEach(x => durees[a.slug + "|" + x.title] = x.seconds)); s.albums.forEach(al => { const cat = t.albums.find(a => a.title == al.title); al.tracks.forEach(tr => tr.items.forEach(i => { const p = cat && cat.tracks.find(x => x.title == tr.title), x = M.get(al.title + "|" + tr.title + "|" + i.y) || Y.get(i.y) || {}, g = m.genres[i.a + "|" + i.t] || {}; if (!p) return;
       const an = /^\d{4}/.test(i.an || "") ? i.an.slice(0, 4) : "", w = i.w || i.p || [[i.s0, i.s1]], ent = i.e, src = ent ? ent : i.x[0], o = ent ? ent[1] : src[1], ent2 = Math.max(0, isFinite(i.go) ? i.go : i.at);
@@ -28,13 +28,14 @@ const K7 = (() => {
 
   // ---- la cassette, aux vraies mesures : 100,4 × 63,8 mm, moyeux à 42,5 mm. Sa coque change avec l'année du morceau.
 const K7IMG = "images/cassettes/";
+// une seule couleur de plastique, une seule encre, la pochette en carré (INFRA, 24/12/2026 : « la cassette unie, j'aime beaucoup »)
 const EPQ = {
-  60: { nom: "60", img: "coque-60", fen: 106, eti: "#efe6d2", encre: "#17110f", bande: "#d92a30", dessin: 60 },
-  70: { nom: "70", img: "coque-70", fen: 112, eti: "#ee3339", encre: "#0a0000", bande: "#f0e2cc", dessin: 70 },
-  80: { nom: "80", img: "coque-80", fen: 132, eti: "#0d0a0b", encre: "#ffffff", bande: "#e52c31", dessin: 80 },
-  90: { nom: "90", img: "coque-90", fen: 116, eti: "#f6f6f3", encre: "#111111", bande: "#e52c31", dessin: 90 },
-  2000: { nom: "2000", img: "coque-2000", fen: 120, eti: "", encre: "#0a0000", bande: "#0a0000", dessin: 2000 },
-  x: { nom: "", img: "coque-x", fen: 116, eti: "#f4f2ec", encre: "#111111", bande: "#e52c31", dessin: 0 } };
+  60: { nom: "60", img: "unie-60", encre: "#17110f", bande: "#17110f", dessin: 60 },
+  70: { nom: "70", img: "unie-70", encre: "#1a0800", bande: "#1a0800", dessin: 70 },
+  80: { nom: "80", img: "unie-80", encre: "#ffffff", bande: "#ffffff", dessin: 80 },
+  90: { nom: "90", img: "unie-90", encre: "#c8141e", bande: "#c8141e", dessin: 90 },
+  2000: { nom: "2000", img: "unie-2000", encre: "#0a0000", bande: "#0a0000", dessin: 2000 },
+  x: { nom: "", img: "unie-x", encre: "#0c0b0b", bande: "#0c0b0b", dessin: 0 } };
   const epq = k => { const a = +(k.ep ?? k.an); return !a ? EPQ.x : a < 1970 ? EPQ[60] : a < 1980 ? EPQ[70] : a < 1990 ? EPQ[80] : a < 2000 ? EPQ[90] : EPQ[2000]; };
   const HX = [289.5, 714.5], HY = 295, taille = (t, z, l) => Math.min(z, l / Math.max(1, t.length * .53)).toFixed(1);
   const coupe = (t, m) => t.length > m ? t.slice(0, m - 1).trimEnd() + "…" : t;
@@ -52,29 +53,34 @@ function lignes(t, z, l, mini) {
   let a = "", i = 0; while (i < mots.length && larg(a + (a && sep) + mots[i]) * mini <= l) a += (a && sep) + mots[i++];
   if (!a) return [[c(t)], mini]; const b = mots.slice(i).join(sep); return [[a, larg(b) * mini > l ? c(b) : b], mini];
 }
+// ce que l'imprimeur mettait sous la fenêtre : un filet dans les années 60, des bandes qui tournent dans les 70, des lignes qui s'affinent dans les 80,
+// des barres penchées dans les 90, une graduation dans les 2000 ; sans date, les lignes d'une cassette à remplir soi-même
+const IMPR = {
+  60: `<path d="M67 392H937v12H67zM67 414H937v3H67z"/>`,
+  70: [0, 1, 2, 3].map(i => { const r = 16 + i * 19, q = 75 - i * 19, y = 378 + r, x = 786 + r; return `<path d="M67 ${y}H786A${r} ${r} 0 0 0 ${x} 378V${306}A${q} ${q} 0 0 1 ${x + q} ${306 - q}H937" fill="none" stroke="currentColor" stroke-width="11"/>`; }).join(""),
+  80: [[390, 17], [413, 12], [430, 8], [443, 4.5], [453, 2]].map(([y, h]) => `<path d="M67 ${y}H937v${h}H67z"/>`).join(""),
+  90: `<path d="M67 392H532l-26 52H67z"/>` + (() => { let x = 560, s = ""; for (const w of [92, 70, 50, 33, 19, 9]) { s += `<path d="M${x} 392h${w}l-26 52h-${w}z"/>`; x += w + 20; } return s; })(),
+  2000: Array.from({ length: 59 }, (_x, i) => `<path d="M${(67 + i * 15).toFixed(0)} 392h3v${i % 10 ? (i % 5 ? 18 : 30) : 48}h-3z"/>`).join(""),
+  0: `<path d="M67 414H937v3H67zM67 466H937v3H67z"/>` };
 function dessinCote(k, c) {
-  const E = epq(k), u = "k" + (++num), A = c == "a", D = E.dessin, nu = D == 2000;
-  const bas = A ? [k.an, k.pays].filter(Boolean).join(", ") : "Face A : " + k.t, qui = A ? k.a : "INFRA, " + k.al;
-  const X = 254, L = 942 - 24 - X, [tl, tz] = lignes(A ? k.t : k.tr, 62, L, 44), [ql] = lignes(qui, 38, L, 38), qz = 38;
-  const y0 = tl.length > 1 ? 44 + tz * .82 : 106, yq = y0 + (tl.length - 1) * tz * 1.02 + (tl.length > 1 ? 46 : 54);
-  const f = E.fen, trou = `M${502 - f} 237H${502 + f}V353H${502 - f}Z` + HX.map(x => `M${x - 61} ${HY}a61 61 0 1 0 122 0a61 61 0 1 0-122 0Z`).join("");
-  const police = `font-family="Helvetica Neue,Helvetica,Arial,Hiragino Sans,Noto Sans JP,sans-serif"`;
-  const enc = nu ? "#0a0000" : E.encre, face = A ? "A" : "B", basT = (() => { let s = bas; const m = 800; while (larg(s) * 34 > m) s = [...s].slice(0, -2).join("").trimEnd() + "…"; return s; })();
-  const papier = "M95 38H909L943 72V467Q943 479 931 479H73Q61 479 61 467V72Z";
-  // chaque époque a sa grille d'imprimeur ; la pochette est toujours au fond perdu, dans l'angle, au ras du papier
-  const fonds = { 60: `<rect x="61" y="390" width="882" height="10" fill="${E.bande}"/><rect x="61" y="406" width="882" height="4" fill="${E.bande}"/>`,
-    70: [0, 1, 2].map(i => `<rect x="61" y="${386 + i * 16}" width="882" height="9" fill="${E.bande}"/>`).join(""),
-    80: `<rect x="61" y="392" width="882" height="6" fill="${E.bande}"/>`,
-    90: `<rect x="61" y="396" width="882" height="83" fill="${E.bande}"/>`, 2000: "", 0: `<rect x="61" y="392" width="882" height="10" fill="${E.bande}"/>` }[D];
-  const poch = `<g clip-path="url(#${u}e)"><path d="M61 38H229V206H61Z" fill="#241616"/><image href="${esc(A ? k.img : k.imgB || `grandes/${k.slug}.webp`)}" ${nu ? 'x="67" y="43" width="166" height="166"' : 'x="61" y="38" width="168" height="168"'} preserveAspectRatio="xMidYMid slice"/></g>`;
-  const txt = `<g ${police} fill="${enc}"${nu ? ' opacity=".93"' : ""}><text font-weight="750" font-size="${tz.toFixed(1)}" letter-spacing="${(-tz * .022).toFixed(2)}">${tl.map((t, i) => `<tspan x="${X}" y="${(y0 + i * tz * 1.02).toFixed(1)}">${esc(t)}</tspan>`).join("")}</text><text x="${X}" y="${yq.toFixed(1)}" font-size="${qz}" font-weight="450">${esc(ql.length > 1 ? ql[0].replace(/,$/, "") + "…" : ql[0])}</text>
-<text x="80" y="${D == 70 ? 366 : 370}" font-size="128" font-weight="800" letter-spacing="-6">${face}</text><text x="${nu ? 80 : 80}" y="${{ 60: 455, 70: 462, 80: 450, 90: 450, 2000: 452, 0: 451 }[D]}" font-size="${D == 70 ? 32 : 34}" font-weight="${D == 90 || nu ? 650 : 500}" fill="${D == 90 ? "#fff" : enc}">${esc(basT)}</text></g>`;
-  const etiq = nu ? "" : `<path d="${papier}" fill="${E.eti}"/><g clip-path="url(#${u}p)">${fonds}</g>`;
+  const E = epq(k), u = "k" + (++num), A = c == "a", D = E.dessin;
+  const an = String(k.an || ""), bas = A ? [an, k.pays].filter(Boolean).join(", ") : "Face A : " + k.t, qui = A ? k.a : "INFRA, " + k.al;
+  const X = 256, L = 925 - X, [tl, tz] = lignes(A ? k.t : k.tr, 62, L, 44), [ql] = lignes(qui, 38, L - 24, 38);
+  const y0 = tl.length > 1 ? 48 + tz * .82 : 110, yq = y0 + (tl.length - 1) * tz * 1.02 + (tl.length > 1 ? 46 : 54);
+  const trou = `M382 237H622V353H382Z` + HX.map(x => `M${x - 61} ${HY}a61 61 0 1 0 122 0a61 61 0 1 0-122 0Z`).join("");
+  const court = (s, m) => { if (larg(s) * 34 <= m) return s; while (larg(s + "…") * 34 > m) s = [...s].slice(0, -1).join(""); return s.trimEnd() + "…"; };
+  // à droite de la fenêtre, là où une vierge écrivait 60 ou 90 : les deux chiffres de l'année ; face B, le numéro du morceau dans l'album
+  const nb = D == 70 ? "" : A ? an.slice(-2) : k.n >= 0 ? String(k.n + 1).padStart(2, "0") : "";
+  const droite = A ? (k.genre || "").split(",")[0] : k.v ? Math.round(k.v) + " BPM" : "", yb = D == 0 ? 458 : 502;
+  const g = larg(bas) * 34, d = droite && g + larg(droite) * 34 < 820 ? droite : "", pench = D == 90 ? ' font-style="italic"' : "", gros = `font-size="124" font-weight="800" letter-spacing="-6"${pench}`;
+  const lettre = D == 2000 ? `<circle cx="134" cy="${HY}" r="62"/><text x="134" y="${HY + 33}" font-size="92" font-weight="800" text-anchor="middle" fill="#ee3339">${A ? "A" : "B"}</text>` : `<text x="66" y="340" ${gros}>${A ? "A" : "B"}</text>`;
+  const txt = `<g font-family="Helvetica Neue,Helvetica,Arial,Hiragino Sans,Noto Sans JP,sans-serif" fill="${E.encre}" color="${E.encre}" opacity=".94">${IMPR[D]}<text font-weight="750" font-size="${tz.toFixed(1)}" letter-spacing="${(-tz * .022).toFixed(2)}">${tl.map((t, i) => `<tspan x="${X}" y="${(y0 + i * tz * 1.02).toFixed(1)}">${esc(t)}</tspan>`).join("")}</text><text x="${X}" y="${yq.toFixed(1)}" font-size="38" font-weight="450">${esc(ql.length > 1 ? ql[0].replace(/,$/, "") + "…" : ql[0])}</text>
+${lettre}${nb ? `<text x="934" y="340" text-anchor="end" ${gros}>${nb}</text>` : ""}<text x="67" y="${yb}" font-size="34" font-weight="600">${esc(court(bas, 860))}</text>${d ? `<text x="937" y="${yb}" text-anchor="end" font-size="34" font-weight="600">${esc(d)}</text>` : ""}</g>`;
   return `<svg class="bande-k" viewBox="0 0 1004 638"><defs><radialGradient id="${u}b"><stop offset=".42" stop-color="#241410"/><stop offset=".7" stop-color="#3a221b"/><stop offset=".975" stop-color="#4d3026"/><stop offset="1" stop-color="#160b08"/></radialGradient><clipPath id="${u}f"><path d="${trou}"/></clipPath></defs><g clip-path="url(#${u}f)"><path d="M200 200H800V400H200Z" fill="#5e554c"/>
 ${HX.map((x, i) => `<g><circle class="gal" data-r="${i}" cx="${x}" cy="${HY}" r="200" fill="url(#${u}b)"/><path class="lu" data-r="${i}" d="" fill="#fff" opacity=".15"/><circle cx="${x}" cy="${HY}" r="110" fill="#e9e3dd"/><circle cx="${x}" cy="${HY}" r="110" fill="none" stroke="#0005" stroke-width="3"/><circle cx="${x}" cy="${HY}" r="66" fill="#0b0808"/></g>`).join("")}</g></svg>
 ${["g", "d"].map(s => `<span class="roue ${s}"><svg viewBox="-58 -58 116 116"><image href="${K7IMG}roue.webp" x="-58" y="-58" width="116" height="116"/></svg></span>`).join("")}
-<svg class="etiq-k" viewBox="0 0 1004 638"><defs><clipPath id="${u}p"><path d="${papier}"/></clipPath><clipPath id="${u}e"><path d="${nu ? "M67 43H233V209H67Z" : "M95 38H229V206H61V72Z"}"/></clipPath><mask id="${u}t"><path d="M0 0H1004V638H0Z" fill="#fff"/><path d="${trou}" fill="#000"/></mask></defs><g mask="url(#${u}t)">${etiq}${poch}</g>${nu ? "" : txt}</svg>
-<img class="coque-k" src="${K7IMG}${E.img}.webp" alt="" draggable="false">${nu ? `<svg class="etiq-k" viewBox="0 0 1004 638">${txt}</svg>` : ""}`;
+<svg class="etiq-k" viewBox="0 0 1004 638"><path d="M67 43H233V209H67Z" fill="#241616"/><image href="${esc(A ? k.img : k.imgB || `grandes/${k.slug}.webp`)}" x="67" y="43" width="166" height="166" preserveAspectRatio="xMidYMid slice"/></svg>
+<img class="coque-k" src="${K7IMG}${E.img}.webp" alt="" draggable="false"><svg class="etiq-k" viewBox="0 0 1004 638">${txt}</svg>`;
 }
 
   // la bande passe d'une bobine à l'autre : même longueur, rayons justes ; 4,76 cm par seconde
@@ -163,13 +169,19 @@ ${["g", "d"].map(s => `<span class="roue ${s}"><svg viewBox="-58 -58 116 116"><i
   B1(".grand").addEventListener("click", e => { e.stopPropagation(); grandir(); }); B1(".passe").addEventListener("click", e => { e.stopPropagation(); if (!mx && mien(etatSon())) grandir(); });
   function basculer() { const b = etatSon(); if (mien(b) && b.cle == cle(ici, face)) dw().InfraSelekta.basculer(); else lire(ici, face); setTimeout(suivre, 60); }
   function voisine(d) { const ordre = O(); if (!ordre.length) return; const i = ordre.indexOf(ici); lire(ordre[(i + d + ordre.length) % ordre.length], "a"); const e = BA(".k")[rangK(ici)]; if (e) montrerK(e); }
+  // toucher près du début du rouge tombe pile dessus (24 px, la taille d'un doigt)
+  const aimant = (x, l, b) => { if (!b || !b.dur || mx) return x; const m = (face == "a" ? ici.pas.map(p => p[0]) : [ici.db]).map(v => v / b.dur).find(v => Math.abs(v - x) * l < 24); return m === undefined ? x : Math.min(.999, m); };
   // la ligne du temps : en rouge, le passage que j'ai pris (face A), l'endroit où il entre (face B)
   let dureeVue = 0;
   function peindre(b) {
     const dur = b ? b.dur : 0, a = face == "a", z = B1(".bande"), t = b ? b.time : a ? ici.da : ici.db; if (!z) return; const x = v => dur ? Math.min(100, v / dur * 100) : 0;
     z.querySelector("i").style.width = z.querySelector("s").style.left = x(t) + "%";
     if (dureeVue != dur + face + ici.id) { dureeVue = dur + face + ici.id; z.querySelectorAll("u").forEach(u => u.remove()); if (dur) (a ? ici.pas : [[ici.at, ici.at + 1]]).forEach(([p, q]) => z.insertAdjacentHTML("beforeend", `<u style="left:${x(p)}%;width:${x(q) - x(p)}%"></u>`)); }
-    const p = B1(".passage"), h = `<span>${a ? "En rouge, ce que j’ai samplé" : "En rouge, le sample entre"}</span><span>${dur ? mn(t) + " / " + mn(dur) : "à " + mn(a ? ici.pas[0][0] : ici.at)}</span>`; if (p._h != h) { p._h = h; p.innerHTML = h; }
+    // le rouge se comprend et s'écoute : un mot dit où on est, le même mot y emmène
+    const p = B1(".passage"), [m0, m1] = a ? (ici.pas.find(([p, q]) => t >= p && t <= q) || ici.pas[0]) : [ici.at, ici.at + 6], dedans = !!b && t >= m0 - .3 && t <= m1;
+    if (!p.firstChild) { p.innerHTML = `<button type="button"></button><span></span>`; p.firstChild.addEventListener("click", e => { e.stopPropagation(); const s = etatSon(); if (mien(s) && s.cle == cle(ici, face) && s.dur) { dw().InfraSelekta.placer(Math.min(.999, (face == "a" ? ici.pas[0][0] : ici.db) / s.dur)); if (!s.playing) dw().InfraSelekta.basculer(); } else lire(ici, face); setTimeout(suivre, 80); }); }
+    const mot = mx ? (a ? "En rouge, ce que j’ai samplé" : "En rouge, le sample entre") : a ? (dedans ? "Là, c’est ce que j’ai samplé" : "Écouter ce que j’ai samplé") : dedans ? "Là, le sample entre" : "Écouter le sample entrer", hr = dur ? mn(t) + " / " + mn(dur) : "à " + mn(a ? ici.pas[0][0] : ici.at);
+    const [bt, sp] = p.children; if (bt.textContent != mot) bt.textContent = mot; if (sp.textContent != hr) sp.textContent = hr; bt.disabled = !!mx || dedans; p.classList.toggle("dedans", dedans);
     const c = B1(`.k7c:not(.sortie-k) .cote.${mx ? "a" : face}`), u = dur ? t / dur : 0; if (c && dur) bobines(c, mx ? (O().indexOf(ici) + (mx.orig ? u : a ? 0 : .4)) / O().length : u);
   }
   function suivre() {
@@ -199,7 +211,7 @@ ${["g", "d"].map(s => `<span class="roue ${s}"><svg viewBox="-58 -58 116 116"><i
     const av = dAlbum ? ALBUM.visibles() : visiblesClones(); obj.innerHTML = `<div class="f">${P("", 0, "nu")}${av ? av[0] : P(mot, 1)}</div><div class="f">${av ? av[1] : P(ph.innerHTML, 0, "", `style="${ph.getAttribute("style")}"`)}${P(`<div class="rang"><div class="titre-al"></div><label class="quete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="${haut ? "Titre, artiste, mon morceau" : "Un titre, un artiste, un de mes sons"}" aria-label="Chercher un sample"><button type="button" class="vide" aria-label="Effacer">×</button></label><div class="tris"><button data-tri="album">Album</button><button data-tri="epoque">Époque</button><button data-tri="pays">Pays</button></div><div class="sauts"></div><div class="piles"></div></div>`, 1)}</div><div class="f">${P(`<div class="plat"><span class="compte">000</span><i class="voyant"></i><div class="fosse"><div class="tetes"><i></i><i></i><i></i></div></div><div class="bande" role="slider" aria-label="Avancer dans le morceau"><i></i><s></s></div><p class="passage"></p><div class="cotes"></div></div>`, 0, "nu")}${P("", 1, "", 'data-f="photo"')}</div><div class="f">${P("", 0, "", 'data-f="mots"')}${P("", 1, "nu")}</div>`;
     L = [...obj.children]; B1(".quete input").addEventListener("input", () => ranger()); B1(".quete input").addEventListener("keydown", e => e._ici = 1);
     B1(".sauts").addEventListener("wheel", e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); B1(".sauts").scrollLeft += e.deltaY; } }, { passive: false });
-    const z = B1(".bande"); let tire = false; const va = e => { const r = z.getBoundingClientRect(), x = Math.max(0, Math.min(.999, (e.clientX - r.left) / r.width)), b = etatSon(); if (mien(b)) dw().InfraSelekta.placer(x); suivre(); }; z.addEventListener("pointerdown", e => { e.stopPropagation(); if (!mien(etatSon())) return basculer(); tire = true; z.setPointerCapture(e.pointerId); va(e); }); z.addEventListener("pointermove", e => tire && va(e)); ["pointerup", "pointercancel"].forEach(x => z.addEventListener(x, () => tire = false));
+    const z = B1(".bande"); let tire = false; const va = e => { const r = z.getBoundingClientRect(), x = Math.max(0, Math.min(.999, (e.clientX - r.left) / r.width)), b = etatSon(); if (mien(b)) dw().InfraSelekta.placer(aimant(x, r.width, b)); suivre(); }; z.addEventListener("pointerdown", e => { e.stopPropagation(); if (!mien(etatSon())) return basculer(); tire = true; z.setPointerCapture(e.pointerId); va(e); }); z.addEventListener("pointermove", e => tire && va(e)); ["pointerup", "pointercancel"].forEach(x => z.addEventListener(x, () => tire = false));
   }
   async function ouvrir(s, h) {
     if (ouvert) return; if (s || !etatSon()) { mx = null; if (tri == "mix") tri = triAv; mxVue = false; } ouvert = true; seul = s || ""; dAlbum = !!s; hote = h || null; boite.classList.toggle("dessus", dAlbum); B1('[data-n="mix"]').hidden = dAlbum; mettreAutoVu(); pret = false; n = 1; prendreRien(); boite.hidden = false; monter(); poser(); history.pushState({ k7: 1 }, "");

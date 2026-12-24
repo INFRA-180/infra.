@@ -65,7 +65,7 @@ const APROPOS = (() => {
   // ---- les crédits : un album, puis un morceau
   const credits = duo({
     titre: "Crédits", grille: 1,
-    charger: () => Promise.all([json("../data/credits.json?v=audiofix561-20261224"), json("../data/tracks.json?v=audiofix561-20261224"), json("../data/samples.json?v=audiofix561-20261224"), json("../data/pochettes.json?v=audiofix561-20261224")]).then(([C, T, S, P]) => ({ C, T, S, P })),
+    charger: () => Promise.all([json("../data/credits.json?v=audiofix562-20261224"), json("../data/tracks.json?v=audiofix562-20261224"), json("../data/samples.json?v=audiofix562-20261224"), json("../data/pochettes.json?v=audiofix562-20261224")]).then(([C, T, S, P]) => ({ C, T, S, P })),
     groupes: D => [{ nom: "Albums", items: D.T.albums.map(a => ({ nom: a.title, a, img: `<img src="covers/${e((albumDe(a.title) || { s: a.slug }).s)}.webp" alt="" draggable="false">` })) }],
     fiche(D, { a }, n) {
       const K = D.C.albums[a.slug] || {}, X = albumDe(a.title), nom = id => D.C.plugins[id] && e(D.C.plugins[id][0]), net = s => String(s).normalize("NFC").trim().toLocaleUpperCase("fr");
@@ -91,7 +91,7 @@ const APROPOS = (() => {
   // ---- le lexique : 128 mots, neuf familles
   const lexique = duo({
     titre: "128 mots",
-    charger: () => Promise.all([script(LX + "lexique-data.js"), script(LX + "lexique-images.js"), script("apropos-donnees.js?v=audiofix561-20261224")]).then(() => ({ L: window.LEXIQUE, M: window.LEXIMG, R: window.APROPOS_D.recits })),
+    charger: () => Promise.all([script(LX + "lexique-data.js"), script(LX + "lexique-images.js"), script("apropos-donnees.js?v=audiofix562-20261224")]).then(() => ({ L: window.LEXIQUE, M: window.LEXIMG, R: window.APROPOS_D.recits })),
     groupes: D => ["cosmos", "divin", "atome", "science", "terre", "marseille", "arabe", "japon", "doux"].map(f => ({ nom: D.L.familles[f][0], items: D.L.mots.filter(m => m[2][0] == f).map(m => ({ nom: m[0], m })) })),
     fiche(D, { m }) {
       const im = D.M[m[0]], X = albumDe(m[1] == "album" ? m[0] : m[1]), r = D.R[m[0]];
@@ -102,7 +102,7 @@ const APROPOS = (() => {
   // ---- les outils : les machines imitées, les logiciels, le matériel
   const outils = duo({
     titre: "Tous mes outils",
-    charger: () => Promise.all(["outils.js", "fiches_plugins.js", "vst.js", "temps.js"].map(f => script(E + f)).concat(script("apropos-donnees.js?v=audiofix561-20261224"))).then(() => ({ O: window.OUTILS, F: window.FICHES_PLUGINS, V: window.VST, T: window.TEMPS, M: window.APROPOS_D.machines, K: window.APROPOS_D.cadres })),
+    charger: () => Promise.all(["outils.js", "fiches_plugins.js", "vst.js", "temps.js"].map(f => script(E + f)).concat(script("apropos-donnees.js?v=audiofix562-20261224"))).then(() => ({ O: window.OUTILS, F: window.FICHES_PLUGINS, V: window.VST, T: window.TEMPS, M: window.APROPOS_D.machines, K: window.APROPOS_D.cadres })),
     groupes(D) {
       const n = o => new Set(o.map(x => x[0] + "|" + x[1])).size, maj = s => s[0].toUpperCase() + s.slice(1), F = {}; D.O.plugins.forEach(x => (F[x.famille] ||= []).push({ nom: x.nom, x, n: n(x.ou) }));
       const mac = D.T.machines.map(x => ({ nom: maj(x.nom), mac: x, n: n(D.O.plugins.filter(y => x.plugins.includes(y.nom)).flatMap(y => y.ou)) }));
@@ -121,7 +121,7 @@ const APROPOS = (() => {
   // ---- les applications, avec leurs téléchargements
   const applis = duo({
     titre: "Mes applications",
-    charger: () => Promise.all([json("../data/apps.json?v=audiofix561-20261224"), script("apropos-donnees.js?v=audiofix561-20261224")]).then(([J]) => ({ J: J.apps, A: window.APROPOS_D })),
+    charger: () => Promise.all([json("../data/apps.json?v=audiofix562-20261224"), script("apropos-donnees.js?v=audiofix562-20261224")]).then(([J]) => ({ J: J.apps, A: window.APROPOS_D })),
     groupes: D => [{ nom: "Applications", items: ["vizu", "seek", "ytb", "extract", "semilog", "sync", "bala", "photo", "obd"].map(id => D.A.APPS.find(a => a.id == id)).map(a => ({ nom: a.nom, a, img: `<img class="i-${a.id}" src="${IC + a.id}-blanc.png" alt="" draggable="false">` })) }],
     fiche(D, { a }) {
       const j = D.J[a.id] || {}, s = j.url ? j : D.J[j.dans || a.dans] || {}, c = D.A.CREDITS[a.id], et = l => `<ol>${l.map(x => `<li>${e(x)}</li>`).join("")}</ol>`;

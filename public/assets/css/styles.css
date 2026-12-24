@@ -5330,14 +5330,18 @@ body::after {
 
 /* Vues : chaque onglet montre ses sections */
 .home-screen .bib-panel { order: 7; }
-body.home-screen:not([data-bib-view="titres"]):not([data-bib-view="samples"]):not([data-bib-view="credits"]):not([data-bib-view="applications"]):not([data-bib-view="reglages"]):not(.bib-searching) .bib-panel,
-.spa-route-layer[data-spa-route-state="retained"].home-screen:not([data-retained-view="titres"]):not([data-retained-view="samples"]):not([data-retained-view="credits"]):not([data-retained-view="applications"]):not([data-retained-view="reglages"]):not([data-retained-body~="bib-searching"]) .bib-panel { display: none; }
+body.home-screen:not([data-bib-view="titres"]):not([data-bib-view="samples"]):not([data-bib-view="credits"]):not([data-bib-view="histoire"]):not([data-bib-view="inspirations"]):not([data-bib-view="applications"]):not([data-bib-view="reglages"]):not(.bib-searching) .bib-panel,
+.spa-route-layer[data-spa-route-state="retained"].home-screen:not([data-retained-view="titres"]):not([data-retained-view="samples"]):not([data-retained-view="credits"]):not([data-retained-view="histoire"]):not([data-retained-view="inspirations"]):not([data-retained-view="applications"]):not([data-retained-view="reglages"]):not([data-retained-body~="bib-searching"]) .bib-panel { display: none; }
 body.home-screen[data-bib-view="samples"]:not(.bib-searching) .one-page-layout > .module:not(.bib-panel),
 body.home-screen[data-bib-view="credits"]:not(.bib-searching) .one-page-layout > .module:not(.bib-panel),
+body.home-screen[data-bib-view="histoire"]:not(.bib-searching) .one-page-layout > .module:not(.bib-panel),
+body.home-screen[data-bib-view="inspirations"]:not(.bib-searching) .one-page-layout > .module:not(.bib-panel),
 body.home-screen[data-bib-view="applications"]:not(.bib-searching) .one-page-layout > .module:not(.bib-panel),
 body.home-screen[data-bib-view="reglages"]:not(.bib-searching) .one-page-layout > .module:not(.bib-panel),
 .spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="samples"]:not([data-retained-body~="bib-searching"]) .one-page-layout > .module:not(.bib-panel),
 .spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="credits"]:not([data-retained-body~="bib-searching"]) .one-page-layout > .module:not(.bib-panel),
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="histoire"]:not([data-retained-body~="bib-searching"]) .one-page-layout > .module:not(.bib-panel),
+.spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="inspirations"]:not([data-retained-body~="bib-searching"]) .one-page-layout > .module:not(.bib-panel),
 .spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="reglages"]:not([data-retained-body~="bib-searching"]) .one-page-layout > .module:not(.bib-panel),
 .spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-view="applications"]:not([data-retained-body~="bib-searching"]) .one-page-layout > .module:not(.bib-panel) { display: none; }
 body.home-screen[data-bib-view="accueil"] .albums-grid > li.bib-hide-home,
@@ -5357,6 +5361,8 @@ body:not([data-bib-view="albums"]):not([data-bib-view="titres"]) .one-page-layou
 body[data-bib-view="albums"] .one-page-layout > [data-module-id="albums"] .albums-menu-toggle { padding-top: 3px; }
 body.home-screen.bib-searching .one-page-layout > .module:not(.bib-panel),
 .spa-route-layer[data-spa-route-state="retained"].home-screen[data-retained-body~="bib-searching"] .one-page-layout > .module:not(.bib-panel) { display: none; }
+/* Chercher depuis Albums ou Playlists : la règle de ces vues cachait les résultats (page vide, vu le 23/12/2026) */
+body.home-screen.bib-searching[data-bib-view] .one-page-layout > .module.bib-panel { display: flex; }
 
 /* Onglet Playlists : grille 2 colonnes (4 sur ordinateur) au lieu de la rangée */
 body.home-screen[data-bib-view="playlists"] .playlists-grid,
@@ -5616,6 +5622,9 @@ body.album-screen .page > .back[data-bib-back] {
   font-size: 30px; font-weight: 800; line-height: 1.05; letter-spacing: 0.01em; text-wrap: balance;
 }
 
+/* Fiche : la phrase d'INFRA sous le titre */
+.album-phrase { margin: 8px 0 0; max-width: 72ch; font-size: 16px; line-height: 1.45; color: rgba(17, 17, 17, 0.8); text-wrap: pretty; }
+
 /* Fiche : ligne d'infos à gauche, boutons à droite */
 .bib-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; }
 .album-screen .bib-meta-row h2,
@@ -5669,7 +5678,7 @@ body.album-screen .page > .back[data-bib-back] {
 .global-transport-controls { margin-top: calc(env(safe-area-inset-bottom) / -2) !important; }
 
 /* Fiche : préfixes de la ligne d'infos ; cœurs visibles aussi sur téléphone */
-.bib-meta-row h2[data-bib-meta="album"]::before { content: "INFRA.\00a0·\00a0"; }
+.bib-meta-row h2[data-bib-meta="album"]::before { content: "INFRA"; display: inline-block; font-weight: 700; padding-right: 0.8em; margin-right: 0.6em; background: radial-gradient(circle closest-side, #e52c31 96%, transparent) right 54% / 0.68em 0.68em no-repeat; }
 .bib-meta-row h2[data-bib-meta="playlist"]::before { content: "Playlist\00a0·\00a0"; }
 .album-screen .tracks:has(.bib-collection-hero) .track-favorite-btn { display: grid !important; }
 
@@ -5785,19 +5794,6 @@ html body.home-screen .playlists-grid .playlist-card,
 .bib-install-sep { color: rgba(17, 17, 17, 0.4); }
 /* Pictogramme « Installer » discret, en haut à droite de l'accueil, deux premières visites seulement
    (INFRA, 13/11/2026) */
-.bib-install-icon {
-  /* centré sur la hauteur du logo (haut de l'en-tête − 6 px de bas, cf. .home-screen .hero), dans la marge de droite */
-  position: absolute; top: calc(50% + (24px + env(safe-area-inset-top) - 6px) / 2 - 22px); right: -24.5px; z-index: 2;
-  width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; padding: 0;
-  color: rgba(17, 17, 17, 0.4); cursor: pointer; -webkit-tap-highlight-color: transparent;
-}
-.bib-install-icon[hidden] { display: none; }
-@media (max-width: 980px) {
-  .bib-install-icon { top: calc(50% + (20px + env(safe-area-inset-top) - 6px) / 2 - 22px); }
-}
-.bib-install-icon svg { width: 20px; height: 20px; }
-.bib-install-icon:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; border-radius: 50%; }
-@media (hover: hover) { .bib-install-icon:hover { color: var(--ink, #111); } }
 .bib-install-close {
   flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; padding: 0;
   color: rgba(17, 17, 17, 0.62); cursor: pointer;
@@ -6376,6 +6372,7 @@ body.home-screen[data-bib-view="accueil"] .module-head:has(.bib-headbtn[data-bib
 /* 1. Tête */
 body.home-screen .one-page-layout > .acc-une,
 .spa-route-layer[data-spa-route-state="retained"].home-screen .one-page-layout > .acc-une { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 48px; align-items: start; margin-top: 8px; }
+.acc-poch.quatre { display: grid; grid-template-columns: 1fr 1fr; }
 .acc-poch { display: block; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: #111; }
 .acc-poch img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .acc-lab { margin: 0; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(17, 17, 17, 0.56); font-weight: 600; }
@@ -6458,7 +6455,9 @@ body.home-screen[data-bib-view="accueil"] [data-module-id="clips"] .bib-sectools
 .acc-cr .acc-v:focus { outline: none; }
 .acc-cr .acc-v:focus-visible, .acc-pied button:focus-visible { text-decoration: underline; text-decoration-color: #e0353b; text-underline-offset: 4px; }
 @media (hover: hover) and (pointer: fine) { .acc-cr .acc-v:hover, .acc-pied button:hover { text-decoration: underline; text-decoration-color: #e0353b; text-underline-offset: 4px; } }
-.acc-pt { display: inline-block; width: 0.42em; height: 0.42em; border-radius: 50%; background: #e0353b; margin-left: 0.12em; }
+/* Le point du logo (22/12/2026) : INFRA s'écrit toujours avec lui. Mêmes proportions que le logo : un rond presque aussi haut
+   que les lettres, posé sur la ligne. Une seule règle pour tout le site. */
+.infra-pt, .iap-cr-moi b i, .rg-sig i, .av-pt { display: inline-block !important; width: 0.68em !important; height: 0.68em !important; border-radius: 50%; background: #e52c31; margin: 0 0 0 0.1em !important; vertical-align: 0.015em !important; flex: none; }
 .acc-pied { margin: 24px 0 0; font-size: 14px; color: rgba(17, 17, 17, 0.56); }
 .acc-pied u { color: var(--ink); text-decoration-color: #e0353b; text-underline-offset: 4px; }
 .acc-pied button { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; }
@@ -6849,27 +6848,27 @@ box-shadow:-12px 0 40px rgba(0,0,0,.18);transform:translateX(104%);transition:tr
 /* Chaque case occupe 3 rangées de la grille (sous-grille) : libellé, valeur, phrase. Une ligne qui passe à la ligne
    pousse toute la rangée, les textes voisins restent alignés (19/12). L'air entre deux rangées de cases = le bas de la case. */
 .cnp .c { all: unset; box-sizing: border-box; display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; cursor: pointer; min-width: 0; text-align: left; color: var(--ink); padding-bottom: var(--g); }
-.cnp .bloc4 + .bloc4, .cnp .bloc4 + .bas { margin-top: 0; }
+.cnp .cn-h2 { margin: calc(var(--g) + 8px) 0 0; font-size: 28px; line-height: 1.1; font-weight: 800; letter-spacing: -.025em; }
+.cnp .bloc4 + .cn-h2 { margin-top: 16px; }
+.cnp .cn-aide { margin: 6px 0 0; font-size: 17px; color: #444; }
 .cnp .c:focus-visible { outline: none; } /* INFRA 19/12 : souligné suffit, jamais de cadre */
 .cnp .c .l { display: block; font-size: 16px; color: #555; line-height: 1.3; }
-.cnp .c .v { display: block; margin-top: 8px; font-size: clamp(26px, 2.2vw, 32px); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cnp .c .v { display: block; margin-top: 8px; font-size: clamp(26px, 2.2vw, 32px); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.cnp .c.fa .v { color: var(--rouge); }
 .cnp .c .s { display: block; margin-top: 8px; font-size: 16px; line-height: 1.35; color: #444; min-height: 2.7em; }
-.cnp .c:hover .v, .cnp .c:focus-visible .v, .cnp .c:hover h2, .cnp .c:focus-visible h2 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
-.cnp .c h2 { margin: 0; font-size: clamp(32px, 3.4vw, 50px); line-height: .98; font-weight: 800; letter-spacing: -0.035em; color: var(--ink); }
-.cnp .c h2 em { font-style: normal; color: var(--rouge); }
-.cnp .c .tt { display: block; }
-.cnp .c .s2 { display: block; margin-top: 8px; font-size: 16px; line-height: 1.35; color: #444; min-height: 2.7em; }
-.cnp .c .s2 b, .cnp .c .s b { color: var(--ink); }
-.cnp .bas { display: flex; justify-content: space-between; gap: 16px 24px; margin-top: var(--g); font-size: 17px; color: #444; }
-.cnp .bas button { all: unset; cursor: pointer; color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.cnp .bts { display: inline-flex; gap: 24px; }
+.cnp .c:hover .v, .cnp .c:focus-visible .v { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.cnp .c .s b { color: var(--ink); }
+.cnp .bas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px var(--g); align-items: start; margin: 20px 0 24px; font-size: 16px; }
+.cnp .bas button { all: unset; cursor: pointer; color: var(--ink); }
+.cnp .bas b { font-size: 20px; font-weight: 800; text-decoration: underline; text-decoration-color: #e52c31; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.cnp .bas button:focus-visible b { text-decoration-thickness: 4px; }
+.cnp .bas span { display: block; margin-top: 8px; line-height: 1.35; color: #444; }
 @media (max-width: 1100px) { .cnp .bloc4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) {
   .cnp { --g: 24px; }
   .cnp .bloc4 { column-gap: 16px; }
-  .cnp .c .l { font-size: 14px; } .cnp .c .v { font-size: 24px; } .cnp .c .s, .cnp .c .s2 { font-size: 15px; }
-  .cnp .c h2 { font-size: 30px; }
-  .cnp .bas { flex-direction: column; }
+  .cnp .c .v { font-size: 24px; }
+  .cnp .bas { grid-template-columns: minmax(0, 1fr); }
 }
 /* Le tiroir : à droite sur Mac, feuille du bas sur iPhone */
 .cn-voile { position: fixed; inset: 0; bottom: var(--cn-bas, 0px); background: rgba(0,0,0,.28); opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 1000; }
@@ -6891,12 +6890,12 @@ body.cn-ouvert .cn-voile { opacity: 1; pointer-events: auto; }
 .cnf .fc { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; margin: 24px 0 8px; }
 .cnf .fc > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-content: start; padding-bottom: 12px; }
 .cnf .fc + .h4 { margin-top: 20px; } /* 12 (bas de la dernière rangée) + 20 = 32 */ /* libellé sur 2 lignes : la valeur voisine reste sur la même ligne (19/12) */
-.cnf .fc dt { font-size: 14px; color: #555; }
+.cnf .fc dt { font-size: 16px; color: #555; }
 .cnf .fc dd { margin: 4px 0 0; font-size: 19px; font-weight: 800; line-height: 1.2; }
 .cnf .fc dd .ln { font-weight: 800; }
 .cnf .etapes { margin: 0; padding: 0; list-style: none; counter-reset: e; display: flex; flex-wrap: wrap; gap: 8px 16px; }
-.cnf .etapes li { counter-increment: e; white-space: nowrap; font-weight: 600; font-size: 13px; border-bottom: 2px solid var(--c, var(--ink)); padding: 3px 0; }
-.cnf .etapes li::before { content: counter(e); color: var(--gris2); font-weight: 400; margin-right: 6px; font-size: 11px; }
+.cnf .etapes li { counter-increment: e; white-space: nowrap; font-weight: 600; font-size: 16px; border-bottom: 2px solid var(--c, var(--ink)); padding: 3px 0; }
+.cnf .etapes li::before { content: counter(e); color: #555; font-weight: 400; margin-right: 6px; }
 .cnf .etapes .ln { font-weight: 600; text-decoration: none; }
 .cnf .ti { margin: 8px 0 0; font-size: clamp(34px, 4vw, 48px); line-height: 1; font-weight: 800; letter-spacing: -0.03em; }
 .cnf .tp { margin: 12px 0 0; font-size: 17px; line-height: 1.4; color: #444; }
@@ -6905,15 +6904,15 @@ body.cn-ouvert .cn-voile { opacity: 1; pointer-events: auto; }
 .cnf .tq { all: unset; box-sizing: border-box; display: block; width: 100%; margin: 24px 0 0; padding: 8px 0; font-size: 22px; font-weight: 700; border-bottom: 3px solid var(--ink); }
 .cnf .tq::placeholder { color: #9a9a9a; font-weight: 400; }
 .cnf .tq:focus { border-bottom-color: var(--rouge); }
-.cnf .tn { margin: 8px 0; font-size: 15px; color: #555; }
+.cnf .tn { margin: 8px 0; font-size: 16px; color: #555; }
 .cnf .tr2 { all: unset; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: baseline; width: 100%; padding: 12px 0; border-top: 1px solid var(--trait); font-size: 17px; }
 .cnf button.tr2 { cursor: pointer; }
 .cnf button.tr2:hover .g b, .cnf button.tr2:focus-visible .g b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .cnf .tr2 .g { min-width: 0; }
 /* Rien de coupé (19/12) : un titre long passe à la ligne ; le ▶ reste au milieu de la ligne entière. */
 .cnf .tr2 .g b { display: block; font-weight: 700; overflow-wrap: anywhere; }
-.cnf .tr2 .g small { display: block; margin-top: 4px; font-size: 15px; color: #555; overflow-wrap: anywhere; }
-.cnf .tr2 .d { font-size: 15px; color: #444; white-space: nowrap; }
+.cnf .tr2 .g small { display: block; margin-top: 4px; font-size: 16px; color: #555; overflow-wrap: anywhere; }
+.cnf .tr2 .d { font-size: 16px; color: #444; white-space: nowrap; }
 .cnf .tv { font-size: 17px; color: #555; }
 .cnf .ln { all: unset; cursor: pointer; font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: #c4c4c4; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .cnf .ln:hover, .cnf .ln:focus-visible { text-decoration-color: var(--rouge); }
@@ -6923,11 +6922,11 @@ body.cn-ouvert .cn-voile { opacity: 1; pointer-events: auto; }
 .cnf .barre + * { margin-top: 0 !important; }
 .cnf .retour { all: unset; cursor: pointer; font-size: 17px; font-weight: 700; }
 .cnf .retour:hover { text-decoration: underline; }
-.cnf .chemin { margin: 8px 0 4px; font-size: 15px; color: #555; line-height: 1.6; }
+.cnf .chemin { margin: 8px 0 4px; font-size: 16px; color: #555; line-height: 1.6; }
 .cnf .chemin .ln { font-weight: 400; color: #444; }
 .cnf .chemin i { font-style: normal; color: #aaa; }
 .cnf .chemin span { color: var(--ink); font-weight: 700; }
-.cnf .h4 { margin: 32px 0 8px; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #555; font-weight: 600; }
+.cnf .h4 { margin: 32px 0 8px; font-size: 20px; letter-spacing: -.01em; font-weight: 800; }
 .cnf .bl p { margin: 0; padding: 8px 0; font-size: 17px; line-height: 1.45; border-top: 1px solid var(--trait); }
 .cnf .bl .pn { font-weight: 400; color: #555; margin-right: 6px; }
 .cnf .pa { margin-top: 32px; color: var(--rouge); }
@@ -7031,3 +7030,223 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .alb-pochette span { margin-right: .35em; font-weight: 700; color: var(--ink, #111); }
 .alb-pochette a { color: var(--ink, #111); font-weight: 700; text-decoration: underline; text-decoration-color: #c4c4c4; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .alb-pochette a:hover, .alb-pochette a:focus-visible { text-decoration-color: var(--rouge, #e0353b); }
+
+/* ==========================================================================
+   Maquette navigation-album (21/12/2026, plan PLAN_NAVIGATION_ALBUM_20261221.md, registre 129–130)
+   1. Barre d'onglets toujours visible : sur une fiche album ou playlist, la même barre (.nav-partout) posée
+      hors des couches. Mac : collée en haut. iPhone : en bas, juste au-dessus du lecteur, sur toutes les pages.
+   2. Album sur une page : titres à droite de la pochette, « Les samples » (face à face) en dessous.
+   ========================================================================== */
+.nav-partout[hidden] { display: none !important; }
+.nav-partout {
+  position: fixed; left: 0; right: 0; top: 0; z-index: 10010; /* sous le plein écran (10020) */ margin: 0; max-width: none;
+  padding: env(safe-area-inset-top, 0px) max(20px, calc((100vw - 1440px) / 2 + 20px)) 0;
+}
+.nav-partout .nav-partout-loupe { margin-left: auto; margin-right: -11px; }
+html.nav-partout-on .spa-route-layer[data-spa-route-state="current"] main.page { padding-top: 48px; }
+@media (min-width: 640px) and (max-width: 959px) {
+  .nav-partout { padding-left: 16px; padding-right: 16px; }
+}
+/* iPhone : en bas, au-dessus du lecteur (60 px + encoche du bas) ; la page garde de la place pour les deux. */
+@media (max-width: 639px) {
+  .nav-partout,
+  body.home-screen .spa-route-layer[data-spa-route-state="current"] .bib-tabs {
+    position: fixed; top: auto; left: 0; right: 0;
+    bottom: calc(60px + env(safe-area-inset-bottom));
+    max-width: none; margin: 0; padding: 0 16px;
+    box-shadow: 0 -1px 0 rgba(17, 17, 17, 0.08);
+  }
+  html.nav-partout-on .spa-route-layer[data-spa-route-state="current"] main.page { padding-top: 0; }
+  .spa-route-layer[data-spa-route-state="current"] main.page,
+  body.home-screen .spa-route-layer[data-spa-route-state="current"] main.container { padding-bottom: 64px; }
+}
+
+/* 2. Album sur une page */
+.alb-une > .alb-smp-titre {
+  margin: 40px 0 4px; padding: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink-soft); box-shadow: 0 1px 0 rgba(17, 17, 17, 0.12);
+}
+@media (min-width: 900px) {
+  .album-screen .tracks:has(> .bib-collection-hero) {
+    display: grid; grid-template-columns: var(--alb-c) repeat(2, minmax(0, 1fr)); column-gap: 28px; row-gap: 0; align-items: start;
+    grid-template-rows: var(--alb-rows2, auto);
+  }
+  .album-screen .tracks > .album-header-row.bib-collection-hero { display: contents; }
+  .album-screen .tracks > .album-header-row > .cover { grid-column: 1; grid-row: var(--alb-span2, 1 / span 40); align-self: start; }
+  .album-screen .tracks > .album-header-row > .bib-collection-info { grid-column: 2 / -1; grid-row: 1; margin: 0 0 12px; }
+  /* Titres en colonnes (INFRA, 21/12 : « 4 colonnes ») : une ligne par titre, ordre de gauche à droite. */
+  .album-screen .tracks:has(> .bib-collection-hero) > .track-player {
+    grid-column: auto; grid-template-columns: 26px minmax(0, 1fr) auto 28px; grid-template-rows: auto auto; align-items: center;
+    min-height: 0; padding: 10px 0 8px; column-gap: 6px;
+  }
+  .album-screen .tracks:has(> .bib-collection-hero) > .track-player .track-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .album-screen .tracks:has(> .bib-collection-hero) > .track-player .track-duration { margin-right: 0; }
+  .album-screen .tracks:has(> .bib-collection-hero) > .track-player .track-progress { grid-column: 2 / -1; height: 2px; min-height: 0; margin: 2px 0 0; }
+  .album-screen .tracks:has(> .bib-collection-hero) > .track-player .track-favorite-btn { position: static; transform: none; translate: none; grid-column: 4; grid-row: 1; width: 28px; height: 28px; min-height: 0; margin: 0; align-self: center; }
+  .album-screen .tracks:has(> .bib-collection-hero) > .track-player .track-favorite-btn .heart-icon { width: 15px; height: 15px; }
+  .alb-une > .alb-smp-titre, .alb-une > .alb-pairs { grid-column: 1 / -1; }
+}
+@media (min-width: 1200px) {
+  .album-screen .tracks:has(> .bib-collection-hero) { grid-template-columns: var(--alb-c) repeat(3, minmax(0, 1fr)); grid-template-rows: var(--alb-rows3, auto); }
+  .album-screen .tracks > .album-header-row > .cover { grid-row: var(--alb-span3, 1 / span 40); }
+}
+/* Deux écrans (INFRA, 22/12/2026) : l'album remplit le premier, les samples commencent au deuxième */
+.alb-vers { display: inline-flex; align-items: center; gap: 8px; justify-self: start; border: 0; background: none; padding: 10px 0; margin: 14px 0 0; font: inherit; font-size: 17px; font-weight: 700; color: var(--ink); cursor: pointer; }
+.alb-vers span { text-decoration: underline; text-decoration-color: #e52c31; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.alb-une > .alb-smp-titre { scroll-margin-top: 16px; }
+/* Sample connu, sans extrait à écouter : écrit dans la ligne du morceau */
+.sx-pecrit { display: grid; gap: 14px; align-self: center; min-width: 0; }
+.sx-pecrit b { display: block; font-size: 17px; line-height: 1.25; }
+.sx-pecrit small { font-size: 13px; line-height: 1.35; color: var(--ink-soft); }
+.alb-src { list-style: none; margin: 0; padding: 0; }
+.alb-src li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 48px; padding: 16px 0; box-shadow: 0 1px 0 rgba(17, 17, 17, 0.1); }
+.alb-src b { display: block; font-size: 18px; line-height: 1.25; }
+.alb-src small { font-size: 15px; color: var(--ink-soft); }
+@media (min-width: 900px) {
+  .album-screen .tracks:has(> .bib-collection-hero) { overflow: visible; }
+  .album-screen .tracks { --alb-c: clamp(300px, min(42vw, 100vh - 240px), 720px); }
+  .alb-une > .alb-vers { grid-column: 2 / -1; }
+  .alb-une > .alb-smp-titre { scroll-margin-top: 60px; }
+  .alb-une > .alb-smp-titre { margin-top: max(72px, 100vh - 150px - var(--alb-c)); }
+}
+/* Alignements : la barre part de la même ligne que la pochette et l'accueil (40 px) ; pas de trait entre des
+   titres en colonnes (il commençait décalé, et manquait sur le premier). */
+@media (min-width: 960px) {
+  .nav-partout { padding-left: 40px; padding-right: 40px; }
+}
+@media (min-width: 900px) {
+  .album-screen .tracks:has(> .bib-collection-hero) > .track-player + .track-player::before { content: none; }
+  .album-screen .tracks:has(> .bib-collection-hero) > .track-player { row-gap: 0; padding: 6px 0; }
+}
+/* iPhone : une rangée qui défile (époques, parties des crédits) ne pousse plus la page hors de l'écran (21/12/2026) */
+.container.one-page-layout > .bib-panel { min-width: 0; }
+@media (max-width: 1023px) { .container.one-page-layout:has(> .bib-panel) { grid-template-columns: minmax(0, 1fr); } }
+
+/* ==========================================================================
+   Navigation en 6 entrées (INFRA, 21 et 22/12/2026) : Accueil · Musique · Samples · Histoire · Inspirations · À propos ; les vues de
+   l'entrée sur une ligne en haut du contenu. Une seule façon de montrer ce qui est choisi : gras, souligné rouge.
+   ========================================================================== */
+.bib-tab-maison svg { display: none; width: 22px; height: 22px; }
+/* le gras ne pousse plus les voisins : sa place est réservée */
+.bib-tab > span[data-t], .bib-sous span[data-t] { display: inline-grid; }
+.bib-tab > span[data-t]::after, .bib-sous span[data-t]::after { content: attr(data-t); height: 0; overflow: hidden; visibility: hidden; font-weight: 700; pointer-events: none; }
+.bib-sous span[data-t]::after { font-weight: 800; }
+.bib-sous {
+  order: -1; position: sticky; top: calc(48px + env(safe-area-inset-top, 0px)); z-index: 12; min-width: 0;
+  display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none; padding: 10px 0 12px; background: var(--rg-bg, #fff);
+}
+.bib-sous[hidden] { display: none; }
+.bib-sous::-webkit-scrollbar { display: none; }
+.bib-sous button { position: relative; flex: none; border: 0; background: none; margin: 0; padding: 4px 0 6px; font: inherit; font-size: 17px; color: var(--ink-soft); white-space: nowrap; cursor: pointer; }
+.bib-sous button::before { content: ""; position: absolute; inset: -8px -10px; } /* place du doigt */
+.bib-sous button[aria-current="true"] { color: var(--ink); font-weight: 800; }
+.bib-sous button[aria-current="true"] > span { text-decoration: underline; text-decoration-color: #e52c31; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.bib-sous button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+body.bib-searching .bib-sous { display: none; }
+.home-screen.favorites-view-open .one-page-layout > .bib-sous { display: flex; }
+/* une partie d'À propos à la fois */
+.bib-panel[data-partie="credits"] .cmo, .bib-panel[data-partie="credits"] #isc-outils { display: none; }
+.bib-panel[data-partie="outils"] .cnp > :not(#isc-outils), .bib-panel[data-partie="outils"] .icr-page > :not(.cnp) { display: none; }
+.bib-panel:is([data-partie="monde"], [data-partie="lexique"]) .cnp > :not(.cmo), .bib-panel:is([data-partie="monde"], [data-partie="lexique"]) .icr-page > :not(.cnp) { display: none; }
+.bib-panel[data-partie="monde"] .cmo > :not(#isc-monde), .bib-panel[data-partie="lexique"] .cmo > :not(#isc-lexique) { display: none; }
+.bib-panel .isc-sec, .bib-panel .cmo-sec { margin-top: 0; padding-top: 0; border-top: 0; }
+@media (min-width: 640px) {
+  .spa-route-layer.home-screen { grid-template-rows: auto auto 1fr; } /* logo, barre, page : la page prend le reste */
+}
+@media (max-width: 639px) {
+  .bib-sous { top: env(safe-area-inset-top, 0px); }
+  .bib-tab.bib-tab-maison > span { display: none; } .bib-tab-maison svg { display: block; }
+  .home-screen .bib-tabs .bib-tabs-row, .nav-partout .bib-tabs-row { gap: 20px; } /* 6 entrées (22/12/2026) : la rangée glisse, son bord s'efface */
+  .bib-tab { font-size: 15px; }
+}
+/* Lecteur déplié : une croix visible aussi sur iPhone (INFRA, 21/12/2026 : « on sait pas trop comment quitter ») */
+@media (max-width: 959px) {
+  .now-playing-overlay .now-playing-close { display: grid; place-items: center; top: calc(8px + env(safe-area-inset-top)); right: 8px; color: #fff; }
+}
+
+/* ==========================================================================
+   Lisibilité, tout le site (INFRA, 21/12/2026 : « lisibilité, c'est pour tout le site en entier »)
+   Deux encres : pleine (--ink) et douce (--lu, bien lisible) ; rien sous 13 px ; les titres de section sont de vrais titres.
+   ========================================================================== */
+:root { --lu: color-mix(in srgb, var(--ink, #111) 68%, transparent); }
+.home-screen .module-head > h2, .home-screen .albums-menu-toggle h2, .home-screen .acc-cn-h, .home-screen .favorites-view-header h2 {
+  color: var(--ink); font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.015em; text-transform: none;
+}
+.home-screen .bib-panel-head > h2 { color: var(--lu); font-size: 15px; font-weight: 400; letter-spacing: 0; }
+.acc-k, .acc-lab, .acc-meta, .acc-sous, .acc-lien, .acc-pied, .acc-pied button, .bib-alb-meta, .bib-row .d, .bib-lead .n, .bib-sum,
+.bib-meta, .playlist-card-meta, .iap-pl, .iap-cr-kv dt, .iap-cr-lab, .iap-cr-note, .iap-cr-ver, .iap-cr-moi span, .iap-app button span,
+.acc button > span, .icr-page td a, .icr-page th { color: var(--lu); }
+.home-screen .media-card.album-card > span:not(.bib-meta):not(.playlist-card-meta) { font-size: 14px; }
+.home-screen .bib-meta, .home-screen .playlist-card-meta, .home-screen .bib-sum, .iap-pl, .acc-lab, .bib-alb-meta, .bib-row .d, .bib-lead .n,
+.acc button > span, .acc button > u, .icr-page th { font-size: 13px; }
+.home-screen .acc-k { color: var(--lu); }
+body .albums-menu-toggle h2 { color: var(--ink) !important; }
+body .iap-cr-kv dt, body .iap-cr-lab, body .iap-cr-note, body .iap-cr-ver, body .iap-cr-moi span, body .icr-page th, body .bib-row .d { color: var(--lu) !important; }
+body .media-card .bib-meta, body .media-card .playlist-card-meta, body .bib-row .d { font-size: 13px !important; }
+body .iap-app .iap-pl, body .icr-page th { font-size: 16px !important; }
+.home-screen .bib-sum { font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--lu); }
+/* Favoris : les onglets suffisent pour sortir, plus de maison en double */
+.home-screen .favorites-view-header .favorites-back { display: none; }
+/* Samples : la même ligne de vues que partout (gras, souligné rouge ; une seule ligne qui glisse sur iPhone) */
+.bib-panel .smo-vues { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; font-size: 17px; }
+.bib-panel .smo-vues::-webkit-scrollbar { display: none; }
+.bib-panel .smo-vues button { flex: none; font-size: 17px; white-space: nowrap; }
+.bib-panel .smo-vues button.on { font-weight: 800; text-decoration: underline; text-decoration-color: #e52c31; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+/* Fin d'une page d'album : crédits courts, puis l'album suivant */
+.alb-fin { margin: 28px 0 40px; font-size: 16px; line-height: 1.5; color: var(--ink); }
+.alb-fin p { margin: 0; }
+.alb-fin button { border: 0; background: none; padding: 8px 0; margin: 0; font: inherit; font-weight: 700; color: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: #e52c31; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.alb-suivant { display: inline-flex; align-items: center; gap: 18px; margin-top: 30px; color: inherit; text-decoration: none; }
+.alb-suivant img { width: 96px; height: 96px; object-fit: cover; border-radius: 4px; }
+.alb-suivant span { color: var(--lu); }
+.alb-suivant b { display: block; font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); }
+.alb-suivant:hover b { text-decoration: underline; text-decoration-color: #e52c31; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.icr-body:focus { outline: none; } /* le corps de la fiche reçoit le focus par le code : pas de cadre */
+/* Qui est INFRA (accueil et À propos) */
+.qui { max-width: 680px; margin: 0 0 44px; font-size: 18px; line-height: 1.5; color: var(--ink); }
+.qui p { margin: 8px 0 0; }
+.qui .qui-un { font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
+.qui-merci { appearance: none; border: 0; background: none; padding: 6px 0; font: inherit; font-weight: 700; color: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: #e52c31; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+/* Le point rouge du logo (src/js/point.js, 21/12/2026) : la prise, le point détaché, sa place vide */
+.infra-point-prise { position: absolute; left: 91.63%; top: 49.55%; width: 17%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; touch-action: none; cursor: grab; }
+.hero-title-link::before { transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.hero-title-link.is-point-pris .hero-title-logo, .hero-title-link.is-point-out .hero-title-logo { clip-path: inset(0 17.8% 0 0); }
+.hero-title-link.is-point-pris::before { opacity: 1; transform: scale(1.18); }
+.hero-title-link.is-point-out::before { opacity: 0; }
+.hero-title-link.is-point-out::after { opacity: 0.55; animation: none; }
+.infra-point-libre { position: fixed; left: 0; top: 0; z-index: 11901; border-radius: 50%; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.infra-point-libre:active { cursor: grabbing; }
+/* La pochette surprise et les 33 (src/js/point-surprise.js) : une page blanche ouverte en rond, sans cadre */
+.infra-surprise { position: fixed; inset: 0; z-index: 11950; overflow: hidden; display: grid; place-items: center; padding: 24px 24px 96px; box-sizing: border-box; background: var(--rg-bg, #fff); color: var(--rg-ink, #111); outline: 0; cursor: default; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.infra-surprise p, .infra-surprise h2 { margin: 0; }
+.infra-surprise-boite { display: flex; align-items: center; justify-content: center; gap: clamp(48px, 8vw, 128px); max-width: 100%; }
+.infra-surprise-scene { position: relative; flex: none; width: min(40vw, 56vh, 520px); aspect-ratio: 1; margin: 5vh 0 5vh 5vh; }
+.infra-surprise-rouge { position: absolute; inset: -11%; border-radius: 50%; background: #e52c31; }
+.infra-surprise-image { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; }
+.infra-surprise-texte { min-width: 0; max-width: 440px; }
+.infra-surprise-sur { font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; color: var(--rg-gris, #6b6b6b); }
+.infra-surprise .infra-surprise-titre { margin-top: 12px; font-size: clamp(40px, 5vw, 72px); line-height: 1; letter-spacing: -0.03em; font-weight: 800; overflow-wrap: anywhere; text-wrap: balance; color: inherit; }
+.infra-surprise .infra-surprise-compte { margin-top: 20px; font-size: 18px; }
+.infra-surprise-points { display: grid; grid-template-columns: repeat(11, 8px); gap: 10px 12px; margin-top: 14px; }
+.infra-surprise-points i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: 0.14; }
+.infra-surprise-points i.ok { background: #e52c31; opacity: 1; }
+.infra-surprise .infra-surprise-gestes { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 28px; }
+.infra-surprise button { appearance: none; border: 0; background: none; padding: 10px 0; margin: 0; font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+.infra-surprise-gestes button { font-size: 18px; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 28%, transparent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.infra-surprise-gestes button[data-geste="ecouter"] { font-weight: 700; text-decoration-color: #e52c31; }
+.infra-surprise button:focus-visible { outline: 2px solid #e52c31; outline-offset: 4px; }
+.infra-surprise-disque { position: relative; flex: none; width: min(52vw, 80vh, 720px); aspect-ratio: 1; }
+.infra-surprise-tourne { position: absolute; inset: 0; animation: infra-disque 90s linear infinite; }
+.infra-surprise-tourne .infra-surprise-petite { position: absolute; width: 12.6%; aspect-ratio: 1; padding: 0; border-radius: 50%; overflow: hidden; opacity: 0; transform: translate(-50%, -50%); }
+.infra-surprise-petite canvas { display: block; width: 100%; height: 100%; }
+.infra-surprise-coeur { position: absolute; left: 50%; top: 50%; width: 14%; aspect-ratio: 1; border-radius: 50%; background: #e52c31; transform: translate(-50%, -50%); }
+@keyframes infra-disque { to { transform: rotate(360deg); } }
+@media (max-width: 760px) {
+  .infra-surprise-boite { flex-direction: column; gap: 44px; }
+  .infra-surprise-scene { width: min(68vw, 42vh); margin: 4vh 0 0; }
+  .infra-surprise-texte { text-align: center; }
+  .infra-surprise-points { justify-content: center; }
+  .infra-surprise .infra-surprise-gestes { justify-content: center; margin-top: 18px; }
+  .infra-surprise-disque { width: min(92vw, 58vh); }
+  .infra-surprise-tout { gap: 28px; }
+}

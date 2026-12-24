@@ -1,136 +1,102 @@
-/* Onglet Crédits · « Le monde » et « Le lexique » (maquettes 15_monde et 16_lexique, 19/12/2026, Claude).
-   Classes cmo- seulement. Charte d'INFRA : jamais de cadre (ni bordure, ni contour au focus, ni carte) : on souligne.
-   Grand écart entre blocs = celui de la page Crédits (--g : 40 px, 26 px sur petit écran) pour garder les mêmes colonnes ;
-   petits écarts : 4 · 8 · 12 · 16 · 20 · 24 · 32. */
-.cmo { --ink: #111; --gris: #6b6b6b; --rouge: #e52c31; --cmo-g: var(--g, 40px); color: var(--ink); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+/* À propos · « Le monde » (refait le 24/12/2026, Claude). Une double page de magazine : à gauche le texte, à droite l'image ;
+   sur iPhone l'un sous l'autre. Charte d'INFRA : noir, rouge, blanc ; jamais de cadre, on souligne ; 16 px au moins. */
+.cmo { --ink: #111; --gris: #555; --rouge: #e52c31; --fond: var(--rg-bg, #fff); --terre: #e2e2e2; color: var(--ink); font-size: 17px; line-height: 1.45; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+html[data-rg-theme] .cmo { --terre: color-mix(in srgb, var(--rg-ink) 20%, var(--rg-bg)); }
 .cmo *, .cmo *::before, .cmo *::after { box-sizing: border-box; }
-.cmo-sec { margin-top: calc(var(--cmo-g) * 2); min-width: 0; }
+.cmo [hidden] { display: none !important; }
+.cmo-sec { min-width: 0; }
 .cmo button { -webkit-appearance: none; appearance: none; border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; border-radius: 0; }
-.cmo button:focus, .cmo button:focus-visible, .cmo a:focus-visible, .cmo input:focus, .cmo [tabindex]:focus { outline: none; }
+.cmo button:focus, .cmo input:focus { outline: none; }
+.cmo p, .cmo h2, .cmo h3, .cmo ul { margin: 0; padding: 0; list-style: none; }
+.cmo small { font-size: 16px; color: var(--gris); }
+.cmo-ln { text-decoration: underline; text-decoration-color: var(--rouge); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.cmo .cmo-ln { font-weight: 700; }
+.cmo-ln:focus-visible { text-decoration-thickness: 4px; }
+.tri { display: inline-block; width: 0; height: 0; border-left: 11px solid var(--rouge); border-top: 6.5px solid transparent; border-bottom: 6.5px solid transparent; margin-right: 8px; }
 
-/* Titres en deux lignes, noir puis rouge (comme les faits) */
-.cmo-mt { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap; }
-.cmo-h2 { margin: 0; font-size: clamp(32px, 3.4vw, 50px); line-height: .98; font-weight: 800; letter-spacing: -0.035em; color: var(--ink); }
+/* L'accueil : la phrase et la carte */
+.cmo-tete { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 24px 40px; align-items: center; padding-top: 8px; }
+.cmo-h2 { font-size: clamp(34px, 3.4vw, 48px); line-height: 1; font-weight: 800; letter-spacing: -.035em; }
 .cmo-h2 em { font-style: normal; color: var(--rouge); }
-.cmo-sous { max-width: 640px; margin: 12px 0 0; font-size: 18px; line-height: 1.45; color: #444; }
-
-/* Bascule Les samples / Les voix : soulignée en rouge */
-.cmo-modes { display: flex; gap: 24px; font-size: 18px; }
-.cmo-modes button { color: #555; padding-bottom: 4px; }
+.cmo-dit p { margin-top: 16px; font-size: 18px; }
+.cmo-modes { display: flex; gap: 24px; margin-top: 24px; font-size: 18px; }
+.cmo-modes button { color: var(--gris); padding: 6px 0; }
 .cmo-modes button.on { color: var(--ink); font-weight: 800; text-decoration: underline; text-decoration-color: var(--rouge); text-decoration-thickness: 3px; text-underline-offset: 6px; }
-.cmo-modes button:focus-visible { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.cmo-map { position: relative; min-width: 0; }
+.cmo-map svg, .cmo-mini { display: block; width: 100%; height: auto; }
+.cmo-map path, .cmo-mini path { fill: var(--terre); stroke: var(--fond); stroke-width: .5; stroke-linejoin: round; }
+.cmo-map [data-p] { cursor: pointer; }
+.cmo-map path.t1 { fill: color-mix(in srgb, var(--rouge) 48%, var(--fond)); }
+.cmo-map path.t2 { fill: color-mix(in srgb, var(--rouge) 74%, var(--fond)); }
+.cmo-map path.t3, .cmo-map circle, .cmo-mini path.t3, .cmo-mini circle { fill: var(--rouge); }
+.cmo-map circle { stroke: var(--fond); stroke-width: 1; }
+.cmo .cmo-nom { position: absolute; font-size: 16px; line-height: 24px; white-space: nowrap; padding: 0 3px; text-shadow: 0 0 3px var(--fond), 0 0 3px var(--fond), 0 0 3px var(--fond), 0 0 5px var(--fond), 0 0 5px var(--fond); }
+.cmo-nom b { font-weight: 800; }
+.cmo-nom:focus-visible b, .cmo-pays:focus-visible b, .cmo-d .p:focus-visible .t, .cmo-a:focus-visible b { text-decoration: underline; text-decoration-color: var(--rouge); text-decoration-thickness: 3px; text-underline-offset: 5px; }
 
-/* La carte : Equal Earth, des ronds rouges, pas de cadre */
-.cmo-carte { margin-top: 16px; }
-.cmo-carte svg { display: block; width: 100%; height: auto; overflow: visible; }
-.cmo-carte .fond path { fill: #ededed; stroke: #fff; stroke-width: .5; stroke-linejoin: round; }
-/* INFRA 20/12 : pays gris, seul le point porte le nombre */
-.cmo-carte .fond path.t1, .cmo-carte .fond path.t2, .cmo-carte .fond path.t3 { fill: #dcdcdc; cursor: pointer; }
-.cmo-carte .leg circle { fill: var(--smo-rouge, #d33); fill-opacity: .75; stroke: #fff; } .cmo-carte .leg text { fill: #777; font-size: 9px; stroke: none; } .cmo-carte .leg text.t { fill: #555; font-weight: 700; }
-.cmo-carte .fond path[data-p]:hover { fill: #d9d9d9; }
-.cmo-carte .pt { cursor: pointer; outline: none; }
-.cmo-carte circle { fill: var(--rouge); fill-opacity: .9; stroke: #fff; stroke-width: 1; transition: fill-opacity .15s; }
-.cmo-carte .pt:hover circle, .cmo-carte .pt:focus-visible circle, .cmo-carte .pt.sel circle { fill: var(--ink); fill-opacity: 1; }
-.cmo-carte text { cursor: pointer; font-size: 12px; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
-.cmo-carte text .pn { font-weight: 800; }
-.cmo-carte text .pc { fill: #555; }
-.cmo-carte text:hover .pn { text-decoration: underline; }
+/* Les pays, du plus au moins samplé, avec leurs pochettes */
+.cmo-h3 { font-size: 28px; line-height: 1.1; font-weight: 800; letter-spacing: -.025em; }
+.cmo-accueil > .cmo-h3 { margin-top: 56px; }
+.cmo .cmo-pays { display: grid; min-width: 0; }
+.cmo-pays b { display: block; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+.cmo-pays .n small { display: block; margin-top: 4px; }
+.cmo-pays .im { display: flex; flex-wrap: wrap; gap: 8px; overflow: hidden; }
+.cmo-pays img { display: block; width: var(--c); height: var(--c); object-fit: cover; }
+.cmo .cmo-grands .im { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); } .cmo-grands img { width: 100%; height: auto; aspect-ratio: 1; }
+.cmo-grands { margin-top: 24px; display: grid; gap: 24px; }
+.cmo .cmo-grands .cmo-pays { width: 100%; grid-template-columns: 340px minmax(0, 1fr); gap: 0 40px; align-items: center; }
+.cmo-grands b { font-size: 34px; }
+.cmo-petits { --c: 60px; margin-top: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 32px; align-items: end; }
+.cmo-petits .cmo-pays { gap: 10px; }
+.cmo-petits b { font-size: 20px; }
+.cmo-petits .im { height: var(--c); }
+.cmo-autre { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 16px; font-size: 18px; }
+.cmo-sans { margin-top: 24px !important; font-size: 16px; color: var(--gris); }
+.cmo .cmo-sans .cmo-ln { font-weight: 400; text-decoration-color: currentColor; text-decoration-thickness: 1px; }
 
-/* Le rang des pays, et les liens soulignés partout */
-.cmo-rang { margin: 16px 0 0; font-size: 17px; line-height: 1.8; color: #444; }
-.cmo-rang i { font-style: normal; color: #aaa; }
-.cmo-ln { color: var(--ink); text-decoration: underline; text-decoration-color: rgba(0, 0, 0, .28); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.cmo-rang .cmo-ln { font-weight: 700; }
-.cmo-rang .cmo-sp .cmo-ln { font-weight: 400; color: #555; }
-.cmo-ln:hover, .cmo-ln:focus-visible { text-decoration-color: currentColor; }
+/* Un pays : son nom à gauche, ses disques à droite */
+.cmo-page { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 24px 40px; align-items: start; padding-top: 8px; }
+.cmo-g { position: sticky; top: 72px; }
+.cmo .cmo-ret { font-size: 17px; font-weight: 700; padding: 4px 0; text-decoration: underline; text-decoration-color: var(--rouge); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.cmo-nompays { margin-top: 16px !important; font-size: 52px; line-height: .98; font-weight: 800; letter-spacing: -.04em; overflow-wrap: break-word; }
+.cmo-txt { font-size: 18px; }
+.cmo-txt p { margin-top: 14px; }
+.cmo-txt .cmo-villes { font-size: 16px; color: var(--gris); }
+.cmo-mini { margin-top: 20px; }
+.cmo-suite { display: flex; justify-content: space-between; gap: 16px; margin-top: 20px; }
+.cmo-suite .cmo-ln:only-child { margin-left: auto; }
+.cmo-ds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 24px; }
+.cmo-dr .cmo-h3 { margin: 48px 0 20px; }
+.cmo-dr > .cmo-h3:first-child { margin-top: 0; }
+.cmo .cmo-d .p { display: block; width: 100%; }
+.cmo-d .im { display: block; aspect-ratio: 1; overflow: hidden; }
+.cmo-d img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cmo-vide { display: flex; align-items: end; width: 100%; height: 100%; padding: 12px; background: var(--rouge); color: #0a0000; font-size: 20px; line-height: 1.05; font-weight: 800; overflow: hidden; overflow-wrap: anywhere; }
+.cmo-d .t { display: block; margin-top: 10px; font-size: 17px; line-height: 1.25; font-weight: 800; overflow-wrap: anywhere; }
+.cmo-d small { display: block; margin-top: 2px; line-height: 1.3; overflow-wrap: anywhere; }
+.cmo-d p { margin-top: 6px; font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }
+.cmo .cmo-plus { margin-top: 28px; font-size: 18px; }
+.cmo-cherche { display: block; width: 100%; margin-top: 20px; padding: 8px 0; font: inherit; font-size: 18px; color: var(--ink); background: linear-gradient(var(--ink), var(--ink)) left bottom / 100% 2px no-repeat; border: 0; border-radius: 0; -webkit-appearance: none; appearance: none; }
+.cmo-cherche:focus { background-image: linear-gradient(var(--rouge), var(--rouge)); }
+.cmo-cherche::placeholder { color: var(--gris); opacity: 1; }
+.cmo-as { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 32px; }
+.cmo-a b { display: block; font-size: 18px; line-height: 1.25; font-weight: 800; overflow-wrap: anywhere; }
 
-/* Les 4 cases : même gabarit que les faits de la page */
-.cmo-bloc4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--cmo-g) var(--cmo-g); align-items: start; margin-top: var(--cmo-g); }
-.cmo-c { display: block; align-self: start; min-width: 0; color: var(--ink); }
-.cmo-c h3 { margin: 0; font-size: clamp(32px, 3.4vw, 50px); line-height: .98; font-weight: 800; letter-spacing: -0.035em; overflow-wrap: anywhere; }
-.cmo-c h3 em { font-style: normal; color: var(--rouge); }
-.cmo-c .s2 { display: block; margin-top: 12px; font-size: 16px; line-height: 1.35; color: #444; min-height: 2.7em; }
-.cmo-c .s2 b { color: var(--ink); }
-.cmo-c:hover h3, .cmo-c:focus-visible h3, .cmo-c.sel h3 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
-
-/* Le panneau (pays, listes, mot, famille) : dans la page, sans cadre */
-.cmo-pan { max-width: 760px; margin-top: 24px; }
-.cmo-pan[hidden] { display: none; }
-.cmo-pan .tp { margin: 0; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #555; }
-.cmo-pan .ti { margin: 4px 0 0; font-size: 34px; line-height: 1.02; font-weight: 800; letter-spacing: -.03em; overflow-wrap: anywhere; }
-.cmo-pan .big { margin: 8px 0 0; font-size: 19px; color: #333; text-transform: none; letter-spacing: 0; }
-.cmo-pan p { font-size: 17px; line-height: 1.5; margin: 12px 0 0; }
-.cmo-pan .qui { font-size: 14px; color: var(--gris); }
-.cmo-pan h4 { margin: 24px 0 0; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #555; font-weight: 600; }
-.cmo-pan .liens { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 16px; }
-.cmo-pan .haut { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-.cmo-pan .fermer { font-size: 16px; color: #555; text-decoration: underline; text-underline-offset: 4px; flex: none; }
-.cmo-pan .fermer:hover, .cmo-pan .fermer:focus-visible { color: var(--ink); }
-.cmo-rows { margin-top: 12px; }
-.cmo-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; padding: 8px 0; font-size: 17px; line-height: 1.35; }
-.cmo-row small { display: block; margin-top: 4px; font-size: 14px; color: var(--gris); }
-.cmo-row .d { font-size: 15px; color: #444; text-align: right; }
-.cmo-cherche { display: block; width: 100%; max-width: 420px; margin-top: 16px; padding: 4px 0 8px; font: inherit; font-size: 17px; color: var(--ink); background: none; border: 0; border-radius: 0; box-shadow: none; -webkit-appearance: none; appearance: none;
-  background: linear-gradient(rgba(0, 0, 0, .28), rgba(0, 0, 0, .28)) left bottom / 100% 2px no-repeat; }
-.cmo-cherche:focus { background-image: linear-gradient(var(--ink), var(--ink)); }
-.cmo-cherche::placeholder { color: #8a8a8a; }
-.cmo-plus { margin-top: 12px; font-size: 16px; font-weight: 700; }
-.cmo-rebonds { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; }
-
-/* Le lexique : la carte des mots (Mac), la liste par famille (iPhone) */
-.cmo-fam { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 24px; font-size: 17px; }
-.cmo-fam button { color: #555; padding-bottom: 4px; }
-.cmo-fam button b { color: var(--ink); }
-.cmo-fam button.on { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rouge); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.cmo-fam button:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.cmo-lx { display: block; width: 100%; height: auto; margin-top: 16px; touch-action: manipulation; }
-.cmo-lx .l { stroke: #d9d9d9; stroke-width: 1; }
-.cmo-lx .l.pont { stroke: #f0a9ab; }
-.cmo-lx .hub { cursor: pointer; }
-.cmo-lx .hub text { font-weight: 800; font-size: 28px; paint-order: stroke; stroke: #fff; stroke-width: 6px; letter-spacing: -.02em; fill: var(--ink); text-anchor: middle; }
-.cmo-lx .hub circle { fill: var(--ink); }
-.cmo-lx .m { cursor: pointer; outline: none; }
-.cmo-lx .m circle { fill: #bdbdbd; }
-.cmo-lx .m.pont circle { fill: var(--rouge); }
-.cmo-lx .m.al text { font-weight: 800; }
-.cmo-lx .m text { font-size: 15px; fill: #333; }
-.cmo-lx .m:hover text, .cmo-lx .m:focus-visible text, .cmo-lx .m.sel text { fill: var(--ink); text-decoration: underline; }
-.cmo-lx .m.sel circle { fill: var(--ink); }
-.cmo-lx .eteint { opacity: .1; }
-.cmo-lx g, .cmo-lx line { transition: opacity .3s; }
-.cmo-lxl { display: none; }
-.cmo-lxl h4 { margin: 24px 0 0; font-size: 17px; font-weight: 800; }
-.cmo-lxl h4 span { font-weight: 400; color: var(--gris); }
-.cmo-lxl p { margin: 8px 0 0; font-size: 17px; line-height: 1.9; color: #aaa; }
-.cmo-lxl .cmo-ln { color: var(--ink); font-weight: 400; }
-.cmo-lxl .cmo-ln.pont { text-decoration-color: var(--rouge); }
-.cmo-lxl .cmo-ln.al { font-weight: 800; }
-.cmo-lxl .eteint { display: none; }
-
-@media (max-width: 1100px) {
-  .cmo { --cmo-g: var(--g, 26px); }
-  .cmo-bloc4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
-  .cmo-c h3 { font-size: 30px; }
-  .cmo-c .s2 { font-size: 15px; }
-}
+@media (max-width: 1100px) { .cmo-ds { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cmo-petits { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cmo-tete, .cmo-page, .cmo .cmo-grands .cmo-pays { grid-template-columns: minmax(0, 280px) minmax(0, 1fr); } .cmo-nompays { font-size: 42px; } }
 @media (max-width: 700px) {
-  .cmo-modes { gap: 20px; }
-  .cmo-carte { margin-top: 12px; }
-  .cmo-carte text { font-size: 26px; stroke-width: 6px; }
-  .cmo-carte text.pe { display: none; }
-  .cmo-rang { font-size: 16px; }
-  .cmo-sous { font-size: 17px; }
-  .cmo-pan .ti { font-size: 30px; }
-  .cmo-row { grid-template-columns: minmax(0, 1fr); }
-  .cmo-row .d { text-align: left; }
-  .cmo-lx { display: none; }
-  .cmo-lxl { display: block; }
+  .cmo-tete, .cmo-page { grid-template-columns: minmax(0, 1fr); }
+  .cmo-dit p { margin-top: 12px; } .cmo-modes { margin-top: 16px; }
+  .cmo-accueil > .cmo-h3 { margin-top: 40px; font-size: 26px; }
+  .cmo-grands { gap: 28px; } .cmo .cmo-grands .im { grid-template-columns: repeat(4, minmax(0, 1fr)); } .cmo-grands img:nth-child(n + 5) { display: none; }
+  .cmo .cmo-grands .cmo-pays { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .cmo-grands .n { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; } .cmo-grands b { font-size: 28px; }
+  .cmo-petits { --c: 52px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; margin-top: 40px; } .cmo-petits .im { gap: 6px; }
+  .cmo-g { position: static; }
+  .cmo-nompays { font-size: 44px; margin-top: 10px !important; } .cmo-mini { display: none; }
+  .cmo-ds { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 16px; }
+  .cmo-as { grid-template-columns: minmax(0, 1fr); }
 }
-/* Survol : seulement avec une souris (sur iPhone, le survol resterait collé après le toucher) */
 @media (hover: hover) {
-  .cmo-modes button:hover { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-  .cmo-fam button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .cmo-carte circle, .cmo-lx g, .cmo-lx line { transition: none; }
+  .cmo-nom:hover b, .cmo-pays:hover b, .cmo-d .p:hover .t, .cmo-a:hover b { text-decoration: underline; text-decoration-color: var(--rouge); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+  .cmo-map path[data-p]:hover, .cmo-map circle[data-p]:hover { fill: var(--ink); }
 }

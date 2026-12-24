@@ -168,7 +168,7 @@
   }
 
   function grille() {
-    var h = '<div class="iap-filtres" role="tablist">' +
+    var h = '<h2 class="iap-h">Les applications.<br><em>Faites par INFRA, gratuites.</em></h2><p class="iap-dit">Touche une application pour savoir à quoi elle sert et la télécharger.</p><div class="iap-filtres" role="tablist">' +
       ["Toutes", "Mac", "iPhone"].map(function (f) {
         return '<button type="button" data-iap-filtre="' + f + '"' + (f === filtre ? ' class="on" aria-selected="true"' : "") + ">" + f + "</button>";
       }).join("") + "</div>";
@@ -178,22 +178,24 @@
       }).map(function (a) {
         return '<li><button type="button" class="iap-app" data-iap-app="' + a.id + '">' +
           '<span class="iap-ic">' + icone(a) + "</span><strong>" + esc(a.nom) + "</strong><span class=\"iap-ligne\">" + esc(a.ligne) +
-          '</span><span class="iap-pl">' + a.p.join(" · ") + (a.bientot ? ' · <em>bientôt</em>' : "") + "</span></button></li>";
+          '</span><span class="iap-pl">' + "Sur " + a.p.join(" et ") + (a.bientot ? ' · <em>bientôt</em>' : "") + "</span></button></li>";
       }).join("") + "</ul>";
     h += '<div class="iap-trois"><div><strong>100 % local</strong><span>Les apps marchent sans Internet. Seul le téléchargement en a besoin.</span></div>' +
-      "<div><strong>Léger</strong><span>Un fichier .dmg par app Mac. Les apps iPhone sont déjà dans SYNC.</span></div>" +
-      "<div><strong>Première ouverture</strong><span>Réglages Système › Confidentialité et sécurité › « Ouvrir quand même ». Une seule fois.</span></div></div>";
+      "<div><strong>Un seul fichier</strong><span>Un fichier .dmg par app Mac. Les apps iPhone sont déjà dans SYNC.</span></div>" +
+      "<div><strong>La première fois, sur Mac</strong><span>Réglages Système › Confidentialité et sécurité › « Ouvrir quand même ». Une seule fois.</span></div></div>";
     h += '<p class="iap-bas"><button type="button" class="iap-lien" data-iap-licences>Licences et sources</button></p>';
     return '<div class="iap-page">' + h + "</div>";
   }
 
+  // dans la pochette (clavier.js), Échap touche le bouton « .back »
+  function cran() { return window.parent !== window && matchMedia("(hover: hover)").matches ? " back" : ""; }
   function fiche(a) {
     var o = info(a);
     var iphoneSeul = a.p.length === 1 && a.p[0] === "iPhone";
     var req = a.id === "sync" ? "macOS 15 ou plus · Xcode · identifiant Apple gratuit" :
       iphoneSeul ? (o && o.ios ? "iOS " + o.ios + " ou plus" : "iPhone") + " · avec SYNC" :
       (o && o.macos ? "macOS " + o.macos + " ou plus" : "macOS") + " · puce Apple";
-    var h = '<button type="button" class="iap-retour" data-iap-retour>← Applications</button>';
+    var h = '<button type="button" class="iap-retour' + cran() + '" data-iap-retour>← Applications</button>';
     h += '<div class="iap-tete"><span class="iap-ic iap-grand">' + icone(a) + "</span><div><h2>" + esc(a.nom) + '</h2><div class="iap-sous">' +
       esc(a.p.join(" + ") + " · " + req) + (o && o.version ? " · version " + esc(o.version) : "") + "</div></div></div>";
     h += '<p class="iap-desc">' + esc(a.desc) + "</p>";
@@ -219,7 +221,7 @@
   }
 
   function licences() {
-    return '<div class="iap-page iap-fiche"><button type="button" class="iap-retour" data-iap-retour>← Applications</button><h2 class="iap-titre">Licences et sources</h2>' +
+    return '<div class="iap-page iap-fiche"><button type="button" class="iap-retour' + cran() + '" data-iap-retour>← Applications</button><h2 class="iap-titre">Licences et sources</h2>' +
       '<p class="iap-desc">Les apps sont gratuites. Elles embarquent ces outils libres, sans modification ; leurs sources sont aux adresses indiquées.</p><dl class="iap-lic">' +
       LICENCES.map(function (l) { return "<dt>" + esc(l[0]) + "</dt><dd>" + esc(l[1]) + "</dd>"; }).join("") + "</dl></div>";
   }

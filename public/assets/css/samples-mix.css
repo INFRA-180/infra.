@@ -660,7 +660,7 @@
    Une ligne = la pochette du sample et celle de ton morceau (boutons : jouer, l'autre bascule), le texte
    (plein écran), « ▶ durée » (le sample puis ton morceau) et une barre en deux qu'on touche ou glisse.
    Pas d'encadré : ni pastille, ni contour ; ce qui joue passe en rouge et sa barre avance. */
-.smp-sheet.sx-inline { visibility: hidden !important; pointer-events: none !important; }
+.smp-sheet.sx-inline { visibility: hidden !important; pointer-events: none !important; opacity: 0; transition: opacity .22s ease, visibility 0s linear .22s; }
 .sx-pr {
   grid-template-columns: 112px minmax(0, 1fr) 72px 112px minmax(0, 1fr);
   grid-template-areas: "sc stx mid tc ttx" "sc sgo mid tc ttx" "bar bar bar bar bar";
@@ -879,3 +879,11 @@
   .sx-fs .sx-main.has-next > .sx-ctr { grid-row: 9; }
   .sx-fs .sx-main.has-next > .sx-how { grid-row: 10; }
 }
+
+/* Lisibilité (INFRA, 21/12/2026) : mêmes deux encres que le reste du site, rien sous 13 px */
+.bib-panel .sx-pl small, .bib-panel .sx-mxs .sx-mx small { color: color-mix(in srgb, var(--ink, #111) 68%, transparent); font-size: 13px; }
+.bib-panel .sx-mxs .sx-mx b { font-size: 13px; }
+.bib-panel .sx-tab-name, .bib-panel .sx-word { font-size: 13px; }
+.bib-panel .sx-sep { font-size: 13px; }
+.bib-panel .sx-sep span { color: color-mix(in srgb, var(--ink, #111) 68%, transparent); }
+.bib-panel .sx-ic .sx-word { color: color-mix(in srgb, var(--ink, #111) 68%, transparent); opacity: 1; }

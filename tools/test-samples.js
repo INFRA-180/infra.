@@ -13,6 +13,9 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 const vm = require("node:vm");
 
+// f : nom des fichiers son quand le lien YouTube a été corrigé après coup (les sons hébergés gardent leur nom)
+const fileId = (it) => it.f || it.y;
+
 const root = path.resolve(__dirname, "..");
 const pub = path.join(root, "public");
 const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(pub, rel), "utf8"));
@@ -113,7 +116,7 @@ for (const album of samples.albums) {
       if (!Array.isArray(it.x) || it.x.length !== xs.length) {
         problem(`${it.y}:x`, `${where} : un extrait x par ${wins ? "fenêtre" : "passage"} attendu (${(it.x || []).length} pour ${xs.length})`);
       } else {
-        const xName = new RegExp(`^${it.y.replace(/[-]/g, "\\-")}(_v3)?_\\d+-\\d+(_v\\d+)?$`);
+        const xName = new RegExp(`^${fileId(it).replace(/[-]/g, "\\-")}(_v3)?_\\d+-\\d+(_v\\d+)?$`);
         const bad = it.x.find((x) => !Array.isArray(x) || !xName.test(String(x[0])) || !finite(x[1]) || !(x[2] > 0));
         if (bad) errors.push(`${where} : extrait mal formé ou au nom d'un autre son (${bad && bad[0]})`);
         else
@@ -137,7 +140,7 @@ for (const album of samples.albums) {
       // 15/12/2026 (INFRA : « tout en local ») : e = le sample en entier depuis son fichier [nom, début, durée] ;
       // fichier de plus de 8 min : 3 min au plus autour du passage. Il couvre tous les passages.
       if ("e" in it) {
-        const eName = new RegExp(`^${it.y.replace(/[-]/g, "\\-")}_e\\d+-\\d+$`);
+        const eName = new RegExp(`^${fileId(it).replace(/[-]/g, "\\-")}_e\\d+-\\d+$`);
         const e = it.e;
         if (!Array.isArray(e) || !eName.test(String(e[0])) || !finite(e[1]) || !(e[2] > 0) || e[2] > 480 + 1)
           errors.push(`${where} : e mal formé (${e && e[0]})`);

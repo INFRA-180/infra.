@@ -1028,6 +1028,7 @@
       } else {
         const embedUrl = buildYouTubeEmbedUrl(active.youtubeId, Boolean(options.autoplay));
         if (embedUrl !== clipState.currentSrc) {
+          if (typeof CustomEvent === "function") document.dispatchEvent(new CustomEvent("infra:autre-son")); // un sample en cours se tait
           parts.iframe.src = embedUrl;
           clipState.currentSrc = embedUrl;
         }
@@ -1262,7 +1263,7 @@
   "use strict";
   if (typeof document === "undefined" || typeof window === "undefined") return;
   if (typeof document.createElement !== "function" || !document.head) return;
-  var VERSION = "bibliotheque-v144-20261221";
+  var VERSION = "bibliotheque-v145-20261224";
   try {
     var script = document.currentScript;
     if (!script || !script.src) return;

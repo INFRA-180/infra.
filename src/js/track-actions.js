@@ -476,7 +476,10 @@ import TRACK_ACTIONS_CSS from "../css/track-actions.css?raw"; // style des menus
   }
   function logoMenu(el, x, y, viaKeyboard) {
     const url = siteRoot();
-    showMenu({ title: "INFRA.", album: "Le site" }, el, x, y, viaKeyboard, [
+    const pwa = window.InfraInstall;
+    const items = pwa && pwa.possible() ? [["dl", "Télécharger le site", pwa.ouvrir], "-"] : [];
+    showMenu({ title: "INFRA", point: true, album: "Le site" }, el, x, y, viaKeyboard, [
+      ...items,
       ["share", "Partager le site…", function () { shareUrl("INFRA.", url, el); }],
       ["link", "Copier le lien du site", function () { copyLink(url); }]
     ], x !== null);
@@ -573,6 +576,7 @@ import TRACK_ACTIONS_CSS from "../css/track-actions.css?raw"; // style des menus
         return `<button type="button" role="menuitem" data-ta="${i}">${ICON[it[0]] || ""}<span>${esc(it[1])}</span></button>`;
       }).join("");
     box.querySelector(".ta-head b").textContent = t.title;
+    if (t.point) box.querySelector(".ta-head b").insertAdjacentHTML("beforeend", '<i class="infra-pt" aria-hidden="true"></i>');
     box.querySelector(".ta-head span").textContent = t.album;
     box.querySelectorAll("[data-ta]").forEach(function (b) {
       if (items[Number(b.getAttribute("data-ta"))][3] === "keep") b.setAttribute("aria-haspopup", "true");
@@ -673,6 +677,10 @@ import TRACK_ACTIONS_CSS from "../css/track-actions.css?raw"; // style des menus
     if (now < swallowClickUntil && (targetFrom(e.target) || (menu && (menu.box.contains(e.target) || menu.scrim === e.target)))) { e.preventDefault(); e.stopImmediatePropagation(); swallowClickUntil = 0; }
   }, true);
   // Retour (historique) : le menu et la carte de partage ne restent pas ouverts sur la page d'avant (audit 19/11).
+  // Le bouton Retour de l'accueil (bibliotheque.js) passe d'abord : il ferme une seule chose à la fois.
+  window.addEventListener("popstate", function (e) {
+    if (window.InfraRetourPop) window.InfraRetourPop(e);
+  });
   window.addEventListener("popstate", function () {
     closeMenu();
     const card = document.getElementById("infraShareDialog");
@@ -751,6 +759,7 @@ import TRACK_ACTIONS_CSS from "../css/track-actions.css?raw"; // style des menus
     });
     return creditsJs;
   }
+  window.InfraOpenCredits = openCredits; // fin des pages d’album
   function openCredits(kind, a, b) {
     creditsApi()
       .then(function (api) { return kind === "album" ? api.openAlbum(a) : api.openTrack(a, b); })

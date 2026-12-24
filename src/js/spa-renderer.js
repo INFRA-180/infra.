@@ -456,7 +456,7 @@
         const textNode = Array.from(back.childNodes).find(function (node) {
           return node.nodeType === 3;
         });
-        const text = label || "Bibliothèque";
+        const text = label || "Musique";
         if (textNode) textNode.nodeValue = text;
         else back.appendChild(document.createTextNode(text));
       }

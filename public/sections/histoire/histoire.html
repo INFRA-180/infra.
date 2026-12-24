@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Histoire</title>
+<link rel="stylesheet" href="../samples_monde/commun.css?v=8">
+<style>
+/* Histoire (INFRA, 21/12/2026) : « simplifier sans perdre le fond ». Une époque à la fois : une grande image, une phrase
+   forte, le reste du texte, les fiches et les sources au toucher. Jamais de cadre. */
+.page { padding-bottom: 24px !important; }
+.epo { animation: venir .35s cubic-bezier(.2,.8,.2,1); } @keyframes venir { from { opacity: 0; transform: translateY(10px); } }
+.part { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 56px; align-items: center; margin-top: 88px; }
+.part:first-child { margin-top: 12px; }
+.part.inv { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } .part.inv .mots { order: 2; }
+.an { font-size: clamp(88px, 11vw, 168px); font-weight: 800; letter-spacing: -.06em; line-height: .8; margin: 0 0 32px -.04em; }
+.sur { margin: 0 0 10px; font-size: 15px; color: #666; }
+.mots h2 { margin: 0; font-size: clamp(28px, 2.9vw, 42px); line-height: 1.04; letter-spacing: -.03em; font-weight: 800; text-wrap: balance; }
+.fort { margin: 18px 0 0; font-size: 19px; line-height: 1.5; color: #222; max-width: 46ch; }
+.reste { margin: 12px 0 0; font-size: 17px; line-height: 1.6; color: #444; max-width: 52ch; } .reste[hidden] { display: none; }
+.plus { margin-top: 14px; font-size: 16px; }
+.im { all: unset; display: block; cursor: zoom-in; min-width: 0; } .im .c { display: block; overflow: hidden; border-radius: 6px; background: #eee; }
+.im img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.im small { display: block; margin-top: 8px; font-size: 14px; line-height: 1.35; color: #555; }
+.une .c { aspect-ratio: 4 / 3; }
+.suite { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 20px; margin-top: 28px; } .suite .c { aspect-ratio: 3 / 2; } .suite.seule { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.t3 { margin: 56px 0 18px; font-size: 21px; font-weight: 800; letter-spacing: -.02em; } .t3 small { font-size: 15px; font-weight: 400; letter-spacing: 0; color: #666; margin-left: 8px; }
+.lieux { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; } .lieux .c { aspect-ratio: 1; }
+.lieux .im, .mach .im { cursor: pointer; } .lieux b, .mach b { display: block; margin-top: 8px; font-size: 16px; line-height: 1.25; }
+.mach { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 28px 20px; align-items: start; }
+.mach .c { aspect-ratio: 4 / 3; background: none; border-radius: 0; } .mach img { object-fit: contain; } .mach small { margin-top: 2px; }
+.sansph { margin: 22px 0 0; font-size: 16px; color: #555; line-height: 1.8; } .sansph small { color: #777; font-size: 14px; }
+.fin { margin: 72px 0 0; padding-top: 28px; border-top: 1px solid var(--trait); font-size: 19px; line-height: 1.5; max-width: 60ch; }
+.pied { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-top: 80px; padding-top: 24px; border-top: 2px solid var(--ink); }
+.pied button { all: unset; cursor: pointer; } .pied small { display: block; font-size: 15px; color: #666; } .pied b { font-size: clamp(30px, 4vw, 52px); font-weight: 800; letter-spacing: -.04em; line-height: 1.05; }
+.pied button:last-child { text-align: right; margin-left: auto; }
+.sources { margin-top: 26px; font-size: 14px; color: #666; } .sources summary { cursor: pointer; } .sources a { color: #666; display: inline-block; margin: 6px 18px 0 0; }
+.fiche .grand { width: 100%; aspect-ratio: 4 / 3; background: transparent center / contain no-repeat; margin-top: 14px; } .fiche .grand.ph { background-size: cover; border-radius: 6px; cursor: zoom-in; }
+.fiche .cr { font-size: 14px; color: #666; margin-top: 6px; } .fiche .cr a { color: #666; }
+button:focus-visible { outline: 2px solid var(--rouge) !important; outline-offset: 4px; }
+@media (hover: hover) { .im:hover img { transform: scale(1.025); } .im:hover b, .pied button:hover b { text-decoration: underline; text-decoration-color: var(--rouge); text-decoration-thickness: 2px; text-underline-offset: 4px; } }
+@media (max-width: 760px) {
+  .part, .part.inv { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 60px; } .part .mots, .part.inv .mots { order: 0; }
+  .an { font-size: 96px; margin-bottom: 20px; } .fort { font-size: 18px; }
+  .suite, .lieux { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-right: calc(-1 * var(--pad)); padding-right: var(--pad); }
+  .suite::-webkit-scrollbar, .lieux::-webkit-scrollbar { display: none; }
+  .suite .im { flex: 0 0 78%; scroll-snap-align: start; } .lieux .im { flex: 0 0 42%; scroll-snap-align: start; }
+  .suite.seule .im { flex-basis: calc(100% - var(--pad)); }
+  .mach { grid-template-columns: 1fr 1fr; gap: 22px 16px; } .t3 { margin-top: 44px; } .pied { margin-top: 56px; }
+}
+@media (prefers-reduced-motion: reduce) { .epo { animation: none; } .im img { transition: none; } }
+</style>
+<script src="../dans.js"></script>
+</head>
+<body>
+<div class="page"><div id="epoque"></div></div>
+<div class="voile" id="voile"></div>
+<aside class="fiche" id="fiche" aria-hidden="true"></aside>
+<script src="../outils_monde/temps.js"></script>
+<script src="../outils_monde/epoques.js"></script>
+<script src="../outils_monde/vst.js"></script>
+<script src="images.js"></script>
+<script src="histoire.js"></script>
+</body>
+</html>

@@ -379,7 +379,7 @@
         back.innerHTML =
           '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6-6 6 6 6"/></svg>';
         // Au nom de l'écran du dessous quand la fiche est ouverte par-dessus une autre (lot Nav-2).
-        back.appendChild(document.createTextNode(back.getAttribute("data-back-label") || "Bibliothèque"));
+        back.appendChild(document.createTextNode(back.getAttribute("data-back-label") || "Musique"));
       }
       const isPlaylist =
         document.body.classList.contains("playlist-screen") || !!page.querySelector(".playlist-hero-art");
@@ -390,7 +390,9 @@
       const metaRow = document.createElement("div");
       metaRow.className = "bib-meta-row";
       metaRow.append(metadata, actions);
-      info.append(heading, metaRow);
+      // Phrase d'INFRA sous le titre (22/12/2026), absente si l'album n'en a pas.
+      const phrase = page.querySelector(":scope > .album-phrase");
+      info.append(...[heading, phrase, metaRow].filter(Boolean));
       header.classList.add("bib-collection-hero");
       header.append(artwork, info);
     }
@@ -468,8 +470,145 @@
         })
         .catch(function () {});
     }
-    const ALBUM_MODE_KEY = "infra.album.mode";
+    // Fin de page (INFRA, 21/12/2026 : « à la fin d'une page, est-ce qu'on met les crédits de la musique ») :
+    // une phrase de crédits, la fiche complète de l'album en un geste, puis l'album suivant. Jamais de cul-de-sac.
+    function setupAlbumEnd(section) {
+      const page = section && section.closest("main.page");
+      const m = /\/music\/([a-z0-9-]+)-infra(?:\.html)?$/.exec(window.location.pathname);
+      if (!page || !m || page.querySelector("[data-alb-fin]")) return;
+      const url = new URL("data/catalog.json", samplesSiteRoot());
+      if (window.INFRA_BUILD_TAG) url.searchParams.set("v", window.INFRA_BUILD_TAG);
+      fetch(url, { credentials: "same-origin" })
+        .then(function (r) {
+          return r.ok ? r.json() : null;
+        })
+        .then(function (j) {
+          const albums = (j && j.albums) || [];
+          const i = albums.findIndex(function (a) {
+            return a.id === m[1];
+          });
+          if (i < 0 || !page.isConnected || page.querySelector("[data-alb-fin]")) return;
+          const next = albums[(i + 1) % albums.length];
+          const fin = document.createElement("footer");
+          fin.className = "alb-fin";
+          fin.setAttribute("data-alb-fin", "");
+          const credits = document.createElement("p");
+          credits.textContent = "Production, mixage et mastering : INFRA, à Marseille. ";
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = "Tous les crédits de l’album";
+          button.addEventListener("click", function () {
+            if (window.InfraOpenCredits) window.InfraOpenCredits("album", m[1]);
+          });
+          credits.appendChild(button);
+          const link = document.createElement("a");
+          link.className = "alb-suivant";
+          link.href = samplesSiteRoot() + next.page;
+          const img = document.createElement("img");
+          img.src = samplesSiteRoot() + next.thumb;
+          img.alt = "";
+          img.width = 96;
+          img.height = 96;
+          img.loading = "lazy";
+          const text = document.createElement("span");
+          text.textContent = "Album suivant";
+          const title = document.createElement("b");
+          title.textContent = next.title;
+          text.appendChild(title);
+          link.append(img, text);
+          fin.append(credits, link);
+          page.appendChild(fin);
+        })
+        .catch(function () {});
+    }
+    // Titres en colonnes (INFRA, 21/12/2026) : la pochette couvre l'en-tête et toutes les lignes de titres, plus
+    // une dernière ligne souple (1fr) qui prend seule la hauteur en trop de la pochette ; sinon la grille
+    // l'étalait sur les lignes de titres, espacées pour rien. Une valeur par nombre de colonnes (2, 3, 4).
+    function setAlbumGridRows(section, count) {
+      [2, 3, 4].forEach(function (k) {
+        const r = Math.ceil(count / k);
+        section.style.setProperty(`--alb-rows${k}`, `${"auto ".repeat(r + 1)}1fr`);
+        section.style.setProperty(`--alb-span${k}`, `1 / span ${r + 2}`);
+      });
+    }
+    // Le premier écran = l'album ; ce lien descend au deuxième (INFRA, 22/12/2026 : « une deuxième page en bas avec les samples »)
+    function versSamples(seg, n) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "alb-vers";
+      // Les ciseaux de l'onglet Samples (INFRA, 22/12/2026 : « juste marqué sample, ou un pictogramme »)
+      b.setAttribute("aria-label", n > 1 ? `Samples : ${n}` : "Samples : 1");
+      b.innerHTML =
+        '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.7" cy="7.5" r="2.4"/><circle cx="6.7" cy="16.5" r="2.4"/><path d="M8.74 8.76 19.7 15.5M8.74 15.24 19.7 8.5"/></svg><span>Samples</span>';
+      b.addEventListener("click", function () {
+        const calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        seg.scrollIntoView({ behavior: calme ? "auto" : "smooth", block: "start" });
+      });
+      return b;
+    }
+    // Un sample écrit, sans écoute : [titre, artiste, année, pays…]
+    let regions = null;
+    function nomEtSous(titre, sous) {
+      const d = document.createElement("div");
+      const b = document.createElement("b");
+      const s = document.createElement("small");
+      b.dir = "auto";
+      b.textContent = titre;
+      s.textContent = sous;
+      d.append(b, s);
+      return d;
+    }
+    function sourceEcrite(x) {
+      try {
+        regions = regions || new Intl.DisplayNames(["fr"], { type: "region" });
+      } catch (_e) { /* vieux navigateur : sans le pays */ }
+      return nomEtSous(x[0], [x[1], x[2], x[3] && regions ? regions.of(x[3]) : ""].filter(Boolean).join(" · "));
+    }
+    // [titre, artiste, année, pays, ville, , album, n° de piste]
+    function sourcesConnues(albumTitle) {
+      const url = new URL("data/credits-monde.json", samplesSiteRoot());
+      if (window.INFRA_BUILD_TAG) url.searchParams.set("v", window.INFRA_BUILD_TAG);
+      const want = String(albumTitle).trim().toUpperCase();
+      return fetch(url, { credentials: "same-origin" })
+        .then(function (r) {
+          return r.ok ? r.json() : null;
+        })
+        .then(function (j) {
+          const list = [];
+          ((j && j.s) || []).forEach(function (x) {
+            // x[9] : les reprises du même sample, [album, n° de piste]
+            [[x[6], x[7]]].concat(x[9] || []).forEach(function (r) {
+              if (String(r[0] || "").trim().toUpperCase() === want) list.push([...x.slice(0, 6), r[0], r[1]]);
+            });
+          });
+          return list;
+        });
+    }
+    // Albums sans extraits à écouter (ALEXANDRIA, سَلام) : leurs samples connus, en liste, avec le morceau où ils sont.
+    function albumSources(section, albumTitle, names) {
+      return sourcesConnues(albumTitle)
+        .then(function (list) {
+          if (!list.length || !section.isConnected || section.querySelector("[data-alb-seg]")) return;
+          const seg = document.createElement("h3");
+          seg.className = "alb-smp-titre";
+          seg.setAttribute("data-alb-seg", "");
+          seg.textContent = "Les samples";
+          const host = document.createElement("div");
+          host.className = "alb-pairs";
+          const ul = document.createElement("ul");
+          ul.className = "alb-src";
+          list.forEach(function (x) {
+            const li = document.createElement("li");
+            li.append(sourceEcrite(x), nomEtSous(names[x[7] - 1] || "", `Titre ${x[7]}`));
+            ul.appendChild(li);
+          });
+          host.appendChild(ul);
+          section.classList.add("alb-une");
+          section.append(versSamples(seg, list.length), seg, host);
+        });
+    }
     function setupAlbumSamples(section, rows, albumTitle) {
+      if (section && rows) setAlbumGridRows(section, rows.length);
       if (!section || !albumTitle || section.querySelector("[data-alb-seg]")) return;
       const names = rows.map(function (row) {
         const n = row.querySelector(".track-name");
@@ -491,61 +630,53 @@
               return it && it.v !== 1;
             });
           });
-          if (!has || !section.isConnected || section.querySelector("[data-alb-seg]")) return;
-          const seg = document.createElement("div");
-          seg.className = "alb-seg";
+          if (!section.isConnected || section.querySelector("[data-alb-seg]")) return;
+          if (!has) return albumSources(section, albumTitle, names);
+          // Maquette navigation-album (INFRA, 21/12/2026, registre 130) : plus de bascule « Titres | Samples ».
+          // Une seule page : titres à droite de la pochette (Mac), « Les samples » (le face à face validé le
+          // 29/11, à l'identique) en dessous. La clé ALBUM_MODE_KEY n'est plus lue (rien n'est effacé).
+          const seg = document.createElement("h3");
+          seg.className = "alb-smp-titre";
           seg.setAttribute("data-alb-seg", "");
-          seg.setAttribute("role", "tablist");
-          seg.innerHTML =
-            '<button type="button" role="tab" data-alb-mode="titres">Titres</button>' +
-            '<button type="button" role="tab" data-alb-mode="samples"><i aria-hidden="true"></i>Samples</button>';
+          seg.textContent = "Les samples";
           const host = document.createElement("div");
           host.className = "alb-pairs";
-          host.hidden = true;
-          const first = section.querySelector(".track-player");
-          section.insertBefore(seg, first);
-          section.insertBefore(host, first);
-          function setMode(mode, remember) {
-            const smp = mode === "samples";
-            section.classList.toggle("alb-smp", smp);
-            host.hidden = !smp;
-            seg.querySelectorAll("[data-alb-mode]").forEach(function (b) {
-              const on = b.getAttribute("data-alb-mode") === mode;
-              b.classList.toggle("on", on);
-              b.setAttribute("aria-selected", on ? "true" : "false");
-            });
-            if (remember) {
-              try {
-                localStorage.setItem(ALBUM_MODE_KEY, mode);
-              } catch (_err) {
-                // Ignore.
+          section.classList.add("alb-une");
+          const total = album.tracks.reduce(function (n, t) {
+            return n + (t.items || []).filter(function (it) { return it && it.v !== 1; }).length;
+          }, 0);
+          section.append(versSamples(seg, total), seg, host);
+          host.innerHTML = '<p class="alb-pairs-wait">Chargement des samples…</p>';
+          loadSamplesApi()
+            .then(function (api) {
+              return api.albumPairs(album.title, host, names);
+            })
+            .then(function (ok) {
+              if (!ok) {
+                host.innerHTML = '<p class="alb-pairs-wait">Samples indisponibles pour le moment</p>';
+                return;
               }
-            }
-            if (smp && !host.firstChild) {
-              host.innerHTML = '<p class="alb-pairs-wait">Chargement des samples…</p>';
-              loadSamplesApi()
-                .then(function (api) {
-                  return api.albumPairs(album.title, host, names);
-                })
-                .then(function (ok) {
-                  if (!ok) host.innerHTML = '<p class="alb-pairs-wait">Samples indisponibles pour le moment</p>';
+              // Samples connus sans extrait à écouter (INFRA, 23/12/2026 : « il manque des samples ») : écrits à la
+              // place de « sans sample », dans la ligne du morceau.
+              return sourcesConnues(albumTitle)
+                .then(function (list) {
+                  host.querySelectorAll(".sx-pnone").forEach(function (row) {
+                    const vide = row.querySelector(".sx-pempty");
+                    const nom = row.querySelector(".sx-ptt");
+                    const n = nom ? names.indexOf(nom.textContent.trim()) + 1 : 0;
+                    const ici = n ? list.filter(function (x) { return x[7] === n; }) : [];
+                    if (!vide || !ici.length) return;
+                    vide.classList.replace("sx-pempty", "sx-pecrit");
+                    vide.replaceChildren(...ici.map(sourceEcrite));
+                  });
                 })
                 .catch(function () {
-                  host.innerHTML = '<p class="alb-pairs-wait">Samples indisponibles pour le moment</p>';
+                  // La liste écrite manque : les samples à écouter restent là.
                 });
-            }
-          }
-          seg.addEventListener("click", function (e) {
-            const b = e.target.closest && e.target.closest("[data-alb-mode]");
-            if (b) setMode(b.getAttribute("data-alb-mode"), true);
-          });
-          let saved = "titres";
-          try {
-            saved = localStorage.getItem(ALBUM_MODE_KEY) === "samples" ? "samples" : "titres";
-          } catch (_err) {
-            // Ignore.
-          }
-          setMode(saved, false);
+            })
+            .catch(function () {
+              host.innerHTML = '<p class="alb-pairs-wait">Samples indisponibles pour le moment</p>';
+            });
         })
         .catch(function () {
           // Hors ligne ou fichier absent : la page reste comme avant, sans bouton.
@@ -599,6 +730,7 @@
       if (!document.body.classList.contains("playlist-screen") && !section.closest("main.page")?.querySelector(".playlist-hero-art")) {
         setupAlbumSamples(section, rows, getCurrentAlbumTitle());
         setupCoverCredit(section);
+        setupAlbumEnd(section);
       }
 
       const pageHref = toAbsoluteUrl(window.location.pathname);

@@ -1,0 +1,75 @@
+/* Merci (INFRA, 21/12/2026) : hommage à J Dilla, Nujabes et Samurai Champloo. Un seul motif, le point rouge du logo :
+   l'anneau de Dilla, la boucle de Nujabes, le soleil de Champloo. Jamais de cadre. */
+.page { padding-bottom: 60px !important; } p { margin: 0; } figure { margin: 0; }
+.ouv { padding: 24px 0 0; }
+.ouv h1.geant { margin: 0 0 0 -.05em !important; font-size: clamp(92px, 23vw, 330px) !important; line-height: .8 !important; letter-spacing: -.07em !important; font-weight: 800 !important; white-space: nowrap; }
+.geant i { display: inline-block; width: .19em; height: .19em; border-radius: 50%; background: var(--rouge); margin-left: .05em; }
+.mot { margin-top: 48px; font-size: clamp(22px, 2.5vw, 34px); line-height: 1.28; letter-spacing: -.02em; font-weight: 600; max-width: 27em; text-wrap: pretty; }
+.trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 72px; }
+.trois button { all: unset; cursor: pointer; min-width: 0; } .trois span { display: block; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #111; }
+.trois img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.trois b { display: block; margin-top: 18px; font-size: clamp(19px, 2vw, 28px); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; } .trois small { font-size: 16px; color: #666; }
+.jour { margin-top: 150px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 56px; align-items: end; }
+.jour .d { font-size: clamp(50px, 8.6vw, 128px); line-height: .88; font-weight: 800; letter-spacing: -.06em; } .jour .d em { font-style: normal; color: var(--rouge); }
+.txt p { font-size: 19px; line-height: 1.55; color: #222; max-width: 36em; } .txt p + p { margin-top: 16px; }
+.chap { margin-top: 170px; }
+.chap > header { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 56px; align-items: center; }
+/* Le titre à mi-hauteur de la photo ; les deux tiennent ensemble dans le premier écran */
+@media (min-width: 761px) { .chap > header:has(figure) > div { padding-bottom: 28px; } .chap > header figure.une { width: min(100%, calc((var(--ecran, 80vh) - 180px) * 1.25)); justify-self: end; } }
+.chap h2 { margin: 0; font-size: clamp(56px, 8.4vw, 124px); line-height: .84; letter-spacing: -.06em; font-weight: 800; }
+.chap .vie { margin-top: 20px; font-size: 17px; color: #555; line-height: 1.45; }
+.phrase { margin: 26px 0 0; font-size: clamp(24px, 2.7vw, 38px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; text-wrap: balance; }
+figure span { display: block; overflow: hidden; border-radius: 6px; background: #eee; } figure img { display: block; width: 100%; height: 100%; object-fit: cover; }
+figcaption { margin-top: 8px; font-size: 14px; line-height: 1.4; color: #555; } figcaption a { color: #666; }
+.une span { aspect-ratio: 5 / 4; } .haut span { aspect-ratio: 4 / 5; } .large span { aspect-ratio: 21 / 10; } .large { margin-top: 64px; } .trd span { aspect-ratio: 3 / 2; }
+.deux { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 72px; margin-top: 72px; align-items: center; } .deux.t { align-items: start; }
+h3 { margin: 0 0 18px; font-size: clamp(27px, 3vw, 42px); line-height: 1.04; letter-spacing: -.035em; font-weight: 800; text-wrap: balance; }
+.rond { width: 100%; max-width: 540px; margin: 0 auto; } .rond svg { display: block; width: 100%; height: auto; overflow: visible; }
+.coup { transform-origin: 200px 200px; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.jouer { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 14px; margin-top: 28px; font-size: 19px; font-weight: 800; min-height: 48px; }
+.jouer svg { width: 48px; height: 48px; flex: none; }
+.poses { display: flex; gap: 26px; margin-top: 18px; flex-wrap: wrap; } .poses .bt { padding: 10px 0; } .pose { min-height: 5em; margin-top: 8px !important; }
+.leg { display: flex; gap: 8px 22px; flex-wrap: wrap; margin-top: 18px; font-size: 15px; color: #555; } .leg i { display: inline-block; border-radius: 50%; background: #111; margin-right: 8px; vertical-align: middle; }
+.mcx, .disq, .musi { list-style: none; margin: 0; padding: 0; }
+.mcx { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 28px; } .de { font-size: 16px; line-height: 1.4; color: #666; }
+.mcx p:last-child, .musi p:last-child { font-size: 17px; line-height: 1.5; color: #333; }
+.sst { margin-top: 88px; }
+.p { display: none; } .joue .p { display: inline; } .joue .l { display: none; }
+.ec { all: unset; cursor: pointer; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; align-items: center; box-sizing: border-box; width: 100%; min-height: 44px; } .ec svg { width: 34px; height: 34px; color: #111; }
+.ec small, .de small { display: block; font-size: 14px; color: #666; line-height: 1.35; } .ec b { font-size: 23px; line-height: 1.1; letter-spacing: -.03em; font-weight: 800; } .ec.or { font-size: 16px; line-height: 1.35; color: #444; align-items: start; }
+.mcx .de.sans { padding-left: 48px; min-height: 44px; color: #444; } .mcx .ec:not(.or) { margin: 14px 0 10px; } .mcx li > p:last-child { padding-left: 48px; }
+.ec.la svg { color: var(--rouge); } .ec.la b, .ec.la.or span { text-decoration: underline; text-decoration-color: var(--rouge); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.sel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 48px; } .sel ol { list-style: none; margin: 0; padding: 0; } .sel h4 { margin: 0 0 10px; font-size: 27px; letter-spacing: -.035em; font-weight: 800; } .sel li { border-top: 1px solid var(--trait); padding: 11px 0; } .sel .ec b { font-size: 19px; }
+.rang { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 64px; } .rang span { aspect-ratio: 1; } .paire { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 64px; }
+.pas { list-style: none; margin: 0; padding: 0; counter-reset: p; } .pas li { counter-increment: p; display: grid; grid-template-columns: 52px minmax(0, 1fr); font-size: 18px; line-height: 1.5; color: #333; margin-top: 22px; } .pas li::before { content: counter(p); font-size: 38px; line-height: .9; font-weight: 800; letter-spacing: -.05em; color: var(--rouge); } .pas b { color: #111; }
+.tourne { transform-origin: 200px 200px; animation: tour 9s linear infinite; } .tourne.b { animation-duration: 18s; } .tourne.c { animation-duration: 36s; } @keyframes tour { to { transform: rotate(360deg); } }
+.soleil { position: relative; margin-top: 40px; height: min(72vw, 880px); isolation: isolate; display: grid; place-items: center; } .soleil::before { content: ""; position: absolute; height: 100%; aspect-ratio: 1; border-radius: 50%; background: var(--rouge); top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.soleil figure { width: 64%; } .soleil figure span { position: relative; } .soleil span { aspect-ratio: 16 / 9; } .soleil figcaption { position: absolute; top: 100%; left: 0; right: 0; text-align: center; }
+.edo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 28px; font-size: 17px; line-height: 1.5; color: #333; } .edo b { display: block; font-size: 25px; letter-spacing: -.03em; line-height: 1.1; margin-bottom: 8px; color: #111; }
+.musi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 28px; } .musi .pt span { aspect-ratio: 1; border-radius: 50%; } .musi .pt figcaption { font-size: 13px; } .musi .vide { aspect-ratio: 1; border-radius: 50%; background: #111; }
+.musi h4 { margin: 18px 0 2px; font-size: 24px; letter-spacing: -.03em; line-height: 1.1; font-weight: 800; } .musi .de { margin-bottom: 10px; } .musi em { font-style: italic; }
+.disq li { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 28px; align-items: center; margin-top: 26px; } .disq img { width: 116px; height: 116px; object-fit: cover; border-radius: 4px; display: block; }
+.disq h4 { margin: 0; font-size: 25px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; } .pts { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 8px; } .pts i { width: 22px; height: 22px; }
+.pts i, .musi h4 i, .leg .k { border-radius: 50%; display: inline-block; box-sizing: border-box; } .musi h4 i, .leg .k { width: 16px; height: 16px; margin-right: 9px; }
+i.nu { background: var(--rouge) !important; } i.fo { background: #111 !important; } i.fa { background: #a9a9a9 !important; } i.ts { background: none !important; border: 3px solid #111; }
+.ici { margin-top: 170px; } .ici h2 { margin: 0 0 20px; font-size: clamp(42px, 6vw, 88px); line-height: .9; letter-spacing: -.055em; font-weight: 800; }
+.tit { all: unset; cursor: pointer; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 22px; align-items: center; padding: 20px 0; width: 100%; box-sizing: border-box; border-top: 1px solid var(--trait); } .tit svg { width: 56px; height: 56px; } .tit b { display: block; font-size: clamp(26px, 3.4vw, 46px); letter-spacing: -.04em; line-height: 1; font-weight: 800; } .tit small { display: block; margin-top: 6px; font-size: 17px; color: #555; }
+.titres { margin-top: 40px; } .titres .ec { padding: 0 0 22px 11px; grid-template-columns: 34px minmax(0, 1fr); gap: 33px; }
+.sources { margin-top: 90px; font-size: 14px; color: #666; } .sources summary { cursor: pointer; padding: 8px 0; } .sources a { color: #666; display: block; margin-top: 6px; overflow-wrap: anywhere; }
+button:focus-visible { outline: 2px solid var(--rouge) !important; outline-offset: 4px; }
+@media (hover: hover) { .trois button:hover img { transform: scale(1.04); } .trois button:hover b, .tit:hover b, .jouer:hover, .ec:hover b, .ec.or:hover span { text-decoration: underline; text-decoration-color: var(--rouge); text-decoration-thickness: 3px; text-underline-offset: 6px; } }
+@media (max-width: 760px) {
+  .ouv { padding-top: 12px; } .mot { margin-top: 30px; } .trois { gap: 12px; margin-top: 44px; } .trois b { font-size: 16px; margin-top: 10px; } .trois small { font-size: 14px; }
+  .jour, .chap > header, .deux, .mcx, .edo, .sel { grid-template-columns: minmax(0, 1fr); } .jour { margin-top: 88px; } .chap, .ici { margin-top: 104px; } .chap > header figure { order: -1; margin-bottom: 28px; }
+  .deux { gap: 32px; margin-top: 56px; } .mcx, .edo { gap: 32px; } .sst { margin-top: 64px; } .txt p { font-size: 18px; }
+  .musi { grid-template-columns: 1fr 1fr; gap: 36px 18px; } .rang { grid-template-columns: 1fr 1fr; gap: 20px 14px; margin-top: 48px; } .paire { grid-template-columns: minmax(0, 1fr); margin-top: 48px; } .poses { gap: 20px; } .soleil { height: 90vw; } .soleil figure { width: 100%; } .large span { aspect-ratio: 3 / 2; }
+  .disq li { grid-template-columns: 72px minmax(0, 1fr); gap: 18px; align-items: start; } .disq img { width: 72px; height: 72px; } .pts { gap: 5px; } .pts i { width: 17px; height: 17px; }
+}
+@media (max-width: 400px) { .musi p:last-child { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .tourne { animation: none; } .coup, .trois img { transition: none; } }
+.pied { display: flex; justify-content: space-between; gap: 24px; margin-top: 120px; border-top: 1px solid var(--trait); padding-top: 26px; } .pied button { all: unset; cursor: pointer; min-height: 48px; } .pied button:last-child { text-align: right; margin-left: auto; } .pied small { display: block; font-size: 15px; color: #666; } .pied b { font-size: clamp(24px, 3vw, 42px); letter-spacing: -.04em; font-weight: 800; line-height: 1.1; }
+@media (max-width: 760px) { .pied { margin-top: 80px; } }
+/* Une photo tient toujours entière dans l'écran (--ecran : hauteur libre, donnée par ../dans.js) */
+figure > span { max-height: calc(var(--ecran, 80vh) - 60px); }
+/* Lecture : le triangle seul, sans rond (INFRA, 24/12/2026) */
+.jouer .lec, .tit .lec, .sons .tit .lec, .cmd .lec { color: var(--rouge); }

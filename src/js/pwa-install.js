@@ -274,7 +274,7 @@
       root.innerHTML = [
         '<div class="bib-install-in">',
         '  <div class="bib-install-tx">',
-        "    <strong>Ajouter INFRA. à l’écran d’accueil</strong>",
+        "    <strong>Ajouter INFRA<i class='infra-pt' aria-hidden='true'></i> à l’écran d’accueil</strong>",
         '    <span class="bib-install-steps" data-pwa-steps></span>',
         "  </div>",
         '  <button class="bib-install-close" type="button" data-pwa-browser aria-label="Fermer" title="Fermer">' +
@@ -292,17 +292,12 @@
       return root;
     }
 
-    // Installation discrète (INFRA, 13/11/2026) : pas de bandeau automatique, pas d'entrée dans la carte
-    // de partage. Un petit pictogramme en haut à droite de l'accueil pendant les deux premières visites,
-    // retiré dès la troisième ; jamais une fois installé. Un geste : fenêtre d'installation du navigateur
-    // quand il en a une, sinon le petit bandeau avec les étapes en pictogrammes (seulement à la demande).
+    // Installation (INFRA, 22/12/2026 : « faudrait l'enlever… un clic droit dessus, télécharger le site ») : plus aucun
+    // bouton sur l'accueil. Elle se découvre au clic droit sur le logo (track-actions.js, logoMenu). Un geste : fenêtre
+    // d'installation du navigateur quand il en a une, sinon le petit bandeau avec les étapes en pictogrammes.
     const INSTALL_STATE_KEY = "infra_pwa_install_v2";
     const VISIT_SESSION_KEY = "infra_pwa_visit_v2";
-    const ICON_VISITS = 2;
-    const ICON_INSTALL =
-      '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11m-4.2-4.2L12 14.5l4.2-4.2"/><path d="M5 15.5v2.2A2.3 2.3 0 0 0 7.3 20h9.4a2.3 2.3 0 0 0 2.3-2.3v-2.2"/></svg>';
     let deferredPrompt = null;
-    let lastAdminMode = false;
 
     function readInstallState() {
       let state = {};
@@ -344,14 +339,14 @@
       state.installed = true;
       writeInstallState(state);
       hideBanner();
-      initPwaInstallPrompt(lastAdminMode);
+      initPwaInstallPrompt();
     }
 
     window.addEventListener("beforeinstallprompt", function (event) {
       // Le site propose lui-même l'installation (pictogramme discret).
       event.preventDefault();
       deferredPrompt = event;
-      initPwaInstallPrompt(lastAdminMode);
+      initPwaInstallPrompt();
     });
     window.addEventListener("appinstalled", function () {
       deferredPrompt = null;
@@ -403,47 +398,15 @@
       root.setAttribute("aria-hidden", "false");
     }
 
-    function ensureInstallIcon(hero) {
-      let button = hero.querySelector("[data-pwa-icon]");
-      if (button) return button;
-      button = document.createElement("button");
-      button.type = "button";
-      button.className = "bib-install-icon";
-      button.dataset.pwaIcon = "";
-      button.setAttribute("aria-label", "Installer INFRA.");
-      button.title = "Installer INFRA.";
-      button.innerHTML = ICON_INSTALL;
-      button.addEventListener("click", function () {
-        if (deferredPrompt) {
-          promptNative();
-          return;
-        }
-        openStepsBanner();
-      });
-      hero.appendChild(button);
-      return button;
+    // La page change ou le site vient d'être installé : le bandeau se ferme.
+    function initPwaInstallPrompt() {
+      if (isInstalled()) hideBanner();
     }
 
-    function initPwaInstallPrompt(adminMode) {
-      lastAdminMode = Boolean(adminMode);
-      const kind = getInstallBrowserKind();
-      const hero = document.querySelector("body.home-screen header.hero");
-      const show =
-        !adminMode &&
-        Boolean(hero) &&
-        !isInstalled() &&
-        readInstallState().visits <= ICON_VISITS &&
-        (Boolean(deferredPrompt) || kind !== "other");
-
-      document.querySelectorAll("[data-pwa-icon]").forEach(function (icon) {
-        if (!show || icon.parentElement !== hero) icon.hidden = true;
-      });
-      if (!show) {
-        hideBanner();
-        return;
-      }
-      ensureInstallIcon(hero).hidden = false;
-    }
+    window.InfraInstall = {
+      possible: () => !isInstalled() && (Boolean(deferredPrompt) || getInstallBrowserKind() !== "other"),
+      ouvrir: () => (deferredPrompt ? promptNative() : openStepsBanner())
+    };
 
     return {
       getIosBrowserKind,

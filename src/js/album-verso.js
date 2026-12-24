@@ -163,7 +163,7 @@
       var dates = al ? Object.values(al).map(function (x) { return x.s; }).concat(Object.values(al).map(function (x) { return x.e; })).filter(Boolean).sort() : [];
       var nS = sa ? sa.tracks.reduce(function (n, t) { return n + t.items.length; }, 0) : 0;
       if (!T.length && al) Object.keys(al).forEach(function (k) { T.push({ n: +k, t: al[k].t, d: "" }); });
-      var moi = 'INFRA<i class="av-pt"></i>', txt0;
+      var moi = 'INFRA<i class="infra-pt"></i>', txt0;
       var an = dates.length ? dates[dates.length - 1].slice(0, 4) : "", src = esc(img.currentSrc || img.src);
       var sec = T.reduce(function (n, t) { var m = /(\d+):(\d{2})/.exec(t.d || ""); return n + (m ? +m[1] * 60 + +m[2] : 0); }, 0);
       // le lexique d'INFRA : la famille du titre de l'album et ce qu'il veut dire

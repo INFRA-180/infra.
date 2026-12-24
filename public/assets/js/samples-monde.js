@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  const VIEWS = [["pays", "Par pays"], ["date", "Par date"], ["genre", "Par genre"], ["labels", "Par label"], ["voyage", "Comment ça marche"]];
+  const VIEWS = [["date", "Par date"], ["pays", "Par pays"], ["genre", "Par genre"], ["labels", "Par label"], ["voyage", "Comment ça marche"]];
   const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const jourFr = d => d ? +d.slice(8, 10) + " " + MOIS[+d.slice(5, 7) - 1] + " " + d.slice(0, 4) : "";
@@ -418,11 +418,11 @@
     function montrer(i) {
       const m = L[i], s = m.s[0], v = m.v[0], tr = traitement(s), B = (D.bios || {})[s.a], an = annees(s);
       MCel.innerHTML =
-        '<div class="smo-morceau"><img src="' + esc(ASSET(m.cov)) + '" alt=""><div><p class="smo-tp smo-tp0">Morceau d\'INFRA</p><h3 class="smo-mt">' + esc(m.tr) + "</h3><p>" + esc(m.al) + (m.d ? " · commencé le " + jourFr(m.d) + " à Marseille" : "") + "</p></div></div>" +
+        '<div class="smo-morceau"><img src="' + esc(ASSET(m.cov)) + '" alt=""><div><p class="smo-tp smo-tp0">Morceau d\'INFRA<i class="infra-pt" aria-hidden="true"></i></p><h3 class="smo-mt">' + esc(m.tr) + "</h3><p>" + esc(m.al) + (m.d ? " · commencé le " + jourFr(m.d) + " à Marseille" : "") + "</p></div></div>" +
         '<div class="smo-couches">' +
         '<div class="smo-cc smo-sample" data-c="0"><div class="smo-n">1 · Le sample<b>Le disque de départ</b></div><div class="smo-qui">' + Lk("s:" + s.id, "« " + esc(s.t) + " »") + "<small>" + Lk("a:" + s.a, esc(s.a)) + (s.an ? ", " + s.an : "") + (s.p ? ", " + esc(s.p) : "") + (s.g ? " · " + esc(s.g) : "") + "</small>" + bande(16) + "</div>" +
           '<div class="smo-app"><p>Un autre artiste a fait cette musique' + (s.an ? " en " + s.an : "") + (s.p ? " (" + (s.v ? ville(s.v) + ", " : "") + esc(s.p) + ")" : "") + ".</p>" + (B ? "<p>" + esc(B.qui) + "</p>" : "") + (an !== null ? "<p>" + pl(an, "an") + " plus tard, INFRA le trouve.</p>" : "") + "</div></div>" +
-        '<div class="smo-cc smo-infra" data-c="1"><div class="smo-n">2 · INFRA<b>Le support</b></div><div class="smo-qui">Il coupe le sample, le transforme, pose les drums, mixe.<small>' + (tr.length ? tr.join(" · ") : "sample joué presque tel quel") + "</small>" + bande(s.pr && s.pr.passages > 1 ? 8 : 16) + "</div>" +
+        '<div class="smo-cc smo-infra" data-c="1"><div class="smo-n">2 · INFRA<i class="infra-pt" aria-hidden="true"></i><b>Le support</b></div><div class="smo-qui">Il coupe le sample, le transforme, pose les drums, mixe.<small>' + (tr.length ? tr.join(" · ") : "sample joué presque tel quel") + "</small>" + bande(s.pr && s.pr.passages > 1 ? 8 : 16) + "</div>" +
           '<div class="smo-app">' + apprendre(s).map(x => "<p>" + x + "</p>").join("") + "<p>Puis les drums : kick, caisse claire, charleston, posés par-dessus.</p></div></div>" +
         '<div class="smo-cc smo-voix" data-c="2"><div class="smo-n">3 · La voix<b>L\'a cappella</b></div><div class="smo-qui">' + Lk("v:" + v.id, "« " + esc(v.t) + " »") + "<small>" + Lk("r:" + v.a, esc(v.a)) + (v.alb ? ", tiré de " + esc(v.alb) : "") + (v.p ? ", " + esc(v.p) : "") + "</small>" + bande(16) + "</div>" +
           '<div class="smo-app"><p>Un rappeur ou une rappeuse a fait son propre morceau. INFRA en garde la voix seule et la pose sur sa musique.</p>' + mot(v.a) + motAl(m.al) + "</div></div>" +

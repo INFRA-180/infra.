@@ -14,7 +14,9 @@
     "samples_how",
     "samples_nav",
     "bib_tab",
+    "nav_temps",
     "samples_swipe_close",
+    "samples_reduit",
     // Samples (20/11/2026) : passages et Mix, auparavant jetés faute d'être listés ici.
     "samples_part",
     "samples_seek",
@@ -144,7 +146,9 @@
     "samples_how",
     "samples_nav",
     "bib_tab",
+    "nav_temps",
     "samples_swipe_close",
+    "samples_reduit",
     // Samples (20/11/2026) : passages et Mix, auparavant jetés faute d'être listés ici.
     "samples_part",
     "samples_seek",

@@ -121,6 +121,7 @@ html[data-rg-theme] .global-transport-now-album { color: var(--rg-gris) !importa
 html[data-rg-theme] .global-transport.is-playing .global-transport-now-title::after { background-color: var(--infra-accent); }
 html[data-rg-theme] .spa-route-layer.album-screen .page > .back[data-bib-back],
 html[data-rg-theme] body.album-screen .page > .back[data-bib-back] { color: var(--rg-gris); }
+html[data-rg-theme] .album-phrase { color: var(--rg-ink); }
 html[data-rg-theme] .album-screen .bib-meta-row h2,
 html[data-rg-theme] .album-screen .bib-collection-info .bib-meta-row h2 { color: var(--rg-gris); }
 html[data-rg-theme] .bib-meta-row .album-header-actions .bib-collection-action,
@@ -134,7 +135,6 @@ html[data-rg-theme] body .global-transport .global-transport-mini-time { color: 
 html[data-rg-theme] .bib-install { background-color: color-mix(in srgb, var(--rg-panneau) 94%, transparent); background-image: none; }
 html[data-rg-theme] .bib-install-steps { color: var(--rg-gris); }
 html[data-rg-theme] .bib-install-sep { color: var(--rg-gris); }
-html[data-rg-theme] .bib-install-icon { color: var(--rg-gris); }
 html[data-rg-theme] .bib-install-close { color: var(--rg-gris); }
 html[data-rg-theme] .home-screen .bib-head h2,
 html[data-rg-theme] .home-screen [data-module-id="apps"] .module-head h2 { color: var(--rg-gris); }
@@ -209,7 +209,7 @@ html[data-rg-theme] .acc-pied button:focus-visible { text-decoration-color: var(
   html[data-rg-theme] .acc-cr .acc-v:hover,
   html[data-rg-theme] .acc-pied button:hover { text-decoration-color: var(--infra-accent); }
 }
-html[data-rg-theme] .acc-pt { background-color: var(--infra-accent); }
+html[data-rg-theme] .infra-pt { background-color: var(--infra-accent); }
 html[data-rg-theme] .acc-pied { color: var(--rg-gris); }
 html[data-rg-theme] .acc-pied u { text-decoration-color: var(--infra-accent); }
 html[data-rg-theme] .sx-all small { color: var(--rg-gris); }
@@ -221,7 +221,7 @@ html[data-rg-theme] .sx-fs .smp-ytic [fill='#fff'] { fill: var(--rg-ink); }
 html[data-rg-theme] .sx-fs .smp-ytic [stroke='#fff'] { stroke: var(--rg-ink); }
 html[data-rg-theme] .cnp .c .l { color: var(--rg-gris); }
 html[data-rg-theme] .cnp .c .s { color: var(--rg-gris); }
-html[data-rg-theme] .cnp .c .s2 { color: var(--rg-gris); }
+html[data-rg-theme] .cnp .cn-aide, html[data-rg-theme] .cnp .bas span { color: var(--rg-gris); }
 html[data-rg-theme] .cnp .bas { color: var(--rg-gris); }
 html[data-rg-theme] .cnf { background-color: var(--rg-panneau); background-image: none; }
 html[data-rg-theme] .cnf .fh p { color: var(--rg-gris); }
@@ -240,6 +240,7 @@ html[data-rg-theme] .cnf .chemin .ln { color: var(--rg-gris); }
 html[data-rg-theme] .cnf .chemin i { color: var(--rg-gris); }
 html[data-rg-theme] .cnf .h4 { color: var(--rg-gris); }
 html[data-rg-theme] .cnf .bl .pn { color: var(--rg-gris); }
+html[data-rg-theme] .cnf .etapes li::before { color: var(--rg-gris); }
 html[data-rg-theme] .cnf .jeu .jp { color: var(--rg-gris); }
 html[data-rg-theme] .cnf .jeu .jc i { color: var(--rg-gris); }
 
@@ -350,30 +351,6 @@ html[data-rg-theme] .smo-arbre button em { color: var(--rg-gris); }
 html[data-rg-theme] .smo-carte circle.smo-vpt { stroke: var(--rg-panneau); }
 
 /* credits-monde.css */
-html[data-rg-theme] .cmo-sous { color: var(--rg-gris); }
-html[data-rg-theme] .cmo-modes button { color: var(--rg-gris); }
-html[data-rg-theme] .cmo-carte .fond path { fill: var(--rg-ligne); stroke: var(--rg-panneau); }
-html[data-rg-theme] .cmo-carte .fond path[data-p]:hover { fill: var(--rg-ligne); }
-html[data-rg-theme] .cmo-carte circle { stroke: var(--rg-panneau); }
-html[data-rg-theme] .cmo-carte text { stroke: var(--rg-panneau); }
-html[data-rg-theme] .cmo-carte text .pc { fill: var(--rg-gris); }
-html[data-rg-theme] .cmo-rang { color: var(--rg-gris); }
-html[data-rg-theme] .cmo-rang i { color: var(--rg-gris); }
-html[data-rg-theme] .cmo-ln { text-decoration-color: color-mix(in srgb, var(--rg-ink) 28%, transparent); }
-html[data-rg-theme] .cmo-rang .cmo-sp .cmo-ln { color: var(--rg-gris); }
-html[data-rg-theme] .cmo-c .s2 { color: var(--rg-gris); }
-html[data-rg-theme] .cmo-pan .tp { color: var(--rg-gris); }
-html[data-rg-theme] .cmo-pan .big { color: var(--rg-gris); }
-html[data-rg-theme] .cmo-pan h4 { color: var(--rg-gris); }
-html[data-rg-theme] .cmo-pan .fermer { color: var(--rg-gris); }
-html[data-rg-theme] .cmo-row .d { color: var(--rg-gris); }
-html[data-rg-theme] .cmo-cherche::placeholder { color: var(--rg-gris); }
-html[data-rg-theme] .cmo-fam button { color: var(--rg-gris); }
-html[data-rg-theme] .cmo-lx .l { stroke: var(--rg-ligne); }
-html[data-rg-theme] .cmo-lx .hub text { stroke: var(--rg-panneau); }
-html[data-rg-theme] .cmo-lx .m circle { fill: var(--rg-ligne); }
-html[data-rg-theme] .cmo-lx .m text { fill: var(--rg-gris); }
-html[data-rg-theme] .cmo-lxl p { color: var(--rg-gris); }
 /* ===== FIN DU GÉNÉRÉ ===== */
 
 /* ---------- Thème choisi : tout le site ---------- */
@@ -418,21 +395,19 @@ html[data-rg-theme] .smo, html[data-rg-theme] .smo-tiroir {
   --smo-ink: var(--rg-ink); --smo-rouge: var(--infra-accent); --smo-trait: var(--rg-trait);
 }
 html[data-rg-theme] .cmo { --ink: var(--rg-ink); --gris: var(--rg-gris); --rouge: var(--rg-accent-texte); }
-html[data-rg-theme] .cmo-carte circle { fill: var(--infra-accent); }
 /* mots en rouge (titres en deux lignes, repères) : lisibles sur tous les fonds */
 html[data-rg-theme] .rg-titre em, html[data-rg-theme] .smo-titre em, html[data-rg-theme] .smo-infra .smo-n b,
 html[data-rg-theme] .smo-mot span, html[data-rg-theme] .smo-mrsd .smo-dh { color: var(--rg-accent-texte); }
-html[data-rg-theme] .smo-carte .smo-fond path, html[data-rg-theme] .cmo-carte .fond path {
+html[data-rg-theme] .smo-carte .smo-fond path {
   fill: color-mix(in srgb, var(--rg-ink) 14%, var(--rg-panneau)); stroke: var(--rg-panneau);
 }
-html[data-rg-theme] .smo-carte .smo-fond path.smo-t1, html[data-rg-theme] .cmo-carte .fond path.t1 { fill: color-mix(in srgb, var(--rg-ligne) 75%, var(--rg-texte, #888)); }
-html[data-rg-theme] .smo-carte .smo-fond path.smo-t2, html[data-rg-theme] .cmo-carte .fond path.t2 { fill: color-mix(in srgb, var(--rg-ligne) 75%, var(--rg-texte, #888)); }
-html[data-rg-theme] .smo-carte .smo-fond path.smo-t3, html[data-rg-theme] .cmo-carte .fond path.t3 { fill: color-mix(in srgb, var(--rg-ligne) 75%, var(--rg-texte, #888)); }
-html[data-rg-theme] .smo-carte .smo-fond path[data-k]:hover, html[data-rg-theme] .cmo-carte .fond path[data-p]:hover { fill: color-mix(in srgb, var(--rg-ink) 32%, var(--rg-panneau)); }
-html[data-rg-theme] .smo-carte circle.smo-pt, html[data-rg-theme] .cmo-carte circle { stroke: var(--rg-panneau); }
-html[data-rg-theme] .smo-carte text, html[data-rg-theme] .cmo-carte text { stroke: var(--rg-panneau); }
+html[data-rg-theme] .smo-carte .smo-fond path.smo-t1 { fill: color-mix(in srgb, var(--rg-ligne) 75%, var(--rg-texte, #888)); }
+html[data-rg-theme] .smo-carte .smo-fond path.smo-t2 { fill: color-mix(in srgb, var(--rg-ligne) 75%, var(--rg-texte, #888)); }
+html[data-rg-theme] .smo-carte .smo-fond path.smo-t3 { fill: color-mix(in srgb, var(--rg-ligne) 75%, var(--rg-texte, #888)); }
+html[data-rg-theme] .smo-carte .smo-fond path[data-k]:hover { fill: color-mix(in srgb, var(--rg-ink) 32%, var(--rg-panneau)); }
+html[data-rg-theme] .smo-carte circle.smo-pt { stroke: var(--rg-panneau); }
+html[data-rg-theme] .smo-carte text { stroke: var(--rg-panneau); }
 html[data-rg-theme] .smo-pile button.smo-sv, html[data-rg-theme] .smo-sample .smo-bande i { background-color: color-mix(in srgb, var(--infra-accent) 50%, var(--rg-panneau)); }
-html[data-rg-theme] .cmo-lx .l.pont { stroke: color-mix(in srgb, var(--infra-accent) 50%, var(--rg-panneau)); }
 html[data-rg-theme] .smo-ln { text-decoration-color: var(--rg-ligne); }
 html[data-rg-theme] .smo-ln:hover, html[data-rg-theme] .smo-ln:focus-visible { text-decoration-color: var(--infra-accent); }
 html[data-rg-theme] .alb-pochette { color: var(--rg-gris); }

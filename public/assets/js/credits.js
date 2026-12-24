@@ -522,6 +522,7 @@
     }
     var main = document.getElementById("infraGlobalAudio") || document.querySelector("audio");
     if (main && main !== ab.el && !main.paused) main.pause();
+    document.dispatchEvent(new CustomEvent("infra:autre-son")); // un sample en cours se tait aussi
     var L = w.niveaux_originaux_lufs || {}, diff = (L.morceau || 0) - (L.sample || 0);
     var eq = box.getAttribute("data-lv") === "eq";
     ab.el.volume = !eq ? 1 : Math.max(0.02, side === "m" ? (diff > 0 ? Math.pow(10, -diff / 20) : 1) : (diff < 0 ? Math.pow(10, diff / 20) : 1));

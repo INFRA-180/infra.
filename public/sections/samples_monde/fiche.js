@@ -50,7 +50,7 @@ const VUES = {
       ["Le morceau", Lk("m:" + s.al + "|" + s.tr, esc(s.tr)) + " · " + esc(s.al) + ((SM.ac || []).some(v => v.al === s.al && v.tr === s.tr) ? "<br>Avec la voix de " + [...new Set(SM.ac.filter(v => v.al === s.al && v.tr === s.tr).map(v => v.a))].map(a => Lk("r:" + a, esc(a))).join(", ") : "")],
     ];
     return { label: "« " + s.t + " »", html: '<div class="fh">' + (s.img ? '<img src="' + esc(ASSET(s.img)) + '" alt="">' : '<span class="vi"></span>') +
-      '<div><p class="tp">Sample</p><h3>« ' + esc(s.t) + ' »</h3><button class="ec" title="Maquette muette">▶ Écouter le sample</button></div></div>' +
+      '<div><p class="tp">Sample</p><h3>« ' + esc(s.t) + ' »</h3><button class="ec">▶ Écouter le sample</button></div></div>' +
       '<ol class="ch">' + etapes.map(([h, c]) => "<li><span>" + h + "</span><div>" + c + "</div></li>").join("") + "</ol>" +
       (co.length ? '<h4>Dans le même morceau</h4>' + co.map(ligneS).join("") : "") + (mm.length ? '<h4>Du même artiste</h4>' + mm.map(ligneS).join("") : "") };
   },

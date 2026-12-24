@@ -1169,7 +1169,7 @@
         (tb ? " · " + Math.round(tb) + " BPM" : "") +
         '</small><b class="sx-ptt" dir="auto">' +
         esc(title) +
-        "</b><small>INFRA.</small>" +
+        "</b><small>INFRA<i class='infra-pt' aria-hidden='true'></i></small>" +
         (chip || "") +
         "</span>"
       );
@@ -1198,7 +1198,7 @@
           '" alt="" loading="lazy" decoding="async"><i class="sx-pplay" aria-hidden="true">' + PLAY + "</i></button>" +
           '<button type="button" class="sx-ptx sx-pttx" data-smp-fs="t" aria-label="' + esc("Plein écran : " + i.track) + '"><small class="sx-pn">' +
           (i.n ? String(i.n).padStart(2, "0") : "") + (i.tb ? " · " + Math.round(i.tb) + " BPM" : "") + '</small><b class="sx-ptt" dir="auto">' + esc(i.track) +
-          '</b><small>INFRA.</small><small class="sx-pmeta">apparaît à <em>' + at + "</em></small></button>" +
+          '</b><small>INFRA<i class="infra-pt" aria-hidden="true"></i></small><small class="sx-pmeta">apparaît à <em>' + at + "</em></small></button>" +
           '<div class="sx-psbar" data-smp-pbar role="slider" tabindex="-1" aria-label="' + esc("Avancer ou reculer : " + i.t + ", puis " + i.track) + '">' +
           '<span class="sx-psg" data-seg="s" style="flex:' + sd.toFixed(1) + ' 1 0"><i></i></span><b class="sx-psdot"></b>' +
           '<span class="sx-psg" data-seg="t" style="flex:' + TRACK + ' 1 0"><i></i></span><em class="sx-pstm"></em></div>' +
@@ -1220,7 +1220,7 @@
       return x.n - y.n;
     });
     return (
-      '<div class="sx-pairs" data-sx-alb="' + data.albums.indexOf(a) + '"><div class="sx-phead" aria-hidden="true"><span>Le sample</span><span></span><span>Ton morceau</span></div>' +
+      '<div class="sx-pairs" data-sx-alb="' + data.albums.indexOf(a) + '"><div class="sx-phead" aria-hidden="true"><span>Le sample</span><span></span><span>Le morceau d’INFRA<i class="infra-pt" aria-hidden="true"></i></span></div>' +
       rows
         .map(function (r) {
           return r.html;
@@ -1320,12 +1320,24 @@
     paintBar();
     paintInline();
   }
+  // Un seul lecteur (INFRA, 21/12/2026 : « je quitte le plein écran et la musique s'arrête », « le sample ne se joue
+  // pas dans la barre ») : quitter le plein écran réduit le sample dans la barre du bas, sans couper le son.
+  // Remplace le choix du 13/12 (« arrêt en quittant la page »). Rien de lancé, ou liste finie : il se ferme.
+  function reduire() {
+    if (!sheet || sheet.hidden || st.inline) return;
+    if (st.cued || st.ended || !(eng.on || isPlaying())) return close();
+    st.inline = true;
+    sheet.classList.add("sx-inline");
+    sheet.setAttribute("aria-hidden", "true");
+    document.documentElement.classList.remove("smp-open");
+    track("samples_reduit", { mode: st.mix ? "mix" : "samples" });
+    paintInline();
+  }
   function paintInline() {
     if (st.bg) return; // lecture de playlist : rien à peindre, et elle ne s'arrête pas en changeant de page
     var rows = document.querySelectorAll(".sx-pr[data-smp-item]");
     if (!rows.length) {
-      if (inlineCur()) close(); // page de l'album quittée : la lecture sur place s'arrête avec elle
-      return;
+      return; // page quittée : le son continue, la barre du bas le montre et le commande
     }
     var c = inlineCur(),
       b = c ? barState() : null,
@@ -1364,7 +1376,7 @@
       gt.textContent = inTrack ? mmss(t - S) : mmss(t);
       fs.style.width = (clamp(t / S, 0, 1) * 100).toFixed(2) + "%";
       ft.style.width = (clamp((t - S) / TRACK, 0, 1) * 100).toFixed(2) + "%";
-      tm.textContent = inTrack ? "ton morceau " + mmss(t - S) : "sample " + mmss(t);
+      tm.textContent = inTrack ? "INFRA " + mmss(t - S) : "sample " + mmss(t);
     });
   }
   function itemOfRow(r) {
@@ -1774,12 +1786,12 @@
       '<img class="sx-cov" data-smp-cov alt="">' +
       // transition du Mix : la pochette suivante glisse sur l'actuelle, picto de l'effet sur le bord
       '<div class="sx-xf" data-sx-xf aria-hidden="true"><img alt=""><span class="sx-xf-edge"><i class="sx-xf-fx"></i></span></div></div>' +
-      '<button type="button" class="sx-next" data-smp-jump="1" hidden title="Aller à ton morceau"><span class="sx-hook">' +
+      '<button type="button" class="sx-next" data-smp-jump="1" hidden title="Aller au morceau d’INFRA"><span class="sx-hook">' +
       HOOK +
       '</span><img alt="" data-smp-nextcov><small class="sx-ncap" data-smp-ncap></small></button>' +
       // Face à face (29/11) : le point entre les deux pochettes (passer de l'un à l'autre) et une légende
       // sous chacune ; « pris à » / « apparaît à » font repartir de là.
-      '<button type="button" class="sx-link" data-smp-jump="1" aria-label="Passer à ton morceau"><i aria-hidden="true"></i><small data-smp-linkfx></small></button>' +
+      '<button type="button" class="sx-link" data-smp-jump="1" aria-label="Passer au morceau d’INFRA"><i aria-hidden="true"></i><small data-smp-linkfx></small></button>' +
       '<div class="sx-cap sx-caps" data-smp-caps><span class="sx-clbl"></span><b dir="auto"></b><small dir="auto"></small><button type="button" class="sx-cchip" data-smp-jump="s0">pris à <b></b></button></div>' +
       '<div class="sx-cap sx-capt" data-smp-capt><span class="sx-clbl"></span><b dir="auto"></b><small dir="auto"></small><button type="button" class="sx-cchip" data-smp-jump="1">apparaît à <b></b></button></div>' +
       '<div class="sx-meta"><div class="sx-mt"><span class="sx-tag" data-smp-tag></span><b class="sx-title" data-smp-t dir="auto"></b>' +
@@ -2313,7 +2325,7 @@
             );
           })
           .join("") +
-        '<button type="button" data-smp-jump="1" title="Aller à ton morceau" style="flex:' +
+        '<button type="button" data-smp-jump="1" title="Aller au morceau d’INFRA" style="flex:' +
         TRACK +
         '" dir="auto">' +
         (st.sec === "samples"
@@ -2419,7 +2431,7 @@
         " de l’original"
       : "";
     var go = cur.src
-      ? '<button type="button" class="sx-go" data-smp-goto title="Écouter ton morceau à cet endroit" dir="auto">' +
+      ? '<button type="button" class="sx-go" data-smp-goto title="Écouter le morceau d’INFRA à cet endroit" dir="auto">' +
         (isFinite(cur.at) ? "Entre à " + mmss(cur.at) + " dans " : "Aller à ") +
         "<b>" +
         esc(cur.track) +
@@ -2487,7 +2499,7 @@
         " · rejouer</button>"
       : inTrack
       ? rech
-        ? "Ton morceau"
+        ? "Le morceau d’INFRA"
         : ""
       : (rech ? "L’original" + (smp.an ? " ·" : "") : "Sample") +
         (smp.an
@@ -2517,7 +2529,7 @@
       main.classList.toggle("sx-tp", inTrack);
       var lk = $(".sx-link", sheet);
       lk.setAttribute("data-smp-jump", nx.getAttribute("data-smp-jump"));
-      lk.setAttribute("aria-label", inTrack ? "Revenir au sample" : "Passer à ton morceau");
+      lk.setAttribute("aria-label", inTrack ? "Revenir au sample" : "Passer au morceau d’INFRA");
       lk.title = lk.getAttribute("aria-label");
       var hs = howShort(smp.track ? smp : Object.assign({}, smp, { track: cur.track }));
       $("[data-smp-linkfx]", sheet).innerHTML = esc(hs).replace(/ · /g, "<br>");
@@ -2578,7 +2590,7 @@
         li === leg.length - 1 ? inTrack : !inTrack && li === ciNow,
       );
     var ncap = $("[data-smp-ncap]", sheet);
-    ncap.textContent = rech && st.mix ? (inTrack ? "L’original" : "Ton morceau") : "";
+    ncap.textContent = rech && st.mix ? (inTrack ? "L’original" : "Le morceau d’INFRA") : "";
     ncap.hidden = !ncap.textContent;
     paintHow(cur, smp, inTrack, sgNow);
     paintBar();
@@ -5929,7 +5941,8 @@
     ms.key = ms.state = "";
     try {
       m.metadata = ms.saved;
-      m.playbackState = ms.savedState || "paused";
+      var site = audioEl(); // état réel du lecteur du site, pas celui d'avant le sample
+      m.playbackState = site && !site.paused ? "playing" : "paused";
     } catch (_e) {}
     ms.saved = null;
     msHandlers(false);
@@ -6145,12 +6158,12 @@
         live = false;
         if (reduceMotion()) {
           reset(false);
-          return close();
+          return reduire();
         }
         sheet.style.transition = sheet.style.opacity = ""; // le fondu de fermeture part d'ici
         panel.style.transition = "transform .24s cubic-bezier(.2,.8,.2,1)";
         panel.style.transform = axis === "x" ? "translate3d(100vw, 0, 0)" : "translate3d(0, 100vh, 0)";
-        close();
+        reduire();
         setTimeout(function () {
           panel.style.transition = panel.style.transform = "";
         }, 320);
@@ -6166,7 +6179,7 @@
     dropView(true); // F2 : un geste agit sur ce que fait le moteur, l'écran le rejoint
     var t = e.target;
     if (t === sheet || (t.closest && t.closest("[data-smp-close]")))
-      return close();
+      return reduire();
     if (!t.closest) return;
     var row = t.closest("[data-smp-i]");
     if (row) {
@@ -6897,6 +6910,25 @@
       if (it && it.e) return { playing: isPlaying(), time: Math.max(0, (yt.time || 0) - it.e[1]), dur: it.e[2] };
       return on ? { playing: isPlaying(), time: yt.time || 0, dur: yt.dur || 0 } : null;
     },
+    // Barre du bas pendant un sample ou le Mix (hors playlists, qui ont leur propre enchaînement)
+    barre: function () {
+      if (!sheet || sheet.hidden || st.bg || st.cued || (st.ended && st.inline)) return null;
+      var c = current(),
+        b = barState();
+      if (!c) return null;
+      return { t: c.title, a: c.artist, track: c.track, mode: c.mode, phase: c.phase, playing: c.playing, time: b ? b.t : 0, dur: b ? b.T : 0 };
+    },
+    basculer: function () {
+      ensureCtx(true);
+      toggle();
+    },
+    aller: function (d) {
+      ensureCtx(true);
+      if (d < 0) prev();
+      else step(1);
+    },
+    agrandir: promote,
+    reduire: reduire,
     bgToggle: function () {
       if (st.bg) toggle();
     },

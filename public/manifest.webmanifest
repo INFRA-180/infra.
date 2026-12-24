@@ -12,8 +12,8 @@
     "browser"
   ],
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#141414",
+  "theme_color": "#141414",
   "icons": [
     {
       "src": "assets/pwa/icon-192-logo-white.png",

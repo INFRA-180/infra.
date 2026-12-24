@@ -28,20 +28,27 @@
 .phrase { margin: 14px 0 0; font-size: 20px; font-weight: 800; letter-spacing: -.01em; min-height: 1.4em; }
 .phrase .ln { font-weight: 800; }
 /* L'établi : les outils rangés par famille */
-.etabli { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 40px; margin-top: 40px; }
-.etabli h2 { margin: 0; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #555; padding: 0 0 6px; }
+.etabli { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 48px; margin-top: 32px; }
+.etabli h2 { margin: 0; font-size: 24px; line-height: 1.1; letter-spacing: -.02em; }
+.etabli h2 + p { margin: 6px 0 12px; font-size: 16px; line-height: 1.35; color: #444; }
+/* les marques, en vrais boutons : le clavier et le doigt y vont sans viser un point de la carte */
+.marques { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 32px; align-items: start; margin-top: 20px; }
+.marques button { all: unset; box-sizing: border-box; cursor: pointer; min-width: 0; } .marques b { display: block; font-size: 18px; line-height: 1.25; font-weight: 800; } .marques small { display: block; margin-top: 2px; font-size: 16px; line-height: 1.3; color: #555; }
+.marques button:hover b, .marques button:focus-visible b, .etabli button:focus-visible b { text-decoration: underline; text-decoration-color: var(--rouge); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.marques .plus { font-size: 18px; font-weight: 700; text-decoration: underline; text-decoration-color: var(--rouge); text-decoration-thickness: 2px; text-underline-offset: 5px; align-self: center; }
+.muet { font-size: 16px; color: #555; }
 .etabli section { margin-bottom: 26px; }
 .etabli button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 8px 0; border-top: 1px solid var(--trait); font-size: 16px; }
-.etabli button b { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.etabli button small { font-size: 14px; color: #777; margin-left: 6px; font-weight: 400; }
+.etabli button b { font-weight: 700; font-size: 17px; line-height: 1.25; overflow-wrap: anywhere; }
+.etabli button small { display: block; font-size: 16px; color: #555; font-weight: 400; }
 .etabli button span { color: #555; flex: none; }
 .etabli button:hover b { text-decoration: underline; text-decoration-color: var(--rouge); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-.etabli .plus { color: #777; font-size: 15px; border-top: 1px solid var(--trait); }
+.etabli .plus { font-weight: 700; font-size: 16px; border-top: 1px solid var(--trait); }
 .titre2 { margin: 48px 0 0; font-size: 28px; font-weight: 800; letter-spacing: -.02em; }
 /* Zoom (INFRA 20/12 : « on peut pas zoomer ») : pincer, molette avec ctrl, + et −, glisser pour se déplacer */
 .zoom { margin-left: auto; display: flex; gap: 18px; } .zoom .bt { font-size: 22px; line-height: 1; }
 #carte svg { touch-action: pan-y; cursor: grab; } #carte svg.tire { cursor: grabbing; }
-.ou { margin: 6px 0 0; font-size: 14px; color: #777; }
+.ou { margin: 6px 0 0; font-size: 16px; color: #555; }
 .logo-m { display: block; max-width: 220px; max-height: 64px; margin: 6px 0 2px; object-fit: contain; }
 .logo-m.inv { filter: invert(1); }
 .quoi { margin: 10px 0 0; font-size: 18px; color: var(--ink); } .quoi b { font-weight: 800; }
@@ -54,8 +61,8 @@
 @keyframes pousse { from { transform: scaleX(0); } }
 .mini { margin-top: 14px; }
 .mini svg { display: block; width: 100%; height: auto; }
-.src { font-size: 14px; color: #777; word-break: break-all; } .src a { color: #555; }
-.k { font-size: 13px; color: var(--rouge); margin-left: 6px; font-weight: 400; }
+.src { font-size: 16px; color: #555; word-break: break-all; } .src a { color: #555; }
+.k { font-size: 16px; color: var(--rouge); margin-left: 6px; font-weight: 400; }
 /* Mon matériel (INFRA 20/12) : les objets en photo au-dessus de la carte, un clic redessine le trajet sans rien ouvrir */
 .objets { display: flex; gap: 26px; margin-top: 18px; overflow-x: auto; padding-bottom: 8px; align-items: flex-end; }
 .objets button { all: unset; cursor: pointer; flex: none; display: flex; flex-direction: column; align-items: center; }
@@ -75,7 +82,7 @@
 .vst { width: 100%; max-height: 260px; object-fit: contain; display: block; margin-top: 14px; border-radius: 6px; }
 .li img.vg2 { object-fit: contain; background: #f4f4f4; }
 @media (max-width: 1100px) { .etabli { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 700px) { #carte { margin: 12px -10px 0; } .etabli { grid-template-columns: minmax(0, 1fr); } .phrase { font-size: 18px; } }
+@media (max-width: 700px) { #carte { margin: 12px 0 0; } .outils { gap: 12px 22px; } .marques { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; } .etabli { grid-template-columns: minmax(0, 1fr); } .phrase { font-size: 18px; } }
 </style>
 <script src="../dans.js"></script>
 </head>
@@ -83,24 +90,24 @@
 <div class="page">
   <header class="tete"><img src="../../assets/branding/infra-logo-white-photoroom-title.png" alt="INFRA."></header>
   <nav class="onglets"><span>Accueil</span><span>Albums</span><span>Playlists</span><span>Samples</span><span>Titres</span><span>Favoris</span><span class="on">Crédits</span><span>Applications</span><span>Réglages</span></nav>
-  <nav class="vues"><span class="off">Mes morceaux</span><span class="off">Le monde</span><a class="on" href="20_outils.html">Mes outils</a><a href="21_temps.html">Le temps</a></nav>
+  <nav class="vues"><span class="off">Mes morceaux</span><span class="off">Le monde</span><a class="on" href="20_outils.html">Mes outils</a></nav>
   <h1>Mes outils.<br><em>D'où vient ce que j'utilise.</em></h1>
-  <p class="sous">Chaque point est une marque, plus gros quand elle sert dans plus de morceaux. Touche un point ou un outil pour sa fiche.</p>
   <div class="outils">
     <button class="bt on" data-m="marques">Les marques</button>
-    <button class="bt" data-m="emules">Les machines qu'ils imitent</button>
+    <button class="bt" data-m="emules">Les machines imitées</button>
     <button class="bt" data-m="materiel">Mon matériel</button>
   </div>
+  <p class="sous" id="dit"></p>
   <div class="objets" id="objets" hidden></div>
-  <div class="outils o2"><button class="bt" id="routes">Les routes jusqu'au studio</button></div>
-  <div class="outils o2 cont"><button class="bt on" data-c="monde">Le monde</button><button class="bt" data-c="europe">Europe</button><button class="bt" data-c="ameriques">Amériques</button><button class="bt" data-c="asie">Asie</button><span class="zoom"><button class="bt" data-z="1.7" aria-label="Zoomer">+</button><button class="bt" data-z="0.59" aria-label="Dézoomer">−</button></span></div>
+  <div class="outils o2 cont"><button class="bt on" data-c="monde">Le monde</button><button class="bt" data-c="europe">Europe</button><button class="bt" data-c="ameriques">Amériques</button><button class="bt" data-c="asie">Asie</button><button class="bt" id="routes">Les routes jusqu'à Marseille</button><span class="zoom"><button class="bt" data-z="1.7" aria-label="Zoomer">+</button><button class="bt" data-z="0.59" aria-label="Dézoomer">−</button></span></div>
   <div id="carte"></div>
   <p class="phrase" id="phrase"></p>
-  <p class="titre2">L'établi.</p>
-  <p class="sous">Tous les outils, rangés par famille, du plus utilisé au moins utilisé.</p>
+  <div class="marques" id="marques"></div>
+  <p class="titre2">Tous les outils, par famille.</p>
+  <p class="sous">Le chiffre à droite, c'est le nombre de morceaux où l'outil sert. Touche un outil pour voir à quoi il ressemble.</p>
   <div class="etabli" id="etabli"></div>
-  <p class="muet">Maquette muette. Usage : projets Ableton (credits.json), nombre de morceaux où l'outil sert au moins une fois. Origine des marques : recherche web, « probable » quand une seule source.</p>
-<p class="muet" style="margin-top:10px">Les maquettes : <a href="../outils_monde/20_outils.html">Mes outils</a> · <a href="../outils_monde/21_temps.html">Le temps</a> · <a href="../labels/22_labels.html">Par label</a></p>
+  <p class="muet">Compté dans les projets Ableton d'INFRA. « Probable » : le lieu vient d'une seule source.</p>
+<p class="muet" style="margin-top:10px">Les maquettes : <a href="../outils_monde/20_outils.html">Mes outils</a> · <a href="../labels/22_labels.html">Par label</a></p>
 </div>
 <div class="voile" id="voile"></div>
 <aside class="fiche" id="fiche" aria-hidden="true"></aside>
@@ -168,6 +175,8 @@ function dessin() {
     K.pays.map(([iso, d]) => '<path d="' + d + '"' + (isos.has(iso) ? ' class="on"' : "") + "/>").join("") + '</g><g id="over"></g></svg>';
   dessus(true);
 }
+// un pixel de l'écran, en unités de la carte : les noms restent lisibles sur iPhone
+const px = () => VB[2] / (document.getElementById("carte").clientWidth || 1200), tel = () => innerWidth <= 700;
 function dessus(anim) {
   const svg = document.querySelector("#carte svg"); svg.setAttribute("viewBox", VB.map(v => v.toFixed(2)).join(" "));
   const k = VB0[2] / VB[2], u = 1 / k; svg.querySelector(".fond").style.strokeWidth = (0.5 * u).toFixed(3);
@@ -179,7 +188,7 @@ function dessus(anim) {
     h += '<g class="routes noir' + (anim ? " dessin" : "") + '">' + r + "</g>";
     h += E.map((e, i) => '<circle class="et" data-e="' + i + '" cx="' + P[i][0].toFixed(2) + '" cy="' + P[i][1].toFixed(2) + '" r="' + (5 * u).toFixed(3) + '" style="stroke-width:' + u.toFixed(3) + '"><title>' + esc(e.quoi + " · " + e.ville) + "</title></circle>" +
       "").join("");
-    const pris = [], fs = 12 * u;
+    const pris = [], fs = 15 * px();
     E.forEach((e, i) => { const nom = (i + 1) + ". " + e.quoi, v = e.ville.split(" (")[0], w = (nom.length + v.length + 1) * fs * .56, [x, y] = P[i];
       for (const c of ["e", "o"]) { const b = c === "o" ? [x - 9 * u - w, y - fs, x, y + fs * .4] : [x, y - fs, x + 9 * u + w, y + fs * .4];
         if (b[0] < VB[0] || b[2] > VB[0] + VB[2] || pris.some(a => b[0] < a[2] && b[2] > a[0] && b[1] < a[3] && b[3] > a[1])) continue; pris.push(b); h += etiquette(P[i], 5 * u, u, nom, v, c); break; } });
@@ -191,15 +200,15 @@ function dessus(anim) {
     const G = Object.values(V).map(v => ({ ...v, n: v.l.reduce((s, q) => s + q.n, 0) })).sort((a, b) => b.n - a.n);
     h += G.map(g => { const [x, y] = equalEarth(g.o.lon, g.o.lat); return '<circle class="pt" data-q="' + esc(g.l.map(q => q.nom).join(";")) + '" cx="' + x.toFixed(2) + '" cy="' + y.toFixed(2) + '" r="' + rr(Math.min(max, g.n)).toFixed(3) + '" style="stroke-width:' + u.toFixed(3) + '"><title>' + esc(g.l.map(q => q.nom).join(", ") + " · " + g.o.ville) + "</title></circle>"; }).join("");
     // noms sans chevauchement : le plus gros d'abord, à droite sinon à gauche, sinon caché (on zoome pour le voir)
-    const pris = [], fs = 10 * u, /* INFRA 20/12 : noms plus petits */ bx = (x, y, w, c) => c === "o" ? [x - w, y - fs, x, y + fs * .4] : [x, y - fs, x + w, y + fs * .4], croise = a => a[0] < VB[0] || a[2] > VB[0] + VB[2] || pris.some(b => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]);
+    const pris = [], fs = 15 * px(), bx = (x, y, w, c) => c === "o" ? [x - w, y - fs, x, y + fs * .4] : [x, y - fs, x + w, y + fs * .4], croise = a => a[0] < VB[0] || a[2] > VB[0] + VB[2] || pris.some(b => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]);
     if (ETAT.r || k >= 2) pris.push(bx(MRS[0] - 7 * u, MRS[1], 110 * u, "o"));
-    G.forEach(g => { const [x, y] = equalEarth(g.o.lon, g.o.lat), r = rr(Math.min(max, g.n)), nom = g.l.map(q => q.nom).join(", "), w = (nom.length + g.o.ville.length + 1) * fs * .56;
-      for (const c of ["e", "o"]) { const b = bx(c === "o" ? x - r - 4 * u : x + r + 4 * u, y, w, c); if (!croise(b)) { pris.push(b); h += etiquette([x, y], r, u, nom, g.o.ville, c); break; } } });
+    // un nom ne passe ni sur un autre nom ni sur un autre rond ; sur iPhone, le nom sans la ville
+    const R = G.map(g => { const [x, y] = equalEarth(g.o.lon, g.o.lat), r = rr(Math.min(max, g.n)); return { g, x, y, r }; });
+    R.forEach(({ g, x, y, r }) => { const nom = g.l.map(q => q.nom).join(", "), ville = tel() ? "" : g.o.ville, w = (nom.length + ville.length + 1) * fs * .56;
+      for (const c of ["e", "o"]) { const b = bx(c === "o" ? x - r - 4 * u : x + r + 4 * u, y, w, c);
+        if (croise(b) || R.some(o => o.g !== g && b[0] < o.x + o.r && b[2] > o.x - o.r && b[1] < o.y + o.r && b[3] > o.y - o.r)) continue; pris.push(b); h += etiquette([x, y], r, u, nom, ville, c); break; } });
     if (ETAT.r || k >= 2) h += '<g class="mrs"><circle cx="' + MRS[0] + '" cy="' + MRS[1] + '" r="' + (3.2 * u).toFixed(3) + '"/>' + etiquette(MRS, 3.2 * u, u, "Le studio", "Marseille", "o") + "</g>";
   }
-  if (k < 1.05 && !ETAT.r) { const L = liste(), max = L.length ? L[0].n : 1, rr = n => (3 + 16 * Math.sqrt(n / max)) * u, fz = 10 * u, by = VB0[1] + VB0[3] - 12 * u - fz, R0 = rr(max); let x = VB0[0] + 14 * u; // légende
-    h += '<g class="leg"><text class="t" style="font-size:' + fz + 'px" x="' + x + '" y="' + (by - 2 * R0 - 6 * u) + '">morceaux par marque</text>' + [10, 100, max].filter((v, i, a) => v <= max && a.indexOf(v) === i).map(v => { const q = rr(v), cx = x + Math.max(q, fz); x = cx + Math.max(q, fz) + 10 * u;
-      return '<circle cx="' + cx.toFixed(2) + '" cy="' + (by - q).toFixed(2) + '" r="' + q.toFixed(3) + '" style="stroke-width:' + u.toFixed(3) + '"/><text style="font-size:' + fz + 'px" text-anchor="middle" x="' + cx.toFixed(2) + '" y="' + (by + fz * 1.1).toFixed(2) + '">' + v + "</text>"; }).join("") + "</g>"; }
   if (ETAT.sel && ETAT.sel.lat != null) { const P = equalEarth(ETAT.sel.lon, ETAT.sel.lat);
     h += '<g class="choix">' + (Math.hypot(P[0] - MRS[0], P[1] - MRS[1]) > 1 ? arc(P, MRS, 0, 1.6 * u) : "") + '<circle cx="' + P[0].toFixed(2) + '" cy="' + P[1].toFixed(2) + '" r="' + (9 * u).toFixed(3) + '" style="stroke-width:' + (2 * u).toFixed(3) + '"/></g>'; }
   svg.querySelector("#over").innerHTML = h;
@@ -210,9 +219,14 @@ function montrer(o) { ETAT.sel = o && o.lat != null ? o : null;
   if (ETAT.sel && (r.top < 0 || r.top > innerHeight * .6)) c.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
 function arc(a, b, i, w) { const [x, y] = a, dx = b[0] - x, dy = b[1] - y, d = Math.hypot(dx, dy), cx = (x + b[0]) / 2 + dy * .25, cy = (y + b[1]) / 2 - Math.abs(dx) * .25;
   return '<path d="M' + x.toFixed(1) + " " + y.toFixed(1) + "Q" + cx.toFixed(1) + " " + cy.toFixed(1) + " " + b[0].toFixed(1) + " " + b[1].toFixed(1) + '" style="--l:' + Math.ceil(d * 1.4 + 1) + ";--t:" + (i * 0.05).toFixed(2) + "s;stroke-width:" + w.toFixed(3) + '"/>'; }
-function etiquette([x, y], r, u, nom, sous, cote) { const fs = 10 * u, g = 4 * u, a = cote === "o" ? "end" : "start"; x += cote === "o" ? -(r + g) : r + g;
-  return '<text style="font-size:' + fs.toFixed(3) + "px;stroke-width:" + (3 * u).toFixed(3) + 'px" x="' + x.toFixed(2) + '" y="' + (y + fs / 3).toFixed(2) + '" text-anchor="' + a + '"><tspan class="pn">' + esc(nom) + '</tspan> <tspan class="pc">' + esc(sous) + "</tspan></text>"; }
+function etiquette([x, y], r, u, nom, sous, cote) { const fs = 15 * px(), g = 4 * u, a = cote === "o" ? "end" : "start"; x += cote === "o" ? -(r + g) : r + g;
+  return '<text style="font-size:' + fs.toFixed(3) + "px;stroke-width:" + (3 * px()).toFixed(3) + 'px" x="' + x.toFixed(2) + '" y="' + (y + fs / 3).toFixed(2) + '" text-anchor="' + a + '"><tspan class="pn">' + esc(nom) + '</tspan> <tspan class="pc">' + esc(sous) + "</tspan></text>"; }
+const DIT = { marques: "Les logiciels qui travaillent le son, et la ville de leur marque. Plus le rond est gros, plus la marque sert.",
+  emules: "Beaucoup de ces logiciels imitent une vraie machine de studio. Voici d'où viennent ces machines.",
+  materiel: "Le voyage de chaque appareil, de l'endroit où il est né jusqu'au studio, à Marseille. Choisis un appareil." };
+let toutes = false;
 function phrase() {
+  document.getElementById("dit").textContent = DIT[ETAT.m]; listeMarques();
   const p = document.getElementById("phrase");
   if (ETAT.m === "materiel") { const M = O.materiel[ETAT.mat]; if (!M) { p.innerHTML = ""; return; } const vus = new Set();
     p.innerHTML = '<span class="etapes" style="display:block;margin:0;font-weight:400">' + M.etapes.filter(e => !vus.has(e.quoi + e.ville) && vus.add(e.quoi + e.ville)).concat([{ quoi: "au studio", ville: "Marseille" }]).map((e, i) => "<b>" + (i + 1) + ". " + esc(e.quoi) + "</b> " + esc(e.ville.split(" (")[0])).join("<i>·</i>") +
@@ -223,22 +237,30 @@ function phrase() {
     ? pl(L.length, "machine") + " d'origine, de " + pl(pays.size, "pays") + ". La plus imitée : " + '<button class="ln" data-q="e:' + esc(L[0].nom) + '">' + esc(L[0].nom) + "</button>."
     : pl(L.length, "marque") + ", " + pl(pays.size, "pays") + ". La plus loin : " + '<button class="ln" data-q="' + esc(loin.q.nom) + '">' + esc(loin.q.nom) + "</button>, à " + mille(loin.d) + " km du studio.";
 }
+function listeMarques() { const d = document.getElementById("marques"), L = ETAT.m === "materiel" ? [] : liste(), n = toutes ? L.length : 12, pre = ETAT.m === "emules" ? "e:" : "";
+  d.innerHTML = L.slice(0, n).map(q => '<button data-q="' + esc(pre + q.nom) + '"><b>' + esc(q.nom) + "</b><small>" + esc(q.o.ville ? q.o.ville.split(" (")[0] : q.o.pays || "") + "<br>" + (q.n > 1 ? q.n + " morceaux" : "1 morceau") + "</small></button>").join("") +
+    (L.length > n ? '<button class="plus" data-toutes="1">Voir les ' + L.length + "</button>" : ""); }
 function voyage() { const M = O.materiel[ETAT.mat]; if (!M) return; const P = M.etapes.filter(e => e.lat != null).map(e => equalEarth(e.lon, e.lat)).concat([MRS]); vers(cadre(P, .35), true); }
 function objets() { const d = document.getElementById("objets"); d.hidden = ETAT.m !== "materiel"; document.querySelector(".cont").style.display = ETAT.m === "materiel" ? "none" : ""; document.getElementById("routes").parentNode.style.display = ETAT.m === "materiel" ? "none" : "";
   // la photo seulement si on l'a (sinon un carré vide) ; le nom court, sur une ligne, souligné comme les autres choix
   const court = n => n.replace(/\s*\(.*?\)/g, "").replace(/^Volkswagen /, "");
   d.innerHTML = Object.keys(O.materiel).map(n => '<button data-mat="' + esc(n) + '" title="' + esc(n) + '"' + (n === ETAT.mat ? ' class="on"' : "") + ">" + (MATI[n] ? '<div class="ph" style="background-image:url(' + esc(MATI[n].f) + ')"></div>' : "") + "<b>" + esc(court(n)) + "</b></button>").join(""); }
+// à quoi sert chaque famille, en mots simples
+const SERT = { Compression: "Rapproche les sons forts et les sons faibles.", "Saturation et bande": "Ajoute du grain, comme une vieille bande.", "Égaliseurs": "Règlent les graves, les médiums et les aigus.", Limiteurs: "Montent le volume sans dépasser la limite.",
+  Espace: "La réverbe et l'écho : la pièce autour du son.", Filtres: "Laissent passer une partie du son, coupent le reste.", Modulation: "Font bouger le son.", Outils: "Accorder, faire de la place, couper le bruit.", Instruments: "Ceux qui se jouent : synthés et échantillonneur.", Autres: "Ceux qui n'entrent dans aucune famille." };
 function etabli() {
   const F = {}; O.plugins.forEach(p => (F[p.famille] = F[p.famille] || []).push(p));
   const ordre = Object.entries(F).sort((a, b) => b[1].reduce((s, p) => s + p.ou.length, 0) - a[1].reduce((s, p) => s + p.ou.length, 0));
   document.getElementById("etabli").innerHTML = ordre.map(([f, l]) => { l.sort((a, b) => b.ou.length - a.ou.length);
-    return "<section><h2>" + esc(f) + "</h2>" + l.slice(0, 8).map(p => '<button data-p="' + esc(p.nom) + '"><b>' + esc(p.nom) + (p.marque ? "<small>" + esc(p.marque) + "</small>" : "") + "</b><span>" + p.ou.length + "</span></button>").join("") +
+    return "<section><h2>" + esc(f) + "</h2>" + (SERT[f] ? "<p>" + SERT[f] + "</p>" : "") + l.slice(0, 8).map(p => '<button data-p="' + esc(p.nom) + '"><b>' + esc(p.nom) + (p.marque ? "<small>" + esc(p.marque) + "</small>" : "") + "</b><span>" + p.ou.length + "</span></button>").join("") +
       (l.length > 8 ? '<button class="plus" data-f="' + esc(f) + '">et ' + (l.length - 8) + " autres</button>" : "") + "</section>"; }).join("");
 }
 // Fiches
 const fiche = document.getElementById("fiche"), HIST = [];
-function ouvrir(html, garder) { if (!garder) HIST.length = 0; HIST.push(html); fiche.innerHTML = '<div class="barre' + (HIST.length > 1 ? '' : ' seul') + '"><button class="ret">' + (HIST.length > 1 ? "‹ Retour" : "") + '</button><button class="fermer" aria-label="Fermer">×</button></div>' + html; fiche.scrollTop = 0; document.body.classList.add("ouvert"); fiche.setAttribute("aria-hidden", "false"); }
-function fermer() { document.body.classList.remove("ouvert"); fiche.setAttribute("aria-hidden", "true"); if (ETAT.sel) { ETAT.sel = null; dessus(false); } }
+function ouvrir(html, garder) { if (!garder) HIST.length = 0; HIST.push(html); fiche.innerHTML = '<div class="barre' + (HIST.length > 1 ? '' : ' seul') + '"><button class="ret">' + (HIST.length > 1 ? "‹ Retour" : "") + '</button><button class="fermer" aria-label="Fermer">×</button></div>' + html; fiche.scrollTop = 0; document.body.classList.add("ouvert"); fiche.setAttribute("aria-hidden", "false"); if (window.etage) window.etage(cran); }
+// Échap revient d'un cran : la fiche d'avant, sinon la page
+function cran() { const r = HIST.length > 1 && fiche.querySelector(".ret"); if (r) r.click(); else fermer(); }
+function fermer() { if (window.etage) window.etage(null); document.body.classList.remove("ouvert"); fiche.setAttribute("aria-hidden", "true"); if (ETAT.sel) { ETAT.sel = null; dessus(false); } }
 function lieu(o) { return o ? esc([o.ville, o.pays].filter(Boolean).join(", ")) + (o.sur === "probable" ? '<span class="k">probable</span>' : "") : "lieu à trouver"; }
 function sources(o) { return o && o.sources && o.sources.length ? "<h4>Sources</h4>" + o.sources.map(s => '<p class="src"><a href="' + esc(s) + '" target="_blank" rel="noopener">' + esc(s.replace(/^https?:\/\/(www\.)?/, "")) + "</a></p>").join("") : ""; }
 function carteMini(o) { if (!o || o.lat == null) return ""; const [x, y] = equalEarth(o.lon, o.lat), w = 120, h = w * RAP;
@@ -256,8 +278,8 @@ function ficheMarque(nom, garder) {
 // La vraie machine qu'imite ce plugin, si elle est dans « Le temps » : on y va (maquette complète).
 function machineDe(nom) {
   const m = ((window.TEMPS || {}).machines || []).find(x => (x.plugins || []).includes(nom)); if (!m) return "";
-  return "<h4>La vraie machine</h4>" + '<button class="li" data-aller="credits/temps|ficheMachine|' + esc(m.nom) + '">' + (m.photo ? '<img src="' + esc(m.photo) + '" alt="" style="object-fit:contain;background:#f4f4f4">' : '<span class="vi"></span>') +
-    "<span><b>" + esc(m.nom) + "</b><small>sortie en " + esc(m.annee_txt || m.annee) + " · voir son époque dans Le temps</small></span><i></i></button>";
+  return "<h4>La vraie machine</h4>" + '<button class="li" data-aller="histoire/instruments|ficheMachine|' + esc(m.nom) + '">' + (m.photo ? '<img src="' + esc(m.photo) + '" alt="" style="object-fit:contain;background:#f4f4f4">' : '<span class="vi"></span>') +
+    "<span><b>" + esc(m.nom) + "</b><small>sortie en " + esc(m.annee_txt || m.annee) + " · voir son époque dans Histoire</small></span><i></i></button>";
 }
 function ficheOutil(nom, garder) {
   const p = O.plugins.find(x => x.nom === nom); if (!p) return; const q = MQ[p.marque || "Marque à trouver"], o = q && q.o;
@@ -284,12 +306,13 @@ function ficheMateriel(n) { const M = O.materiel[n]; if (!M) return;
   ouvrir('<p class="tp">Mon matériel</p><h3>' + esc(n) + "</h3>" + (MATI[n] ? '<img class="vst" src="' + esc(MATI[n].f) + '" alt="">' : "") + '<p class="tx">Son voyage jusqu\'au studio.</p><ol class="ch">' + M.etapes.concat([{ quoi: "au studio", ville: "Marseille", pays: "France" }]).map(e => "<li><span>" + esc(e.quoi) + "</span><div>" + lieu(e) + "</div></li>").join("") + "</ol>" + sources({ sources: [...new Set(M.etapes.flatMap(e => e.sources || []))] })); }
 // Gestes
 document.addEventListener("click", e => {
-  const b = e.target.closest("[data-m],[data-c],[data-q],[data-p],[data-f],[data-mat],[data-e],[data-fm],#routes,.fermer,.ret,#voile"); if (!b) return;
+  const b = e.target.closest("[data-m],[data-c],[data-q],[data-p],[data-f],[data-mat],[data-e],[data-fm],[data-toutes],#routes,.fermer,.ret,#voile"); if (!b) return;
   if (b.id === "voile" || b.classList.contains("fermer")) return fermer();
   if (b.classList.contains("ret")) { HIST.pop(); const h = HIST.pop(); if (h) ouvrir(h, true); else fermer(); return; }
   if (b.id === "routes") { ETAT.r = !ETAT.r; b.classList.toggle("on", ETAT.r); return dessus(true); }
-  if (b.dataset.m) { ETAT.m = b.dataset.m; document.querySelectorAll("[data-m]").forEach(x => x.classList.toggle("on", x === b)); objets(); if (ETAT.m === "materiel") { dessin(); voyage(); } else { VB = VB0.slice(); document.querySelectorAll("[data-c]").forEach(x => x.classList.toggle("on", x.dataset.c === "monde")); dessin(); } return phrase(); }
+  if (b.dataset.m) { ETAT.m = b.dataset.m; toutes = false; document.querySelectorAll("[data-m]").forEach(x => x.classList.toggle("on", x === b)); objets(); if (ETAT.m === "materiel") { dessin(); voyage(); } else { VB = VB0.slice(); document.querySelectorAll("[data-c]").forEach(x => x.classList.toggle("on", x.dataset.c === "monde")); dessin(); } return phrase(); }
   if (b.dataset.c) { document.querySelectorAll("[data-c]").forEach(x => x.classList.toggle("on", x === b)); return vers(boite(CONT[b.dataset.c]), ETAT.r); }
+  if (b.dataset.toutes) { toutes = true; listeMarques(); return; }
   if (b.dataset.mat) { ETAT.mat = b.dataset.mat; objets(); dessin(); voyage(); return phrase(); }
   if (b.dataset.z) return zoomer(+b.dataset.z);
   if (b.dataset.fm || b.dataset.e != null) return ficheMateriel(ETAT.mat);
@@ -298,7 +321,7 @@ document.addEventListener("click", e => {
   if (b.dataset.p) return ficheOutil(b.dataset.p, garder);
   if (b.dataset.f) return ficheFamille(b.dataset.f);
 });
-addEventListener("keydown", e => { if (e.key === "Escape") fermer(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("ouvert")) cran(); });
 // point de la carte sous le doigt
 function ptCarte(svg, x, y) { const r = svg.getBoundingClientRect(); return [VB[0] + (x - r.left) / r.width * VB[2], VB[1] + (y - r.top) / r.height * VB[3]]; }
 const carteEl = document.getElementById("carte");
@@ -316,6 +339,8 @@ const lache = e => { doigts.delete(e.pointerId); if (doigts.size < 2) pince = nu
 carteEl.addEventListener("click", e => { if (bouge) { e.stopPropagation(); e.preventDefault(); bouge = 0; } }, true);
 carteEl.addEventListener("dblclick", e => { const [cx, cy] = ptCarte(carteEl.querySelector("svg"), e.clientX, e.clientY); zoomer(1.8, cx, cy); });
 objets(); dessin(); phrase(); etabli();
+// la fiche ouverte rétrécit la carte : les noms gardent leur taille
+{ let l = carteEl.clientWidth; new ResizeObserver(() => { if (Math.abs(carteEl.clientWidth - l) > 20) { l = carteEl.clientWidth; dessus(false); } }).observe(carteEl); }
 </script>
 </body>
 </html>

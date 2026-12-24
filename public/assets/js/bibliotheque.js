@@ -25,7 +25,20 @@
     }
   } catch (_e) {}
 
-  var VIEWS = ["accueil", "albums", "playlists", "samples", "titres", "favoris", "credits", "applications", "reglages"];
+  var VIEWS = ["accueil", "albums", "playlists", "titres", "favoris", "samples", "histoire", "inspirations", "credits", "monde", "lexique", "outils", "applications", "reglages"];
+  // Navigation en 6 entrées (Inspirations ajoutée le 22/12/2026) (INFRA, 21/12/2026 : « tout lisible, logique, cohérent ») : une question par entrée, ses
+  // vues toujours visibles juste dessous. Rien n'est retiré : les 10 anciens onglets sont tous là, à un seul endroit.
+  var GROUPES = { albums: ["albums", "playlists", "titres", "favoris"], credits: ["credits", "monde", "lexique", "outils", "applications", "reglages"] };
+  // Le monde, le lexique et les outils sont des parties de la page Crédits : même panneau, une seule partie montrée.
+  var PARTIES = { monde: 1, lexique: 1, outils: 1 };
+  var derniere = {}; // la vue quittée dans une entrée : on y revient
+  function groupeDe(v) {
+    for (var g in GROUPES) if (GROUPES[g].indexOf(v) >= 0) return g;
+    return v;
+  }
+  function vueCss(v) {
+    return PARTIES[v] ? "credits" : v;
+  }
   var SORTS = { site: "Ordre du site", az: "A → Z", duree: "Durée", titres: "Nombre de titres" };
   var HOME_ALBUMS = 12; // 12 sur un écran très large (6 par rangée) ; 10 ailleurs (CSS, maquette V19)
   var store = {
@@ -219,8 +232,11 @@
 
   // ---------- Onglets ----------
   function setCurrent(view) {
+    var grp = groupeDe(view);
+    if (GROUPES[grp]) derniere[grp] = view;
+    sousBarre(view);
     $$("[data-bib-tab]").forEach(function (b) {
-      if (b.getAttribute("data-bib-tab") === view) {
+      if (b.getAttribute("data-bib-tab") === (b.hasAttribute("data-bib-groupe") ? grp : view)) {
         b.setAttribute("aria-current", "true");
         // L'onglet choisi reste entier dans la ligne qui défile
         var row = b.parentNode;
@@ -235,6 +251,31 @@
       } else b.removeAttribute("aria-current");
     });
     if (tabDot()) placeTabDot(view);
+  }
+  // Les vues de l'entrée choisie, sur une ligne en haut du contenu (Mac et iPhone) : soulignée comme les époques.
+  function sousBarre(view) {
+    var lay = homeLayout(),
+      vues = GROUPES[groupeDe(view)];
+    if (!lay) return;
+    var n = $(":scope > .bib-sous", lay);
+    if (!vues) {
+      if (n) n.hidden = true;
+      return;
+    }
+    if (!n) {
+      n = document.createElement("nav");
+      n.className = "bib-sous";
+      lay.insertBefore(n, lay.firstChild);
+    }
+    n.hidden = false;
+    if (n.getAttribute("data-g") === groupeDe(view)) return;
+    n.setAttribute("data-g", groupeDe(view));
+    n.setAttribute("aria-label", groupeDe(view) === "albums" ? "Musique" : "À propos");
+    n.innerHTML = vues
+      .map(function (v) {
+        return '<button type="button" data-bib-tab="' + v + '"><span data-t="' + TAB_NAMES[v] + '">' + TAB_NAMES[v] + "</span></button>";
+      })
+      .join("");
   }
   function favoritesOpen() {
     return !!(document.body && document.body.classList.contains("favorites-view-open"));
@@ -276,6 +317,121 @@
       if (typeof window.InfraTrackEvent === "function")
         window.InfraTrackEvent("bib_tab", { tab: view, trigger: trigger });
     } catch (_e) {}
+    var parts = String(view || "").split(":");
+    navWhere(parts[0], parts[1] || "");
+  }
+
+  // ---------- Temps passé (maquette navigation-album, 21/12/2026) ----------
+  // « nav_temps » : onglet, section (samples:date, fiche…) et temps passé dessus, noté en le quittant.
+  // Rien d'autre : ni titre, ni adresse.
+  var navCur = null;
+  function navFlush() {
+    if (!navCur) return;
+    var ms = Date.now() - navCur.at;
+    if (ms >= 1000) {
+      try {
+        if (typeof window.InfraTrackEvent === "function")
+          window.InfraTrackEvent("nav_temps", { tab: navCur.tab, sec: navCur.sec, ms: ms });
+      } catch (_e) {}
+    }
+    navCur = null;
+  }
+  function navWhere(tab, sec) {
+    if (navCur && navCur.tab === tab && navCur.sec === (sec || "") && !document.hidden) return;
+    navFlush();
+    if (!document.hidden) navCur = { tab: tab, sec: sec || "", at: Date.now() };
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      if (navCur) navWhere._last = { tab: navCur.tab, sec: navCur.sec };
+      navFlush();
+    } else if (navWhere._last) navWhere(navWhere._last.tab, navWhere._last.sec);
+  });
+  window.addEventListener("pagehide", navFlush);
+
+  // ---------- Barre toujours visible (maquette navigation-album, 21/12/2026, registre 129) ----------
+  // La barre d'onglets vit dans la couche de l'accueil et disparaissait sur une fiche album ou playlist.
+  // Sur une fiche, une même barre est posée hors des couches (Mac en haut, iPhone en bas, au-dessus du
+  // lecteur) ; toucher un onglet revient à l'accueil sur cet onglet.
+  var TAB_NAMES = {
+    accueil: "Accueil", albums: "Albums", playlists: "Playlists", samples: "Samples", histoire: "Histoire", inspirations: "Inspirations", titres: "Titres",
+    favoris: "Favoris", credits: "Crédits", monde: "Le monde", lexique: "Le lexique", outils: "Mes outils",
+    applications: "Applications", reglages: "Réglages"
+  };
+  var LOUPE =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  var ENTREES = [["accueil", "Accueil"], ["albums", "Musique"], ["samples", "Samples"], ["histoire", "Histoire"], ["inspirations", "Inspirations"], ["credits", "À propos"]];
+  var MAISON =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7V19a1 1 0 0 1-1 1h-4.6v-5.4H9.6V20H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  var partout = null,
+    barPending = null;
+  function ficheTab() {
+    return document.body && document.body.classList.contains("playlist-screen") ? "playlists" : "albums";
+  }
+  function homeHref() {
+    var back = $("#infraSpaRouteHost .spa-route-layer[data-spa-route-state='current'] .page > .back");
+    var base = back && !back.hasAttribute("data-back-href") && back.href ? back.href : "";
+    if (base) return base;
+    return scriptUrl ? new URL("../../index.html", scriptUrl).href : "../index.html";
+  }
+  function goHomeTo(view, search) {
+    if (view && VIEWS.indexOf(view) >= 0) {
+      if (view !== state.view) tabEvent(view, "barre");
+      state.view = view;
+      store.set("view", view);
+      saveLive(view);
+    }
+    barPending = { view: state.view, search: !!search };
+    var a = document.createElement("a");
+    a.href = homeHref();
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+  function barrePartout() {
+    var root = document.documentElement;
+    if (isHome()) {
+      if (partout) partout.hidden = true;
+      root.classList.remove("nav-partout-on");
+      return;
+    }
+    if (!document.body) return;
+    if (!partout) {
+      partout = document.createElement("nav");
+      partout.className = "bib-tabs nav-partout";
+      partout.setAttribute("aria-label", "Bibliothèque");
+      partout.innerHTML =
+        // la même rangée que l'accueil, copiée (une seule source : ENTREES)
+        '<div class="bib-tabs-row">' +
+        ENTREES.map(function (e) {
+          return (
+            '<button class="bib-tab' + (e[0] === "accueil" ? " bib-tab-maison" : "") + '" type="button" data-nav-tab="' + e[0] + '" aria-label="' + e[1] + '">' +
+            (e[0] === "accueil" ? MAISON : "") + '<span data-t="' + e[1] + '">' + e[1] + "</span></button>"
+          );
+        }).join("") +
+        '</div><button class="bib-ico nav-partout-loupe" type="button" data-nav-tab="recherche" aria-label="Rechercher" title="Rechercher">' +
+        LOUPE + "</button>";
+      partout.addEventListener("click", function (e) {
+        var b = e.target.closest && e.target.closest("[data-nav-tab]");
+        if (!b) return;
+        var v = b.getAttribute("data-nav-tab");
+        if (v === "recherche") goHomeTo(null, true);
+        else if (b.getAttribute("aria-current") === "true") goHomeTo(ficheTab());
+        else goHomeTo(derniere[v] || v);
+      });
+    }
+    if (!partout.isConnected) document.body.appendChild(partout);
+    partout.hidden = false;
+    root.classList.add("nav-partout-on");
+    var cur = ficheTab();
+    $$("[data-nav-tab]", partout).forEach(function (b) {
+      if (b.getAttribute("data-nav-tab") === groupeDe(cur)) b.setAttribute("aria-current", "true");
+      else b.removeAttribute("aria-current");
+    });
+    var rg = $(".bib-tabs-row", partout);
+    if (rg) rg.classList.toggle("at-end", rg.scrollLeft + rg.clientWidth >= rg.scrollWidth - 2);
+    navWhere(cur, "fiche");
   }
   function selectView(view, opts) {
     if (VIEWS.indexOf(view) < 0) view = "accueil";
@@ -283,24 +439,32 @@
     if (view === "favoris") {
       // Vue Favoris existante du site (route #favoris) : on la réutilise telle quelle.
       closeSearch(true);
-      if (state.view !== "favoris") tabEvent("favoris", options.trigger || "tap");
+      if (state.view !== "favoris") {
+        tabEvent("favoris", options.trigger || "tap");
+        if (!options.retour) retour.vue("favoris");
+      }
       state.view = "favoris";
       saveLive("favoris");
       document.body.setAttribute("data-bib-view", "favoris");
       setCurrent("favoris");
-      if (!favoritesOpen()) window.location.hash = "favoris";
+      // l'adresse est posée par retour.vue ; écrire location.hash ferait recharger tout l'accueil par le routeur
+      if (String(window.location.hash || "") !== "#favoris") window.location.hash = "favoris";
+      else if (!favoritesOpen()) window.dispatchEvent(new HashChangeEvent("hashchange"));
       return;
     }
-    if (favoritesOpen() && String(window.location.hash || "") === "#favoris") {
+    var avant = state.view;
+    if (view !== avant && !options.retour) retour.vue(view);
+    if (state.view === "favoris" || favoritesOpen()) {
+      state.view = view; // l'écouteur « hashchange » plus bas ne doit pas repasser par l'Accueil
       try {
-        history.replaceState(history.state, "", window.location.pathname + window.location.search);
+        if (window.location.hash) history.replaceState(history.state, "", window.location.pathname + window.location.search);
       } catch (_e) {}
       window.dispatchEvent(new HashChangeEvent("hashchange"));
     }
     if (!options.keepSearch) closeSearch(true);
     // une playlist ouverte se referme quand on change d'onglet ou qu'on retouche « Playlists »
     if (!options.keepPlaylist) state.pl = null;
-    if (view !== state.view) tabEvent(view, options.trigger || "tap");
+    if (view !== avant) tabEvent(view, options.trigger || "tap");
     // Fluidité (19/12/2026, profil ralenti ×4) : la position et la rangée d'onglets se lisent AVANT de changer de
     // section. Lues après data-bib-view, elles forçaient tout le calcul de la nouvelle section en plein clic
     // (166 ms à la 1re ouverture de Samples, 58 ms ensuite). Le haut du contenu ne dépend pas de la section
@@ -309,6 +473,12 @@
     if ($("[data-bib-tabs]") && !options.noScroll) {
       var top = contentTop();
       if (window.scrollY > top) window.scrollTo(0, top); // recadré tout de suite : la nouvelle section commence en haut
+      // Crédits (Mac) : le navigateur redescendait la page de 84 px au dessin suivant, le titre passait sous la barre
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          if (state.view === view && ancrageCoupe && window.scrollY > top) window.scrollTo(0, top);
+        });
+      });
     }
     setCurrent(view);
     tenir(); // avant data-bib-view : ce changement-là cache déjà l'Accueil et raccourcit la page
@@ -316,7 +486,7 @@
     state.sortOpen = false;
     store.set("view", view);
     saveLive(view);
-    document.body.setAttribute("data-bib-view", view);
+    document.body.setAttribute("data-bib-view", vueCss(view));
     switching = true;
     try {
       render();
@@ -335,20 +505,22 @@
     renderFoldTools();
     renderHomeFavorites();
     // En quittant Crédits, son tiroir se ferme (il est posé sur toute la page).
-    if (state.view !== "credits" || state.q) document.body.classList.remove("cn-ouvert");
+    if (vueCss(state.view) !== "credits" || state.q) document.body.classList.remove("cn-ouvert");
     // smo (19/12/2026) : de même, le tiroir des Samples (fiches pays, sample, artiste) se ferme hors de Samples.
     if ((state.view !== "samples" || state.q) && window.InfraSamplesMonde) window.InfraSamplesMonde.fermer();
     if (state.q) renderTracksView();
-    else if (reuseKept(state.view)) {
-      /* déjà prête */
+    else if (reuseKept(vueCss(state.view))) {
+      if (vueCss(state.view) === "credits") montrerPartie(); // déjà prête
     } else if (state.view === "titres") renderTracksView();
     else if (state.view === "samples") renderSamplesView();
-    else if (state.view === "credits") renderCreditsView();
+    else if (vueCss(state.view) === "credits") renderCreditsView();
+    else if (state.view === "histoire") renderHistoireView();
+    else if (state.view === "inspirations") renderInspirationsView();
     else if (state.view === "applications") renderAppsView();
     else if (state.view === "reglages") renderReglagesView();
     else if (state.view === "playlists" && state.pl) renderPlaylistView();
     else clearPanel();
-    if (!state.q) markBuilt(state.view);
+    if (!state.q) markBuilt(vueCss(state.view));
     document.body.classList.toggle("bib-plopen", state.view === "playlists" && !!state.pl && !state.q);
     if (state.view === "accueil" && !state.q) renderAccueil();
   }
@@ -376,11 +548,27 @@
     });
     return accueilJs;
   }
+  // Qui est INFRA (21/12/2026) : un seul texte pour l'accueil et À propos. Tout vient de ce qui est déjà déclaré
+  // (llm/methode.md, credits.json) ; les nombres suivent le catalogue.
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("[data-qui-merci]") && window.InfraSections) window.InfraSections.aller("inspirations/merci");
+  });
+  window.InfraQui = function () {
+    var n = data ? data.albums.length + " albums et " + data.tracks.length + " morceaux, produits, mixés et masterisés" : "Des albums produits, mixés et masterisés";
+    return (
+      '<p class="qui-un">INFRA<i class="infra-pt" aria-hidden="true"></i> est producteur à Marseille.</p>' +
+      "<p>De longs samples qui gardent leur harmonie, transformés, qu’on fait respirer : c’est le NAFAS, « le souffle » en arabe, un genre créé ici. " +
+      n + " chez INFRA<i class='infra-pt' aria-hidden='true'></i>, sur le label ANEMARE. Les artistes samplés sont nommés : la musique, ça se transmet.</p>" +
+      '<p><button type="button" class="qui-merci" data-qui-merci>Merci à J Dilla, Nujabes et Samurai Champloo</button></p>'
+    );
+  };
   function renderAccueil() {
     loadAccueilJs().then(
       function (api) {
         if (!isHome() || state.view !== "accueil" || state.q) return;
-        api.render({ data: data, fmtLong: fmtLong, pageKey: pageKey, loadApps: loadAppsJs });
+        api.render({ data: data, fmtLong: fmtLong, pageKey: pageKey, loadApps: loadAppsJs,
+          choix: function () { return enOrdre(PL_SONS[0]); },
+          pochette: function (slug) { var a = data && data.albums.filter(function (x) { return String(x.page || "").indexOf("/" + slug + "-infra") >= 0 || x.slug === slug; })[0]; return a ? albumThumb(a) : ""; } });
       },
       function () {}
     );
@@ -473,8 +661,8 @@
       tools.innerHTML =
         (data
           ? headSum(
-              all.length +
-                " titres · " +
+              count +
+                " albums · " +
                 fmtLong(
                   all.reduce(function (s, t) {
                     return s + t.seconds;
@@ -537,7 +725,17 @@
   // plus montrées (elles restent dans Musique). 4 de tes morceaux seuls, rangés par tempo (lu dans les projets
   // Ableton ; 32 morceaux sans tempo vont seulement dans Mélange), et 4 avec les samples. Tout est joué en entier,
   // en lecture simple : tes morceaux dans le lecteur du site, les originaux en son seul (ton fichier, 15/12).
+  // Ma sélection (INFRA, 22/12/2026 : « une playlist avec tous les sons que j'ai cités, en page d'accueil ») : les morceaux
+  // nommés pendant l'interview, d'abord son parcours en 7 titres, dans cet ordre.
+  var CHOIX = ("adc-13/08 kali/01 asase-yaa/03 trou-noir/07 naviguer/02 h-1-008/02 adc-13/11 ballades/05 h-1-008/11 kali/04 kali/05 kali/07 " +
+    "asase-yaa/01 asase-yaa/09 asase-yaa/08 anunnaki/01 ballades/02 ballades/03 ballades/04 h-1-008/08 h-1-008/10 nahda/01 v-23pi56/01 " +
+    "gaia/02 gaia/04 gaia/06 kali/06 kali/08 kali/09 kali/10 kali/11").split(" ");
+  function rangChoix(t) {
+    var m = String(t.src || "").match(/\/([^/]+\/\d\d)-[^/]*$/);
+    return m ? CHOIX.indexOf(m[1]) : -1;
+  }
   var PL_SONS = [
+    { k: "choix", t: "Ma sélection", sub: "par où commencer", keep: function (t) { return rangChoix(t) >= 0; }, inOrder: true, rang: rangChoix },
     { k: "nuit", t: "Nuit", sub: "lents, moins de 100 BPM", keep: function (t) { return t.bpm > 0 && t.bpm < 100; } },
     { k: "groove", t: "Groove", sub: "100 à 119 BPM", keep: function (t) { return t.bpm >= 100 && t.bpm < 120; } },
     { k: "energie", t: "Énergie", sub: "120 BPM et plus", keep: function (t) { return t.bpm >= 120; } },
@@ -564,7 +762,7 @@
     { k: "groovemix", t: "Groove mélangée", sub: "tes morceaux de 100 à 119 BPM et leurs originaux" }
   ];
   // Ordre d'affichage : les 8 premières comme validées, puis les 8 nouvelles
-  var PL_ORDER = ["nuit", "groove", "energie", "melange", "orig", "duo", "time", "y70",
+  var PL_ORDER = ["choix", "nuit", "groove", "energie", "melange", "orig", "duo", "time", "y70",
     "y2025", "y2026", "courts", "longs", "nuitmix", "energiemix", "y8090", "y2000", "disco", "groovemix"];
   var SMP_FILTER = {
     y70: function (o) { return o.an >= 1970 && o.an < 1980; },
@@ -661,7 +859,7 @@
         var list = data.tracks.filter(p.keep),
           secs = list.reduce(function (n, t) { return n + t.seconds; }, 0),
           covers = [];
-        shuffled(list).forEach(function (t) {
+        (p.rang ? enOrdre(p) : shuffled(list)).forEach(function (t) {
           var u = albumThumb(t.album);
           if (covers.indexOf(u) < 0) covers.push(u);
         });
@@ -684,7 +882,7 @@
       var sub =
         p.sub ||
         (p.k === "orig" ? "les morceaux d’origine, en entier"
-        : p.k === "time" ? "du plus ancien au plus récent, chacun puis ton morceau"
+        : p.k === "time" ? "du plus ancien au plus récent, chacun puis le morceau d’INFRA"
         : p.k === "duo" ? "les originaux d’un morceau, puis ton morceau, au hasard"
         : "les originaux des années 70, puis tes morceaux");
       PL_SUB[p.k] = sub;
@@ -699,6 +897,10 @@
   function plDef(k) {
     return PL_SONS.filter(function (p) { return p.k === k; })[0] || PL_SMP.filter(function (p) { return p.k === k; })[0] || null;
   }
+  function enOrdre(p) {
+    var l = data.tracks.filter(p.keep);
+    return p.rang ? l.sort(function (a, b) { return p.rang(a) - p.rang(b); }) : l;
+  }
   function openPlaylist(k) {
     var p = plDef(k);
     if (!p || !data) return;
@@ -710,7 +912,7 @@
       k: k,
       p: p,
       sons: sons,
-      tracks: sons ? (p.inOrder ? data.tracks.filter(p.keep) : shuffled(data.tracks.filter(p.keep))) : null,
+      tracks: sons ? (p.inOrder ? enOrdre(p) : shuffled(data.tracks.filter(p.keep))) : null,
       steps: sons ? null : smpSteps(k, origs)
     };
     tabEvent("playlist_" + k, "tap");
@@ -719,8 +921,10 @@
     window.scrollTo(0, 0);
   }
   function closePlaylist() {
+    var y = state.pl ? state.pl.y : null;
     state.pl = null;
     render();
+    if (y != null) window.scrollTo(0, y); // on retrouve la playlist là où on l'avait touchée
   }
   function playSteps(steps, from) {
     // ton morceau en cours se met en pause : l'original commence
@@ -1151,6 +1355,122 @@
     },
     true
   );
+  // ---------- Un sample dans la barre du bas (INFRA, 21/12/2026) ----------
+  // La barre montre toujours ce qu'on entend : titre, artiste, temps, pause, suivant, précédent ; la toucher rouvre le
+  // sample en grand. À la fin du sample, elle reprend ton morceau là où il en était.
+  var smpBarre = { on: false, avant: null };
+  // La selekta de la page Merci (selekta.js) passe par la même barre ; un morceau ou un sample qui démarre la ferme.
+  function sourceBarre() {
+    var se = window.InfraSelekta,
+      sm = window.InfraSamples,
+      b = sm && sm.barre ? sm.barre() : null;
+    if (se && se.barre()) {
+      if (orch.on || (se.depuis() > 900 && (nowState().playing || (b && b.playing)))) se.fermer();
+      else return se;
+    }
+    return sm;
+  }
+  // Tout se tait avant un autre son (saufSelekta : c'est elle qui reprend)
+  window.InfraSilence = function (saufSelekta) {
+    var sm = window.InfraSamples,
+      b = sm && sm.barre ? sm.barre() : null,
+      tg = $(".global-transport [data-transport-toggle]"),
+      se = window.InfraSelekta;
+    if (b && b.playing) sm.basculer();
+    if (!saufSelekta && se) se.fermer();
+    if (nowState().playing && tg) {
+      var on = smpBarre.on;
+      smpBarre.on = false; // la barre peut montrer un sample : le clic doit atteindre le morceau
+      tg.click();
+      smpBarre.on = on;
+    }
+  };
+  function smpTick() {
+    var api = sourceBarre(),
+      root = $(".global-transport"),
+      b = !orch.on && api && api.barre ? api.barre() : null;
+    if (!root) return;
+    var tt = $("[data-transport-now-title]", root),
+      al = $("[data-transport-now-album]", root),
+      mc = $("[data-transport-mini-current]", root),
+      md = $("[data-transport-mini-duration]", root),
+      mf = $("[data-transport-mini-fill]", root);
+    if (!b) {
+      if (!smpBarre.on) return;
+      smpBarre.on = false;
+      root.classList.remove("bib-ext", "bib-smp");
+      // un morceau vient de démarrer et a déjà écrit son nom : on ne remet pas l'ancien (22/12/2026)
+      if (tt && tt.textContent !== smpBarre.ecrit) {
+        root.classList.toggle("is-playing", nowState().playing);
+        return;
+      }
+      var a = smpBarre.avant || {};
+      if (tt && a.t != null) tt.textContent = a.t;
+      if (al) {
+        al.textContent = a.al || "";
+        al.hidden = !a.al;
+        if (a.href) al.setAttribute("href", a.href);
+      }
+      if (mc) mc.textContent = a.mc || "";
+      if (md) md.textContent = a.md || "";
+      if (mf) mf.style.width = a.mf || "0%";
+      root.classList.toggle("is-playing", nowState().playing);
+      return;
+    }
+    if (!smpBarre.on) {
+      smpBarre.on = true;
+      if (root.classList.contains("bib-idle")) clearIdleMark();
+      smpBarre.avant = {
+        t: tt && tt.textContent, al: al && al.textContent, href: al && al.getAttribute("href"),
+        mc: mc && mc.textContent, md: md && md.textContent, mf: mf && mf.style.width
+      };
+      root.classList.add("bib-ext", "bib-smp");
+    }
+    orchArrows();
+    root.classList.toggle("is-playing", !!b.playing);
+    var wrap = $("[data-transport-now]", root),
+      ligne = b.phase === "track" ? "INFRA" : String(b.a || "").replace(/[\s,]+$/, "") + (b.track ? " · samplé dans " + b.track : "");
+    if (wrap) wrap.hidden = false;
+    if (tt && tt.textContent !== b.t) tt.textContent = b.t;
+    smpBarre.ecrit = tt && tt.textContent;
+    if (al && al.textContent !== ligne) {
+      al.textContent = ligne;
+      al.hidden = false;
+      al.removeAttribute("href");
+    }
+    if (mc) mc.textContent = fmtTime(b.time);
+    if (md) md.textContent = fmtTime(b.dur);
+    if (mf) mf.style.width = (b.dur > 0 ? Math.min(100, (b.time / b.dur) * 100) : 0) + "%";
+  }
+  setInterval(smpTick, 250);
+  document.addEventListener(
+    "click",
+    function (e) {
+      if (!smpBarre.on || orch.on || !e.target || !e.target.closest) return;
+      // un clic envoyé par le code (samples.js met ton morceau en pause) n'est pas un geste
+      if (!e.isTrusted && !e.infraGeste) return;
+      var bar = e.target.closest(".global-transport"),
+        api = sourceBarre();
+      if (!bar || !api) return;
+      var pris = true;
+      if (e.target.closest("[data-transport-toggle]")) api.basculer();
+      else if (e.target.closest("[data-transport-next]")) api.aller(1);
+      else if (e.target.closest("[data-transport-prev]")) api.aller(-1);
+      else if (e.target.closest("[data-transport-now]")) api.agrandir();
+      else if (!e.target.closest("[data-transport-mini-progress],[data-transport-favorite]")) pris = false;
+      if (!pris) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      setTimeout(smpTick, 60);
+    },
+    true
+  );
+  // Un seul son à la fois : une comparaison A/B des Crédits ou un clip met le sample en pause.
+  document.addEventListener("infra:autre-son", function () {
+    var api = sourceBarre(),
+      b = api && api.barre ? api.barre() : null;
+    if (b && b.playing) api.basculer();
+  });
   // Clips et Applications : repliés par défaut ; toute la ligne du titre déplie / replie.
   function renderFoldTools() {
     ["clips", "apps"].forEach(function (id) {
@@ -1335,7 +1655,7 @@
   // Samples : une sous-navigation (maquettes validées par INFRA le 19/12/2026 : « tu peux naviguer soit par date,
   // soit par pays, soit par genre ») au-dessus du contenu. « Par album » = l'onglet Samples d'avant (samples.js),
   // les autres vues viennent de samples-monde.js (carte du monde, dates, genres, « Comment ça marche »).
-  var SMO_VUES = [["album", "Par album"], ["pays", "Par pays"], ["date", "Par date"], ["genre", "Par genre"], ["labels", "Par label"], ["voyage", "Comment ça marche"]],
+  var SMO_VUES = [["album", "Par album"], ["date", "Par date"], ["pays", "Par pays"], ["genre", "Par genre"], ["labels", "Par label"], ["voyage", "Comment ça marche"]],
     smoVue = "album",
     mondeJs = null;
   try { smoVue = localStorage.getItem("infra-samples-vue") || "album"; } catch (_e) {}
@@ -1504,25 +1824,57 @@
     });
     return creditsJs;
   }
+  // Crédits, Le monde, Le lexique, Mes outils : la partie choisie, seule (les autres restent prêtes, cachées).
+  function montrerPartie() {
+    var p = panel(),
+      v = PARTIES[state.view] ? state.view : "credits";
+    if (!p) return;
+    p.setAttribute("data-partie", v);
+    if (window.InfraSections && window.InfraSections.partie) window.InfraSections.partie(p, v);
+  }
   function renderCreditsView() {
     var p = panel();
     if (!p) return;
+    montrerPartie();
     if (!p.querySelector(".icr-page")) p.innerHTML = '<p class="bib-empty">Chargement…</p>';
     loadCreditsJs()
       .then(function (api) {
-        if (state.view === "credits" && !state.q)
+        if (vueCss(state.view) === "credits" && !state.q)
           return api.renderPage(panel()).then(function (ok) {
             // Crédits des applications sous ceux des albums (INFRA, 13/12/2026 : « Oui, ajoute »).
-            if (ok && state.view === "credits" && !state.q)
+            if (ok && vueCss(state.view) === "credits" && !state.q)
+{
+              montrerPartie();
               return loadAppsJs().then(function (apps) {
                 if (apps.credits) return apps.credits(panel());
               });
+            }
           });
       })
       .catch(function () {
         var q = panel();
         if (q) q.innerHTML = '<p class="bib-empty">Les crédits n\'ont pas pu être chargés.</p>';
       });
+  }
+
+  // Onglet Histoire (maquette « histoire », 21/12/2026, registre 128) : les instruments et les styles, sortis des Crédits
+  // (qui ne gardent que ce qu'INFRA produit). Deux sections posées par sections-cadre.js (app.js), sans les samples.
+  function renderHistoireView() {
+    var p = panel();
+    if (!p) return;
+    if (p.querySelector("[data-ihi]")) return;
+    p.innerHTML = "";
+    if (window.InfraSections && window.InfraSections.histoire) window.InfraSections.histoire(p, "");
+    else p.innerHTML = '<p class="bib-empty">L\'histoire n\'a pas pu être chargée.</p>';
+  }
+
+  // Onglet Inspirations (INFRA, 22/12/2026 : « un nouvel onglet comme histoire ») : son parcours, puis la page Merci.
+  function renderInspirationsView() {
+    var p = panel();
+    if (!p || p.querySelector("[data-iin]")) return;
+    p.innerHTML = "";
+    if (window.InfraSections && window.InfraSections.inspirations) window.InfraSections.inspirations(p, "");
+    else p.innerHTML = '<p class="bib-empty">Les inspirations n\'ont pas pu être chargées.</p>';
   }
 
   // Onglet Applications (maquette V2 du 13/12/2026, INFRA : « Les 6 apps prêtes ») : applications.js, chargé au premier besoin.
@@ -1568,11 +1920,12 @@
   // change d'onglet. Revenir dessus le remontre tel quel : plus rien à reconstruire pendant le glissement.
   // Le panneau visible est toujours le seul à porter [data-bib-panel] : tout le reste du code le trouve pareil.
   // La recherche et les autres onglets gardent le panneau commun (slot "").
-  var KEEP = { titres: ".bib-list-rows, .bib-alb", samples: "[data-sx-page], [data-smo-page]", credits: ".cnp", applications: ".iap-page", reglages: ".rg-page" },
+  var KEEP = { titres: ".bib-list-rows, .bib-alb", samples: "[data-sx-page], [data-smo-page]", credits: ".cnp", histoire: "[data-ihi]", inspirations: "[data-iin]", applications: ".iap-page", reglages: ".rg-page" },
     kept = {},
     switching = false;
   function slotOf() {
-    return !state.q && KEEP[state.view] ? state.view : "";
+    var v = vueCss(state.view);
+    return !state.q && KEEP[v] ? v : "";
   }
   function stashPanel(p) {
     var s = p.getAttribute("data-bib-slot") || "";
@@ -1948,6 +2301,36 @@
   }
 
   // ---------- Événements ----------
+  // Pour le point rouge (src/js/point.js) : jouer un album, connaître le tempo du morceau en cours (0 : rien ne joue).
+  window.InfraJouerAlbum = function (href) {
+    var pb = window.InfraLibraryPlayback;
+    loadData().then(
+      function (d) {
+        var al = d.byPage[pageKey(href)];
+        if (al && pb && typeof pb.playPaths === "function")
+          pb.playPaths(
+            al.tracks.map(function (t) {
+              return t.src;
+            }),
+            0
+          );
+      },
+      function () {}
+    );
+  };
+  var tempoDe = { path: "", bpm: 0 };
+  window.InfraTempo = function () {
+    var n = nowState();
+    if (!n.playing || !n.path || !data) return 0;
+    if (tempoDe.path !== n.path) {
+      var api = libFavApi(),
+        t = data.tracks.find(function (x) {
+          return api.pathOf(x.src) === n.path;
+        });
+      tempoDe = { path: n.path, bpm: (t && t.bpm) || 90 };
+    }
+    return tempoDe.bpm;
+  };
   // Battement du logo (styles.css, « Clic sur le logo INFRA ») : un nouveau clic relance
   // l'animation depuis le début au lieu de l'empiler ; la classe tombe après l'onde.
   function beatLogo(logo) {
@@ -1973,6 +2356,7 @@
     if (!logo) return;
     event.preventDefault();
     beatLogo(logo);
+    if (window.InfraPoint) window.InfraPoint.ouvrir(); // cercles blancs au contour rouge (INFRA, 21/12/2026)
     if (window.InfraApps) window.InfraApps.accueil();
     if (state.view !== "accueil" || state.q) selectView("accueil", { trigger: "logo", noScroll: true });
     window.scrollTo({ top: 0, behavior: reduced() ? "auto" : "smooth" });
@@ -1995,9 +2379,10 @@
       // playlist ouverte : retoucher « Playlists » ramène aux cartes
       if (v === "playlists" && state.view === "playlists" && state.pl && !state.q) {
         closePlaylist();
-        window.scrollTo(0, 0);
         return;
       }
+      // retoucher l'entrée depuis une page en profondeur (album des Samples, fiche d'app) : sa liste
+      if (el.getAttribute("aria-current") === "true" && homeSubBack()) return homeSubBack()();
       if (
         el.getAttribute("aria-current") === "true" &&
         !state.q &&
@@ -2007,6 +2392,7 @@
         window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
         return;
       }
+      if (el.hasAttribute("data-bib-groupe")) v = derniere[v] || v; // on retrouve la vue quittée
       selectView(v === "top" ? "accueil" : v);
       return;
     }
@@ -2230,7 +2616,7 @@
         // Page en profondeur de l'onglet : Alt + ← / Cmd + [ (et Échap pour une fiche d'app ; l'album des
         // Samples traite déjà Échap dans samples.js) = retour.
         var sub = !state.q && homeSubBack();
-        if (sub && (!isEscape || state.view === "applications")) {
+        if (sub && (!isEscape || state.view === "applications" || state.view === "monde" || state.pl)) {
           event.preventDefault();
           sub();
         }
@@ -2481,6 +2867,7 @@
     );
     var first = !booted;
     booted = true;
+    barrePartout();
     if (!isHome() || !watchGrid()) return;
     if (first) {
       var sv = startView();
@@ -2491,9 +2878,24 @@
     }
     if (String(window.location.hash || "") === "#favoris") state.view = "favoris";
     setCurrent(state.view);
-    document.body.setAttribute("data-bib-view", state.view);
+    document.body.setAttribute("data-bib-view", vueCss(state.view));
     render();
     loadData().then(render, function () {});
+    if (!barPending) navWhere(state.view, "");
+    else {
+      // Retour par la barre d'une fiche : l'onglet choisi, en haut de son contenu (et la recherche ouverte).
+      var bp = barPending;
+      barPending = null;
+      if (bp.view === "favoris") selectView("favoris", { trigger: "barre" });
+      else navWhere(state.view, "");
+      var recadre = function () {
+        var top = contentTop();
+        if (Math.abs(window.scrollY - top) > 2) window.scrollTo(0, top);
+      };
+      recadre();
+      setTimeout(recadre, 360); // après l'animation de retour (spa-renderer, 320 ms) qui remet l'ancien défilement
+      if (bp.search) setTimeout(openSearch, 380);
+    }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
@@ -2544,14 +2946,184 @@
       return function () {
         window.InfraSamples.back("swipe");
       };
+    if (state.view === "playlists" && state.pl && !state.q) return closePlaylist;
     // (pas de clic sur « ← Applications » : le clic qui suit un glisser au doigt est avalé, plus bas)
     var apps = window.InfraApps;
     if (state.view === "applications" && !state.q && apps && apps.profond && apps.profond())
       return function () {
         apps.retour();
       };
+    // Le monde : un pays ouvert (24/12/2026)
+    var lieu = window.InfraCreditsMonde;
+    if (state.view === "monde" && !state.q && lieu && lieu.profond()) return lieu.retour;
     return null;
   }
+  // ---------- Le bouton Retour (INFRA, 21/12/2026 : « penser à chaque geste qu'un humain va faire ») ----------
+  // Avant, « retour » depuis un onglet, une fiche ou le lecteur faisait quitter le site. Maintenant il ferme ce qui
+  // est ouvert, du dessus vers le dessous, puis revient à la vue d'avant, à la même hauteur.
+  // Chaque chose ouverte vaut une étape (infraCouche), chaque vue aussi (infraVue, infraY). Fermée par sa croix,
+  // son étape est rendue tout de suite : « retour » ne tombe jamais dans le vide.
+  var retour = (function () {
+    var posees = 0,
+      attendu = 0,
+      dernierSync = 0;
+    function st() {
+      return history.state && typeof history.state === "object" ? history.state : {};
+    }
+    function ecrire(mode, plus) {
+      try {
+        history[mode](Object.assign({}, st(), plus), "", window.location.href);
+      } catch (_e) {}
+    }
+    // Ce qui est ouvert, du dessous vers le dessus ; chaque entrée est sa fonction pour fermer.
+    function couches() {
+      var l = [],
+        root = document.documentElement,
+        bar = $("[data-bib-tabs]");
+      if (isHome()) {
+        if (state.q || (bar && bar.classList.contains("searching")))
+          l.push(function () {
+            closeSearch();
+          });
+        else if (homeSubBack() && !samplesAlbumOpen()) l.push(homeSubBack());
+      }
+      $$("iframe.isc-cadre").forEach(function (f) {
+        if (!f.offsetParent) return;
+        try {
+          var w = f.contentWindow,
+            d = f.contentDocument;
+          if (d.body.classList.contains("ouvert"))
+            l.push(function () {
+              var b = d.querySelector(".fermer");
+              if (b) b.click();
+            });
+          if (w.coucheOuverte && w.coucheOuverte()) l.push(w.fermerCouche);
+        } catch (_e) {}
+      });
+      var t = openDrawer();
+      if (t) l.push(t.up);
+      if (root.classList.contains("now-playing-open"))
+        l.push(function () {
+          var b = $("#infraNowPlayingOverlay [data-now-playing-close]");
+          if (b) b.click();
+        });
+      if (root.classList.contains("icr-open"))
+        l.push(function () {
+          // fiche des crédits : d'abord la fiche d'avant, puis fermer
+          var b = $(".icr [data-icr-back]:not([hidden])") || $(".icr [data-icr-close]");
+          if (b) b.click();
+        });
+      if (samplesSheet())
+        l.push(function () {
+          window.InfraSamples.reduire();
+        });
+      var ph = $("[data-infra-photo]");
+      if (ph)
+        l.push(function () {
+          ph.fermer();
+        });
+      var q = document.getElementById("infraShareDialog");
+      if (q && q.open)
+        l.push(function () {
+          q.close();
+        });
+      if ($(".ta-menu"))
+        l.push(function () {
+          document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+        });
+      return l;
+    }
+    // la hauteur de la page, notée sur l'étape qu'on quitte
+    function noter() {
+      if (isHome()) ecrire("replaceState", { infraVue: state.view, infraY: Math.round(window.scrollY) });
+    }
+    function sync() {
+      if (attendu) return;
+      var n = couches().length;
+      if (n > posees) {
+        noter();
+        while (posees < n) ecrire("pushState", { infraCouche: ++posees });
+      } else if (n < posees) {
+        var trop = posees - n,
+          dessus = (st().infraCouche || 0) === posees;
+        posees = n;
+        if (!dessus) return; // une autre page s'est posée dessus entre-temps : ses étapes seront sautées au retour
+        attendu = Date.now();
+        history.go(-trop);
+      }
+    }
+    // l'adresse est bien celle de l'accueil affiché (pas le retour d'une fiche album)
+    function surAccueil() {
+      return isHome() && !/\/(albums|playlists)\//.test(window.location.pathname);
+    }
+    // Appelé en premier par track-actions.js (dans app.js) : les autres écouteurs ne voient que ce qui les concerne.
+    window.InfraRetourPop = function (e) {
+        var s = st(),
+          n = s.infraCouche || 0,
+          l;
+        if (attendu) {
+          var frais = Date.now() - attendu < 1500;
+          attendu = 0;
+          if (frais) return e.stopImmediatePropagation(); // notre propre étape rendue
+        }
+        l = couches();
+        if (l.length > n) {
+          e.stopImmediatePropagation();
+          posees = n;
+          l[l.length - 1]();
+          setTimeout(sync, 420);
+          return;
+        }
+        if (n && !l.length && surAccueil()) {
+          // étape d'une chose déjà fermée : on la saute
+          e.stopImmediatePropagation();
+          posees = 0;
+          history.back();
+          return;
+        }
+        posees = l.length;
+        if (surAccueil() && s.infraVue && s.infraVue !== state.view) {
+          e.stopImmediatePropagation();
+          selectView(s.infraVue, { trigger: "retour", noScroll: true, retour: true });
+          var y = s.infraY || 0;
+          window.scrollTo(0, y);
+          setTimeout(function () {
+            window.scrollTo(0, y);
+          }, 60);
+        }
+    };
+    function bientot() {
+      var t = Date.now();
+      setTimeout(sync, 0);
+      if (t - dernierSync < 200) return;
+      dernierSync = t;
+      setTimeout(sync, 450);
+    }
+    ["click", "keydown", "touchend"].forEach(function (t) {
+      document.addEventListener(t, bientot, { passive: true });
+    });
+    if (typeof MutationObserver === "function")
+      new MutationObserver(bientot).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    window.InfraRetour = {
+      sync: bientot,
+      ouvertes: function () {
+        return couches().length;
+      }
+    };
+    return {
+      noter: noter,
+      vue: function (v) {
+        noter();
+        var s = Object.assign({}, st(), { infraVue: v, infraY: 0 });
+        delete s.smpAlbum;
+        delete s.infraCouche;
+        posees = 0;
+        try {
+          history.pushState(s, "", window.location.pathname + window.location.search + (v === "favoris" ? "#favoris" : ""));
+        } catch (_e) {}
+      }
+    };
+  })();
   // Une rangée qui défile de côté sous le doigt garde le geste « retour » tant qu'elle n'est pas à son début.
   function rowKeepsBack(el, stop) {
     for (var n = el; n && n !== stop && n !== document.body; n = n.parentElement) {
@@ -2972,7 +3544,7 @@
     return dot;
   }
   function tabDotPos(view) {
-    var b = $('.bib-tabs-row [data-bib-tab="' + view + '"]');
+    var b = $('.bib-tabs-row [data-bib-tab="' + groupeDe(view) + '"]');
     if (!b || !b.offsetWidth) return null;
     var row = b.parentNode,
       br = b.getBoundingClientRect(),
@@ -3177,13 +3749,7 @@
     return null;
   }
   function tabOrder() {
-    return $$("[data-bib-tab]")
-      .filter(function (b) {
-        return b.offsetParent !== null;
-      })
-      .map(function (b) {
-        return b.getAttribute("data-bib-tab");
-      });
+    return VIEWS.slice(); // l'ordre de lecture : chaque vue d'une entrée, puis l'entrée suivante
   }
   function scrollsSideways(el, stop) {
     for (var n = el; n && n !== stop && n !== document.body; n = n.parentElement) {

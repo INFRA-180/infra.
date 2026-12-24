@@ -23,7 +23,10 @@ const styles = read("public/assets/css/styles.css");
 // avant Réglages, maquette V2 validée le 13/12/2026 ; Réglages en dernier, INFRA 19/12/2026 : « envoie tout »), recherche
 expect(!codeTest(/class="hero-sub"/, index), "la phrase sous le logo est revenue");
 const tabs = [...index.matchAll(/data-bib-tab="([a-z]+)"/g)].map((m) => m[1]);
-expect(tabs.join(",") === "accueil,albums,playlists,samples,titres,favoris,credits,applications,reglages", "onglets attendus : " + tabs.join(","));
+expect(tabs.join(",") === "accueil,albums,samples,histoire,inspirations,credits", "onglets attendus : " + tabs.join(","));
+// 5 entrées (INFRA, 21/12/2026) ; les 13 vues restent toutes joignables par la ligne sous la barre
+["albums", "playlists", "titres", "favoris", "credits", "monde", "lexique", "outils", "applications", "reglages"].forEach((v) =>
+  expect(codeTest(new RegExp("GROUPES = \\{[^}]*\"" + v + "\""), js), "vue sans entrée : " + v));
 expect(codeTest(/data-bib-search/, index) && codeTest(/data-bib-searchbtn/, index), "recherche absente");
 // Ordre du HTML gardé pour l'outil de mise à jour du catalogue ; ordre visuel en CSS
 expect(codeIndexOf(index, 'data-module-id="albums"') < codeIndexOf(index, 'data-module-id="playlists"'), "l'ordre du HTML a changé");

@@ -41,26 +41,21 @@
     );
   }
 
-  // 1. Tête : le dernier album (le premier de la grille du site) en grand, les 4 playlists à côté.
+  // 1. Tête (22/12/2026) : « Ma sélection » en grand, les 4 playlists à côté. Le dernier album ouvre la ligne des albums.
   function une(ctx) {
-    var card = document.querySelector('.home-screen [data-module-id="albums"] .albums-grid > li a.album-card');
     var s = section("une", "acc-une");
-    if (!card || !s) return;
-    var href = card.getAttribute("href");
-    var key = ctx.pageKey(href);
+    if (!s) return;
+    var key = "choix";
     // Playlists du site (INFRA, v522) : les cartes .bib-smp-pl, ajoutées par bibliotheque.js après le premier rendu.
     var lis = Array.prototype.slice
       .call(document.querySelectorAll('.home-screen [data-module-id="playlists"] .playlists-grid > li.bib-smp-pl'))
-      .filter(function (li) { return !li.closest(".bib-snap"); })
+      .filter(function (li) { return !li.closest(".bib-snap") && !li.querySelector('[data-bib-smpmix="choix"]'); })
       .slice(0, 4);
     if (!lis.length) attendrePlaylists(ctx);
     var plKey = lis.map(function (li) { var a = li.querySelector("[data-bib-smpmix]"); return a ? a.getAttribute("data-bib-smpmix") : ""; }).join(",");
     if (s.getAttribute("data-acc-key") === key && (!ctx.data || s.getAttribute("data-acc-meta")) && s.getAttribute("data-acc-pls") === plKey) return;
-    var img = card.querySelector("img");
-    var src = img ? img.getAttribute("data-cover-src") || img.getAttribute("src") || "" : "";
-    var al = ctx.data && ctx.data.byPage[key];
-    var titre = al ? al.title : (card.textContent || "").trim();
-    var meta = al ? al.tracks.length + " titres · " + ctx.fmtLong(al.secs) : "";
+    var choix = ctx.data && ctx.choix ? ctx.choix() : null;
+    var meta = choix ? choix.length + " titres · " + ctx.fmtLong(choix.reduce(function (n, t) { return n + t.seconds; }, 0)) : "";
     var n = ctx.data ? ctx.data.albums.length : document.querySelectorAll('.home-screen [data-module-id="albums"] .albums-grid > li').length;
     var pls = lis
       .map(function (li) {
@@ -78,10 +73,11 @@
     s.setAttribute("data-acc-pls", plKey);
     if (meta) s.setAttribute("data-acc-meta", "1");
     s.innerHTML =
-      '<a class="acc-poch" href="' + esc(href) + '" aria-label="Ouvrir l\'album ' + esc(titre) + '"><img src="' + esc(src) + '" alt="" width="800" height="800" decoding="async" fetchpriority="high"></a>' +
-      '<div class="acc-txt"><p class="acc-lab">Dernier album</p><h2 class="acc-titre">' + esc(titre) + "</h2>" +
+      '<a class="acc-poch quatre" href="#" data-bib-smpmix="choix" aria-label="Ouvrir la playlist Ma sélection">' +
+      ["adc-13", "kali", "asase-yaa", "trou-noir"].map(function (a) { return '<img src="' + esc(ctx.pochette ? ctx.pochette(a) : "") + '" alt="" width="400" height="400" decoding="async">'; }).join("") + "</a>" +
+      '<div class="acc-txt"><p class="acc-lab">Par où commencer</p><h2 class="acc-titre">Ma sélection</h2>' +
       (meta ? '<p class="acc-meta">' + esc(meta) + "</p>" : "") +
-      '<div class="acc-actions"><button type="button" class="acc-jouer" data-bib-albumplay="' + esc(key) + '"><i aria-hidden="true"></i>Écouter</button>' +
+      '<div class="acc-actions"><button type="button" class="acc-jouer" data-acc-choix><i aria-hidden="true"></i>Écouter</button>' +
       '<button type="button" class="acc-lien" data-bib-goto="albums">Tous les albums (' + n + ")</button></div>" +
       (pls ? '<p class="acc-lab">Playlists</p><ul class="acc-pls" aria-label="Playlists">' + pls + "</ul>" : "") +
       "</div>";
@@ -176,19 +172,21 @@
     ["samples", "Samples", "samples"],
     ["voix", "Voix", "voix"]
   ];
-  var MOI = 'INFRA<i class="acc-pt" aria-hidden="true"></i>';
+  var MOI = 'INFRA<i class="infra-pt" aria-hidden="true"></i>';
   var chiffres = null, chiffresEnCours = false, obsFin = null;
   function fin() {
     var s = section("fin", "acc-fin");
     if (!s) return;
     if (!s.querySelector(".acc-cr")) {
-      s.innerHTML = '<h2 class="acc-cn-h">Crédits</h2><ul class="acc-cr" aria-label="Crédits">' +
+      s.innerHTML = '<div class="qui"></div><h2 class="acc-cn-h">Crédits</h2><ul class="acc-cr" aria-label="Crédits">' +
         LIGNES.map(function (l) {
           return '<li><span class="acc-k">' + esc(l[1]) + '</span> <span class="acc-vv"><span class="acc-tiret" aria-hidden="true">— </span>' +
             '<button type="button" class="acc-v" data-acc-cr="' + l[2] + '" data-acc-l="' + l[0] + '">' + (l[0] === "musique" || l[0] === "prod" ? MOI : "&nbsp;") + "</button></span></li>";
         }).join("") + "</ul>" +
-        '<p class="acc-pied"><u>100 % local</u><span aria-hidden="true"> · </span><button type="button" data-acc-lic>Licences et sources</button><span aria-hidden="true"> · </span>© ' + new Date().getFullYear() + " INFRA</p>";
+        '<p class="acc-pied"><u>100 % local</u><span aria-hidden="true"> · </span><button type="button" data-acc-lic>Licences et sources</button><span aria-hidden="true"> · </span>© ' + new Date().getFullYear() + " " + MOI + "</p>";
     }
+    var q = s.querySelector(".qui"), qh = window.InfraQui ? window.InfraQui() : "";
+    if (q && q.innerHTML !== qh) q.innerHTML = qh; // refait quand le catalogue arrive (nombres)
     if (chiffres) return remplir(s);
     if (obsFin || typeof IntersectionObserver !== "function") return chargerChiffres();
     obsFin = new IntersectionObserver(function (en) {
@@ -243,7 +241,7 @@
   function remplir(s) {
     var c = chiffres, pl = function (n, m) { return n + " " + m + (n > 1 ? "s" : ""); };
     var v = {
-      studio: esc("Chez INFRA, " + c.lieu),
+      studio: "Chez " + MOI + ", " + esc(c.lieu),
       samples: esc(pl(c.artistesSamples, "artiste") + (c.pays ? " de " + c.pays + " pays" : "")),
       voix: esc(pl(c.voixArtistes, "artiste"))
     };
@@ -272,6 +270,9 @@
 
   var ctxLast = null;
   document.addEventListener("click", function (e) {
+    var ch = e.target && e.target.closest ? e.target.closest("[data-acc-choix]") : null;
+    if (ch && ctxLast && ctxLast.choix && window.InfraLibraryPlayback)
+      return window.InfraLibraryPlayback.playPaths(ctxLast.choix().map(function (t) { return t.src; }), 0);
     var cr = e.target && e.target.closest ? e.target.closest("[data-acc-cr]") : null;
     if (cr) return ouvrirCredit(cr.getAttribute("data-acc-cr"));
     var lic = e.target && e.target.closest ? e.target.closest("[data-acc-lic]") : null;

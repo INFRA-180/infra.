@@ -48,7 +48,7 @@
   <div class="stats" id="stats"></div>
   <div class="frise" id="frise"></div>
   <section class="chrono" id="chrono"></section>
-  <p class="muet">Maquette muette. Carré rose : pas de pochette pour l'instant. Années : données du site, corrigées par la recherche quand l'année était celle de la mise en ligne.</p>
+  <p class="muet">Carré rose : pas de pochette pour l'instant. Années : données du site, corrigées par la recherche quand l'année était celle de la mise en ligne.</p>
 </div>
 <script src="data.js"></script>
 <script src="../outils_monde/temps.js"></script>
@@ -71,7 +71,7 @@ document.getElementById("frise").innerHTML = Object.keys(DEC).sort().map(d => { 
     '</div><h3 data-k="d:' + d + '">' + (d < 2000 ? "’" + String(d).slice(2) : d) + "<small>" + pl(l.length, "sample") + "</small></h3></div>"; }).join("") +
   '<div class="dec mrs"><p>' + SM.s.filter(s => s.d).length + " samples posés en studio, de " + jourFr(SM.s.filter(s => s.d).map(s => s.d).sort()[0]).replace(/^\d+ /, "") + " à aujourd'hui.</p><h3>Marseille<small>chez INFRA</small></h3></div>";
 document.querySelector(".page").addEventListener("click", e => { const k = e.target.closest("[data-k]"); if (k) ouvrir(k.dataset.k); });
-// La chronologie des styles : un texte par décennie, les pays de mes samples avec leur époque, et les machines (dans Crédits › Le temps)
+// La chronologie des styles : un texte par décennie, les pays de mes samples avec leur époque, et les machines (dans Histoire)
 (function () {
   const TX = (window.TEMPS || {}).contexte || {}, ST = TX.styles || {}, CP = TX.pays || {}, CD = TX.decennies || {}, MA = (window.TEMPS || {}).machines || [];
   const IMG = f => "../outils_monde/" + f, nomD = d => d < 2000 ? "’" + String(d).slice(2) : String(d);
@@ -82,7 +82,7 @@ document.querySelector(".page").addEventListener("click", e => { const k = e.tar
     const pays = Object.entries(P).sort((a, b) => b[1] - a[1]).filter(([p]) => CP[d + "|" + p]), ma = MA.filter(m => Math.floor(+m.annee / 10) * 10 === d);
     return '<div class="ep" id="ep-' + d + '"><div class="an">' + nomD(d) + "<small>" + pl(l.length, "sample") + '</small></div><div>' + (x.titre ? "<h3>" + esc(x.titre) + "</h3>" : "") + (x.texte ? '<p class="tx">' + esc(x.texte) + "</p>" : "") + (window.planche(d, "../outils_monde/") || fig(x.image)) +
       (pays.length ? '<p class="tp2">Là d\'où viennent mes samples</p><div class="lieux">' + pays.map(([p, n]) => '<button data-lieu="' + d + "|" + esc(p) + '">' + esc(p) + "<small>" + n + "</small></button>").join("") + '</div><div class="lieu" id="lieu-' + d + '"></div>' : "") +
-      (ma.length ? '<p class="outl">Les machines de ce moment-là : ' + ma.map(m => '<button class="ln" data-aller="credits/temps|ficheMachine|' + esc(m.nom) + '">' + esc(m.nom) + "</button>").join(", ") + ", dans Crédits, Le temps.</p>" : "") + "</div></div>"; }).join("");
+      (ma.length ? '<p class="outl">Les machines de ce moment-là : ' + ma.map(m => '<button class="ln" data-aller="histoire/instruments|ficheMachine|' + esc(m.nom) + '">' + esc(m.nom) + "</button>").join(", ") + ", dans Histoire.</p>" : "") + "</div></div>"; }).join("");
   document.getElementById("chrono").addEventListener("click", e => { const b = e.target.closest("[data-lieu]"); if (!b) return; e.stopPropagation(); const [d] = b.dataset.lieu.split("|"), c = CP[b.dataset.lieu], z = document.getElementById("lieu-" + d), deja = b.classList.contains("on");
     b.parentNode.querySelectorAll("button").forEach(x => x.classList.remove("on")); if (deja) { z.innerHTML = ""; return; } b.classList.add("on");
     z.innerHTML = "<h4>" + esc(c.titre || b.dataset.lieu.split("|")[1]) + '</h4><p class="tx">' + esc(c.texte || "") + "</p>" + fig(c.image); });

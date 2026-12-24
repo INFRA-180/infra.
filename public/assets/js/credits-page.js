@@ -24,7 +24,7 @@
   }
 
   // « INFRA » signé d'un point rouge, comme dans les crédits des applications (INFRA, 19/12 : « c'est beau, comme pour les logiciels »).
-  var MOI = 'INFRA<i class="cn-pt" aria-hidden="true"></i>';
+  var MOI = 'INFRA<i class="infra-pt" aria-hidden="true"></i>';
   var MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
   var COUL = { FabFilter: "#f2a33a", "Universal Audio": "#8d8d8d", Soundtoys: "#e2474b", Arturia: "#3d7be0", "Analog Obsession": "#6aa36f",
     "Plugin Alliance": "#c9a227", Ableton: "#5a5a5a", Sonnox: "#5aa6d8", Cableguys: "#9a62d6", "SIR Audio Tools": "#5fbfb0", Korg: "#d9772b", "": "#cfcfcf" };
@@ -171,28 +171,29 @@
     var CR = [
       ["Production · Arrangement", "INFRA", D.albums.length + " albums, " + D.morceaux + " morceaux", "albums"],
       ["Ingénieur du son", "INFRA", "le mixage de chaque morceau", "albums"],
-      ["Mastering", "INFRA", "la même chaîne sur " + D.masters[0][1] + " morceaux", "chaine"],
+      ["Mastering", "INFRA", "la même suite d'effets sur " + D.masters[0][1] + " morceaux", "chaine"],
       ["Studio", STUDIO, "à " + D.lieu + ", " + S.joursStudio + " jours de studio", "studio"],
       ["Années", S.anneeMin + " – " + S.anneeMax, "de " + S.premier + " à " + S.dernier, "annees"],
       ["Samples", S.samples.length + " samples", S.artistesSamples + " artistes, de " + S.vieux.an + " à " + S.recent.an, "samples"],
       ["Voix", S.voixArtistes.length + " artistes", S.nVoix + " morceaux avec une voix a cappella", "voix"],
       ["Matériel", "Mac M1 Max", "Ableton Live 11 · casque Beyerdynamic · test en Golf 4 GTI", "materiel"]
     ];
+    // 24/12/2026 : chaque fait dit d'abord de quoi il parle, comme les crédits au-dessus (« 5 jours, le plus rapide » ne se comprenait pas).
     var FA = [
-      ["La moitié,", "la nuit.", "<b>" + S.pcNuit + " %</b> des sessions entre 22 h et 5 h.", "nuit"],
-      [S.vite.j + " jours,", "le plus rapide.", "<b>" + esc(S.vite.a.titre) + "</b>.", "album:" + S.vite.a.i],
-      [S.long.j + " jours,", "le plus long.", "<b>" + esc(S.long.a.titre) + "</b>.", "album:" + S.long.a.i],
-      [S.unJourN + " morceaux", "en un jour.", "Commencés et finis le même jour.", "unjour"],
-      // Deux lignes comme les autres cases : le premier mot du nom en grand, le nom entier dessous.
-      [esc(S.voixArtistes[0][0].split(" ")[0]) + ",", S.voixArtistes[0][1] + " fois.", (S.voixArtistes[0][0].includes(" ") ? "<b>" + esc(S.voixArtistes[0][0]) + "</b>, l" : "L") + "a voix qui revient le plus.", "artiste:" + S.voixArtistes[0][0]],
-      [S.vieux.an + ".", "Le plus vieux.", "Sample de <b>" + esc(S.vieux.a) + "</b>.", "sample:" + S.vieux.t + "|" + (S.vieux.a || "")],
-      [Math.round(S.bpmMin.bpm) + " à", Math.round(S.bpmMax.bpm) + " bpm.", "Du plus lent au plus rapide.", "tempo:" + Math.round(S.bpmMax.bpm)],
-      [mille(D.instances), "plugins.", "Record : <b>" + esc(S.record.titre) + "</b>, " + S.record.instances + ".", "materiel"]
+      ["Le travail de nuit", S.pcNuit + " %", "des sessions commencent ou finissent entre 22 h et 5 h", "nuit"],
+      ["L'album fait le plus vite", S.vite.j + " jours", "pour <b>" + esc(S.vite.a.titre) + "</b>, de la première à la dernière session", "album:" + S.vite.a.i],
+      ["L'album le plus long à faire", S.long.j + " jours", "pour <b>" + esc(S.long.a.titre) + "</b>, de la première à la dernière session", "album:" + S.long.a.i],
+      ["Faits en un jour", S.unJourN + " morceaux", "commencés et finis le même jour", "unjour"],
+      ["La voix qui revient le plus", esc(S.voixArtistes[0][0]), "on l'entend " + S.voixArtistes[0][1] + " fois", "artiste:" + S.voixArtistes[0][0]],
+      ["Le sample le plus ancien", S.vieux.an, "un disque de <b>" + esc(S.vieux.a) + "</b>", "sample:" + S.vieux.t + "|" + (S.vieux.a || "")],
+      ["La vitesse des morceaux", Math.round(S.bpmMin.bpm) + " à " + Math.round(S.bpmMax.bpm) + " bpm", "du plus lent au plus rapide, en battements par minute", "tempo:" + Math.round(S.bpmMax.bpm)],
+      ["Les effets et les instruments", mille(D.instances) + " plugins", "posés en tout, dont " + S.record.instances + " sur <b>" + esc(S.record.titre) + "</b>, le record", "materiel"]
     ];
-    el.innerHTML = '<div class="cnp"><h1 class="cn-h1">Crédits</h1>' +
-      '<div class="bloc4">' + CR.map(([l, v, s, t]) => '<button type="button" class="c" data-t="' + t + '"><span class="l">' + l + '</span><span class="v">' + (v === "INFRA" ? MOI : esc(v)) + '</span><span class="s">' + esc(s) + "</span></button>").join("") + "</div>" +
-      '<div class="bloc4">' + FA.map(([a, b, s, t]) => '<button type="button" class="c" data-t="' + esc(t) + '"><span class="tt"><h2>' + a + "<br><em>" + b + '</em></h2></span><span class="s2">' + s + "</span></button>").join("") + "</div>" +
-      '<div class="bas"><span>Touche une case, puis n\'importe quel mot : tout mène quelque part.</span><span class="bts"><button type="button" data-cn="jeu">Le chemin</button><button type="button" data-cn="hasard">Au hasard</button><button type="button" data-cn="pochettes">Les pochettes</button></span></div></div>';
+    el.innerHTML = '<div class="cnp"><h1 class="cn-h1">Crédits</h1>' + (window.InfraQui ? '<div class="qui">' + window.InfraQui() + "</div>" : "") +
+      '<h2 class="cn-h2">Qui a fait quoi.</h2><p class="cn-aide">Touche une case pour voir le détail.</p><div class="bloc4">' + CR.map(([l, v, s, t]) => '<button type="button" class="c" data-t="' + t + '"><span class="l">' + l + '</span><span class="v">' + (/INFRA$/.test(v) ? esc(v).replace("INFRA", MOI) : esc(v)) + '</span><span class="s">' + esc(s) + "</span></button>").join("") + "</div>" +
+      '<h2 class="cn-h2">Le travail en chiffres.</h2><div class="bloc4">' + FA.map(([l, v, s, t]) => '<button type="button" class="c fa" data-t="' + esc(t) + '"><span class="l">' + l + '</span><span class="v">' + v + '</span><span class="s">' + s + "</span></button>").join("") + "</div>" +
+      '<h2 class="cn-h2">Se promener dans les crédits.</h2><div class="bas">' + [["pochettes", "Les pochettes", "D'où vient l'image de chaque album."], ["hasard", "Au hasard", "Un sample, un artiste ou un morceau, au hasard."], ["jeu", "Le chemin", "Un jeu : aller d'un nom à un autre en touchant les mots."]]
+        .map(([k, t, s]) => '<button type="button" data-cn="' + k + '"><b>' + t + "</b><span>" + s + "</span></button>").join("") + "</div></div>";
 
     // Le tiroir : un seul pour la page, posé sur <body>.
     var voile = document.getElementById("cn-voile"), fiche = document.getElementById("cn-fiche");
@@ -428,7 +429,8 @@
     var vue = k => { var p = k.split(/:(.*)/s); return VUES[p[0]](p[1]); };
 
     // ---------- La pile ----------
-    var PILE = [], JEU = null;
+    // (role et aria-modal seulement ouvert : la pochette, clavier.js, laisse alors Échap et les flèches au tiroir)
+    var PILE = [], JEU = null, foyer = null;
     function rendre() {
       var e = PILE[PILE.length - 1], v = vue(e.k);
       e.label = v.label;
@@ -460,7 +462,8 @@
       // Le tiroir s'arrête au-dessus du lecteur du site (toujours en bas), qui reste visible et utilisable.
       var gt = document.querySelector(".global-transport"), r = gt && getComputedStyle(gt).display !== "none" ? gt.getBoundingClientRect() : null;
       document.body.style.setProperty("--cn-bas", (r && r.bottom >= innerHeight - 2 ? Math.round(innerHeight - r.top) : 0) + "px");
-      document.body.classList.add("cn-ouvert");
+      if (!document.body.classList.contains("cn-ouvert")) { foyer = document.activeElement; document.body.classList.add("cn-ouvert"); fiche.setAttribute("role", "dialog"); fiche.setAttribute("aria-modal", "true"); }
+      if (!fiche.contains(document.activeElement)) { fiche.tabIndex = -1; fiche.focus({ preventScroll: true }); }
     }
     function aller(k) {
       if (JEU && !JEU.fini) { JEU.pas++; if (k === JEU.arr) JEU.fini = true; }
@@ -469,7 +472,7 @@
       track("credits_nav", { type: k.split(":")[0], niveau: PILE.length });
     }
     function retour() { if (PILE.length > 1) { PILE.pop(); rendre(); } else fermer(); }
-    function fermer() { PILE = []; JEU = null; document.body.classList.remove("cn-ouvert"); }
+    function fermer() { PILE = []; JEU = null; document.body.classList.remove("cn-ouvert"); fiche.removeAttribute("role"); fiche.removeAttribute("aria-modal"); if (foyer && foyer.isConnected) foyer.focus({ preventScroll: true }); foyer = null; }
     function ouvrir(k) { k = String(k); if (!k.includes(":")) k = "liste:" + k; JEU = null; PILE = []; aller(k); }
 
     // ---------- L'écoute : le vrai lecteur du site (même chemin que la Bibliothèque) ----------
@@ -561,8 +564,16 @@
     voile.onclick = fermer;
     // Échap = retour ; sur iPhone, glisser depuis le bord gauche du tiroir = retour.
     if (window.__cnEchap) window.removeEventListener("keydown", window.__cnEchap, true);
-    // (le lecteur des Samples ouvert par-dessus se ferme seul avec Échap : le tiroir reste)
-    window.__cnEchap = e => { if (e.key === "Escape" && document.body.classList.contains("cn-ouvert") && !document.querySelector(".smp-sheet:not([hidden])")) { e.stopPropagation(); retour(); } };
+    // (le lecteur des Samples ouvert par-dessus se ferme seul avec Échap : le tiroir reste ; réduit en bas, il ne compte pas)
+    var lecteurDevant = () => !!document.querySelector(".smp-sheet.on:not([hidden]):not(.sx-inline)");
+    window.__cnEchap = e => { if (e.key === "Escape" && document.body.classList.contains("cn-ouvert") && !lecteurDevant()) { e.stopPropagation(); retour(); }
+      else flecher(e); };
+    // Les flèches ↑ ↓ vont d'une chose à l'autre dans le tiroir (24/12/2026)
+    function flecher(e) {
+      if (!/^Arrow(Down|Up)$/.test(e.key) || e.metaKey || e.ctrlKey || e.altKey || !document.body.classList.contains("cn-ouvert") || lecteurDevant()) return;
+      var l = [...fiche.querySelectorAll("button, input, a[href]")].filter(b => b.getClientRects().length && !b.matches(".fermer")), i = l.indexOf(document.activeElement), b = l[Math.max(0, Math.min(l.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)))];
+      if (!b) return; e.preventDefault(); e.stopPropagation(); b.focus({ preventScroll: true }); b.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
     window.addEventListener("keydown", window.__cnEchap, true);
 
     // « Le monde » et « Le lexique » (maquettes 15 et 16, INFRA 19/12/2026 : « envoie tout… tu le connectes ») :

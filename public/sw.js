@@ -1,4 +1,4 @@
-const VERSION = "infra-shell-20261221-audio559";
+const VERSION = "infra-shell-20261224-audio560";
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 const LIVE_CATALOG_CACHE = `${VERSION}-catalog`;
@@ -47,15 +47,15 @@ const HTML_NETWORK_INFLIGHT = new Map();
 const SHELL_ASSETS = [
   "./",
   "./index.html",
-  "./assets/css/styles.css?v=audiofix559-20261221",
-  "./assets/js/bibliotheque.js?v=bibliotheque-v144-20261221",
-  "./assets/js/app.js?v=audiofix559-20261221",
-  "./assets/js/reglages.js?v=audiofix559-20261221",
+  "./assets/css/styles.css?v=audiofix560-20261224",
+  "./assets/js/bibliotheque.js?v=bibliotheque-v145-20261224",
+  "./assets/js/app.js?v=audiofix560-20261224",
+  "./assets/js/reglages.js?v=audiofix560-20261224",
   "./assets/fonts/bricolage-grotesque-latin.woff2",
   "./manifest.webmanifest",
-  "./data/catalog.json?v=audiofix559-20261221",
-  "./data/track-durations.json?v=audiofix559-20261221",
-  "./data/tracks.json?v=audiofix559-20261221",
+  "./data/catalog.json?v=audiofix560-20261224",
+  "./data/track-durations.json?v=audiofix560-20261224",
+  "./data/tracks.json?v=audiofix560-20261224",
   "./data/playlists.json?v=playlist-collage-20260802",
   "./assets/css/playlists.css?v=playlist-collage-20260802",
   "./assets/branding/infra-logo-white-photoroom-title.png",
@@ -75,17 +75,42 @@ const SHELL_ASSETS = [
 // audio. A missing admin/QR/Sphragis file must therefore never invalidate the
 // complete shell installation.
 const OPTIONAL_SHELL_ASSETS = [
-  "./assets/js/scripts.admin.js?v=audiofix559-20261221",
+  "./assets/js/scripts.admin.js?v=audiofix560-20261224",
   // Onglet Samples hors ligne (finition 19/11) : mêmes adresses que celles demandées par la page
-  "./assets/js/samples.js?v=audiofix559-20261221",
-  "./assets/js/samples-mix-core.js?v=audiofix559-20261221",
-  "./assets/js/samples-mix-ui.js?v=audiofix559-20261221",
-  "./assets/css/samples-mix.css?v=audiofix559-20261221",
-  "./data/samples.json?v=audiofix559-20261221",
+  "./assets/js/samples.js?v=audiofix560-20261224",
+  "./assets/js/samples-mix-core.js?v=audiofix560-20261224",
+  "./assets/js/samples-mix-ui.js?v=audiofix560-20261224",
+  "./assets/css/samples-mix.css?v=audiofix560-20261224",
+  "./data/samples.json?v=audiofix560-20261224",
   // la Bibliothèque demande playlists.json avec l'étiquette de version du site (les pages de playlists,
   // avec playlist-collage) : les deux adresses sont gardées pour le hors ligne
-  "./data/playlists.json?v=audiofix559-20261221",
+  "./data/playlists.json?v=audiofix560-20261224",
   "./assets/vendor/qr-creator.min.js?v=1.0.0",
+  // le magazine (24/12/2026), le site lui-même : pages et code gardés pour le hors ligne
+  "./magazine/",
+  "./magazine/k7.css?v=audiofix560-20261224",
+  "./magazine/nafas.css?v=audiofix560-20261224",
+  "./magazine/inspirations.css?v=audiofix560-20261224",
+  "./magazine/monde.css?v=audiofix560-20261224",
+  "./magazine/apropos.css?v=audiofix560-20261224",
+  "./magazine/magazine.css?v=audiofix560-20261224",
+  "./magazine/iphone.css?v=audiofix560-20261224",
+  "./magazine/donnees.js?v=audiofix560-20261224",
+  "./magazine/lecteur.js?v=audiofix560-20261224",
+  "./magazine/merci-pages.js?v=audiofix560-20261224",
+  "./magazine/recits.js?v=audiofix560-20261224",
+  "./magazine/histoire-donnees.js?v=audiofix560-20261224",
+  "./magazine/histoire-pays.js?v=audiofix560-20261224",
+  "./magazine/histoire-pages.js?v=audiofix560-20261224",
+  "./magazine/nafas-pages.js?v=audiofix560-20261224",
+  "./magazine/inspirations-pages.js?v=audiofix560-20261224",
+  "./magazine/monde-pages.js?v=audiofix560-20261224",
+  "./magazine/apropos-pages.js?v=audiofix560-20261224",
+  "./magazine/albums-pages.js?v=audiofix560-20261224",
+  "./magazine/clavier.js?v=audiofix560-20261224",
+  "./magazine/album.js?v=audiofix560-20261224",
+  "./magazine/k7.js?v=audiofix560-20261224",
+  "./magazine/magazine.js?v=audiofix560-20261224",
   "./sphragis/",
   "./sphragis/index.html",
   "./assets/css/sphragis.css?v=sphragis20260625",

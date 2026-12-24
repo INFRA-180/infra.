@@ -23,14 +23,11 @@ async function graver(hote, dessin, trou) {
 }
 // ce que joue le site : { slug, fichier, t, dur, joue }
 function enCours() { try { const a = dd().querySelector("audio"), m = decodeURIComponent(a.currentSrc || a.src).match(/([^/]+)\/([^/]+)\.\w+$/); return m ? { slug: m[1], fichier: m[2], t: a.currentTime || 0, dur: a.duration || 0, joue: !a.paused } : null; } catch (e) { return null; } }
-// Safari peut peindre le dos d'une feuille par-dessus son devant (24/12/2026) : on ne laisse visible que le côté qu'on regarde
-function cotes(t) { for (const f of document.querySelectorAll(".f")) { if (f.style.visibility == "hidden" || f.children.length < 2 || !f.offsetParent) continue; const s = f.style.transform; if (f._cs != s) { f._cs = s; f._ct = t + 2600; } else if (t > f._ct) continue; const m = new DOMMatrix(getComputedStyle(f).transform), dos = m.m11 < 0 || m.m22 < 0; [...f.children].forEach((p, i) => { const v = (i == 1) == dos ? "" : "hidden"; if (p.style.visibility != v) p.style.visibility = v; }); } }
 let avantT = 0, quoi = null, vuA = 0;
 const minutes = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 (function tourner(t) {
   const dt = Math.min(.05, (t - avantT) / 1000 || 0); avantT = t;
   if (t - vuA > 120) { vuA = t; quoi = enCours(); for (const l of LECTEURS) { const on = quoi && (!l.slug || l.slug == quoi.slug); l.hote.classList.toggle("allume", !!(on && quoi.joue)); l.ici = !!on; const h = l.hote.querySelector(".heure"), s = on && (quoi.t || quoi.joue) ? minutes(quoi.t) : ""; if (h.textContent != s) h.textContent = s; } }
-  cotes(t);
   // un moteur par lecteur : il lance son disque quand c'est lui qu'on entend, puis le freine. Rien d'éclairé ne tourne.
   for (const l of LECTEURS) {
     if (!l.hote.isConnected) continue;

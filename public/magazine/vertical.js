@@ -66,6 +66,8 @@ const VERT = (() => {
     D = S.map(s => s.firstChild); obj.append(...S); LV = livre(obj, S);
   }
   function defaireTout() { PP.forEach((p, i) => L[i >> 1].append(p)); S.forEach(s => s.remove()); LV.retirer(); LV = null; S = []; }
+  // l'iPhone qu'on tourne : Safari annonce la taille avant de changer de sens, on remet donc en page une fois le sens connu
+  { let t = 0; const refaire = () => { clearTimeout(t); t = setTimeout(() => dispatchEvent(new Event("resize")), 60); }; debout.addEventListener("change", refaire); matchMedia("(orientation:portrait)").addEventListener("change", refaire); }
   function regler() { if (debout.matches == on) return; on = !on; B.classList.toggle("vt", on); PP.forEach(p => { p._o = null; }); if (on) { batir(); PP.forEach(p => { p.inert = false; p.style.pointerEvents = ""; p.querySelectorAll(".mg .tx,.mg h2").forEach(x => { x.style.zoom = ""; }); }); } else { defaireTout(); L.forEach(f => f._x = f._v = ""); } }
 
   // tourner la page du magazine

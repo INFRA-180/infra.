@@ -1,0 +1,21 @@
+/* La carte des liens : cinq familles, cinq couleurs, cinq formes. Un nom touché, et seuls ses liens restent allumés. */
+.p>.lien{left:0;right:0;bottom:0;padding:9cqw 6cqw 5cqw 6.6cqw;background:linear-gradient(#0a000000,#0a0000e6 45%)}
+.p>.lien>p{margin:0 0 6px}.lien .leg{display:flex;flex-wrap:wrap;gap:0 18px}.lien button,.rs button{color:#fff;text-align:left}
+.leg button{min-height:44px;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700}.leg button[aria-pressed=true] span{text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:3px;text-underline-offset:6px}
+.fo{width:12px;height:12px;flex:none;background:var(--c);display:block}.f-a,.f-i{border-radius:50%}.f-p{transform:rotate(45deg) scale(.85)}.f-s{border-radius:50%;background:none;box-shadow:inset 0 0 0 3px var(--c)}
+[data-f=a]{--c:#ffd2a6}[data-f=m]{--c:#ff9f2e}[data-f=p]{--c:#bd6bff}[data-f=s]{--c:#5f8dff}[data-f=i]{--c:#f0383d}
+.rs{position:absolute;inset:0;z-index:1;background:#0a0000;display:flex;flex-direction:column;padding:62px 0 0 6.6cqw}.rs[hidden]{display:none}
+.rs .fil{display:flex;gap:0 14px;overflow-x:auto;scrollbar-width:none;flex:none;padding-right:5cqw}.rs .fil::-webkit-scrollbar{display:none}.rs .fil button{min-height:40px;white-space:nowrap;font-size:15px;color:#b9b0b0;flex:none}.rs .fil button:hover{color:#fff}
+.rs h2{margin:0;font-size:clamp(28px,7cqw,46px);line-height:1.04;letter-spacing:-.03em;color:var(--c);overflow-wrap:anywhere;padding-right:5cqw;flex:none}
+.rs .so{margin:6px 0 0;font-size:16px;line-height:1.35;color:#e8dfdf;padding-right:5cqw;flex:none}.rs .ac{display:flex;gap:0 22px;flex-wrap:wrap;flex:none}.rs .ac button{min-height:44px;font-size:16px;font-weight:700;text-decoration:underline;text-decoration-color:var(--r);text-decoration-thickness:3px;text-underline-offset:6px}
+.rs .ls{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:8px 5cqw 70px 0;-webkit-mask:linear-gradient(#0000,#000 14px,#000 calc(100% - 60px),#0000);mask:linear-gradient(#0000,#000 14px,#000 calc(100% - 60px),#0000)}.rs .ls::-webkit-scrollbar{display:none}
+.rs h3{margin:16px 0 2px;font-size:15px;font-weight:500;color:#b9b0b0;display:flex;gap:8px;align-items:center}.rs h3:first-child{margin-top:4px}
+.rs .ls button{display:block;width:100%;min-height:44px;padding:6px 0}.rs .ls b{display:block;font-size:18px;line-height:1.25}.rs .ls button:hover b{color:var(--c)}.rs .ls span{display:block;font-size:15.5px;line-height:1.35;color:#d6cccc}
+.rs button:focus-visible,.lien button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (orientation:portrait){
+.vs.carte .rs{top:auto;height:54%;bottom:0;padding:0 0 0 22px;background:linear-gradient(#0a000000,#0a0000 22px);pointer-events:auto}.vs.carte .p:not(.v):has(.rs:not([hidden])){inset:0 0 var(--bas)}
+.vs.carte .rs .ls{touch-action:pan-y;padding-right:20px}.vs.carte .rs h2{font-size:32px}.vs.carte .rs>*{padding-right:20px}.vs.carte .lien{pointer-events:auto;font-size:16.5px}.vs.carte .rs:not([hidden])~.lien{display:none}
+}
+.p>.lien{display:block}.choisi .loupes button:not(.tt){display:none}
+.p>.lien{pointer-events:none}.p>.lien button{pointer-events:auto}
+@media (max-height:480px) and (orientation:landscape){.p>.lien .leg{display:none}.rs{padding-top:44px}.rs h2{font-size:22px}}

@@ -61,6 +61,3 @@
 .passage button{all:unset;cursor:pointer;color:#fff;font-weight:650;position:relative;-webkit-tap-highlight-color:transparent;text-decoration:underline;text-decoration-color:var(--r);text-decoration-thickness:2px;text-underline-offset:5px}
 .passage button::after{content:"";position:absolute;inset:-12px -8px}.passage button:disabled{cursor:default;text-decoration:none;color:#b9b0b0;font-weight:400}.passage.dedans button{color:var(--r);font-weight:650}
 .passage button:focus-visible{outline:2px solid #fff;outline-offset:4px}
-
-/* Safari laisse voir l'autre face à travers, à l'envers : on la cache à mi-tour (24/12/2026) */
-.k7c .cote{transition:visibility 0s .36s}.k7c .cote.b,.k7c.b .cote.a{visibility:hidden}.k7c.b .cote.b{visibility:visible}

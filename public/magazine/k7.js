@@ -7,14 +7,14 @@ const K7 = (() => {
   boite.className = "k7"; boite.tabIndex = -1; boite.hidden = true; boite.setAttribute("aria-label", "Samples");
   const B1 = s => boite.querySelector(s), BA = s => [...boite.querySelectorAll(s)], ic = d => `<svg viewBox="0 0 24 24"><path d="${d}" fill="currentColor"/></svg>`;
   boite.innerHTML = `<div class="scene"><div class="vol"><div class="obj"></div></div></div><p class="passe" aria-live="polite"><b></b><span></span></p>
-<nav class="barre" aria-label="Samples"><button class="sortie"><i>×</i>Fermer</button><div class="faces"><button data-n="2">Cassettes</button><button data-n="3">Fiche</button><button data-n="mix">Mix</button></div><div class="cmdes"><button class="auto" aria-pressed="false">Auto</button><button data-pas="-1" aria-label="Cassette précédente">${ic("M19 5v14L8 12zM5 5h2v14H5z")}</button><button class="joue-p" aria-label="Lecture ou pause"><svg viewBox="0 0 24 24"><path class="l" d="M7 4v16l13-8z" fill="currentColor"/><path class="s" d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg></button><button data-pas="1" aria-label="Cassette suivante">${ic("M5 5v14l11-7zM17 5h2v14h-2z")}</button></div></nav>`;
+<nav class="barre" aria-label="Samples"><button class="sortie"><i>×</i>Fermer</button><div class="faces"><button data-n="2">Cassettes</button><button data-n="3">Fiche</button><button data-n="mix">Mix</button></div><div class="cmdes"><button class="grand" aria-label="Écouter en plein écran">${ic("M4 4h7v2H6v5H4zM20 20h-7v-2h5v-5h2z")}</button><button class="auto" aria-pressed="false">Auto</button><button data-pas="-1" aria-label="Cassette précédente">${ic("M19 5v14L8 12zM5 5h2v14H5z")}</button><button class="joue-p" aria-label="Lecture ou pause"><svg viewBox="0 0 24 24"><path class="l" d="M7 4v16l13-8z" fill="currentColor"/><path class="s" d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg></button><button data-pas="1" aria-label="Cassette suivante">${ic("M5 5v14l11-7zM17 5h2v14h-2z")}</button></div></nav>`;
   document.body.appendChild(boite);
   const obj = B1(".obj"), scene = B1(".scene");
   let mx = null, mxVue = false, premiere = true, triAv = "album", seul = "", dAlbum = false, hote = null, auto = false, durees = {}, T = null, prep = null, ouvert = false, n = 1, ici = null, face = "a", tri = "album", ordre = [], sel = -1, L = [], haut = false, son = null, pret = false, sonde = 0, ang = 0;
   try { tri = localStorage.getItem("infra-k7-tri") || tri; } catch (_e) { /* mode privé */ }
   const net = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, " ").toLowerCase(), mn = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 
-  const donnees = () => prep ||= Promise.all(["samples", "tracks", "samples-monde"].map(f => fetch(`../data/${f}.json`).then(r => r.json()))).then(([s, t, m]) => {
+  const donnees = () => prep ||= Promise.all(["samples", "tracks", "samples-monde"].map(f => fetch(`../data/${f}.json?v=audiofix561-20261224`).then(r => r.json()))).then(([s, t, m]) => {
     const M = new Map, Y = new Map; m.sm.s.forEach(x => { M.set(x.al + "|" + x.tr + "|" + x.y, x); if (x.p && !Y.has(x.y)) Y.set(x.y, x); });
     T = []; t.albums.forEach(a => a.tracks.forEach(x => durees[a.slug + "|" + x.title] = x.seconds)); s.albums.forEach(al => { const cat = t.albums.find(a => a.title == al.title); al.tracks.forEach(tr => tr.items.forEach(i => { const p = cat && cat.tracks.find(x => x.title == tr.title), x = M.get(al.title + "|" + tr.title + "|" + i.y) || Y.get(i.y) || {}, g = m.genres[i.a + "|" + i.t] || {}; if (!p) return;
       const an = /^\d{4}/.test(i.an || "") ? i.an.slice(0, 4) : "", w = i.w || i.p || [[i.s0, i.s1]], ent = i.e, src = ent ? ent : i.x[0], o = ent ? ent[1] : src[1], ent2 = Math.max(0, isFinite(i.go) ? i.go : i.at);
@@ -158,6 +158,9 @@ ${["g", "d"].map(s => `<span class="roue ${s}"><svg viewBox="-58 -58 116 116"><i
   }
   const etatSon = () => { try { const b = dw().InfraSelekta.barre(); return b && /^k7-/.test(b.cle) ? b : null; } catch (_e) { return null; } };
   const mien = b => b && ici && b.cle.startsWith(`k7-${ici.id}-`);
+  // la cassette en grand : le même plein écran que les albums. Rien ne joue encore ? elle démarre
+  async function grandir() { if (!mien(etatSon())) lire(ici, face); for (let i = 0; i < 60 && !etatSon(); i++) await new Promise(r => setTimeout(r, 100)); if (etatSon()) ECOUTE.ouvrir(); }
+  B1(".grand").addEventListener("click", e => { e.stopPropagation(); grandir(); }); B1(".passe").addEventListener("click", e => { e.stopPropagation(); if (!mx && mien(etatSon())) grandir(); });
   function basculer() { const b = etatSon(); if (mien(b) && b.cle == cle(ici, face)) dw().InfraSelekta.basculer(); else lire(ici, face); setTimeout(suivre, 60); }
   function voisine(d) { const ordre = O(); if (!ordre.length) return; const i = ordre.indexOf(ici); lire(ordre[(i + d + ordre.length) % ordre.length], "a"); const e = BA(".k")[rangK(ici)]; if (e) montrerK(e); }
   // la ligne du temps : en rouge, le passage que j'ai pris (face A), l'endroit où il entre (face B)

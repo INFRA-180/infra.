@@ -413,6 +413,8 @@ function isBusyForServiceWorkerUpdate() {
 function applyWaitingServiceWorkerWhenIdle() {
   const registration = serviceWorkerRegistrationRef;
   if (!registration || !registration.waiting || serviceWorkerIdleUpdateRequested) return;
+  // Moteur audio caché du magazine (24/12/2026) : la page du dessus recharge tout (magazine/maj.js), pas le cadre seul.
+  if (window.top !== window.self) return;
   if (!navigator.serviceWorker || !navigator.serviceWorker.controller) return;
   if (isBusyForServiceWorkerUpdate()) return;
   serviceWorkerIdleUpdateRequested = true;
@@ -471,8 +473,12 @@ function registerServiceWorker() {
   }
 
   const swUrl = new URL(`sw.js${runtime.query}`, runtime.baseUrl).href;
-  navigator.serviceWorker
-    .register(swUrl, { scope: runtime.baseUrl.pathname, updateViaCache: "none" })
+  // Dans le magazine (cadre caché), c'est lui qui installe et met à jour : on prend ce qui est là (24/12/2026).
+  const framed = window.top !== window.self;
+  (framed ? navigator.serviceWorker.getRegistration(runtime.baseUrl.pathname) : Promise.resolve(null))
+    .then(function (existing) {
+      return existing || navigator.serviceWorker.register(swUrl, { scope: runtime.baseUrl.pathname, updateViaCache: "none" });
+    })
     .then(function (registration) {
       serviceWorkerRegistrationRef = registration;
       watchServiceWorkerInstall(registration);

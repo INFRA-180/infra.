@@ -40,8 +40,9 @@ const shellCache = {
     return Promise.resolve();
   },
   add: (asset) => {
-    installedOptionalShellAssets.push(asset);
-    if (codeHas(String(asset), "qr-creator.min.js")) {
+    const adresse = typeof asset === "string" ? asset : `${asset.cache}:${asset.url}`;
+    installedOptionalShellAssets.push(adresse);
+    if (codeHas(adresse, "qr-creator.min.js")) {
       return Promise.reject(new Error("optional_asset_unavailable"));
     }
     return Promise.resolve();
@@ -266,9 +267,10 @@ async function dispatchSiteFetch(request) {
   assert(installedShellAssets.some((asset) => asset.endsWith(`/assets/js/app.js?v=${runtimeRelease}`)), "app.js installé");
   assert(installedShellAssets.every((asset) => String(asset).startsWith("reload:")), "fichiers de base relus sur le réseau (lot 9)"); // un seul fichier construit par Vite (10/11/2026)
   assert(
-    codeHas(installedOptionalShellAssets, "./assets/vendor/qr-creator.min.js?v=1.0.0"),
+    installedOptionalShellAssets.some((asset) => asset.endsWith("/assets/vendor/qr-creator.min.js?v=1.0.0")),
     "optional shell resources must still be attempted"
   );
+  assert(installedOptionalShellAssets.every((asset) => asset.startsWith("reload:")), "le magazine est relu sur le réseau, jamais l'ancienne page"); // 24/12/2026
 
   assert(activateHandler, "Service Worker activate handler missing");
   let activatePromise = null;

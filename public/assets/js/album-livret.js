@@ -125,7 +125,7 @@
 
   /* ---------- le contenu : une liste de sections, chacune faite de petits blocs ---------- */
   function contenu(D, o) {
-    var L = D[0][o.slug], alb = D[1].albums.find(function (a) { return a.slug === o.slug; }), nom = alb.title, CR = D[4].albums[o.slug] || {}, LX = D[5].lexique, vus = {};
+    var L = D[0][o.slug] || { encres: ["#0a0000", "#ffffff", "#e52c31"], police: "helv", graisse: 700, mise: "temps", capitales: 0, sens: "" }, alb = D[1].albums.find(function (a) { return a.slug === o.slug; }), nom = alb.title, CR = D[4].albums[o.slug] || {}, LX = D[5].lexique, vus = {};
     // un sample ou une voix retrouvés, écrits dans livrets.json tant que les données du site ne les ont pas
     function ajout(n, quoi, deja) {
       return (((L.ajouts || {})[n] || {})[quoi] || []).filter(function (x) { return !deja.some(function (d) { return norm(d.a) === norm(x.a) || norm(d.t) === norm(x.t); }); }).map(function (x) {

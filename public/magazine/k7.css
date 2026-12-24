@@ -53,3 +53,7 @@
 .mixs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.4cqw 3cqw;padding:1cqw 0 5cqw}.k.mx{display:block!important;min-height:0;padding:0 0 1cqw;text-align:left}.k7m{position:relative;display:block;aspect-ratio:1004/638;margin-bottom:1.6cqw;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.k7m>svg,.k7m .coque-k{background:none!important;object-fit:fill!important;position:absolute;inset:0;width:100%!important;height:100%!important;margin:0!important}.k7m .roue{position:absolute;width:11.6%;aspect-ratio:1;top:46.2%;margin:-5.8% 0 0 -5.8%}.k7m .roue.g{left:28.83%}.k7m .roue.d{left:71.17%}.k.mx b,.k.mx small{display:block}.k.mx:hover .k7m,.k.mx.choisi .k7m,.k.mx.la .k7m{transform:translateY(-4%)}
 .k7c.attend{translate:0 -7%;scale:1.025}.k7c.insere{animation:insere .62s both}@keyframes insere{0%{translate:0 -7%;scale:1.025;animation-timing-function:cubic-bezier(.5,0,.8,.4)}18%{translate:0 -11%;scale:1.03;animation-timing-function:cubic-bezier(.6,0,.9,.5)}40%{translate:0 .9%;scale:1;animation-timing-function:ease-out}47%{translate:0 -.5%}54%,94%{translate:0 0}97%{translate:0 .35%}100%{translate:0 0}}
 @media (orientation:portrait){.mixs{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}}
+
+/* la cassette en plein écran : un bouton dans la barre, et le titre qui joue */
+.k7 .passe{cursor:pointer}.k7:has([data-n="mix"].ici) .grand{display:none}
+@media (orientation:portrait){.k7 .cmdes button{min-width:0}.k7 .cmdes .grand{width:36px}.k7 .cmdes .auto{padding:0 2px}.k7 .faces button{padding:0 5px}}

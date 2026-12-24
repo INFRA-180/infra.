@@ -8,7 +8,7 @@ const ALBUM = (() => {
 <nav class="barre" aria-label="La pochette de l’album"><button class="sortie"><i>×</i>Fermer</button><div class="faces"><button data-f="titres">Titres</button><button data-f="livret">Livret</button><button data-f="samples" hidden>Samples</button><button data-f="dos">Dos</button></div><div class="cmdes"><button data-pas="-1" aria-label="Titre précédent"><svg viewBox="0 0 24 24"><path d="M19 5v14L8 12zM5 5h2v14H5z" fill="currentColor"/></svg></button><button class="joue-p" aria-label="Lecture ou pause"><svg viewBox="0 0 24 24"><path class="l" d="M7 4v16l13-8z" fill="currentColor"/><path class="s" d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg></button><button data-pas="1" aria-label="Titre suivant"><svg viewBox="0 0 24 24"><path d="M5 5v14l11-7zM17 5h2v14h-2z" fill="currentColor"/></svg></button></div></nav>`;
   document.body.appendChild(boite);
   const B2 = s => boite.querySelector(s), obj = B2(".obj"), vol = B2(".vol"), scene = B2(".scene"); let A = null, pistes = null, cat = null, pretSite = false, sel = -1, clavier = false;
-  const catalogue = () => pistes ||= fetch("../data/tracks.json").then(r => r.json()).then(c => cat = c);
+  const catalogue = () => pistes ||= fetch("../data/tracks.json?v=audiofix561-20261224").then(r => r.json()).then(c => cat = c);
   setTimeout(() => { catalogue(); site().then(() => pretSite = true); }, 1900);
   const tel = () => innerHeight > innerWidth;
 

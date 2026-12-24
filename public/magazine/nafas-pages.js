@@ -78,7 +78,7 @@ const NAFAS = (() => {
 
     // 5. Le mixage | La propreté
     mixer,
-    texte("La propreté", `<p>Le mastering, c’est la dernière étape avant la sortie : on règle le son du morceau entier. Je passe presque toujours par les mêmes outils, dans le même ordre.</p>`, `<dl class="naf-nb">${[["272", "morceaux finis avec le même égaliseur. La propreté, toujours."], ["235", "de mes 303 morceaux portent une voix prise ailleurs. Surtout du rap."], ["1 sur 3", "ou presque : mes samples qui viennent du groove : soul, funk, disco, jazz-funk."]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`, fig(P + "dre-console-ssl-2025.webp", "50% 40%", "La console SSL 96 voies du studio Aftermath, celui de Dr. Dre, 2025", 32))
+    texte("La propreté", `<p>Le mastering, c’est la dernière étape avant la sortie : on règle le son du morceau entier. Je passe presque toujours par les mêmes outils, dans le même ordre.</p>`, `<dl class="naf-nb">${[["272", "morceaux finis avec le même égaliseur. La propreté, toujours."], ["235", `de mes ${NOMBRES.morceaux} morceaux portent une voix prise ailleurs. Surtout du rap.`], ["1 sur 3", "ou presque : mes samples qui viennent du groove : soul, funk, disco, jazz-funk."]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`, fig(P + "dre-console-ssl-2025.webp", "50% 40%", "La console SSL 96 voies du studio Aftermath, celui de Dr. Dre, 2025", 32))
   ];
   // espace insécable devant les deux-points
   const net = h => h.replace(/ ([:?!])(?= )/g, "\u00a0$1");

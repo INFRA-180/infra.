@@ -295,6 +295,7 @@
 
   // o = { slug, phrase (html, celle de la page), retour (élément qui reprend le focus) }
   // vers = la pochette qui s'ouvre tient le livret : elle apprend où aller quand il se ferme ("ouvert", "dos" ou "quitter")
+  // o.tel = [largeur, hauteur] : des pages hautes, une par écran, pour l'album tenu debout (24/12/2026)
   // o.pages = b : rend les pages du livret, composées pour un carré de b pixels, sans rien ouvrir
   function ouvrir(o) {
     if (!o.pages && document.querySelector(".lv")) return;
@@ -319,10 +320,10 @@
     // --- les pages, refaites quand la fenêtre change de taille
     function composer() {
       var L = X.L, W = innerWidth, H = innerHeight, b = o.pages || Math.min((W - 80) / 2, H - 112), V = L.encres, fond = V[0], c = V[1], acc = V[2], pol = POLICES[L.police] || POLICES.helv;
-      une = !o.pages && b < 520; large = W; e.classList.toggle("une", une);
+      une = !!o.tel || (!o.pages && b < 520); if (o.tel) { W = o.tel[0]; H = o.tel[1]; } large = W; e.classList.toggle("une", une);
       var v = { "--titre": pol[0] + "," + SANS, "--inter": pol[0].indexOf("Snell") >= 0 ? SANS : pol[0] + "," + SANS, "--g": L.graisse, "--corps": pol[2] ? pol[0] + "," + SANS : SANS };
-      var bas = une ? 56 + (parseFloat(getComputedStyle(nav).paddingBottom) || 0) : 0, w = une ? W : b, h = une ? H - bas : b;
-      Object.assign(v, une ? { "--w": W + "px", "--h": h + "px", "--z": "16.5px", "--pg": Math.max(24, (W - 560) / 2) + "px", "--pd": Math.max(24, (W - 560) / 2) + "px", "--ph": "calc(26px + env(safe-area-inset-top))", "--pb": "46px" }
+      var bas = une && !o.tel ? 56 + (parseFloat(getComputedStyle(nav).paddingBottom) || 0) : 0, w = une ? W : b, h = une ? H - bas : b;
+      Object.assign(v, une ? { "--w": W + "px", "--h": h + "px", "--z": "16.5px", "--pg": Math.max(24, (W - 560) / 2) + "px", "--pd": Math.max(24, (W - 560) / 2) + "px", "--ph": "calc(26px + env(safe-area-inset-top))", "--pb": o.tel ? "calc(116px + env(safe-area-inset-bottom))" : "46px" }
         : { "--u": b / 1000 + "px", "--w": "calc(var(--u)*1000)", "--h": "calc(var(--u)*1000)", "--z": "calc(var(--u)*23.5)", "--pg": "calc(var(--u)*90)", "--pd": "calc(var(--u)*90)", "--ph": "calc(var(--u)*84)", "--pb": "calc(var(--u)*88)" });
       Object.keys(v).forEach(function (k) { e.style.setProperty(k, v[k]); });
       // les deux encres : le texte sur le fond du dos, puis l'inverse pour les remerciements
@@ -376,8 +377,9 @@
       var couv = page(E1, image(IO, 1) + '<div class="lv-ombre" style="background:linear-gradient(' + (place === "a" ? 0 : 180) + "deg," + fond + "a6," + fond + "00 22%," + fond + "00 55%," + fond + 'd9)"></div><h2 class="lv-couv ' + place + '" style="font-size:calc(var(--z)*' + (zn / (une ? 16.5 : b * 0.0235)).toFixed(3) + ")" + (o.vers ? ";color:var(--a);font-weight:var(--g)" : "") + '">' + esc(nom) + '</h2><span class="lv-sign ' + place + '">' + MARQUE + "</span>");
       if (L.mot) couv = page(L.motInverse ? E2 : E1, '<p class="lv-mot">' + esc(L.mot) + "</p>");
       var SE = images(L, "couverture")[0]; if (SE && SE.seule) couv = page(E1, image(SE, 1, null, 1)); // une image entière, sans aucun mot
+      var tete = o.tel && L.mot && !(SE && SE.seule) ? [] : [couv]; // debout, le livret commence par une image, pas par un mot seul
       var DB = images(L, "double")[0]; if (DB) IA = DB;
-      var P = [couv].concat(une ? [page(E1, IA.tel ? image(Object.assign({}, IA, IA.tel, { src: RACINE + IA.tel.fichier }), 1, null, true) : IA.moitie != null ? image(IA, 1, IA.moitie) : image(IA, IA.pochette ? 0.55 : 0.52))] : [page(E1, image(IA, 1, 0)), page(E1, image(IA, 1, 1))]);
+      var P = tete.concat(une ? [page(E1, IA.tel ? image(Object.assign({}, IA, IA.tel, { src: RACINE + IA.tel.fichier }), 1, null, true) : IA.moitie != null ? image(IA, 1, IA.moitie) : image(IA, IA.pochette ? 0.55 : 0.52))] : [page(E1, image(IA, 1, 0)), page(E1, image(IA, 1, 1))]);
       var histoire = couler(X.H, "bas", E1, 1), titres = couler(X.P, L.mise, E1, Math.max((L.coupe || []).length + 1, images(L, "titres").length)), merci = couler(X.M, "", E2), credits = couler(X.K, "", E1);
       var suite = [histoire, titres, merci, credits];
       if (L.images) {
@@ -437,7 +439,7 @@
       if (ev.key === "Escape") quitter(); else if (!X) return; else if (ev.key === "ArrowRight" || ev.key === "PageDown") pas(1); else if (ev.key === "ArrowLeft" || ev.key === "PageUp") pas(-1); else if (ev.key !== " " && ev.key !== "ArrowUp" && ev.key !== "ArrowDown") return; else if (ev.key === " " && document.activeElement !== e) { ev.stopImmediatePropagation(); return; }
       ev.preventDefault(); ev.stopImmediatePropagation();
     }
-    if (o.pages) return charger().then(function (D) { X = contenu(D, o); composer(); var s = e.style.cssText.replace(/visibility[^;]*;?/, ""); e.remove(); return { pages: pages, style: s, X: X }; });
+    if (o.pages) return charger().then(function (D) { X = contenu(D, o); composer(); var s = e.style.cssText.replace(/visibility[^;]*;?/, "").replace(/"/g, "'"); e.remove(); return { pages: pages, style: s, X: X }; });
     addEventListener("keydown", touche, true); addEventListener("resize", taille); if (!window.InfraRetour) addEventListener("popstate", fermer); retour();
     var x0 = null, glisse = false, bout = 0;
     e.addEventListener("pointerdown", function (ev) { x0 = ev.clientX; glisse = false; });

@@ -1,10 +1,14 @@
 /* L'iPhone debout, voir vertical.js. Chargé seulement sur un écran étroit et debout ; rien ici ne touche le Mac.
    Une section .vs par double page, sur tout l'écran ; .vd défile ; les pages .p s'y suivent à leur hauteur naturelle. 1cqw = 1 % de la largeur. */
 .vt{background:#0a0000}
-.vt>.scene{perspective:1500px;perspective-origin:50% 42%;display:block;overflow:hidden;background:#050000}
-.vt>.scene>.obj{position:absolute;inset:0;width:auto;height:auto;transform:none!important;translate:none!important}.vt>.scene .f{display:none}
-.vs{position:absolute;inset:0;overflow:hidden;background:var(--n);transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden}.vs[hidden]{display:none}
-.vs.doux{transition:transform var(--dur,.56s) cubic-bezier(.25,.6,.25,1)}.vs::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--o,0);pointer-events:none;z-index:9}.vs.doux::after{transition:opacity var(--dur,.56s) cubic-bezier(.25,.6,.25,1)}
+.vt>.scene{inset:0;perspective:1500px;perspective-origin:50% 42%;display:block;overflow:hidden;background:#050000}
+.vt>.scene>.obj{position:absolute;inset:0;overflow:hidden;width:auto;height:auto;transform:none!important;translate:none!important}.vt>.scene .f{display:none}
+.vs{position:absolute;inset:0;overflow:hidden;background:var(--n)}.vs[hidden]{display:none}
+/* la page qui se plie : son dos brillant, son ombre sur la page d'après, et sur elle-même */
+.pli-dos,.pli-ombre{position:absolute;left:0;top:0;pointer-events:none;transform-origin:0 0}.pli-dos[hidden],.pli-ombre[hidden]{display:none}.pli-dos{width:100%;height:100%;z-index:6;overflow:hidden;will-change:transform,clip-path}
+.pli-dos i{position:absolute;inset:0;background:center/cover no-repeat;opacity:.55;filter:blur(7px) saturate(1.1)}.pli-dos b,.pli-ombre{transform-origin:0 50%}.pli-dos b{position:absolute;left:0}
+.pli-dos b{background:linear-gradient(90deg,#000b 0,#0007 3%,#fff0 9%,#fff3 17%,#fff9 23%,#fff4 29%,#ffffff14 46%,#0000 62%,#0004 100%)}
+.pli-ombre{z-index:2;background:linear-gradient(90deg,#000c,#0006 34%,#0000)}.pli-ombre.haut{z-index:4;background:linear-gradient(90deg,#0009,#0003 40%,#0000)}
 .vd{position:absolute;inset:0;overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;display:flex;flex-direction:column}.vd::-webkit-scrollbar{display:none}
 .vs .p,.vs .p.v{position:relative;inset:auto;flex:none;width:100%;height:auto;transform:none;overflow:visible;container-type:inline-size;backface-visibility:visible;-webkit-backface-visibility:visible}.vs .p::after,.vs .p::before{display:none!important}
 .vs.inv .p.v{order:2}
@@ -43,7 +47,7 @@
 .vs.ouvre .p:has(>.mur){order:2}
 
 /* les murs d'images : des carrés assez grands pour le pouce */
-.vs .mur{position:static;translate:none;width:100%;grid-template-columns:repeat(3,1fr);grid-auto-rows:auto}.vs .mur button{aspect-ratio:1}
+.vs .p>.mur{position:static;translate:none;width:100%;grid-template-columns:repeat(3,1fr);grid-auto-rows:auto}.vs .p>.mur button{aspect-ratio:1}
 .vs .naf.naf-poc,.vs .insp.in-grille,.vs .insp.in-grille .pocs,.vs .quatre,.vs .mon.mur9{position:static;grid-template-rows:none;grid-auto-rows:auto}.vs .naf-poc .son{aspect-ratio:1}.vs .naf-poc .son svg,.vs .insp .poc svg{width:30%!important;height:30%!important}.vs .naf-poc .son{height:auto}
 .vs .quatre{grid-template-rows:none}.vs .quatre img{aspect-ratio:1}
 .vs .mon.mur9 button{aspect-ratio:1}.vs .mon.mur9 b,.vs .mon.mur9 small{opacity:1;font-size:13px;left:8px;right:4px;bottom:22px}.vs .mon.mur9 small{bottom:7px}.vs .mon.mur9 button::after{opacity:1}
@@ -110,3 +114,54 @@
 .debout .cotes b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.vt .ec .pl-e{display:none}
 .debout .fich dl{order:3}
 @media (hover:none){.debout .k:not(.la):hover b{color:#fff}.debout .k:hover::after{transform:none;scale:0 1}.debout .piste:not(.la):hover b{color:inherit}}
+
+/* ===== la page haute (INFRA, 24/12/2026 : « vraiment le côté magazine, papier glacé que tu tires », « ça fait trop carré ») =====
+   Une page prend tout l'écran, du haut jusqu'en bas ; les images fondent dans le papier ; la barre flotte dessus. */
+.vs{--bas:calc(96px + env(safe-area-inset-bottom));--hh:62svh}
+.vs .vd{padding:calc(14px + env(safe-area-inset-top)) 0 var(--bas)}.vs.haute .vd,.vs.album .vd,.vs.couv .vd,.vs.disc .vd,.vs.ouvre .vd,.vs.monde .vd,.vs.carte .vd{padding-top:0}
+.vs .p{background:none}.vs .p::after{display:none}
+.vs{--fondu:linear-gradient(#000 58%,#000b 76%,#0000 99%)}
+.vs:not(.album) .p>img.pl{height:var(--hh);object-fit:cover;-webkit-mask:var(--fondu);mask:var(--fondu)}
+.vs:not(.album) .cr{margin-top:-34px;position:relative;text-shadow:0 0 8px #0a0000,0 0 3px #0a0000}
+.vs.haute .p:first-child>.mg>figure:first-child img,.vs.haute .p:first-child .insp.plein>img,.vs.haute .p:first-child .insp.col>img,.vs.haute .p:first-child .insp.in-bande>img,.vs.haute .p:first-child .naf-ht img,.vs.haute .p:first-child .in-coin .ht img{height:var(--hh)!important;max-height:none!important;object-fit:cover;-webkit-mask:var(--fondu);mask:var(--fondu)}
+.vs.haute .p:first-child>.mg>figure:first-child figcaption{margin-top:-34px;position:relative}
+/* plus bas dans la page, une image garde sa forme ; ses bords se fondent */
+.vs .p+.p>img.pl,.vs.inv .p.v>img.pl{height:auto;aspect-ratio:4/5}.vs:not(.inv):not(.album) .p+.p>img.pl,.vs .p+.p .mg>figure img,.vs .p+.p .naf>img{-webkit-mask:linear-gradient(#0000,#000 14%,#000 84%,#0000);mask:linear-gradient(#0000,#000 14%,#000 84%,#0000)}
+.vs.inv .p:not(.v)>img.pl{height:var(--hh);aspect-ratio:auto;-webkit-mask:var(--fondu);mask:var(--fondu)}
+/* un album : sa pochette entière, et toute la page dans sa couleur */
+.vs.album{background:#0a0000}.vs.album::before{content:"";position:absolute;inset:-60px;background:var(--im) center/cover;filter:blur(38px) saturate(1.25)}.vs.album::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a00001a 0,#0a000033 46%,#0a0000c4 66%,#0a0000eb)}
+.vs.album .vd{z-index:1;padding-top:env(safe-area-inset-top)}.vs.album .p>img.pl{-webkit-mask:linear-gradient(#0000,#000 3%,#000 96%,#0000);mask:linear-gradient(#0000,#000 3%,#000 96%,#0000)}.vs.album .p>img.pl[src^="grandes/"]{width:100%;height:auto;aspect-ratio:1}
+.vs.album .mg h2,.vs.album .mg .sur{color:#fff}
+/* une ouverture, le monde, la ville sous le CD : l'image tient toute la page */
+.vs.ouvre .p:has(>img.pl){position:absolute;inset:0;min-height:0}.vs.ouvre .p>img.pl{position:absolute;inset:0;height:100%!important;aspect-ratio:auto;-webkit-mask:none!important;mask:none!important}
+.vs.ouvre:has(.p>img.pl) .vd{justify-content:flex-end;padding:0}.vs.ouvre:has(.p>img.pl) .p.v{order:3;flex:none;padding:150px 22px var(--bas);background:linear-gradient(#0a000000,#0a0000d9 46%,#0a0000)}
+.vs.ouvre .p>h2{font-size:min(92px,22cqw);line-height:.9}.vs.ouvre.long .p>h2{font-size:17.4cqw}.vs.ouvre.rouge:has(.p>img.pl) .p.v{background:linear-gradient(#e52c3100,#e52c31e6 48%,#e52c31)}
+.vs.disc .p.v{position:absolute;inset:0}.vs.disc .p.v>img.pl{position:absolute;inset:0;height:100%;-webkit-mask:none;mask:none}.vs.disc .p:not(.v){position:relative;z-index:1;pointer-events:none;margin-top:calc(env(safe-area-inset-top) + 4svh);overflow:visible}.vs.disc .p:not(.v) .cd{pointer-events:auto}.vs.disc .lire{bottom:var(--bas);z-index:2}
+.vs.monde .p.v>img.pl{-webkit-mask:none;mask:none;height:100%}.vs.monde .p:not(.v){padding-top:calc(20px + env(safe-area-inset-top))}
+.vs.monde .mon.ouv{padding-bottom:var(--bas)}.vs.carte .p:not(.v){bottom:var(--bas)}
+.vs.couv .logo{bottom:var(--bas)}
+/* le CD flotte : pas de carré noir autour */
+.vt .vs .lect .ch,.debout .lect .ch,.vt .vs .lect .voyant,.debout .lect .voyant,.debout.alb .lect .heure{display:none}.vt .vs .lect .cd,.debout.alb .lect .cd{inset:3%;box-shadow:0 5cqw 13cqw #000a}
+.debout.alb .p:has(>.lect){height:calc(100vw + env(safe-area-inset-top));background:none;overflow:visible}.debout .p>.lect{width:100vw;height:100vw;top:calc(6px + env(safe-area-inset-top))}
+.debout .scene{inset:0!important}.debout .obj{overflow:hidden}
+.debout.alb .vs .vd{padding:0 0 var(--bas)}.debout.alb .vs:first-child .vd{padding-top:env(safe-area-inset-top)}.debout.alb .p:has(>.lv){position:absolute;inset:0;height:100%}.debout.alb .vs:has(.lv) .vd{overflow:hidden;padding:0}.debout.alb .lv.relie{inset:0;overflow:hidden}
+.debout.alb .vs .p:has(>.dosg)>img.pl{width:100%;height:auto;aspect-ratio:1;-webkit-mask:linear-gradient(#000 95%,#0000);mask:linear-gradient(#000 95%,#0000)}
+.debout.k7 .vs .vd{padding:env(safe-area-inset-top) 0 var(--bas)}.debout.k7 .vs:has(.rang) .vd{padding-bottom:0}.debout.k7 .piles{padding-bottom:var(--bas)}
+/* la barre : une seule ligne, posée sur la page */
+.vt .mbar{height:auto;grid-template:auto/minmax(0,1fr) auto;padding:46px 8px calc(10px + env(safe-area-inset-bottom)) 8px;background:linear-gradient(#0a000000,#0a0000c9 48%,#0a0000f0);pointer-events:none}.vt .mbar>*{pointer-events:auto}.vt .mbar .chap,.vt .mbar [data-plein]{display:none}
+.lieu{display:none!important}.vt .lieu{display:flex!important;width:auto!important;padding:0 10px;align-items:center;font-size:16px;font-weight:700;text-decoration:underline;text-decoration-color:var(--r);text-decoration-thickness:3px;text-underline-offset:7px;white-space:nowrap}
+.somt{position:fixed;inset:0;z-index:45;background:#0a0000;color:#fff;opacity:0;transform:translateY(24px);transition:opacity .28s,transform .45s var(--l);display:flex;flex-direction:column;justify-content:flex-end;padding:env(safe-area-inset-top) 22px calc(14px + env(safe-area-inset-bottom));outline:0}.somt[hidden]{display:none}.somt.on{opacity:1;transform:none}
+.somt ol{list-style:none;margin:0;padding:0}.somt li button{all:unset;display:block;width:100%;font-size:min(46px,6.4svh);line-height:1.24;font-weight:800;letter-spacing:-.045em}.somt .ici{color:var(--r)}.somt .sortie{all:unset;width:48px;height:48px;display:grid;place-items:center;margin:14px 0 0 -4px}.somt .sortie i{width:36px;height:36px;border-radius:50%;background:var(--r);display:grid;place-items:center;font:400 26px/1 "Helvetica Neue",Arial;padding-bottom:3px}
+.debout .passe{display:none}.debout.k7 .passe{display:block}.debout .barre{background:linear-gradient(color-mix(in srgb,var(--fd,#0a0000) 0%,transparent),var(--fd,#0a0000) 55%)!important;padding-top:40px!important;height:auto!important;color:var(--en,#fff)}.debout .barre button{color:inherit}.debout .barre .sortie i{color:#fff}
+/* l'écoute en grand : le disque entier, en haut ; les mots dessous */
+.vt .ec .un.cd,.vt .ec .un.vinyle{--d:min(94vw,50svh);right:calc(50vw - var(--d)/2);top:calc(4svh + env(safe-area-inset-top))}
+.vs .insp.in-rang>.pocs,.vs .insp.in-rang>.in-gens,.vs .insp .mosa{-webkit-mask:linear-gradient(#000 82%,#0000);mask:linear-gradient(#000 82%,#0000)}.vs.haute .insp .in-gens img{aspect-ratio:2/3}
+.vt .ec h2{overflow-wrap:normal}
+.debout.alb .tit{background:none!important}.debout.alb .p:has(>.tit){background:none!important}
+.debout .plat{background:none}.debout.k7 .p{background:none}.debout.k7:has([data-n="3"].ici) .passe{display:none}.debout.k7 .barre{padding-top:74px!important}.debout.k7 .passe{z-index:4}
+.debout .p[data-f="photo"]>img{-webkit-mask:linear-gradient(#0000,#000 9%,#000 80%,#0000);mask:linear-gradient(#0000,#000 9%,#000 80%,#0000)}
+.debout.k7:not(.lit) .passe{display:none}
+.vs.haute.inv .p:first-child .mg>img:first-child,.vs.haute.inv .p:first-child .insp>img{height:auto!important;-webkit-mask:linear-gradient(#0000,#000 14%,#000 84%,#0000)!important;mask:linear-gradient(#0000,#000 14%,#000 84%,#0000)!important}
+.vs .p>img.pl[src*="pochette-donuts"],.vs .p>img.pl[src*="modal-soul"]{height:auto!important;aspect-ratio:auto;-webkit-mask:linear-gradient(#000 88%,#0000)!important;mask:linear-gradient(#000 88%,#0000)!important}.vs.haute .p:has(>img.pl[src*="pochette-donuts"]),.vs.haute .p:has(>img.pl[src*="modal-soul"]){padding-top:env(safe-area-inset-top)}
+.vs.ouvre .cr{position:absolute!important;left:0;right:0;top:calc(8px + env(safe-area-inset-top));bottom:auto;margin:0!important;z-index:2;color:#fff}
+.vs.ouvre.rouge:has(.p>img.pl) .p.v{background:linear-gradient(#e52c3100,#e52c31 40%)}

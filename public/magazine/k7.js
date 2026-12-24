@@ -14,7 +14,7 @@ const K7 = (() => {
   try { tri = localStorage.getItem("infra-k7-tri") || tri; } catch (_e) { /* mode privé */ }
   const net = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, " ").toLowerCase(), mn = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 
-  const donnees = () => prep ||= Promise.all(["samples", "tracks", "samples-monde"].map(f => fetch(`../data/${f}.json?v=audiofix566-20261224`).then(r => r.json()))).then(([s, t, m]) => {
+  const donnees = () => prep ||= Promise.all(["samples", "tracks", "samples-monde"].map(f => fetch(`../data/${f}.json?v=audiofix567-20261224`).then(r => r.json()))).then(([s, t, m]) => {
     const M = new Map, Y = new Map; m.sm.s.forEach(x => { M.set(x.al + "|" + x.tr + "|" + x.y, x); if (x.p && !Y.has(x.y)) Y.set(x.y, x); });
     T = []; t.albums.forEach(a => a.tracks.forEach(x => durees[a.slug + "|" + x.title] = x.seconds)); s.albums.forEach(al => { const cat = t.albums.find(a => a.title == al.title); al.tracks.forEach(tr => tr.items.forEach(i => { const p = cat && cat.tracks.find(x => x.title == tr.title), x = M.get(al.title + "|" + tr.title + "|" + i.y) || Y.get(i.y) || {}, g = m.genres[i.a + "|" + i.t] || {}; if (!p) return;
       const an = /^\d{4}/.test(i.an || "") ? i.an.slice(0, 4) : "", w = i.w || i.p || [[i.s0, i.s1]], ent = i.e, src = ent ? ent : i.x[0], o = ent ? ent[1] : src[1], ent2 = Math.max(0, isFinite(i.go) ? i.go : i.at);
@@ -237,7 +237,8 @@ ${["g", "d"].map(s => `<span class="roue ${s}"><svg viewBox="-58 -58 116 116"><i
     if (ecrit) return; if (e.key == " ") { st(); return e.repeat || basculer(); }
     if (n == 2 && e.key.length == 1 && !seul && tri != "mix") ch.focus(); // on tape : ça cherche tout de suite
   }
-  let x0 = null, gl = false; scene.addEventListener("pointerdown", e => { x0 = e.target.closest("input,.sauts,.tris") ? null : [e.clientX, e.clientY, !!e.target.closest(".piles")]; gl = false; choisir(-1); });
+  if (typeof VERT == "object") VERT.tirer(scene, () => ouvert && pret && V9, v => { if (!v) return fermer(); if (v == 2) V9[2].firstChild.scrollTop = 0; aller(v + 1); });
+  let x0 = null, gl = false; scene.addEventListener("pointerdown", e => { x0 = V9 || e.target.closest("input,.sauts,.tris") ? null : [e.clientX, e.clientY, !!e.target.closest(".piles")]; gl = false; choisir(-1); });
   addEventListener("pointerup", e => { if (!x0 || !ouvert) return; const dx = x0[0] - e.clientX, dy = x0[1] - e.clientY, l = x0[2]; x0 = null; const d = !V9 && haut && !l && Math.abs(dy) > Math.abs(dx) ? dy : Math.abs(dx) > Math.abs(dy) * 1.4 ? dx : 0; if (Math.abs(d) > 50) { gl = true; setTimeout(() => gl = false, 60); aller(n + Math.sign(d)); } });
   let w0 = 0; boite.addEventListener("wheel", e => { e.stopPropagation(); if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 24 && !e.target.closest(".sauts") && performance.now() - w0 > 850) { w0 = performance.now(); aller(n + Math.sign(e.deltaX)); } }, { passive: true });
   boite.addEventListener("click", async e => {

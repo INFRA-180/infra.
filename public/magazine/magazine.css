@@ -38,3 +38,6 @@
 .passe b,.passe span,.voir b,.voir small,.ec h2,.ec .de{unicode-bidi:isolate}.passe b,.passe span{display:inline-block}
 .hi .rg img{background:#fff}
 .pz.un .tx{font-size:max(17px,4.1cqw)}
+
+/* le bouton du sommaire ne sert qu'à l'iPhone (vertical.css n'est pas chargé sur Mac) */
+.lieu{display:none!important}

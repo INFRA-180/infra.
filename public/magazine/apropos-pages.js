@@ -57,7 +57,7 @@ const APROPOS = (() => {
     });
     return { pages: [page("g"), page("d")], async tout() { D ||= await charger(); return (G ||= groupes(D)).flatMap((g, gi) => g.items.map((x, mi) => ({ nom: x.nom, groupe: g.nom, choisir() { Z.g = gi; Z.m = mi; Z.sous = null; gauche(); droite(); } }))); } };
   }
-  const phrases = t => String(t).match(/[^.!?…]+(?:[.!?…]+[»”")]*(?=\s|$)|$)|[.!?…]+/g).reduce((l, x) => (l.length && !/[.!?…][»”")\s\u00a0]*$/.test(l.at(-1)) ? l[l.length - 1] += x : l.push(x), l), []).map(x => `<span>${e(x)}</span>`).join("");
+  const phrases = t => String(t).replace(/([.!?…][»”")\u00a0]*)\s+/g, "$1 \u0001").split("\u0001").filter(Boolean).map(x => `<span>${e(x)}</span>`).join(""); // jamais un mot perdu, même autour des sigles
   // marge blanche des photos de catalogue : [gauche, haut, largeur, hauteur] en parts de l'image, et la forme de ce qui reste
   const photo = (img, c) => c ? `<div class="cad" style="--f:${c[4]}"><img src="${e(img)}" alt="" draggable="false" style="width:${(100 / c[2]).toFixed(2)}%;left:${(-100 * c[0] / c[2]).toFixed(2)}%;top:${(-100 * c[1] / c[3]).toFixed(2)}%"></div>` : `<img src="${e(img)}" alt="" draggable="false">`;
   const tete = (img, nom, sous, cr, c) => `<div class="tete${[...nom].length > 22 ? " lg" : ""}">${img ? `<div class="im">${photo(img, c)}${cr ? `<p class="pe">${cr}</p>` : ""}</div>` : ""}<h2 dir="auto" style="--n:${Math.min(1, Math.max(.6, 15 / Math.max(6, [...nom].length))).toFixed(2)}">${e(nom)}</h2>${sous ? `<p class="so">${sous}</p>` : ""}</div>`;
@@ -65,7 +65,7 @@ const APROPOS = (() => {
   // ---- les crédits : un album, puis un morceau
   const credits = duo({
     titre: "Crédits", grille: 1,
-    charger: () => Promise.all([json("../data/credits.json?v=audiofix566-20261224"), json("../data/tracks.json?v=audiofix566-20261224"), json("../data/samples.json?v=audiofix566-20261224"), json("../data/pochettes.json?v=audiofix566-20261224")]).then(([C, T, S, P]) => ({ C, T, S, P })),
+    charger: () => Promise.all([json("../data/credits.json?v=audiofix567-20261224"), json("../data/tracks.json?v=audiofix567-20261224"), json("../data/samples.json?v=audiofix567-20261224"), json("../data/pochettes.json?v=audiofix567-20261224")]).then(([C, T, S, P]) => ({ C, T, S, P })),
     groupes: D => [{ nom: "Albums", items: D.T.albums.map(a => ({ nom: a.title, a, img: `<img src="covers/${e((albumDe(a.title) || { s: a.slug }).s)}.webp" alt="" draggable="false">` })) }],
     fiche(D, { a }, n) {
       const K = D.C.albums[a.slug] || {}, X = albumDe(a.title), nom = id => D.C.plugins[id] && e(D.C.plugins[id][0]), net = s => String(s).normalize("NFC").trim().toLocaleUpperCase("fr");
@@ -91,23 +91,23 @@ const APROPOS = (() => {
   // ---- les voix : une fiche par artiste (INFRA, 24/12/2026 : « pour les acapellas, une page avec un wiki et chaque artiste »)
   const voix = duo({
     titre: "Les voix",
-    charger: () => script("voix-donnees.js?v=audiofix566-20261224").then(() => window.VOIX_D),
+    charger: () => script("voix-donnees.js?v=audiofix567-20261224").then(() => window.VOIX_D),
     groupes: D => ["France", "États-Unis", "Europe", "Afrique", "Amérique latine et Caraïbes", "Japon et Moyen-Orient", "À trouver"].map((nom, g) => ({ nom, items: D.filter(x => x.g == g).map(x => ({ nom: x.n, x })) })).filter(g => g.items.length),
     fiche(D, { x }, n) {
-      const pr = x.p, lieu = [x.v, x.c != x.v && !/ puis /.test(x.v) && x.c].filter(Boolean).join(", "), k = x.m.length, bio = [phrases(x.q || "Je n’ai rien trouvé de sûr sur cette voix. Si tu la connais, dis-le-moi.")];
+      const pr = x.p, po = !pr && x.m.map(m => m[1]).sort((a, b) => x.m.filter(m => m[1] == b).length - x.m.filter(m => m[1] == a).length)[0], lieu = [x.v, x.c != x.v && !/ puis /.test(x.v) && x.c].filter(Boolean).join(", "), k = x.m.length, bio = [phrases(x.q || "Je n’ai rien trouvé de sûr sur cette voix. Si tu la connais, dis-le-moi.")];
       const sons = x.m.map(([t, s, i, m]) => `<button class="son vx" data-titre="${e(s)}:${i}" data-son="${e(s) + i}"><i aria-hidden="true"></i><b dir="auto">${e(m)}</b><small dir="auto">${e(t)}</small></button>`);
-      const src = x.s.length ? [`<p class="pe">Sources : ${x.s.map(u => lien(u, new URL(u).hostname.replace(/^(www|m|\w\w)\./, ""))).join(", ")}</p>`] : [], ici = k > 1 ? `Dans ${k} de mes morceaux` : "Dans mon morceau";
+      const src = [...(pr ? [`<p class="pe">Image : ${lien(pr.u, pr.a)}, ${e(pr.l)}. Recadrée, recoloriée en infrarouge.</p>`] : [`<p class="pe">Pas encore de photo libre${po == "salam" ? "" : " : c’est la pochette de " + e((ALBUMS.find(a => a.s == po) || { t: "l’album" }).t)}.</p>`]), ...(x.s.length ? [`<p class="pe">Sources : ${x.s.map(u => lien(u, new URL(u).hostname.replace(/^(www|m|\w\w)\./, ""))).join(", ")}</p>`] : [])], ici = k > 1 ? `Dans ${k} de mes morceaux` : "Dans mon morceau";
       // sur Mac, une longue liste a sa page ; sur iPhone tout se suit
       const long = !document.body.classList.contains("vt") && k > 1;
       if (n != null) return { tete: tete("", x.n, ici), cl: "deux", blocs: sons.slice(n * 22, n * 22 + 22), pied: (k > 22 ? `<button class="ln" data-k="x:${(n + 1) % Math.ceil(k / 22)}">Suite, ${n + 1} sur ${Math.ceil(k / 22)}</button>` : "") + `<button class="ln" data-k="x:">Sa fiche</button>` };
-      return { tete: tete(pr && I + "voix/" + pr.f, x.n, e(lieu), pr && `${lien(pr.u, pr.a)}, ${e(pr.l)}`), blocs: long ? [...bio, ...src] : [...bio, h3(ici), ...sons, ...src], pied: long ? `<button class="ln" data-k="x:0">Écouter ses ${k} morceaux</button>` : "" };
+      return { tete: tete(I + "voix/" + (pr ? pr.f : "pochette-" + po + ".webp"), x.n, e(lieu)).replace('class="tete', 'class="tete por'), blocs: long ? [...bio, ...src] : [...bio, h3(ici), ...sons, ...src], pied: long ? `<button class="ln" data-k="x:0">Écouter ses ${k} morceaux</button>` : "" };
     }
   });
 
   // ---- le lexique : 128 mots, neuf familles
   const lexique = duo({
     titre: "128 mots",
-    charger: () => Promise.all([script(LX + "lexique-data.js"), script(LX + "lexique-images.js"), script("apropos-donnees.js?v=audiofix566-20261224")]).then(() => ({ L: window.LEXIQUE, M: window.LEXIMG, R: window.APROPOS_D.recits })),
+    charger: () => Promise.all([script(LX + "lexique-data.js"), script(LX + "lexique-images.js"), script("apropos-donnees.js?v=audiofix567-20261224")]).then(() => ({ L: window.LEXIQUE, M: window.LEXIMG, R: window.APROPOS_D.recits })),
     groupes: D => ["cosmos", "divin", "atome", "science", "terre", "marseille", "arabe", "japon", "doux"].map(f => ({ nom: D.L.familles[f][0], items: D.L.mots.filter(m => m[2][0] == f).map(m => ({ nom: m[0], m })) })),
     fiche(D, { m }) {
       const im = D.M[m[0]], X = albumDe(m[1] == "album" ? m[0] : m[1]), r = D.R[m[0]];
@@ -118,7 +118,7 @@ const APROPOS = (() => {
   // ---- les outils : les machines imitées, les logiciels, le matériel
   const outils = duo({
     titre: "Tous mes outils",
-    charger: () => Promise.all(["outils.js", "fiches_plugins.js", "vst.js", "temps.js"].map(f => script(E + f)).concat(script("apropos-donnees.js?v=audiofix566-20261224"))).then(() => ({ O: window.OUTILS, F: window.FICHES_PLUGINS, V: window.VST, T: window.TEMPS, M: window.APROPOS_D.machines, K: window.APROPOS_D.cadres })),
+    charger: () => Promise.all(["outils.js", "fiches_plugins.js", "vst.js", "temps.js"].map(f => script(E + f)).concat(script("apropos-donnees.js?v=audiofix567-20261224"))).then(() => ({ O: window.OUTILS, F: window.FICHES_PLUGINS, V: window.VST, T: window.TEMPS, M: window.APROPOS_D.machines, K: window.APROPOS_D.cadres })),
     groupes(D) {
       const n = o => new Set(o.map(x => x[0] + "|" + x[1])).size, maj = s => s[0].toUpperCase() + s.slice(1), F = {}; D.O.plugins.forEach(x => (F[x.famille] ||= []).push({ nom: x.nom, x, n: n(x.ou) }));
       const mac = D.T.machines.map(x => ({ nom: maj(x.nom), mac: x, n: n(D.O.plugins.filter(y => x.plugins.includes(y.nom)).flatMap(y => y.ou)) }));
@@ -137,7 +137,7 @@ const APROPOS = (() => {
   // ---- les applications, avec leurs téléchargements
   const applis = duo({
     titre: "Mes applications",
-    charger: () => Promise.all([json("../data/apps.json?v=audiofix566-20261224"), script("apropos-donnees.js?v=audiofix566-20261224")]).then(([J]) => ({ J: J.apps, A: window.APROPOS_D })),
+    charger: () => Promise.all([json("../data/apps.json?v=audiofix567-20261224"), script("apropos-donnees.js?v=audiofix567-20261224")]).then(([J]) => ({ J: J.apps, A: window.APROPOS_D })),
     groupes: D => [{ nom: "Applications", items: ["vizu", "seek", "ytb", "extract", "semilog", "sync", "bala", "photo", "obd"].map(id => D.A.APPS.find(a => a.id == id)).map(a => ({ nom: a.nom, a, img: `<img class="i-${a.id}" src="${IC + a.id}-blanc.png" alt="" draggable="false">` })) }],
     fiche(D, { a }) {
       const j = D.J[a.id] || {}, s = j.url ? j : D.J[j.dans || a.dans] || {}, c = D.A.CREDITS[a.id], et = l => `<ol>${l.map(x => `<li>${e(x)}</li>`).join("")}</ol>`;

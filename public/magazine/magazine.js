@@ -3,7 +3,7 @@
    L'écoute en grand suit le support : un album joue sur son CD, un sample dans sa cassette, les disques d'Inspirations, d'Histoire et de Merci sur un vinyle. */
 const PLEIN = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {});
 if (!document.fullscreenEnabled) qa("[data-plein]").forEach(b => b.remove());
-let CATA = null; const catalogue = () => CATA ||= fetch("../data/tracks.json?v=audiofix564-20261224").then(r => r.json());
+let CATA = null; const catalogue = () => CATA ||= fetch("../data/tracks.json?v=audiofix565-20261224").then(r => r.json());
 const SONU = (() => { let p = null; return () => p ||= site().then(() => dw().InfraSelekta || new Promise((ok, non) => { const s = dd().createElement("script"); s.src = new URL("../assets/js/selekta.js?v=4", location.href).href; s.onload = () => ok(dw().InfraSelekta); s.onerror = () => { p = null; non(); }; dd().head.appendChild(s); })).then(S => { dd().addEventListener("infra:selekta", marquerSons); return S; }); })();
 setTimeout(() => { catalogue().then(c => CAT = c); SONU().catch(() => {}); }, 3200); let CAT = null;
 
@@ -18,6 +18,8 @@ const changerSon = d => { const l = lecture(); if (!l) return; if (l.support != 
 const placerSon = x => { const l = lecture(); if (!l) return; if (l.support != "cd") return dw().InfraSelekta.placer(x); const a = dd().querySelector("audio"); if (isFinite(a.duration)) a.currentTime = x * a.duration; };
 async function jouerAlbum(s, i = 0) { const [c] = await Promise.all([catalogue(), site()]), al = c.albums.find(a => a.slug == s), l = lecture(); if (l && l.slug == s && i == 0) return basculerSon(); dw().InfraLibraryPlayback.playPaths(al.tracks.map(t => t.src), i); }
 
+async function jouerTitre(s, i) { const [c] = await Promise.all([catalogue(), site()]); dw().InfraLibraryPlayback.playPaths(c.albums.find(a => a.slug == s).tracks.map(t => t.src), i); }
+
 // les extraits posés dans les pages : ceux d'une même liste s'enchaînent
 const listes = {}; function listeDe(b) { const n = b.dataset.liste; if (!n) return [b.dataset]; if (!listes[n]) { const d = document.createElement("template"); d.innerHTML = T.filter(o => o.h.includes(`data-liste="${n}"`)).map(o => o.h).join(""); listes[n] = [...d.content.querySelectorAll(`.son[data-src]`)].filter(x => x.dataset.liste == n).map(x => ({ ...x.dataset })); } return listes[n]; }
 function jouerExtrait(b) { const l = listeDe(b).map(d => ({ cle: d.cle, t: d.t, a: d.a, ou: "inspirations", src: d.src[0] == "/" && d.src.startsWith("/assets/music/streams/") ? "https://infra180-api.pages.dev/audio" + d.src : new URL(d.src, location.href).href })), i = Math.max(0, l.findIndex(x => x.cle == b.dataset.cle)), go = S => S.lancer(l, i, true), S = dw() && dw().InfraSelekta; S ? go(S) : SONU().then(go, () => {}); }
@@ -26,12 +28,13 @@ function marquerSons() { const l = lecture(); qa(".son[data-cle],.son[data-son]"
 // un pays sans extrait à écouter (l'Algérie) : on ouvre l'album qui porte ses samples
 async function versPays(p) {
   if ((await K7.donnees()).some(k => k.pays == p)) return K7.vers("pays", p);
-  const [m, c] = await Promise.all([fetch("../data/samples-monde.json?v=audiofix564-20261224").then(r => r.json()), catalogue()]), s = m.sm.s.find(x => x.p == p), al = s && c.albums.find(a => a.title == s.al), A = al && ALBUMS.find(a => a.s == al.slug); if (A) ALBUM.ouvrir(A.u, PP[2 * cur] || PP[1]);
+  const [m, c] = await Promise.all([fetch("../data/samples-monde.json?v=audiofix565-20261224").then(r => r.json()), catalogue()]), s = m.sm.s.find(x => x.p == p), al = s && c.albums.find(a => a.title == s.al), A = al && ALBUMS.find(a => a.s == al.slug); if (A) ALBUM.ouvrir(A.u, PP[2 * cur] || PP[1]);
 }
 // tout ce qu'un bouton de page peut demander ; renvoie true si c'est fait
 function GESTES(e, b, D) {
   if (!b) { const z = e.target.closest("[data-samples-pays]"); if (z) { versPays(z.dataset.samplesPays); return true; } return false; }
   if (b.matches(".son[data-src]")) { jouerExtrait(b); return true; }
+  if (D.titre) { const [s, i] = D.titre.split(":"), l = lecture(); if (l && l.cle == s + i) basculerSon(); else jouerTitre(s, +i); return true; }
   if (D.jouer) { jouerAlbum(D.jouer); return true; }
   if (D.samplesPays) { versPays(D.samplesPays); return true; }
   if (D.samplesEpoque) { const d = +D.samplesEpoque; K7.vers("epoque", d < 1970 ? "Avant 1970" : d < 2000 ? "Années " + (d - 1900) : "Années " + d); return true; }

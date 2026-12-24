@@ -43,7 +43,7 @@ const MERCI = (() => {
     const go = L => { if (b.dataset.titre) { L.fermer(); return dw().InfraLibraryPlayback.playPaths(["assets/music/streams/v20260617-aac320-itunes/" + b.dataset.titre], 0); } "suite" in b.dataset ? L.lancer(SEL.map(fiche), SEL.indexOf(b.dataset.son), true) : L.lancer([fiche(b.dataset.son)], 0, false); };
     const L = dw() && dw().InfraSelekta; if (L && lecteur) go(L); else charger().then(go, () => {});
   }
-  document.addEventListener("click", e => { const b = e.target.closest(".son:not([data-src])"); if (b) { e.stopImmediatePropagation(); if (!avale) jouerSon(b); } }, true);
+  document.addEventListener("click", e => { const b = e.target.closest(".son:not([data-src],[data-titre])"); if (b) { e.stopImmediatePropagation(); if (!avale) jouerSon(b); } }, true);
   setTimeout(() => charger().catch(() => {}), 3500);
   return { pages: P };
 })();

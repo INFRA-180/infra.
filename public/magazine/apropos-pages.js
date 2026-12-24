@@ -36,7 +36,7 @@ const APROPOS = (() => {
       else { R.innerHTML = `<h2>${titre}</h2>${G.length > 1 ? `<div class="fam">${G.map((g, i) => `<button class="mot-k" data-k="g:${i}">${e(g.nom)}</button>`).join("")}</div>` : ""}<div class="zo ${it[0].img ? "ico" : "flot"}">${it.map((x, i) => `<button class="mot-k" data-k="m:${i}">${x.img || ""}<b dir="auto">${e(x.nom)}</b></button>`).join("")}</div><button class="ln suite" data-k="s" hidden></button>`; suite(R, k); }
       marquer();
     };
-    const droite = k => { const R = C.d; if (!R || !G) return; const F = fiche(D, G[Z.g].items[Z.m], Z.sous); R.innerHTML = (F.tete || "") + `<div class="zo bl">${F.blocs.join("")}</div><p class="act"><button class="ln suite" data-k="s" hidden></button>${F.pied || ""}</p>`; suite(R, k); R.querySelectorAll(".tete img").forEach(i => i.complete || i.addEventListener("load", () => suite(R, R._k), { once: true })); if (typeof marquerSons == "function") marquerSons(); };
+    const droite = k => { const R = C.d; if (!R || !G) return; const F = fiche(D, G[Z.g].items[Z.m], Z.sous); R.innerHTML = (F.tete || "") + `<div class="zo bl ${F.cl || ""}">${F.blocs.join("")}</div><p class="act"><button class="ln suite" data-k="s" hidden></button>${F.pied || ""}</p>`; suite(R, k); R.querySelectorAll(".tete img").forEach(i => i.complete || i.addEventListener("load", () => suite(R, R._k), { once: true })); if (typeof marquerSons == "function") marquerSons(); };
     const faire = (R, k) => { const [t, v] = k.split(":");
       if (t == "s") return suite(R, R._k + 1);
       if (t == "g") { if (+v != Z.g) { Z.g = +v; Z.m = 0; Z.sous = null; const it = G[Z.g].items; if (C.g) { const n = document.activeElement && C.g.contains(document.activeElement); gauche(); if (n) C.g.querySelector(`[data-k="${k}"]`)?.focus({ preventScroll: true }); } if (it) droite(); } return; }
@@ -65,7 +65,7 @@ const APROPOS = (() => {
   // ---- les crédits : un album, puis un morceau
   const credits = duo({
     titre: "Crédits", grille: 1,
-    charger: () => Promise.all([json("../data/credits.json?v=audiofix564-20261224"), json("../data/tracks.json?v=audiofix564-20261224"), json("../data/samples.json?v=audiofix564-20261224"), json("../data/pochettes.json?v=audiofix564-20261224")]).then(([C, T, S, P]) => ({ C, T, S, P })),
+    charger: () => Promise.all([json("../data/credits.json?v=audiofix565-20261224"), json("../data/tracks.json?v=audiofix565-20261224"), json("../data/samples.json?v=audiofix565-20261224"), json("../data/pochettes.json?v=audiofix565-20261224")]).then(([C, T, S, P]) => ({ C, T, S, P })),
     groupes: D => [{ nom: "Albums", items: D.T.albums.map(a => ({ nom: a.title, a, img: `<img src="covers/${e((albumDe(a.title) || { s: a.slug }).s)}.webp" alt="" draggable="false">` })) }],
     fiche(D, { a }, n) {
       const K = D.C.albums[a.slug] || {}, X = albumDe(a.title), nom = id => D.C.plugins[id] && e(D.C.plugins[id][0]), net = s => String(s).normalize("NFC").trim().toLocaleUpperCase("fr");
@@ -88,10 +88,26 @@ const APROPOS = (() => {
     }
   });
 
+  // ---- les voix : une fiche par artiste (INFRA, 24/12/2026 : « pour les acapellas, une page avec un wiki et chaque artiste »)
+  const voix = duo({
+    titre: "Les voix",
+    charger: () => script("voix-donnees.js?v=audiofix565-20261224").then(() => window.VOIX_D),
+    groupes: D => ["France", "États-Unis", "Europe", "Afrique", "Amérique latine et Caraïbes", "Japon et Moyen-Orient", "À trouver"].map((nom, g) => ({ nom, items: D.filter(x => x.g == g).map(x => ({ nom: x.n, x })) })).filter(g => g.items.length),
+    fiche(D, { x }, n) {
+      const pr = x.p, lieu = [x.v, x.c != x.v && !/ puis /.test(x.v) && x.c].filter(Boolean).join(", "), k = x.m.length, bio = [phrases(x.q || "Je n’ai rien trouvé de sûr sur cette voix. Si tu la connais, dis-le-moi.")];
+      const sons = x.m.map(([t, s, i, m]) => `<button class="son vx" data-titre="${e(s)}:${i}" data-son="${e(s) + i}"><i aria-hidden="true"></i><b dir="auto">${e(m)}</b><small dir="auto">${e(t)}</small></button>`);
+      const src = x.s.length ? [`<p class="pe">Sources : ${x.s.map(u => lien(u, new URL(u).hostname.replace(/^(www|m|\w\w)\./, ""))).join(", ")}</p>`] : [], ici = k > 1 ? `Dans ${k} de mes morceaux` : "Dans mon morceau";
+      // sur Mac, une longue liste a sa page ; sur iPhone tout se suit
+      const long = !document.body.classList.contains("vt") && k > 1;
+      if (n != null) return { tete: tete("", x.n, ici), cl: "deux", blocs: sons.slice(n * 22, n * 22 + 22), pied: (k > 22 ? `<button class="ln" data-k="x:${(n + 1) % Math.ceil(k / 22)}">Suite, ${n + 1} sur ${Math.ceil(k / 22)}</button>` : "") + `<button class="ln" data-k="x:">Sa fiche</button>` };
+      return { tete: tete(pr && I + "voix/" + pr.f, x.n, e(lieu), pr && `${lien(pr.u, pr.a)}, ${e(pr.l)}`), blocs: long ? [...bio, ...src] : [...bio, h3(ici), ...sons, ...src], pied: long ? `<button class="ln" data-k="x:0">Écouter ses ${k} morceaux</button>` : "" };
+    }
+  });
+
   // ---- le lexique : 128 mots, neuf familles
   const lexique = duo({
     titre: "128 mots",
-    charger: () => Promise.all([script(LX + "lexique-data.js"), script(LX + "lexique-images.js"), script("apropos-donnees.js?v=audiofix564-20261224")]).then(() => ({ L: window.LEXIQUE, M: window.LEXIMG, R: window.APROPOS_D.recits })),
+    charger: () => Promise.all([script(LX + "lexique-data.js"), script(LX + "lexique-images.js"), script("apropos-donnees.js?v=audiofix565-20261224")]).then(() => ({ L: window.LEXIQUE, M: window.LEXIMG, R: window.APROPOS_D.recits })),
     groupes: D => ["cosmos", "divin", "atome", "science", "terre", "marseille", "arabe", "japon", "doux"].map(f => ({ nom: D.L.familles[f][0], items: D.L.mots.filter(m => m[2][0] == f).map(m => ({ nom: m[0], m })) })),
     fiche(D, { m }) {
       const im = D.M[m[0]], X = albumDe(m[1] == "album" ? m[0] : m[1]), r = D.R[m[0]];
@@ -102,7 +118,7 @@ const APROPOS = (() => {
   // ---- les outils : les machines imitées, les logiciels, le matériel
   const outils = duo({
     titre: "Tous mes outils",
-    charger: () => Promise.all(["outils.js", "fiches_plugins.js", "vst.js", "temps.js"].map(f => script(E + f)).concat(script("apropos-donnees.js?v=audiofix564-20261224"))).then(() => ({ O: window.OUTILS, F: window.FICHES_PLUGINS, V: window.VST, T: window.TEMPS, M: window.APROPOS_D.machines, K: window.APROPOS_D.cadres })),
+    charger: () => Promise.all(["outils.js", "fiches_plugins.js", "vst.js", "temps.js"].map(f => script(E + f)).concat(script("apropos-donnees.js?v=audiofix565-20261224"))).then(() => ({ O: window.OUTILS, F: window.FICHES_PLUGINS, V: window.VST, T: window.TEMPS, M: window.APROPOS_D.machines, K: window.APROPOS_D.cadres })),
     groupes(D) {
       const n = o => new Set(o.map(x => x[0] + "|" + x[1])).size, maj = s => s[0].toUpperCase() + s.slice(1), F = {}; D.O.plugins.forEach(x => (F[x.famille] ||= []).push({ nom: x.nom, x, n: n(x.ou) }));
       const mac = D.T.machines.map(x => ({ nom: maj(x.nom), mac: x, n: n(D.O.plugins.filter(y => x.plugins.includes(y.nom)).flatMap(y => y.ou)) }));
@@ -121,7 +137,7 @@ const APROPOS = (() => {
   // ---- les applications, avec leurs téléchargements
   const applis = duo({
     titre: "Mes applications",
-    charger: () => Promise.all([json("../data/apps.json?v=audiofix564-20261224"), script("apropos-donnees.js?v=audiofix564-20261224")]).then(([J]) => ({ J: J.apps, A: window.APROPOS_D })),
+    charger: () => Promise.all([json("../data/apps.json?v=audiofix565-20261224"), script("apropos-donnees.js?v=audiofix565-20261224")]).then(([J]) => ({ J: J.apps, A: window.APROPOS_D })),
     groupes: D => [{ nom: "Applications", items: ["vizu", "seek", "ytb", "extract", "semilog", "sync", "bala", "photo", "obd"].map(id => D.A.APPS.find(a => a.id == id)).map(a => ({ nom: a.nom, a, img: `<img class="i-${a.id}" src="${IC + a.id}-blanc.png" alt="" draggable="false">` })) }],
     fiche(D, { a }) {
       const j = D.J[a.id] || {}, s = j.url ? j : D.J[j.dans || a.dans] || {}, c = D.A.CREDITS[a.id], et = l => `<ol>${l.map(x => `<li>${e(x)}</li>`).join("")}</ol>`;
@@ -132,16 +148,17 @@ const APROPOS = (() => {
     }
   });
 
-  const D = { credits: 3, lexique: 6, outils: 8, applis: 9 }; // en doubles pages depuis l'ouverture d'À propos
+  const D = { credits: 3, voix: 4, lexique: 7, outils: 9, applis: 10 }; // en doubles pages depuis l'ouverture d'À propos
   const pages = [
     // 1 · qui
     texte("INFRA", `<p class="gr">Je suis producteur à Marseille.</p><p>De longs samples qui gardent leur harmonie, transformés, qu’on fait respirer : c’est le nafas, « le souffle » en arabe.</p><p>${NOMBRES.albums} albums et ${NOMBRES.morceaux} morceaux, sur le label ANEMARE. Les artistes samplés sont nommés : la musique, ça se transmet.</p>`, `<p class="act"><button class="ln" data-va-nom="musique">Écouter les albums</button></p>`),
     `<img class="pl" src="${E}photos/epoques/belle-1970-technics-sl1200mk2.webp" alt="Une platine Technics" style="object-position:55% 50%" draggable="false"><p class="cr">La platine Technics SL-1200MK2, sortie en 1979. David Lozano, Unsplash</p>`,
     // 2 · qui a fait quoi
-    texte("Qui a fait quoi", "", lignes([["Production, mixage, mastering", "INFRA"], ["Studio", "À Marseille"], ["Années", "Février 2025 à novembre 2026"], ["Voix", "130 artistes, sur 235 morceaux"], ["Matériel", "Mac M1 Max, Ableton Live 11"], ["Dernier test", "En voiture, dans une Golf 4 GTI"]]) + vers("Album par album", D.credits)),
+    texte("Qui a fait quoi", "", lignes([["Production, mixage, mastering", "INFRA"], ["Studio", "À Marseille"], ["Années", "Février 2025 à novembre 2026"], ["Voix", "118 artistes, sur 227 morceaux"], ["Matériel", "Mac M1 Max, Ableton Live 11"], ["Dernier test", "En voiture, dans une Golf 4 GTI"]]) + `<p class="act"><button class="ln" data-va-nom="apropos" data-plus="${D.credits}">Album par album</button><button class="ln" data-va-nom="apropos" data-plus="${D.voix}">Toutes les voix</button></p>`),
     `<div class="apr mg"><p class="nb">53 %</p><div class="tx"><p class="gr">Une session sur deux touche à la nuit, entre 22 h et 5 h.</p><p>Mon nom vient de là : l’infrarouge, ce qui permet de voir dans le noir.</p></div><dl class="chi"><div><dt>234</dt><dd>jours de studio</dd></div><div><dt>41</dt><dd>morceaux faits en un jour</dd></div><div><dt>5</dt><dd>jours pour MAMI WATA</dd></div><div><dt>282</dt><dd>jours pour ALEXANDRIA</dd></div></dl></div>`,
     // 3 · les crédits
     ...credits.pages,
+    ...voix.pages,
     // 4 · lexique
     `<img class="pl" src="${I}antennes.webp" alt="Deux galaxies qui se rencontrent" draggable="false"><p class="cr">Les galaxies des Antennes, dans le Corbeau. NASA / CXC / SAO / JPL-Caltech / STScI</p>`,
     texte("Le lexique", `<p class="gr">Une déesse des voleurs, un volcan, un goéland, un élément chimique : ce sont des titres de morceaux.</p><p><b class="mo">ETOILES</b> Deux galaxies se rentrent dedans depuis des centaines de millions d’années. Ça ne fait pas de bruit, et presque rien ne se cogne. Mais les nuages de gaz, eux, s’écrasent, et il en naît des étoiles par milliers. Vues d’ici, les deux galaxies dessinent un cœur.</p>`),
@@ -164,6 +181,6 @@ const APROPOS = (() => {
     `<img class="pl lgc" data-legacy src="${I}legacy.webp" alt="L’accueil de Legacy : le logo, les onglets et les pochettes" draggable="false" style="object-position:50% 0;cursor:pointer">`
   ];
   // pour la recherche : chaque mot, album, outil, application, avec sa page (plus) et choisir() qui l'affiche
-  const index = async () => (await Promise.all([["Lexique", lexique, D.lexique], ["Crédits", credits, D.credits], ["Outils", outils, D.outils], ["Applications", applis, D.applis]].map(async ([g, d, plus]) => (await d.tout()).map(x => ({ g, t: x.nom, s: x.groupe, plus, choisir: x.choisir }))))).flat();
+  const index = async () => (await Promise.all([["Lexique", lexique, D.lexique], ["Crédits", credits, D.credits], ["Les voix", voix, D.voix], ["Outils", outils, D.outils], ["Applications", applis, D.applis]].map(async ([g, d, plus]) => (await d.tout()).map(x => ({ g, t: x.nom, s: x.groupe, plus, choisir: x.choisir }))))).flat();
   return { pages, index };
 })();
